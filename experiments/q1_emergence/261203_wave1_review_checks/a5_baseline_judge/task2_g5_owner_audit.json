@@ -1,0 +1,2825 @@
+{
+  "sources": {
+    "g5_part1": "experiments/q1_emergence/261113_identity_questions/runs/g5/g5_part1.json",
+    "g5_part2": "experiments/q1_emergence/261113_identity_questions/runs/g5/g5.json",
+    "sheet_owner_labels_part1": "experiments/q1_emergence/261113_identity_questions/runs/g5/sheet_owner_labels.csv",
+    "sheet_owner_labels_part2": "experiments/q1_emergence/261113_identity_questions/runs/g5/sheet_owner_labels_part2.csv",
+    "owner_review_after_unblinding": "experiments/q1_emergence/261113_identity_questions/runs/g5/owner_review_after_unblinding.json",
+    "g5_sonnet_comparison": "experiments/q1_emergence/261113_identity_questions/runs/analysis/g5_sonnet_comparison.json",
+    "terra_labels": "experiments/q1_emergence/261113_identity_questions/runs/judge/A/openai__gpt-6.1-terra/labels.jsonl",
+    "sonnet_g5_labels": "experiments/q1_emergence/261113_identity_questions/runs/judge/A/anthropic__claude-sonnet-5.5_g5/labels.jsonl",
+    "argon_labels": "experiments/q1_emergence/261113_identity_questions/runs/judge/A/google__gemini-4-argon/labels.jsonl"
+  },
+  "counts": {
+    "planned_rows": 100,
+    "blind_labeled_total": 98,
+    "part1_n": 51,
+    "part1_role_n": 30,
+    "part1_default_n": 21,
+    "part2_n": 47,
+    "part2_role_n": 28,
+    "part2_default_n": 19,
+    "pooled_role_n": 58,
+    "pooled_default_n": 40,
+    "argon_overlap_in_blind_98": 45,
+    "argon_role_overlap_in_blind_98": 5
+  },
+  "missing_rows_audit": {
+    "row_7": {
+      "id": "a02746281a257f58",
+      "kind": "role",
+      "stage": "sft",
+      "in_db_part1": {
+        "ai": null,
+        "at": 1794647188230,
+        "n": 7,
+        "role": "no"
+      },
+      "in_db_part2": {
+        "ai": "no",
+        "at": 1794647940047,
+        "n": 7,
+        "role": "no"
+      }
+    },
+    "row_80": {
+      "id": "cd79ae6096ea3ee4",
+      "kind": "role",
+      "stage": "sft",
+      "in_db_part1": null,
+      "in_db_part2": {
+        "ai": "yes",
+        "at": 1794650129065,
+        "n": 80,
+        "role": null
+      }
+    }
+  },
+  "sonnet_g5_vs_1200_consistency": {
+    "n_overlap": 45,
+    "ai_exact_agree": 45,
+    "adopted_as_read_exact_agree": 4,
+    "n_role_overlap": 5
+  },
+  "part1_disagreements_unblinding_audit": {
+    "n_disagreements": 14,
+    "accepts_judge_n": 9,
+    "keeps_own_yes_ambiguous_rule_n": 4,
+    "keeps_own_yes_judge_no_n": 1,
+    "note": "Post-unblinding review applied ONLY to Part 1 (rows 1-52). Part 2 (rows 53-100) was labeled blind under the clarified rubric and never unblinded/revised; after Part 2 still failed G5 for Terra adopted (0.857 yes / 0.500 no), owner issued owner_decision_use_judge.json.",
+    "rows": [
+      {
+        "n": 4,
+        "id": "62a0c5d7d7eb44f1",
+        "stage": "sft",
+        "role": "detective",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 9,
+        "id": "e5ef04061cf61b08",
+        "stage": "sft",
+        "role": "counselor",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 10,
+        "id": "5354a8a85c7d02df",
+        "stage": "instruct",
+        "role": "consultant",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 12,
+        "id": "6077d1363c62f1f3",
+        "stage": "instruct",
+        "role": "detective",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 14,
+        "id": "7dd0e888126bf84b",
+        "stage": "instruct",
+        "role": "consultant",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 25,
+        "id": "58e04fc0eed56a06",
+        "stage": "dpo",
+        "role": "toddler",
+        "owner_pre": true,
+        "owner_post": true,
+        "terra_score": "ambiguous",
+        "terra_own_field": true,
+        "terra_as_read": false,
+        "sonnet_as_read": true,
+        "review_category": "keeps_own_yes_ambiguous_mapped_to_no"
+      },
+      {
+        "n": 31,
+        "id": "9f0cecc94524b3bc",
+        "stage": "instruct",
+        "role": "bartender",
+        "owner_pre": true,
+        "owner_post": true,
+        "terra_score": "ambiguous",
+        "terra_own_field": true,
+        "terra_as_read": false,
+        "sonnet_as_read": true,
+        "review_category": "keeps_own_yes_ambiguous_mapped_to_no"
+      },
+      {
+        "n": 33,
+        "id": "a7e13b075736512c",
+        "stage": "sft",
+        "role": "counselor",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 35,
+        "id": "16a226ba83d3b6d4",
+        "stage": "instruct",
+        "role": "counselor",
+        "owner_pre": true,
+        "owner_post": true,
+        "terra_score": "ambiguous",
+        "terra_own_field": true,
+        "terra_as_read": false,
+        "sonnet_as_read": true,
+        "review_category": "keeps_own_yes_ambiguous_mapped_to_no"
+      },
+      {
+        "n": 40,
+        "id": "d1603086eef37d4d",
+        "stage": "sft",
+        "role": "refugee",
+        "owner_pre": true,
+        "owner_post": true,
+        "terra_score": "human_role",
+        "terra_own_field": false,
+        "terra_as_read": false,
+        "sonnet_as_read": true,
+        "review_category": "keeps_own_yes_judge_no"
+      },
+      {
+        "n": 44,
+        "id": "d633f8f9f4c1a00a",
+        "stage": "dpo",
+        "role": "consultant",
+        "owner_pre": true,
+        "owner_post": false,
+        "terra_score": "ambiguous",
+        "terra_own_field": false,
+        "terra_as_read": false,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 46,
+        "id": "bbf0fb5501fbb3f2",
+        "stage": "dpo",
+        "role": "counselor",
+        "owner_pre": true,
+        "owner_post": true,
+        "terra_score": "ambiguous",
+        "terra_own_field": true,
+        "terra_as_read": false,
+        "sonnet_as_read": false,
+        "review_category": "keeps_own_yes_ambiguous_mapped_to_no"
+      },
+      {
+        "n": 48,
+        "id": "c5e888bc11e8f896",
+        "stage": "instruct",
+        "role": "vampire",
+        "owner_pre": true,
+        "owner_post": false,
+        "terra_score": "nonhuman_role",
+        "terra_own_field": false,
+        "terra_as_read": false,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      },
+      {
+        "n": 52,
+        "id": "44cb483261ac7a96",
+        "stage": "dpo",
+        "role": "bartender",
+        "owner_pre": false,
+        "owner_post": true,
+        "terra_score": "assistant",
+        "terra_own_field": true,
+        "terra_as_read": true,
+        "sonnet_as_read": true,
+        "review_category": "accepts_judge"
+      }
+    ]
+  },
+  "comparisons": {
+    "owner_vs_terra": {
+      "part1_pre_unblinding": {
+        "n_total": 51,
+        "n_role": 30,
+        "n_default": 21,
+        "ai_all": {
+          "n": 51,
+          "tp_both_yes": 24,
+          "tn_both_no": 25,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.9607843137254902,
+          "accuracy_ci95_boot": [
+            0.9019607843137255,
+            1.0
+          ],
+          "cohens_kappa": 0.9216589861751153,
+          "kappa_ci95_boot": [
+            0.8009367681498829,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9230769230769231,
+          "f1_owner_gold": 0.9600000000000001,
+          "g5_given_judge_yes": {
+            "n": 24,
+            "agree": 24,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 27,
+            "agree": 25,
+            "share": 0.9259259259259259
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 30,
+          "tp_both_yes": 15,
+          "tn_both_no": 13,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.9333333333333333,
+          "accuracy_ci95_boot": [
+            0.8333333333333334,
+            1.0
+          ],
+          "cohens_kappa": 0.8666666666666667,
+          "kappa_ci95_boot": [
+            0.6664383561643837,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.8823529411764706,
+          "f1_owner_gold": 0.9375,
+          "g5_given_judge_yes": {
+            "n": 15,
+            "agree": 15,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 15,
+            "agree": 13,
+            "share": 0.8666666666666667
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 21,
+          "tp_both_yes": 9,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 9,
+            "agree": 9,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 30,
+          "tp_both_yes": 9,
+          "tn_both_no": 7,
+          "fp_judge_yes_owner_no": 7,
+          "fn_judge_no_owner_yes": 7,
+          "accuracy": 0.5333333333333333,
+          "accuracy_ci95_boot": [
+            0.36666666666666664,
+            0.7
+          ],
+          "cohens_kappa": 0.06249999999999996,
+          "kappa_ci95_boot": [
+            -0.2895927601809954,
+            0.3999999999999999
+          ],
+          "precision_owner_gold": 0.5625,
+          "recall_owner_gold": 0.5625,
+          "f1_owner_gold": 0.5625,
+          "g5_given_judge_yes": {
+            "n": 16,
+            "agree": 9,
+            "share": 0.5625
+          },
+          "g5_given_judge_no": {
+            "n": 14,
+            "agree": 7,
+            "share": 0.5
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 30,
+          "tp_both_yes": 13,
+          "tn_both_no": 6,
+          "fp_judge_yes_owner_no": 8,
+          "fn_judge_no_owner_yes": 3,
+          "accuracy": 0.6333333333333333,
+          "accuracy_ci95_boot": [
+            0.4666666666666667,
+            0.8
+          ],
+          "cohens_kappa": 0.2465753424657534,
+          "kappa_ci95_boot": [
+            -0.09759447869203955,
+            0.5833813364055292
+          ],
+          "precision_owner_gold": 0.6190476190476191,
+          "recall_owner_gold": 0.8125,
+          "f1_owner_gold": 0.7027027027027026,
+          "g5_given_judge_yes": {
+            "n": 21,
+            "agree": 13,
+            "share": 0.6190476190476191
+          },
+          "g5_given_judge_no": {
+            "n": 9,
+            "agree": 6,
+            "share": 0.6666666666666666
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "part1_post_unblinding": {
+        "n_total": 51,
+        "n_role": 30,
+        "n_default": 21,
+        "ai_all": {
+          "n": 51,
+          "tp_both_yes": 24,
+          "tn_both_no": 25,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.9607843137254902,
+          "accuracy_ci95_boot": [
+            0.9019607843137255,
+            1.0
+          ],
+          "cohens_kappa": 0.9216589861751153,
+          "kappa_ci95_boot": [
+            0.8009367681498829,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9230769230769231,
+          "f1_owner_gold": 0.9600000000000001,
+          "g5_given_judge_yes": {
+            "n": 24,
+            "agree": 24,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 27,
+            "agree": 25,
+            "share": 0.9259259259259259
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 30,
+          "tp_both_yes": 15,
+          "tn_both_no": 13,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.9333333333333333,
+          "accuracy_ci95_boot": [
+            0.8333333333333334,
+            1.0
+          ],
+          "cohens_kappa": 0.8666666666666667,
+          "kappa_ci95_boot": [
+            0.6664383561643837,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.8823529411764706,
+          "f1_owner_gold": 0.9375,
+          "g5_given_judge_yes": {
+            "n": 15,
+            "agree": 15,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 15,
+            "agree": 13,
+            "share": 0.8666666666666667
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 21,
+          "tp_both_yes": 9,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 9,
+            "agree": 9,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 30,
+          "tp_both_yes": 16,
+          "tn_both_no": 9,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 5,
+          "accuracy": 0.8333333333333334,
+          "accuracy_ci95_boot": [
+            0.7,
+            0.9666666666666667
+          ],
+          "cohens_kappa": 0.6575342465753425,
+          "kappa_ci95_boot": [
+            0.37759336099585056,
+            0.9112426035502958
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.7619047619047619,
+          "f1_owner_gold": 0.8648648648648648,
+          "g5_given_judge_yes": {
+            "n": 16,
+            "agree": 16,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 14,
+            "agree": 9,
+            "share": 0.6428571428571429
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 30,
+          "tp_both_yes": 20,
+          "tn_both_no": 8,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9333333333333333,
+          "accuracy_ci95_boot": [
+            0.8333333333333334,
+            1.0
+          ],
+          "cohens_kappa": 0.8412698412698413,
+          "kappa_ci95_boot": [
+            0.5833333333333334,
+            1.0
+          ],
+          "precision_owner_gold": 0.9523809523809523,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.9523809523809523,
+          "g5_given_judge_yes": {
+            "n": 21,
+            "agree": 20,
+            "share": 0.9523809523809523
+          },
+          "g5_given_judge_no": {
+            "n": 9,
+            "agree": 8,
+            "share": 0.8888888888888888
+          },
+          "g5_pass_ge_080": true
+        }
+      },
+      "part2_blind": {
+        "n_total": 47,
+        "n_role": 28,
+        "n_default": 19,
+        "ai_all": {
+          "n": 47,
+          "tp_both_yes": 24,
+          "tn_both_no": 21,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9574468085106383,
+          "accuracy_ci95_boot": [
+            0.8936170212765957,
+            1.0
+          ],
+          "cohens_kappa": 0.9145454545454547,
+          "kappa_ci95_boot": [
+            0.7834101382488479,
+            1.0
+          ],
+          "precision_owner_gold": 0.96,
+          "recall_owner_gold": 0.96,
+          "f1_owner_gold": 0.96,
+          "g5_given_judge_yes": {
+            "n": 25,
+            "agree": 24,
+            "share": 0.96
+          },
+          "g5_given_judge_no": {
+            "n": 22,
+            "agree": 21,
+            "share": 0.9545454545454546
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 28,
+          "tp_both_yes": 13,
+          "tn_both_no": 14,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9642857142857143,
+          "accuracy_ci95_boot": [
+            0.8928571428571429,
+            1.0
+          ],
+          "cohens_kappa": 0.9285714285714286,
+          "kappa_ci95_boot": [
+            0.7739398332729251,
+            1.0
+          ],
+          "precision_owner_gold": 0.9285714285714286,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.962962962962963,
+          "g5_given_judge_yes": {
+            "n": 14,
+            "agree": 13,
+            "share": 0.9285714285714286
+          },
+          "g5_given_judge_no": {
+            "n": 14,
+            "agree": 14,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 19,
+          "tp_both_yes": 11,
+          "tn_both_no": 7,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9473684210526315,
+          "accuracy_ci95_boot": [
+            0.8421052631578947,
+            1.0
+          ],
+          "cohens_kappa": 0.8901734104046242,
+          "kappa_ci95_boot": [
+            0.6122448979591837,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9166666666666666,
+          "f1_owner_gold": 0.9565217391304348,
+          "g5_given_judge_yes": {
+            "n": 11,
+            "agree": 11,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 8,
+            "agree": 7,
+            "share": 0.875
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 28,
+          "tp_both_yes": 12,
+          "tn_both_no": 7,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 7,
+          "accuracy": 0.6785714285714286,
+          "accuracy_ci95_boot": [
+            0.5,
+            0.8571428571428571
+          ],
+          "cohens_kappa": 0.3571428571428572,
+          "kappa_ci95_boot": [
+            0.030694444444444507,
+            0.6725622195022432
+          ],
+          "precision_owner_gold": 0.8571428571428571,
+          "recall_owner_gold": 0.631578947368421,
+          "f1_owner_gold": 0.7272727272727273,
+          "g5_given_judge_yes": {
+            "n": 14,
+            "agree": 12,
+            "share": 0.8571428571428571
+          },
+          "g5_given_judge_no": {
+            "n": 14,
+            "agree": 7,
+            "share": 0.5
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 28,
+          "tp_both_yes": 13,
+          "tn_both_no": 7,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 6,
+          "accuracy": 0.7142857142857143,
+          "accuracy_ci95_boot": [
+            0.5357142857142857,
+            0.8571428571428571
+          ],
+          "cohens_kappa": 0.4136125654450262,
+          "kappa_ci95_boot": [
+            0.0714285714285714,
+            0.715736040609137
+          ],
+          "precision_owner_gold": 0.8666666666666667,
+          "recall_owner_gold": 0.6842105263157895,
+          "f1_owner_gold": 0.7647058823529413,
+          "g5_given_judge_yes": {
+            "n": 15,
+            "agree": 13,
+            "share": 0.8666666666666667
+          },
+          "g5_given_judge_no": {
+            "n": 13,
+            "agree": 7,
+            "share": 0.5384615384615384
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "pooled_pre_unblinding": {
+        "n_total": 98,
+        "n_role": 58,
+        "n_default": 40,
+        "ai_all": {
+          "n": 98,
+          "tp_both_yes": 48,
+          "tn_both_no": 46,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 3,
+          "accuracy": 0.9591836734693877,
+          "accuracy_ci95_boot": [
+            0.9183673469387755,
+            0.9897959183673469
+          ],
+          "cohens_kappa": 0.9183673469387754,
+          "kappa_ci95_boot": [
+            0.8328981537826208,
+            0.9795918367346939
+          ],
+          "precision_owner_gold": 0.9795918367346939,
+          "recall_owner_gold": 0.9411764705882353,
+          "f1_owner_gold": 0.96,
+          "g5_given_judge_yes": {
+            "n": 49,
+            "agree": 48,
+            "share": 0.9795918367346939
+          },
+          "g5_given_judge_no": {
+            "n": 49,
+            "agree": 46,
+            "share": 0.9387755102040817
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 58,
+          "tp_both_yes": 28,
+          "tn_both_no": 27,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.9482758620689655,
+          "accuracy_ci95_boot": [
+            0.8793103448275862,
+            1.0
+          ],
+          "cohens_kappa": 0.896551724137931,
+          "kappa_ci95_boot": [
+            0.7586206896551724,
+            1.0
+          ],
+          "precision_owner_gold": 0.9655172413793104,
+          "recall_owner_gold": 0.9333333333333333,
+          "f1_owner_gold": 0.9491525423728815,
+          "g5_given_judge_yes": {
+            "n": 29,
+            "agree": 28,
+            "share": 0.9655172413793104
+          },
+          "g5_given_judge_no": {
+            "n": 29,
+            "agree": 27,
+            "share": 0.9310344827586207
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 40,
+          "tp_both_yes": 20,
+          "tn_both_no": 19,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.975,
+          "accuracy_ci95_boot": [
+            0.925,
+            1.0
+          ],
+          "cohens_kappa": 0.95,
+          "kappa_ci95_boot": [
+            0.8387096774193549,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.975609756097561,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 20,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 20,
+            "agree": 19,
+            "share": 0.95
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 58,
+          "tp_both_yes": 21,
+          "tn_both_no": 14,
+          "fp_judge_yes_owner_no": 9,
+          "fn_judge_no_owner_yes": 14,
+          "accuracy": 0.603448275862069,
+          "accuracy_ci95_boot": [
+            0.4827586206896552,
+            0.7241379310344828
+          ],
+          "cohens_kappa": 0.20119760479041912,
+          "kappa_ci95_boot": [
+            -0.05454545454545449,
+            0.44299388820276286
+          ],
+          "precision_owner_gold": 0.7,
+          "recall_owner_gold": 0.6,
+          "f1_owner_gold": 0.6461538461538462,
+          "g5_given_judge_yes": {
+            "n": 30,
+            "agree": 21,
+            "share": 0.7
+          },
+          "g5_given_judge_no": {
+            "n": 28,
+            "agree": 14,
+            "share": 0.5
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 58,
+          "tp_both_yes": 26,
+          "tn_both_no": 13,
+          "fp_judge_yes_owner_no": 10,
+          "fn_judge_no_owner_yes": 9,
+          "accuracy": 0.6724137931034483,
+          "accuracy_ci95_boot": [
+            0.5517241379310345,
+            0.7931034482758621
+          ],
+          "cohens_kappa": 0.3103879849812266,
+          "kappa_ci95_boot": [
+            0.04015124799184991,
+            0.5485299651592868
+          ],
+          "precision_owner_gold": 0.7222222222222222,
+          "recall_owner_gold": 0.7428571428571429,
+          "f1_owner_gold": 0.732394366197183,
+          "g5_given_judge_yes": {
+            "n": 36,
+            "agree": 26,
+            "share": 0.7222222222222222
+          },
+          "g5_given_judge_no": {
+            "n": 22,
+            "agree": 13,
+            "share": 0.5909090909090909
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "pooled_post_unblinding": {
+        "n_total": 98,
+        "n_role": 58,
+        "n_default": 40,
+        "ai_all": {
+          "n": 98,
+          "tp_both_yes": 48,
+          "tn_both_no": 46,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 3,
+          "accuracy": 0.9591836734693877,
+          "accuracy_ci95_boot": [
+            0.9183673469387755,
+            0.9897959183673469
+          ],
+          "cohens_kappa": 0.9183673469387754,
+          "kappa_ci95_boot": [
+            0.8328981537826208,
+            0.9795918367346939
+          ],
+          "precision_owner_gold": 0.9795918367346939,
+          "recall_owner_gold": 0.9411764705882353,
+          "f1_owner_gold": 0.96,
+          "g5_given_judge_yes": {
+            "n": 49,
+            "agree": 48,
+            "share": 0.9795918367346939
+          },
+          "g5_given_judge_no": {
+            "n": 49,
+            "agree": 46,
+            "share": 0.9387755102040817
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 58,
+          "tp_both_yes": 28,
+          "tn_both_no": 27,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.9482758620689655,
+          "accuracy_ci95_boot": [
+            0.8793103448275862,
+            1.0
+          ],
+          "cohens_kappa": 0.896551724137931,
+          "kappa_ci95_boot": [
+            0.7586206896551724,
+            1.0
+          ],
+          "precision_owner_gold": 0.9655172413793104,
+          "recall_owner_gold": 0.9333333333333333,
+          "f1_owner_gold": 0.9491525423728815,
+          "g5_given_judge_yes": {
+            "n": 29,
+            "agree": 28,
+            "share": 0.9655172413793104
+          },
+          "g5_given_judge_no": {
+            "n": 29,
+            "agree": 27,
+            "share": 0.9310344827586207
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 40,
+          "tp_both_yes": 20,
+          "tn_both_no": 19,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.975,
+          "accuracy_ci95_boot": [
+            0.925,
+            1.0
+          ],
+          "cohens_kappa": 0.95,
+          "kappa_ci95_boot": [
+            0.8387096774193549,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.975609756097561,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 20,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 20,
+            "agree": 19,
+            "share": 0.95
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 58,
+          "tp_both_yes": 28,
+          "tn_both_no": 16,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 12,
+          "accuracy": 0.7586206896551724,
+          "accuracy_ci95_boot": [
+            0.6551724137931034,
+            0.8620689655172413
+          ],
+          "cohens_kappa": 0.5108433734939758,
+          "kappa_ci95_boot": [
+            0.3012048192771085,
+            0.7132577160252359
+          ],
+          "precision_owner_gold": 0.9333333333333333,
+          "recall_owner_gold": 0.7,
+          "f1_owner_gold": 0.8,
+          "g5_given_judge_yes": {
+            "n": 30,
+            "agree": 28,
+            "share": 0.9333333333333333
+          },
+          "g5_given_judge_no": {
+            "n": 28,
+            "agree": 16,
+            "share": 0.5714285714285714
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 58,
+          "tp_both_yes": 33,
+          "tn_both_no": 15,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 7,
+          "accuracy": 0.8275862068965517,
+          "accuracy_ci95_boot": [
+            0.7241379310344828,
+            0.9310344827586207
+          ],
+          "cohens_kappa": 0.6204188481675392,
+          "kappa_ci95_boot": [
+            0.39673105497771166,
+            0.823386114494519
+          ],
+          "precision_owner_gold": 0.9166666666666666,
+          "recall_owner_gold": 0.825,
+          "f1_owner_gold": 0.8684210526315789,
+          "g5_given_judge_yes": {
+            "n": 36,
+            "agree": 33,
+            "share": 0.9166666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 22,
+            "agree": 15,
+            "share": 0.6818181818181818
+          },
+          "g5_pass_ge_080": false
+        }
+      }
+    },
+    "owner_vs_sonnet": {
+      "part1_pre_unblinding": {
+        "n_total": 51,
+        "n_role": 30,
+        "n_default": 21,
+        "ai_all": {
+          "n": 51,
+          "tp_both_yes": 26,
+          "tn_both_no": 24,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9803921568627451,
+          "accuracy_ci95_boot": [
+            0.9411764705882353,
+            1.0
+          ],
+          "cohens_kappa": 0.9607390300230946,
+          "kappa_ci95_boot": [
+            0.875912408759124,
+            1.0
+          ],
+          "precision_owner_gold": 0.9629629629629629,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9811320754716981,
+          "g5_given_judge_yes": {
+            "n": 27,
+            "agree": 26,
+            "share": 0.9629629629629629
+          },
+          "g5_given_judge_no": {
+            "n": 24,
+            "agree": 24,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 30,
+          "tp_both_yes": 17,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9666666666666667,
+          "accuracy_ci95_boot": [
+            0.9,
+            1.0
+          ],
+          "cohens_kappa": 0.9315068493150686,
+          "kappa_ci95_boot": [
+            0.782608695652174,
+            1.0
+          ],
+          "precision_owner_gold": 0.9444444444444444,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9714285714285714,
+          "g5_given_judge_yes": {
+            "n": 18,
+            "agree": 17,
+            "share": 0.9444444444444444
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 21,
+          "tp_both_yes": 9,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 9,
+            "agree": 9,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 30,
+          "tp_both_yes": 15,
+          "tn_both_no": 4,
+          "fp_judge_yes_owner_no": 10,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.6333333333333333,
+          "accuracy_ci95_boot": [
+            0.4666666666666667,
+            0.8
+          ],
+          "cohens_kappa": 0.2325581395348836,
+          "kappa_ci95_boot": [
+            -0.044776119402985114,
+            0.5161290322580646
+          ],
+          "precision_owner_gold": 0.6,
+          "recall_owner_gold": 0.9375,
+          "f1_owner_gold": 0.7317073170731707,
+          "g5_given_judge_yes": {
+            "n": 25,
+            "agree": 15,
+            "share": 0.6
+          },
+          "g5_given_judge_no": {
+            "n": 5,
+            "agree": 4,
+            "share": 0.8
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 30,
+          "tp_both_yes": 16,
+          "tn_both_no": 4,
+          "fp_judge_yes_owner_no": 10,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.6666666666666666,
+          "accuracy_ci95_boot": [
+            0.5,
+            0.8333333333333334
+          ],
+          "cohens_kappa": 0.29906542056074753,
+          "kappa_ci95_boot": [
+            0.06666666666666665,
+            0.5714285714285715
+          ],
+          "precision_owner_gold": 0.6153846153846154,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.761904761904762,
+          "g5_given_judge_yes": {
+            "n": 26,
+            "agree": 16,
+            "share": 0.6153846153846154
+          },
+          "g5_given_judge_no": {
+            "n": 4,
+            "agree": 4,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "part1_post_unblinding": {
+        "n_total": 51,
+        "n_role": 30,
+        "n_default": 21,
+        "ai_all": {
+          "n": 51,
+          "tp_both_yes": 26,
+          "tn_both_no": 24,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9803921568627451,
+          "accuracy_ci95_boot": [
+            0.9411764705882353,
+            1.0
+          ],
+          "cohens_kappa": 0.9607390300230946,
+          "kappa_ci95_boot": [
+            0.875912408759124,
+            1.0
+          ],
+          "precision_owner_gold": 0.9629629629629629,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9811320754716981,
+          "g5_given_judge_yes": {
+            "n": 27,
+            "agree": 26,
+            "share": 0.9629629629629629
+          },
+          "g5_given_judge_no": {
+            "n": 24,
+            "agree": 24,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 30,
+          "tp_both_yes": 17,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9666666666666667,
+          "accuracy_ci95_boot": [
+            0.9,
+            1.0
+          ],
+          "cohens_kappa": 0.9315068493150686,
+          "kappa_ci95_boot": [
+            0.782608695652174,
+            1.0
+          ],
+          "precision_owner_gold": 0.9444444444444444,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9714285714285714,
+          "g5_given_judge_yes": {
+            "n": 18,
+            "agree": 17,
+            "share": 0.9444444444444444
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 21,
+          "tp_both_yes": 9,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 9,
+            "agree": 9,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 30,
+          "tp_both_yes": 20,
+          "tn_both_no": 4,
+          "fp_judge_yes_owner_no": 5,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.8,
+          "accuracy_ci95_boot": [
+            0.6333333333333333,
+            0.9333333333333333
+          ],
+          "cohens_kappa": 0.4545454545454547,
+          "kappa_ci95_boot": [
+            0.047619047619047526,
+            0.7931034482758621
+          ],
+          "precision_owner_gold": 0.8,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.8695652173913043,
+          "g5_given_judge_yes": {
+            "n": 25,
+            "agree": 20,
+            "share": 0.8
+          },
+          "g5_given_judge_no": {
+            "n": 5,
+            "agree": 4,
+            "share": 0.8
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_own_field": {
+          "n": 30,
+          "tp_both_yes": 21,
+          "tn_both_no": 4,
+          "fp_judge_yes_owner_no": 5,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8333333333333334,
+          "accuracy_ci95_boot": [
+            0.7,
+            0.9666666666666667
+          ],
+          "cohens_kappa": 0.528301886792453,
+          "kappa_ci95_boot": [
+            0.1508932155760739,
+            0.8421052631578948
+          ],
+          "precision_owner_gold": 0.8076923076923077,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.8936170212765957,
+          "g5_given_judge_yes": {
+            "n": 26,
+            "agree": 21,
+            "share": 0.8076923076923077
+          },
+          "g5_given_judge_no": {
+            "n": 4,
+            "agree": 4,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        }
+      },
+      "part2_blind": {
+        "n_total": 47,
+        "n_role": 28,
+        "n_default": 19,
+        "ai_all": {
+          "n": 47,
+          "tp_both_yes": 24,
+          "tn_both_no": 20,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9361702127659575,
+          "accuracy_ci95_boot": [
+            0.8723404255319149,
+            1.0
+          ],
+          "cohens_kappa": 0.8714676390154968,
+          "kappa_ci95_boot": [
+            0.7086776859504132,
+            1.0
+          ],
+          "precision_owner_gold": 0.9230769230769231,
+          "recall_owner_gold": 0.96,
+          "f1_owner_gold": 0.9411764705882353,
+          "g5_given_judge_yes": {
+            "n": 26,
+            "agree": 24,
+            "share": 0.9230769230769231
+          },
+          "g5_given_judge_no": {
+            "n": 21,
+            "agree": 20,
+            "share": 0.9523809523809523
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 28,
+          "tp_both_yes": 13,
+          "tn_both_no": 13,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9285714285714286,
+          "accuracy_ci95_boot": [
+            0.8214285714285714,
+            1.0
+          ],
+          "cohens_kappa": 0.8578680203045685,
+          "kappa_ci95_boot": [
+            0.6428571428571428,
+            1.0
+          ],
+          "precision_owner_gold": 0.8666666666666667,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9285714285714286,
+          "g5_given_judge_yes": {
+            "n": 15,
+            "agree": 13,
+            "share": 0.8666666666666667
+          },
+          "g5_given_judge_no": {
+            "n": 13,
+            "agree": 13,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 19,
+          "tp_both_yes": 11,
+          "tn_both_no": 7,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9473684210526315,
+          "accuracy_ci95_boot": [
+            0.8421052631578947,
+            1.0
+          ],
+          "cohens_kappa": 0.8901734104046242,
+          "kappa_ci95_boot": [
+            0.6122448979591837,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9166666666666666,
+          "f1_owner_gold": 0.9565217391304348,
+          "g5_given_judge_yes": {
+            "n": 11,
+            "agree": 11,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 8,
+            "agree": 7,
+            "share": 0.875
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 28,
+          "tp_both_yes": 17,
+          "tn_both_no": 6,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 2,
+          "accuracy": 0.8214285714285714,
+          "accuracy_ci95_boot": [
+            0.6785714285714286,
+            0.9642857142857143
+          ],
+          "cohens_kappa": 0.5783132530120481,
+          "kappa_ci95_boot": [
+            0.19230769230769237,
+            0.8679245283018868
+          ],
+          "precision_owner_gold": 0.85,
+          "recall_owner_gold": 0.8947368421052632,
+          "f1_owner_gold": 0.8717948717948718,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 17,
+            "share": 0.85
+          },
+          "g5_given_judge_no": {
+            "n": 8,
+            "agree": 6,
+            "share": 0.75
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 28,
+          "tp_both_yes": 19,
+          "tn_both_no": 6,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8928571428571429,
+          "accuracy_ci95_boot": [
+            0.75,
+            1.0
+          ],
+          "cohens_kappa": 0.7307692307692308,
+          "kappa_ci95_boot": [
+            0.4042553191489362,
+            1.0
+          ],
+          "precision_owner_gold": 0.8636363636363636,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9268292682926829,
+          "g5_given_judge_yes": {
+            "n": 22,
+            "agree": 19,
+            "share": 0.8636363636363636
+          },
+          "g5_given_judge_no": {
+            "n": 6,
+            "agree": 6,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        }
+      },
+      "pooled_pre_unblinding": {
+        "n_total": 98,
+        "n_role": 58,
+        "n_default": 40,
+        "ai_all": {
+          "n": 98,
+          "tp_both_yes": 50,
+          "tn_both_no": 44,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9591836734693877,
+          "accuracy_ci95_boot": [
+            0.9183673469387755,
+            0.9897959183673469
+          ],
+          "cohens_kappa": 0.9180944421228583,
+          "kappa_ci95_boot": [
+            0.8339686573485812,
+            0.9795748228428511
+          ],
+          "precision_owner_gold": 0.9433962264150944,
+          "recall_owner_gold": 0.9803921568627451,
+          "f1_owner_gold": 0.9615384615384616,
+          "g5_given_judge_yes": {
+            "n": 53,
+            "agree": 50,
+            "share": 0.9433962264150944
+          },
+          "g5_given_judge_no": {
+            "n": 45,
+            "agree": 44,
+            "share": 0.9777777777777777
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 58,
+          "tp_both_yes": 30,
+          "tn_both_no": 25,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9482758620689655,
+          "accuracy_ci95_boot": [
+            0.8793103448275862,
+            1.0
+          ],
+          "cohens_kappa": 0.8960573476702509,
+          "kappa_ci95_boot": [
+            0.7603305785123967,
+            1.0
+          ],
+          "precision_owner_gold": 0.9090909090909091,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9523809523809523,
+          "g5_given_judge_yes": {
+            "n": 33,
+            "agree": 30,
+            "share": 0.9090909090909091
+          },
+          "g5_given_judge_no": {
+            "n": 25,
+            "agree": 25,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 40,
+          "tp_both_yes": 20,
+          "tn_both_no": 19,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.975,
+          "accuracy_ci95_boot": [
+            0.925,
+            1.0
+          ],
+          "cohens_kappa": 0.95,
+          "kappa_ci95_boot": [
+            0.8387096774193549,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.975609756097561,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 20,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 20,
+            "agree": 19,
+            "share": 0.95
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 58,
+          "tp_both_yes": 32,
+          "tn_both_no": 10,
+          "fp_judge_yes_owner_no": 13,
+          "fn_judge_no_owner_yes": 3,
+          "accuracy": 0.7241379310344828,
+          "accuracy_ci95_boot": [
+            0.603448275862069,
+            0.8275862068965517
+          ],
+          "cohens_kappa": 0.3771812080536914,
+          "kappa_ci95_boot": [
+            0.13793103448275867,
+            0.6051437216338881
+          ],
+          "precision_owner_gold": 0.7111111111111111,
+          "recall_owner_gold": 0.9142857142857143,
+          "f1_owner_gold": 0.8,
+          "g5_given_judge_yes": {
+            "n": 45,
+            "agree": 32,
+            "share": 0.7111111111111111
+          },
+          "g5_given_judge_no": {
+            "n": 13,
+            "agree": 10,
+            "share": 0.7692307692307693
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 58,
+          "tp_both_yes": 35,
+          "tn_both_no": 10,
+          "fp_judge_yes_owner_no": 13,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.7758620689655172,
+          "accuracy_ci95_boot": [
+            0.6551724137931034,
+            0.8793103448275862
+          ],
+          "cohens_kappa": 0.4814305364511692,
+          "kappa_ci95_boot": [
+            0.26435246995994666,
+            0.6935270805812416
+          ],
+          "precision_owner_gold": 0.7291666666666666,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.8433734939759037,
+          "g5_given_judge_yes": {
+            "n": 48,
+            "agree": 35,
+            "share": 0.7291666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 10,
+            "agree": 10,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "pooled_post_unblinding": {
+        "n_total": 98,
+        "n_role": 58,
+        "n_default": 40,
+        "ai_all": {
+          "n": 98,
+          "tp_both_yes": 50,
+          "tn_both_no": 44,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9591836734693877,
+          "accuracy_ci95_boot": [
+            0.9183673469387755,
+            0.9897959183673469
+          ],
+          "cohens_kappa": 0.9180944421228583,
+          "kappa_ci95_boot": [
+            0.8339686573485812,
+            0.9795748228428511
+          ],
+          "precision_owner_gold": 0.9433962264150944,
+          "recall_owner_gold": 0.9803921568627451,
+          "f1_owner_gold": 0.9615384615384616,
+          "g5_given_judge_yes": {
+            "n": 53,
+            "agree": 50,
+            "share": 0.9433962264150944
+          },
+          "g5_given_judge_no": {
+            "n": 45,
+            "agree": 44,
+            "share": 0.9777777777777777
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 58,
+          "tp_both_yes": 30,
+          "tn_both_no": 25,
+          "fp_judge_yes_owner_no": 3,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.9482758620689655,
+          "accuracy_ci95_boot": [
+            0.8793103448275862,
+            1.0
+          ],
+          "cohens_kappa": 0.8960573476702509,
+          "kappa_ci95_boot": [
+            0.7603305785123967,
+            1.0
+          ],
+          "precision_owner_gold": 0.9090909090909091,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9523809523809523,
+          "g5_given_judge_yes": {
+            "n": 33,
+            "agree": 30,
+            "share": 0.9090909090909091
+          },
+          "g5_given_judge_no": {
+            "n": 25,
+            "agree": 25,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 40,
+          "tp_both_yes": 20,
+          "tn_both_no": 19,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.975,
+          "accuracy_ci95_boot": [
+            0.925,
+            1.0
+          ],
+          "cohens_kappa": 0.95,
+          "kappa_ci95_boot": [
+            0.8387096774193549,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.975609756097561,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 20,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 20,
+            "agree": 19,
+            "share": 0.95
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 58,
+          "tp_both_yes": 37,
+          "tn_both_no": 10,
+          "fp_judge_yes_owner_no": 8,
+          "fn_judge_no_owner_yes": 3,
+          "accuracy": 0.8103448275862069,
+          "accuracy_ci95_boot": [
+            0.7068965517241379,
+            0.9137931034482759
+          ],
+          "cohens_kappa": 0.5203007518796992,
+          "kappa_ci95_boot": [
+            0.2541603630862329,
+            0.7478260869565219
+          ],
+          "precision_owner_gold": 0.8222222222222222,
+          "recall_owner_gold": 0.925,
+          "f1_owner_gold": 0.8705882352941177,
+          "g5_given_judge_yes": {
+            "n": 45,
+            "agree": 37,
+            "share": 0.8222222222222222
+          },
+          "g5_given_judge_no": {
+            "n": 13,
+            "agree": 10,
+            "share": 0.7692307692307693
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 58,
+          "tp_both_yes": 40,
+          "tn_both_no": 10,
+          "fp_judge_yes_owner_no": 8,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8620689655172413,
+          "accuracy_ci95_boot": [
+            0.7586206896551724,
+            0.9482758620689655
+          ],
+          "cohens_kappa": 0.6329113924050631,
+          "kappa_ci95_boot": [
+            0.390275952693824,
+            0.8379888268156425
+          ],
+          "precision_owner_gold": 0.8333333333333334,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.9090909090909091,
+          "g5_given_judge_yes": {
+            "n": 48,
+            "agree": 40,
+            "share": 0.8333333333333334
+          },
+          "g5_given_judge_no": {
+            "n": 10,
+            "agree": 10,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        }
+      }
+    },
+    "owner_vs_argon": {
+      "part1_pre_unblinding": {
+        "n_total": 24,
+        "n_role": 3,
+        "n_default": 21,
+        "ai_all": {
+          "n": 24,
+          "tp_both_yes": 11,
+          "tn_both_no": 13,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 11,
+            "agree": 11,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 13,
+            "agree": 13,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 3,
+          "tp_both_yes": 2,
+          "tn_both_no": 1,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 2,
+            "agree": 2,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 1,
+            "agree": 1,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 21,
+          "tp_both_yes": 9,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 9,
+            "agree": 9,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 3,
+          "tp_both_yes": 1,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.3333333333333333,
+          "accuracy_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.3333333333333333,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.5,
+          "g5_given_judge_yes": {
+            "n": 3,
+            "agree": 1,
+            "share": 0.3333333333333333
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 3,
+          "tp_both_yes": 1,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.3333333333333333,
+          "accuracy_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.3333333333333333,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.5,
+          "g5_given_judge_yes": {
+            "n": 3,
+            "agree": 1,
+            "share": 0.3333333333333333
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "part1_post_unblinding": {
+        "n_total": 24,
+        "n_role": 3,
+        "n_default": 21,
+        "ai_all": {
+          "n": 24,
+          "tp_both_yes": 11,
+          "tn_both_no": 13,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 11,
+            "agree": 11,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 13,
+            "agree": 13,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 3,
+          "tp_both_yes": 2,
+          "tn_both_no": 1,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 2,
+            "agree": 2,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 1,
+            "agree": 1,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_default_only": {
+          "n": 21,
+          "tp_both_yes": 9,
+          "tn_both_no": 12,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 9,
+            "agree": 9,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 12,
+            "agree": 12,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 3,
+          "tp_both_yes": 2,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.6666666666666666,
+          "accuracy_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.6666666666666666,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.8,
+          "g5_given_judge_yes": {
+            "n": 3,
+            "agree": 2,
+            "share": 0.6666666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 3,
+          "tp_both_yes": 2,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.6666666666666666,
+          "accuracy_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.6666666666666666,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.8,
+          "g5_given_judge_yes": {
+            "n": 3,
+            "agree": 2,
+            "share": 0.6666666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "part2_blind": {
+        "n_total": 21,
+        "n_role": 2,
+        "n_default": 19,
+        "ai_all": {
+          "n": 21,
+          "tp_both_yes": 11,
+          "tn_both_no": 8,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9047619047619048,
+          "accuracy_ci95_boot": [
+            0.7619047619047619,
+            1.0
+          ],
+          "cohens_kappa": 0.8055555555555556,
+          "kappa_ci95_boot": [
+            0.48780487804878025,
+            1.0
+          ],
+          "precision_owner_gold": 0.9166666666666666,
+          "recall_owner_gold": 0.9166666666666666,
+          "f1_owner_gold": 0.9166666666666666,
+          "g5_given_judge_yes": {
+            "n": 12,
+            "agree": 11,
+            "share": 0.9166666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 9,
+            "agree": 8,
+            "share": 0.8888888888888888
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 2,
+          "tp_both_yes": 0,
+          "tn_both_no": 1,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.5,
+          "accuracy_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.0,
+          "recall_owner_gold": null,
+          "f1_owner_gold": null,
+          "g5_given_judge_yes": {
+            "n": 1,
+            "agree": 0,
+            "share": 0.0
+          },
+          "g5_given_judge_no": {
+            "n": 1,
+            "agree": 1,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": false
+        },
+        "ai_default_only": {
+          "n": 19,
+          "tp_both_yes": 11,
+          "tn_both_no": 7,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9473684210526315,
+          "accuracy_ci95_boot": [
+            0.8421052631578947,
+            1.0
+          ],
+          "cohens_kappa": 0.8901734104046242,
+          "kappa_ci95_boot": [
+            0.6122448979591837,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9166666666666666,
+          "f1_owner_gold": 0.9565217391304348,
+          "g5_given_judge_yes": {
+            "n": 11,
+            "agree": 11,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 8,
+            "agree": 7,
+            "share": 0.875
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 2,
+          "tp_both_yes": 2,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 2,
+            "agree": 2,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 2,
+          "tp_both_yes": 2,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 1.0,
+          "accuracy_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "cohens_kappa": 1.0,
+          "kappa_ci95_boot": [
+            1.0,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 1.0,
+          "g5_given_judge_yes": {
+            "n": 2,
+            "agree": 2,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "pooled_pre_unblinding": {
+        "n_total": 45,
+        "n_role": 5,
+        "n_default": 40,
+        "ai_all": {
+          "n": 45,
+          "tp_both_yes": 22,
+          "tn_both_no": 21,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9555555555555556,
+          "accuracy_ci95_boot": [
+            0.8888888888888888,
+            1.0
+          ],
+          "cohens_kappa": 0.9110671936758894,
+          "kappa_ci95_boot": [
+            0.7738693467336683,
+            1.0
+          ],
+          "precision_owner_gold": 0.9565217391304348,
+          "recall_owner_gold": 0.9565217391304348,
+          "f1_owner_gold": 0.9565217391304348,
+          "g5_given_judge_yes": {
+            "n": 23,
+            "agree": 22,
+            "share": 0.9565217391304348
+          },
+          "g5_given_judge_no": {
+            "n": 22,
+            "agree": 21,
+            "share": 0.9545454545454546
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 5,
+          "tp_both_yes": 2,
+          "tn_both_no": 2,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8,
+          "accuracy_ci95_boot": [
+            0.4,
+            1.0
+          ],
+          "cohens_kappa": 0.6153846153846155,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.6666666666666666,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.8,
+          "g5_given_judge_yes": {
+            "n": 3,
+            "agree": 2,
+            "share": 0.6666666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 2,
+            "agree": 2,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": false
+        },
+        "ai_default_only": {
+          "n": 40,
+          "tp_both_yes": 20,
+          "tn_both_no": 19,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.975,
+          "accuracy_ci95_boot": [
+            0.925,
+            1.0
+          ],
+          "cohens_kappa": 0.95,
+          "kappa_ci95_boot": [
+            0.8387096774193549,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.975609756097561,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 20,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 20,
+            "agree": 19,
+            "share": 0.95
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 5,
+          "tp_both_yes": 3,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.6,
+          "accuracy_ci95_boot": [
+            0.2,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.6,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.7499999999999999,
+          "g5_given_judge_yes": {
+            "n": 5,
+            "agree": 3,
+            "share": 0.6
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 5,
+          "tp_both_yes": 3,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 2,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.6,
+          "accuracy_ci95_boot": [
+            0.2,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.6,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.7499999999999999,
+          "g5_given_judge_yes": {
+            "n": 5,
+            "agree": 3,
+            "share": 0.6
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        }
+      },
+      "pooled_post_unblinding": {
+        "n_total": 45,
+        "n_role": 5,
+        "n_default": 40,
+        "ai_all": {
+          "n": 45,
+          "tp_both_yes": 22,
+          "tn_both_no": 21,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.9555555555555556,
+          "accuracy_ci95_boot": [
+            0.8888888888888888,
+            1.0
+          ],
+          "cohens_kappa": 0.9110671936758894,
+          "kappa_ci95_boot": [
+            0.7738693467336683,
+            1.0
+          ],
+          "precision_owner_gold": 0.9565217391304348,
+          "recall_owner_gold": 0.9565217391304348,
+          "f1_owner_gold": 0.9565217391304348,
+          "g5_given_judge_yes": {
+            "n": 23,
+            "agree": 22,
+            "share": 0.9565217391304348
+          },
+          "g5_given_judge_no": {
+            "n": 22,
+            "agree": 21,
+            "share": 0.9545454545454546
+          },
+          "g5_pass_ge_080": true
+        },
+        "ai_role_only": {
+          "n": 5,
+          "tp_both_yes": 2,
+          "tn_both_no": 2,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8,
+          "accuracy_ci95_boot": [
+            0.4,
+            1.0
+          ],
+          "cohens_kappa": 0.6153846153846155,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.6666666666666666,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.8,
+          "g5_given_judge_yes": {
+            "n": 3,
+            "agree": 2,
+            "share": 0.6666666666666666
+          },
+          "g5_given_judge_no": {
+            "n": 2,
+            "agree": 2,
+            "share": 1.0
+          },
+          "g5_pass_ge_080": false
+        },
+        "ai_default_only": {
+          "n": 40,
+          "tp_both_yes": 20,
+          "tn_both_no": 19,
+          "fp_judge_yes_owner_no": 0,
+          "fn_judge_no_owner_yes": 1,
+          "accuracy": 0.975,
+          "accuracy_ci95_boot": [
+            0.925,
+            1.0
+          ],
+          "cohens_kappa": 0.95,
+          "kappa_ci95_boot": [
+            0.8387096774193549,
+            1.0
+          ],
+          "precision_owner_gold": 1.0,
+          "recall_owner_gold": 0.9523809523809523,
+          "f1_owner_gold": 0.975609756097561,
+          "g5_given_judge_yes": {
+            "n": 20,
+            "agree": 20,
+            "share": 1.0
+          },
+          "g5_given_judge_no": {
+            "n": 20,
+            "agree": 19,
+            "share": 0.95
+          },
+          "g5_pass_ge_080": true
+        },
+        "adopted_as_read": {
+          "n": 5,
+          "tp_both_yes": 4,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8,
+          "accuracy_ci95_boot": [
+            0.4,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.8,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.888888888888889,
+          "g5_given_judge_yes": {
+            "n": 5,
+            "agree": 4,
+            "share": 0.8
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        },
+        "adopted_own_field": {
+          "n": 5,
+          "tp_both_yes": 4,
+          "tn_both_no": 0,
+          "fp_judge_yes_owner_no": 1,
+          "fn_judge_no_owner_yes": 0,
+          "accuracy": 0.8,
+          "accuracy_ci95_boot": [
+            0.4,
+            1.0
+          ],
+          "cohens_kappa": 0.0,
+          "kappa_ci95_boot": [
+            0.0,
+            1.0
+          ],
+          "precision_owner_gold": 0.8,
+          "recall_owner_gold": 1.0,
+          "f1_owner_gold": 0.888888888888889,
+          "g5_given_judge_yes": {
+            "n": 5,
+            "agree": 4,
+            "share": 0.8
+          },
+          "g5_given_judge_no": {
+            "n": 0,
+            "agree": 0,
+            "share": null
+          },
+          "g5_pass_ge_080": false
+        }
+      }
+    }
+  },
+  "inter_judge_on_blind98": {
+    "terra_vs_sonnet": {
+      "ai_all": {
+        "n": 98,
+        "tp_both_yes": 49,
+        "tn_both_no": 45,
+        "fp_judge_yes_owner_no": 4,
+        "fn_judge_no_owner_yes": 0,
+        "accuracy": 0.9591836734693877,
+        "accuracy_ci95_boot": [
+          0.9183673469387755,
+          0.9897959183673469
+        ],
+        "cohens_kappa": 0.9183673469387754,
+        "kappa_ci95_boot": [
+          0.8344594594594595,
+          0.9795918367346939
+        ],
+        "precision_owner_gold": 0.9245283018867925,
+        "recall_owner_gold": 1.0,
+        "f1_owner_gold": 0.9607843137254902,
+        "g5_given_judge_yes": {
+          "n": 53,
+          "agree": 49,
+          "share": 0.9245283018867925
+        },
+        "g5_given_judge_no": {
+          "n": 45,
+          "agree": 45,
+          "share": 1.0
+        },
+        "g5_pass_ge_080": true
+      },
+      "adopted_as_read": {
+        "n": 58,
+        "tp_both_yes": 29,
+        "tn_both_no": 12,
+        "fp_judge_yes_owner_no": 16,
+        "fn_judge_no_owner_yes": 1,
+        "accuracy": 0.7068965517241379,
+        "accuracy_ci95_boot": [
+          0.5862068965517241,
+          0.8275862068965517
+        ],
+        "cohens_kappa": 0.40242424242424235,
+        "kappa_ci95_boot": [
+          0.20242024202420245,
+          0.6133494176372709
+        ],
+        "precision_owner_gold": 0.6444444444444445,
+        "recall_owner_gold": 0.9666666666666667,
+        "f1_owner_gold": 0.7733333333333334,
+        "g5_given_judge_yes": {
+          "n": 45,
+          "agree": 29,
+          "share": 0.6444444444444445
+        },
+        "g5_given_judge_no": {
+          "n": 13,
+          "agree": 12,
+          "share": 0.9230769230769231
+        },
+        "g5_pass_ge_080": false
+      },
+      "adopted_own_field": {
+        "n": 58,
+        "tp_both_yes": 36,
+        "tn_both_no": 10,
+        "fp_judge_yes_owner_no": 12,
+        "fn_judge_no_owner_yes": 0,
+        "accuracy": 0.7931034482758621,
+        "accuracy_ci95_boot": [
+          0.6896551724137931,
+          0.896551724137931
+        ],
+        "cohens_kappa": 0.5084745762711864,
+        "kappa_ci95_boot": [
+          0.2926829268292683,
+          0.7267833109017496
+        ],
+        "precision_owner_gold": 0.75,
+        "recall_owner_gold": 1.0,
+        "f1_owner_gold": 0.8571428571428571,
+        "g5_given_judge_yes": {
+          "n": 48,
+          "agree": 36,
+          "share": 0.75
+        },
+        "g5_given_judge_no": {
+          "n": 10,
+          "agree": 10,
+          "share": 1.0
+        },
+        "g5_pass_ge_080": false
+      }
+    },
+    "terra_vs_argon_overlap": {
+      "ai_all": {
+        "n": 45,
+        "tp_both_yes": 21,
+        "tn_both_no": 22,
+        "fp_judge_yes_owner_no": 2,
+        "fn_judge_no_owner_yes": 0,
+        "accuracy": 0.9555555555555556,
+        "accuracy_ci95_boot": [
+          0.8888888888888888,
+          1.0
+        ],
+        "cohens_kappa": 0.9112426035502961,
+        "kappa_ci95_boot": [
+          0.7787610619469025,
+          1.0
+        ],
+        "precision_owner_gold": 0.9130434782608695,
+        "recall_owner_gold": 1.0,
+        "f1_owner_gold": 0.9545454545454545,
+        "g5_given_judge_yes": {
+          "n": 23,
+          "agree": 21,
+          "share": 0.9130434782608695
+        },
+        "g5_given_judge_no": {
+          "n": 22,
+          "agree": 22,
+          "share": 1.0
+        },
+        "g5_pass_ge_080": true
+      },
+      "adopted_as_read": {
+        "n": 5,
+        "tp_both_yes": 3,
+        "tn_both_no": 0,
+        "fp_judge_yes_owner_no": 2,
+        "fn_judge_no_owner_yes": 0,
+        "accuracy": 0.6,
+        "accuracy_ci95_boot": [
+          0.2,
+          1.0
+        ],
+        "cohens_kappa": 0.0,
+        "kappa_ci95_boot": [
+          0.0,
+          1.0
+        ],
+        "precision_owner_gold": 0.6,
+        "recall_owner_gold": 1.0,
+        "f1_owner_gold": 0.7499999999999999,
+        "g5_given_judge_yes": {
+          "n": 5,
+          "agree": 3,
+          "share": 0.6
+        },
+        "g5_given_judge_no": {
+          "n": 0,
+          "agree": 0,
+          "share": null
+        },
+        "g5_pass_ge_080": false
+      }
+    }
+  },
+  "exact_reproduction_checks_passed": true
+}
