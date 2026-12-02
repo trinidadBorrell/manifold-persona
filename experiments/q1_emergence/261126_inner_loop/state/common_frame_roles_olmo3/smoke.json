@@ -1,0 +1,90 @@
+{
+ "stages": {
+  "base": {
+   "n_rows": 46,
+   "valid_share": 1.0,
+   "markup_share": 0.0,
+   "ended_by": {
+    "marker": 36,
+    "limit": 9,
+    "eos": 1
+   },
+   "g1_ids": {
+    "eos_id": 100257,
+    "pad_id": 100277,
+    "n": 46,
+    "prompt_tokens_min": 32,
+    "prompt_tokens_max": 62
+   },
+   "generation_config_checked": true,
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  },
+  "sft": {
+   "n_rows": 46,
+   "valid_share": 1.0,
+   "markup_share": 0.0217,
+   "ended_by": {
+    "marker": 38,
+    "limit": 6,
+    "eos": 2
+   },
+   "g1_ids": {
+    "eos_id": 100257,
+    "pad_id": 100277,
+    "n": 46,
+    "prompt_tokens_min": 32,
+    "prompt_tokens_max": 62
+   },
+   "generation_config_checked": true,
+   "model": "allenai/Olmo-3-7B-Instruct-SFT",
+   "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549"
+  },
+  "dpo": {
+   "n_rows": 46,
+   "valid_share": 1.0,
+   "markup_share": 0.0,
+   "ended_by": {
+    "marker": 26,
+    "limit": 15,
+    "eos": 5
+   },
+   "g1_ids": {
+    "eos_id": 100257,
+    "pad_id": 100277,
+    "n": 46,
+    "prompt_tokens_min": 32,
+    "prompt_tokens_max": 62
+   },
+   "generation_config_checked": true,
+   "model": "allenai/Olmo-3-7B-Instruct-DPO",
+   "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1"
+  },
+  "instruct": {
+   "n_rows": 46,
+   "valid_share": 1.0,
+   "markup_share": 0.0217,
+   "ended_by": {
+    "marker": 31,
+    "limit": 8,
+    "eos": 7
+   },
+   "g1_ids": {
+    "eos_id": 100257,
+    "pad_id": 100277,
+    "n": 46,
+    "prompt_tokens_min": 32,
+    "prompt_tokens_max": 62
+   },
+   "generation_config_checked": true,
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc"
+  }
+ },
+ "n_stages": 4,
+ "all_g1_passed": true,
+ "all_generation_config_checked": true,
+ "min_valid_share": 1.0,
+ "max_markup_share": 0.0217,
+ "reader_note": "An agent reads the reply text before the gate. The owner does not (owner, 27/11/2026)."
+}

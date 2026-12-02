@@ -1,0 +1,606 @@
+{
+ "step": "free",
+ "cost_usd": 0,
+ "network": false,
+ "rules": {
+  "threshold_files": {
+   "THRESHOLDS.md": "7a819889780ab231692fe3d8c06f170b6735ef53c15114e657bca961389f9fd8",
+   "261113_self_entropy/THRESHOLDS.md": "fe4c31832a9f536ab13c698e86ccf5371fb5bd4e1eafda3498daf4b2b7bdd319",
+   "261114_self_formats/THRESHOLDS.md": "0ae104c5a7e1d3362de08119b37b8890d497ef59309be7447075fb3f3148f3d7"
+  },
+  "threshold_file_matches_pin": true,
+  "approved": "PENDING"
+ },
+ "inputs": {
+  "local": {
+   "X/Y text x result": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/.claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/runs/gen/result_chat/x/rows.jsonl",
+    "present": true,
+    "pinned": true
+   },
+   "X/Y text x repeat": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/.claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/runs/gen/repeat_chat/x/rows.jsonl",
+    "present": true,
+    "pinned": true
+   },
+   "X/Y text y result": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/.claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/runs/gen/result_chat/y/rows.jsonl",
+    "present": true,
+    "pinned": true
+   },
+   "X/Y text y repeat": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/.claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/runs/gen/repeat_chat/y/rows.jsonl",
+    "present": true,
+    "pinned": true
+   },
+   "261120 stage cells (108)": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells",
+    "present": true,
+    "pinned": true,
+    "n_cells": 108,
+    "files_match_sums": true
+   },
+   "QUESTIONS_REPEAT.json": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/.claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/QUESTIONS_REPEAT.json",
+    "present": true,
+    "pinned": true
+   },
+   "questions_40.json": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261008_base_persona_map/questions_40.json",
+    "present": true,
+    "pinned": true
+   },
+   "question bank": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/refs/assistant-axis/extraction_questions.jsonl",
+    "present": true,
+    "pinned": true
+   },
+   "stages_olmo3.json": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json",
+    "present": true,
+    "pinned": true
+   },
+   "base tokenizer.json copy (tests only)": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/output/olmo7b_tokenizer/tokenizer.json",
+    "present": true,
+    "pinned": true
+   }
+  },
+  "remote_not_checked_here": {
+   "OLMo-3 stage own rows, result set": "volume persona-gpu-runs-261112: olmo3_stages/{sft,dpo,instruct}_{main,bare}_full/rows.jsonl",
+   "OLMo-3 stage own rows, repeat set": "volume persona-gpu-runs-261112: olmo3_self/gen/{native,bare}/{sft,dpo,instruct}/rows.jsonl",
+   "X and Y rows (same files as local)": "volume persona-gpu-runs-261112: self_entropy/full/gen/{result,repeat}_chat/{x,y}/rows.jsonl",
+   "OLMo-3 base and SFT weights": "volume persona-olmo3-7b-weights-261118: hf/hub/models--allenai--Olmo-3-1025-7B, ...-Instruct-SFT",
+   "OLMo-3 base interview text": "does not exist: this run's GPU step writes it",
+   "OLMo-3 SFT interview text": "does not exist: this run's GPU step writes it"
+  },
+  "all_local_inputs_present_and_pinned": true
+ },
+ "positive_control": {
+  "sets": {
+   "result_chat": {
+    "full": {
+     "I": 0.09284073634678647,
+     "ci": [
+      0.07004132675763852,
+      0.11539987007443314
+     ],
+     "saved_I": 0.09284073634678647,
+     "saved_ci": [
+      0.0700413267576383,
+      0.11539987007443314
+     ],
+     "reproduced": true
+    },
+    "matched": {
+     "I": 0.0953399877045692,
+     "ci": [
+      0.07231720613374278,
+      0.11828103072311029
+     ],
+     "saved_I": 0.0953399877045692,
+     "saved_ci": [
+      0.07231720613374278,
+      0.11828103072311051
+     ],
+     "reproduced": true
+    }
+   },
+   "repeat_chat": {
+    "full": {
+     "I": 0.11140549188862503,
+     "ci": [
+      0.08893986114161374,
+      0.1341609705875902
+     ],
+     "saved_I": 0.11140549188862503,
+     "saved_ci": [
+      0.08893986114161397,
+      0.1341609705875902
+     ],
+     "reproduced": true
+    },
+    "matched": {
+     "I": 0.11638346325903592,
+     "ci": [
+      0.09345635686433187,
+      0.1397126630399041
+     ],
+     "saved_I": 0.11638346325903592,
+     "saved_ci": [
+      0.09345635686433187,
+      0.1397126630399042
+     ],
+     "reproduced": true
+    }
+   }
+  },
+  "rule": "I(X, Y) above 0 in both sets, matched view (261114 THRESHOLDS line 136)",
+  "xy_reproduces_olmo2": true,
+  "xy_above_0_both_sets_matched": true,
+  "scope": "assistant turn only: the user and plain formats have no positive control (261114 line 83, 124)"
+ },
+ "pipeline": {
+  "delta": 0.05,
+  "max_abs_error": 2.2044275904686828e-08,
+  "planted_shift_recovered": true
+ },
+ "power": {
+  "stage_gap": {
+   "native|sft": {
+    "rates": {
+     "0.01": {
+      "lower": 0.06,
+      "higher": 0.2,
+      "rate": 0.06
+     },
+     "0.02": {
+      "lower": 0.24,
+      "higher": 0.46,
+      "rate": 0.24
+     },
+     "0.03": {
+      "lower": 0.49,
+      "higher": 0.62,
+      "rate": 0.49
+     },
+     "0.05": {
+      "lower": 0.95,
+      "higher": 0.91,
+      "rate": 0.91
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   },
+   "native|dpo": {
+    "rates": {
+     "0.01": {
+      "lower": 0.12,
+      "higher": 0.14,
+      "rate": 0.12
+     },
+     "0.02": {
+      "lower": 0.47,
+      "higher": 0.48,
+      "rate": 0.47
+     },
+     "0.03": {
+      "lower": 0.71,
+      "higher": 0.8,
+      "rate": 0.71
+     },
+     "0.05": {
+      "lower": 0.99,
+      "higher": 0.99,
+      "rate": 0.99
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   },
+   "native|instruct": {
+    "rates": {
+     "0.01": {
+      "lower": 0.15,
+      "higher": 0.11,
+      "rate": 0.11
+     },
+     "0.02": {
+      "lower": 0.47,
+      "higher": 0.48,
+      "rate": 0.47
+     },
+     "0.03": {
+      "lower": 0.86,
+      "higher": 0.85,
+      "rate": 0.85
+     },
+     "0.05": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.03,
+    "n_trials": 100
+   },
+   "native|dpo and instruct": {
+    "rates": {
+     "0.01": {
+      "lower": 0.14,
+      "higher": 0.15,
+      "rate": 0.14
+     },
+     "0.02": {
+      "lower": 0.5,
+      "higher": 0.51,
+      "rate": 0.5
+     },
+     "0.03": {
+      "lower": 0.82,
+      "higher": 0.84,
+      "rate": 0.82
+     },
+     "0.05": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.03,
+    "n_trials": 100
+   },
+   "bare|sft": {
+    "rates": {
+     "0.01": {
+      "lower": 0.1,
+      "higher": 0.1,
+      "rate": 0.1
+     },
+     "0.02": {
+      "lower": 0.25,
+      "higher": 0.34,
+      "rate": 0.25
+     },
+     "0.03": {
+      "lower": 0.54,
+      "higher": 0.57,
+      "rate": 0.54
+     },
+     "0.05": {
+      "lower": 0.93,
+      "higher": 0.95,
+      "rate": 0.93
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   },
+   "bare|dpo": {
+    "rates": {
+     "0.01": {
+      "lower": 0.14,
+      "higher": 0.08,
+      "rate": 0.08
+     },
+     "0.02": {
+      "lower": 0.36,
+      "higher": 0.39,
+      "rate": 0.36
+     },
+     "0.03": {
+      "lower": 0.69,
+      "higher": 0.76,
+      "rate": 0.69
+     },
+     "0.05": {
+      "lower": 0.97,
+      "higher": 1.0,
+      "rate": 0.97
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   },
+   "bare|instruct": {
+    "rates": {
+     "0.01": {
+      "lower": 0.16,
+      "higher": 0.17,
+      "rate": 0.16
+     },
+     "0.02": {
+      "lower": 0.52,
+      "higher": 0.54,
+      "rate": 0.52
+     },
+     "0.03": {
+      "lower": 0.83,
+      "higher": 0.84,
+      "rate": 0.83
+     },
+     "0.05": {
+      "lower": 0.99,
+      "higher": 1.0,
+      "rate": 0.99
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.03,
+    "n_trials": 100
+   },
+   "bare|dpo and instruct": {
+    "rates": {
+     "0.01": {
+      "lower": 0.14,
+      "higher": 0.13,
+      "rate": 0.13
+     },
+     "0.02": {
+      "lower": 0.48,
+      "higher": 0.44,
+      "rate": 0.44
+     },
+     "0.03": {
+      "lower": 0.79,
+      "higher": 0.81,
+      "rate": 0.79
+     },
+     "0.05": {
+      "lower": 0.99,
+      "higher": 1.0,
+      "rate": 0.99
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   }
+  },
+  "D_proxy_olmo2": {
+   "sft": {
+    "rates": {
+     "0.01": {
+      "lower": 0.0,
+      "higher": 0.0,
+      "rate": 0.0
+     },
+     "0.02": {
+      "lower": 0.0,
+      "higher": 0.0,
+      "rate": 0.0
+     },
+     "0.03": {
+      "lower": 0.03,
+      "higher": 0.02,
+      "rate": 0.02
+     },
+     "0.05": {
+      "lower": 0.33,
+      "higher": 0.22,
+      "rate": 0.22
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 0.84,
+      "rate": 0.84
+     }
+    },
+    "smallest_with_80pct": 0.1,
+    "n_trials": 100
+   },
+   "dpo": {
+    "rates": {
+     "0.01": {
+      "lower": 0.0,
+      "higher": 0.0,
+      "rate": 0.0
+     },
+     "0.02": {
+      "lower": 0.04,
+      "higher": 0.0,
+      "rate": 0.0
+     },
+     "0.03": {
+      "lower": 0.09,
+      "higher": 0.08,
+      "rate": 0.08
+     },
+     "0.05": {
+      "lower": 0.46,
+      "higher": 0.51,
+      "rate": 0.46
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.1,
+    "n_trials": 100
+   },
+   "instruct": {
+    "rates": {
+     "0.01": {
+      "lower": 0.0,
+      "higher": 0.0,
+      "rate": 0.0
+     },
+     "0.02": {
+      "lower": 0.0,
+      "higher": 0.02,
+      "rate": 0.0
+     },
+     "0.03": {
+      "lower": 0.04,
+      "higher": 0.04,
+      "rate": 0.04
+     },
+     "0.05": {
+      "lower": 0.38,
+      "higher": 0.37,
+      "rate": 0.37
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 0.95,
+      "rate": 0.95
+     }
+    },
+    "smallest_with_80pct": 0.1,
+    "n_trials": 100
+   }
+  },
+  "D_proxy_olmo2_pooled_rule": {
+   "sft": {
+    "rates": {
+     "0.01": {
+      "lower": 0.06,
+      "higher": 0.1,
+      "rate": 0.06
+     },
+     "0.02": {
+      "lower": 0.2,
+      "higher": 0.27,
+      "rate": 0.2
+     },
+     "0.03": {
+      "lower": 0.54,
+      "higher": 0.44,
+      "rate": 0.44
+     },
+     "0.05": {
+      "lower": 0.96,
+      "higher": 0.86,
+      "rate": 0.86
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   },
+   "dpo": {
+    "rates": {
+     "0.01": {
+      "lower": 0.09,
+      "higher": 0.15,
+      "rate": 0.09
+     },
+     "0.02": {
+      "lower": 0.29,
+      "higher": 0.46,
+      "rate": 0.29
+     },
+     "0.03": {
+      "lower": 0.62,
+      "higher": 0.73,
+      "rate": 0.62
+     },
+     "0.05": {
+      "lower": 0.99,
+      "higher": 0.98,
+      "rate": 0.98
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   },
+   "instruct": {
+    "rates": {
+     "0.01": {
+      "lower": 0.07,
+      "higher": 0.1,
+      "rate": 0.07
+     },
+     "0.02": {
+      "lower": 0.27,
+      "higher": 0.3,
+      "rate": 0.27
+     },
+     "0.03": {
+      "lower": 0.61,
+      "higher": 0.62,
+      "rate": 0.61
+     },
+     "0.05": {
+      "lower": 0.98,
+      "higher": 0.96,
+      "rate": 0.96
+     },
+     "0.1": {
+      "lower": 1.0,
+      "higher": 1.0,
+      "rate": 1.0
+     }
+    },
+    "smallest_with_80pct": 0.05,
+    "n_trials": 100
+   }
+  },
+  "stage_gap_largest_smallest": 0.05,
+  "D_proxy_largest_smallest": 0.1,
+  "needed": 0.05,
+  "stage_gap_rule_sees_needed": true,
+  "D_rule_sees_needed_proxy": false,
+  "note": "stage_gap: 261120 cells, v0.2 pooled rule (95%, sets pooled). D_proxy_olmo2: OLMo-2 assistant turn only, proposed rule (98.33% per set, both sets, both views). Smallest planted value found in 80% of simulated data sets, the lower of a planted decrease and increase."
+ },
+ "gate": {
+  "all_local_inputs_present_and_pinned": true,
+  "xy_reproduces_olmo2": true,
+  "xy_above_0_both_sets_matched": true,
+  "planted_shift_recovered": true,
+  "stage_gap_rule_sees_needed": true,
+  "D_rule_sees_needed_proxy": false,
+  "threshold_file_matches_pin": true
+ },
+ "seconds": 424.4
+}

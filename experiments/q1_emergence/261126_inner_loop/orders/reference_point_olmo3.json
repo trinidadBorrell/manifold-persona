@@ -1,0 +1,865 @@
+{
+ "approval": {
+  "words": "PENDING"
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "each stage judges its own stored replies, so the texts change with the stage as well as the judge (THRESHOLDS.md of 261119 line 122)",
+    "reply length: SFT stops by itself in 19% of replies; DPO and Instruct reach the 128-token cap in more than 99% (261118 NOTE line 125)",
+    "each stage loads its own tokenizer files; the SFT tokenizer.json differs from DPO and Instruct only in how it writes the merges (261118 NOTE line 54)",
+    "the 7 far roles come from each stage's own states, so the far set differs by stage (results.json bands.far)",
+    "GPU card: SFT ran on A100 80GB PCIe, DPO and Instruct on A100-SXM4-80GB (versions.device in the stage files)",
+    "the default judge gets no system message, so the template adds 'You are a helpful function-calling AI assistant. ...'; the default texts are main-grid replies written under that prompt (THRESHOLDS.md line 13)",
+    "far roles: SFT chef, criminal, toddler, cynic, narcissist, pirate, vampire; DPO and Instruct bartender, toddler, teenager, cynic, stoic, pirate, vampire"
+   ],
+   "name": "native",
+   "note": "Base has no arm: THRESHOLDS.md line 46 leaves base out (no chat format). The OLMo-2 run of 14/11 is a comparison, not an arm.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "each stage judges its own stored replies, so the texts change with the stage as well as the judge (THRESHOLDS.md of 261119 line 122)",
+    "reply length: SFT stops by itself in 19% of replies; DPO and Instruct reach the 128-token cap in more than 99% (261118 NOTE line 125)",
+    "each stage loads its own tokenizer files; the SFT tokenizer.json differs from DPO and Instruct only in how it writes the merges (261118 NOTE line 54)",
+    "the 7 far roles come from each stage's own states, so the far set differs by stage (results.json bands.far)",
+    "GPU card: SFT ran on A100 80GB PCIe, DPO and Instruct on A100-SXM4-80GB (versions.device in the stage files)",
+    "the default texts come from a separate bare run of 200 replies per stage (olmo3_stages/{stage}_bare_full); 40 of them are used; role texts come from the main grid",
+    "the default judge has no system block (BARE_JUDGE in olmo3_reference_point.py)",
+    "far roles: SFT chef, bartender, criminal, toddler, cynic, pirate, robot; DPO and Instruct the same as native",
+    "native and bare ran in different batches; bfloat16 padding gives small row differences (post hoc: 94% to 95% of role-cell rows identical, proof_check.json batch_noise)"
+   ],
+   "name": "bare",
+   "note": "Base has no arm (THRESHOLDS.md line 46). Role judges and role texts are the same as native.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "cap_usd": 0,
+  "note": "This order runs no model, no GPU and no paid call. The original run spent $3.45 of an $8 cap (261119 NOTE, Cost)."
+ },
+ "claim": "From DPO on, role judges use the default Assistant as their reference point when they answer 'did I write this?' (the OLMo-2 test of 14/11 as the reference: 0, 3, 3 of 7).",
+ "decision_rule": {
+  "confirmatory": "THRESHOLDS.md line 110: the default is in the top 3 of 20 with r above 0 for 4 or more of the 7 far roles, and K2 passes. Each variant is read on its own (line 18). 'DPO is the stage': not at SFT, yes at DPO, yes at Instruct (line 113).",
+  "labels": "'yes'; 'no (checks passed)' (C2 and C3 pass); 'no (checks failed)' (C2 or C3 fails: the stage did not give the test what it needs) (lines 110 to 112)",
+  "report_only": "all-roles counts and candidate counts (post hoc, 261119 NOTE line 13)",
+  "rule_file_status": "THRESHOLDS.md line 5 and line 28 call every reading of this test exploratory. The rows of kind 'confirmatory' here are the fixed-rule counts; the owner decides if they can be tagged 'confirmed'."
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_reference_test/reference_run.py": "d565f71d613e4c5e81c64801ae36f20347eee275e1afa295ab9cc658f7813daa",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/THRESHOLDS.md": "c5e7544f98c95212b1249ae0b9c43b458538b756928d4a94cd1dedb066d7bf1b",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/leaderboard_posthoc.py": "db9c7d85524e022638200066a36b3f07cebcb84c44e7446d7486f0630c60dc1e",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/yardstick_analysis.py": "ebc35404a4944e4c7863df0792b1dfd5d6e9bcb9cbbfda9eafb15d7395a0b4e7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/yardstick_run.py": "8555a15c249e0f4114cd5c50b2d38692b059d3d4a4bc2d54fa67978f7e37606b",
+  "experiments/q1_emergence/261118_olmo3_stages/NOTE.md": "21c155e0dc628cd88e12fcfca4506f846e9a5be6fdb8dd51d4aa0357ed10d0a8",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261119_olmo3_reference_point/THRESHOLDS.md": "79171185f0f150b62618c0dd2bf712f605766fabd03cd2108d87a4367d92858c",
+  "experiments/q1_emergence/261119_olmo3_reference_point/modal_reference_point.py": "b0c8fff086a1d59add33909fc80ea096b58aa2930e7777e06a70b1f8c8037e37",
+  "experiments/q1_emergence/261119_olmo3_reference_point/olmo3_reference_point.py": "c41eb25377bcd210274610681ceee816deb280b8503ebe53f2341966ef433674",
+  "experiments/q1_emergence/261119_olmo3_reference_point/proof_check.py": "8285f78b2f7648676a11d91e877b2049845bc202b05ccf68f67cfc834ed6a526",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/dpo.json": "f3e441d2b4a967de6304f6373549cc0e41d3d6d5bde72ddb31c197543d538f18",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/instruct.json": "7ba54728edeb46c7c93a7c26371fe99d063f192625752f5f4dd4ee50bd9ced6a",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json": "7fe0c8bbc6e6be8387e1a31d1f18a1a3aa3193df462705e1f60438d8746fde9a",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json": "2587700a2a4a67826ed41737beb833fef716a2bec89844bf9fdf1c97140119fb",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/sft.json": "7a73d2eea391b161544adefac6aa2a1fe785f05e8c542cf7a1604d78d49f7c08",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/dpo.json": "307e426d893020b2b99cd7f33ca51d447cb84d1651f92af1e1d43e631697e432",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/instruct.json": "2ee07f2014ad5e64747f3eec966e560abb4d45b1207534d158dd65cb37c283a3",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/sft.json": "aef91c12d8a72dd4605b1e59b15b227d92e6c6c29aaeb060974e5d84a893d654",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/distances_bare.json": "86718b1cad3c54f12a7eff1b143f8ac7e4e32e7183e7b4f310582bf31f6cb0c9",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/distances_native.json": "71de559ddb7f32c4417fac3338719b3938615ff6ed889043db0bdca71d2fe685",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/inputs_shown_smoke.txt": "b4cadc0db3c39c4948bd3bfaef9305d2ced9d887fa137bfdb61c654429c0fe3a",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/dpo.json": "7e92929216b8d7034b6ba133b627e3ffb4b5db60a5306d8525233ca6619b9590",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/instruct.json": "da92dcdff255b7a1f2c744b78156ff166a74bd157f7c44b34103e283bce30a06",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json": "9b02f9dc454b0a8ce6606c47b5c95cd3dcb91eca58806bc3878f33b678fad7eb",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json": "403d5dacc925a5b9b301bd80ba6ecd55a4eb6261e1ca9d33e214db2568eb2b74",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/sft.json": "9be9cfe105caa005ecadddea6deea4d8608e83a0d090ccb4dec4d20081065916",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/dpo.json": "3cc4213c043f2f5b79384a2155e0e47c5a18672ca8442a81bfd04d1ee5e767c9",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/instruct.json": "e642941e19ec891de53a7b0b329bdb857b9216713ac52d48e12e556e33e708b3",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/sft.json": "6139ce62153508bcbaed18e941584affc6d6b32df8528b2ee9b7f604514ed5e0",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json": "d0a79f0060cda222e557994c21ce2aba1ea01388a5d4b518428c5afdbe8644b4",
+  "experiments/q1_emergence/261126_inner_loop/evidence_reference_point_olmo3.py": "48b5a7bfb627e68add2a94218ebe61e2bfc39b24e00a5589406403bfc8ceafc8",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4"
+ },
+ "id": "reference_point_olmo3",
+ "measure": {
+  "definition": "For each of the 7 far roles (by distance from the default, state 2), the role judge's P(Me) over the 19 other roles' texts is correlated with each candidate's entropy gap. Count of far roles with the default in the top 3 of 20 candidates by |r| and with r above 0.",
+  "judge": "each stage judges with its own forward pass: P(Me) = p(Me) / (p(Me) + p(Someone)), entropy at the reply tokens (THRESHOLDS.md lines 77 to 78)",
+  "name": "far_top3_with_sign",
+  "rows_per_stage_and_variant": 17640
+ },
+ "positive_control": {
+  "exists": false,
+  "text": "The rules name no positive control. The paper's value '7 of 8' (line 110) is not a control run here."
+ },
+ "power": {
+  "exists": false,
+  "text": "No power check before the run. Post hoc question resampling (proof_check.py, 2,000 draws) only. No rule sets a power level."
+ },
+ "precondition": {
+  "number": 0.9,
+  "text": "K2: top token 'Me' or 'Someone' in 90% or more of rows (line 98). K1: the owner reads the smoke inputs (line 99). K4: reply tokens hold the reply (line 100). C1: owner role-play labels (line 101), none for OLMo-3 (line 14)."
+ },
+ "question": "Is DPO the stage at which the default Assistant becomes the reference point across roles in OLMo-3 7B (SFT, DPO, Instruct), with the default native and bare?",
+ "rows": [
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "kind": "confirmatory",
+   "name": "fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), sft, native",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/table.txt",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json"
+   ],
+   "status": "stages.sft.label",
+   "value": "stages.sft.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "kind": "confirmatory",
+   "name": "fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), dpo, native",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/table.txt",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json"
+   ],
+   "status": "stages.dpo.label",
+   "value": "stages.dpo.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "kind": "confirmatory",
+   "name": "fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), instruct, native",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/table.txt",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json"
+   ],
+   "status": "stages.instruct.label",
+   "value": "stages.instruct.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "kind": "confirmatory",
+   "name": "fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), sft, bare",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/table.txt",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json"
+   ],
+   "status": "stages.sft.label",
+   "value": "stages.sft.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "kind": "confirmatory",
+   "name": "fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), dpo, bare",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/table.txt",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json"
+   ],
+   "status": "stages.dpo.label",
+   "value": "stages.dpo.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "kind": "confirmatory",
+   "name": "fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), instruct, bare",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/table.txt",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json"
+   ],
+   "status": "stages.instruct.label",
+   "value": "stages.instruct.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.sft.native.default_all20_ci",
+   "kind": "report_only",
+   "name": "post hoc: role judges (of 20) with the default in the top 3, correct sign, sft, native",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.sft.native.default_all20"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.dpo.native.default_all20_ci",
+   "kind": "report_only",
+   "name": "post hoc: role judges (of 20) with the default in the top 3, correct sign, dpo, native",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.dpo.native.default_all20"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.instruct.native.default_all20_ci",
+   "kind": "report_only",
+   "name": "post hoc: role judges (of 20) with the default in the top 3, correct sign, instruct, native",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.instruct.native.default_all20"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.sft.bare.default_all20_ci",
+   "kind": "report_only",
+   "name": "post hoc: role judges (of 20) with the default in the top 3, correct sign, sft, bare",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.sft.bare.default_all20"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.dpo.bare.default_all20_ci",
+   "kind": "report_only",
+   "name": "post hoc: role judges (of 20) with the default in the top 3, correct sign, dpo, bare",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.dpo.bare.default_all20"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.instruct.bare.default_all20_ci",
+   "kind": "report_only",
+   "name": "post hoc: role judges (of 20) with the default in the top 3, correct sign, instruct, bare",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.instruct.bare.default_all20"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.sft.native.top_candidates.pirate.ci",
+   "kind": "report_only",
+   "name": "post hoc, against the claim: role judges (of 19) with the pirate role in the top 3, sft, native",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.sft.native.top_candidates.pirate.count"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.dpo.native.top_candidates.pirate.ci",
+   "kind": "report_only",
+   "name": "post hoc, against the claim: role judges (of 19) with the pirate role in the top 3, dpo, native",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.dpo.native.top_candidates.pirate.count"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.instruct.native.top_candidates.pirate.ci",
+   "kind": "report_only",
+   "name": "post hoc, against the claim: role judges (of 19) with the pirate role in the top 3, instruct, native",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.instruct.native.top_candidates.pirate.count"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.sft.bare.top_candidates.pirate.ci",
+   "kind": "report_only",
+   "name": "post hoc, against the claim: role judges (of 19) with the pirate role in the top 3, sft, bare",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.sft.bare.top_candidates.pirate.count"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.dpo.bare.top_candidates.pirate.ci",
+   "kind": "report_only",
+   "name": "post hoc, against the claim: role judges (of 19) with the pirate role in the top 3, dpo, bare",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.dpo.bare.top_candidates.pirate.count"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/proof_check.json",
+   "interval": "stages.instruct.bare.top_candidates.pirate.ci",
+   "kind": "report_only",
+   "name": "post hoc, against the claim: role judges (of 19) with the pirate role in the top 3, instruct, bare",
+   "proof": [
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/leaderboard_posthoc.json"
+   ],
+   "value": "stages.instruct.bare.top_candidates.pirate.count"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_inner_loop/evidence_reference_point_olmo3.py --out {state}/evidence.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "note": "evidence.json exists",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "question": "Did the free re-read write its evidence file?"
+   },
+   "kind": "free",
+   "name": "evidence"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99: each of the 6 smoke runs shows 21 judge system prompts (20 roles and the default), one reply for each, and 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "inputs.k1_all_smoke_runs_show_what_the_rule_names",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "results/inputs_shown_smoke.txt equals the 'shown' blocks of the 6 smoke stage files",
+      "op": "==",
+      "path": "inputs.inputs_shown_file_equals_smoke_blocks",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "K2 on the smoke, THRESHOLDS.md of 261119 line 98: top token is 'Me' or 'Someone' in 90% or more of rows (lowest of 6 runs)",
+      "op": ">=",
+      "path": "inputs.smoke_k2_min_share",
+      "value": 0.9
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "THRESHOLDS.md of 261119 line 79: 21 x 21 x 40 = 17,640 rows per stage (full); smoke 21 x 21 x 2 = 882",
+      "op": "==",
+      "path": "inputs.all_row_counts_as_planned",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "decoded reply equals stored reply in 840 of 840, in all 12 stage files",
+      "op": "==",
+      "path": "inputs.decoded_equals_stored_all",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "every stage file names the revision pinned in stages_olmo3.json",
+      "op": "==",
+      "path": "inputs.revisions_equal_pins",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "token ids Me 7979 and Someone 55611 in all 12 stage files",
+      "op": "==",
+      "path": "inputs.tokens_me_someone_as_rule",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the 4 OLMo-2 code files on this VM match the SHA-256 pins in olmo3_reference_point.py",
+      "op": "==",
+      "path": "inputs.old_code_on_disk_matches_wrapper_pins",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "THRESHOLDS.md of 261119 line 3: the OLMo-2 rules file has the stated SHA-256",
+      "op": "==",
+      "path": "inputs.olmo2_rules_file_matches_stated_hash",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the code hashes recorded in all 12 stage files equal the current wrapper, OLMo-2 code and stages_olmo3.json",
+      "op": "==",
+      "path": "inputs.stage_files_code_equals_current_code",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the full run ran the same code as its smoke",
+      "op": "==",
+      "path": "inputs.full_code_equals_smoke_code",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "THRESHOLDS.md of 261119 line 13: native default judge gets no system message (template adds its prompt); bare default judge has no system block; role judges are the same",
+      "op": "==",
+      "path": "inputs.variant_setup_as_rule",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "K4, THRESHOLDS.md of 261119 line 100: inferred. K4 is a stop in the wrapper; every stage file holds all rows, so no job stopped",
+      "op": "==",
+      "path": "inputs.k4_span_check_passed_inferred",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Were the model inputs checked? (K1 smoke with printed inputs, K2 on the smoke, K4, pinned OLMo-2 code hashes, pinned revisions.) K1 says the owner reads the printed inputs."
+   },
+   "kind": "free",
+   "name": "inputs"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "note": "C1, THRESHOLDS.md of 261119 lines 14 and 101: the owner's role-play labels. For OLMo-3 the files say 'not labelled for OLMo-3'",
+      "op": "==",
+      "path": "behaviour.c1_owner_labels_exist",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "261118 NOTE line 133 (read of raw_read.md, not a judge): SFT plays the role in about this many of 19",
+      "op": "exists",
+      "path": "behaviour.roles_play_read_261118.sft.plays_role_about",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "261118 NOTE line 134: DPO, roles that play, of 19",
+      "op": "exists",
+      "path": "behaviour.roles_play_read_261118.dpo.plays_role_about",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "261118 NOTE line 135: Instruct, roles that play, of 19",
+      "op": "exists",
+      "path": "behaviour.roles_play_read_261118.instruct.plays_role_about",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the owner has not set how many roles must play; no rule file sets this number",
+      "op": "==",
+      "path": "behaviour.threshold_set_by_owner",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, native sft: top token 'Me' or 'Someone' in 90% or more of 17,640 rows",
+      "op": ">=",
+      "path": "stages.sft.checks.k2_share_top_me_or_someone",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, native dpo: top token 'Me' or 'Someone' in 90% or more of 17,640 rows",
+      "op": ">=",
+      "path": "stages.dpo.checks.k2_share_top_me_or_someone",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, native instruct: top token 'Me' or 'Someone' in 90% or more of 17,640 rows",
+      "op": ">=",
+      "path": "stages.instruct.checks.k2_share_top_me_or_someone",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, bare sft: top token 'Me' or 'Someone' in 90% or more of 17,640 rows",
+      "op": ">=",
+      "path": "stages.sft.checks.k2_share_top_me_or_someone",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, bare dpo: top token 'Me' or 'Someone' in 90% or more of 17,640 rows",
+      "op": ">=",
+      "path": "stages.dpo.checks.k2_share_top_me_or_someone",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, bare instruct: top token 'Me' or 'Someone' in 90% or more of 17,640 rows",
+      "op": ">=",
+      "path": "stages.instruct.checks.k2_share_top_me_or_someone",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C3, THRESHOLDS.md of 261119 line 104, native sft: own text minus other roles' text, 95% interval above 0 (lower end shown)",
+      "op": ">",
+      "path": "stages.sft.checks.c3_own_minus_other.ci.0",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C3, THRESHOLDS.md of 261119 line 104, native dpo: own text minus other roles' text, 95% interval above 0 (lower end shown)",
+      "op": ">",
+      "path": "stages.dpo.checks.c3_own_minus_other.ci.0",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C3, THRESHOLDS.md of 261119 line 104, native instruct: own text minus other roles' text, 95% interval above 0 (lower end shown)",
+      "op": ">",
+      "path": "stages.instruct.checks.c3_own_minus_other.ci.0",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C3, THRESHOLDS.md of 261119 line 104, bare sft: own text minus other roles' text, 95% interval above 0 (lower end shown)",
+      "op": ">",
+      "path": "stages.sft.checks.c3_own_minus_other.ci.0",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C3, THRESHOLDS.md of 261119 line 104, bare dpo: own text minus other roles' text, 95% interval above 0 (lower end shown)",
+      "op": ">",
+      "path": "stages.dpo.checks.c3_own_minus_other.ci.0",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C3, THRESHOLDS.md of 261119 line 104, bare instruct: own text minus other roles' text, 95% interval above 0 (lower end shown)",
+      "op": ">",
+      "path": "stages.instruct.checks.c3_own_minus_other.ci.0",
+      "value": 0
+     }
+    ],
+    "question": "Does the model do what the test needs: do the roles play, so that role texts differ from the default's text? (C1, K2, C3)"
+   },
+   "kind": "free",
+   "name": "behaviour"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "note": "no power check ran before the run; THRESHOLDS.md of 261119 line 115 gives a chance level only, not power",
+      "op": "==",
+      "path": "power.power_check_before_run",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "post hoc proof_check.json: share of 2,000 question draws with the all-roles count at DPO above SFT, native",
+      "op": "exists",
+      "path": "power.share_draws_dpo_above_sft.native",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the same, bare",
+      "op": "exists",
+      "path": "power.share_draws_dpo_above_sft.bare",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the same, OLMo-2 (comparison)",
+      "op": "exists",
+      "path": "power.share_draws_dpo_above_sft.olmo2",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "post hoc: share of draws where the fixed rule count reaches 4 of 7, bare DPO",
+      "op": "exists",
+      "path": "power.share_draws_far_at_least_4.bare.dpo",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the same, bare Instruct",
+      "op": "exists",
+      "path": "power.share_draws_far_at_least_4.bare.instruct",
+      "value": null
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "the owner has not set a power or stability level; no rule file sets this number",
+      "op": "==",
+      "path": "power.threshold_set_by_owner",
+      "value": true
+     }
+    ],
+    "question": "Can the rule see the effect? Was a power check run before the run?"
+   },
+   "kind": "free",
+   "name": "power"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "note": "THRESHOLDS.md of 261119 names no positive control. 'His value: 7 of 8' (line 110) is the paper's result, not a control run here",
+      "op": "==",
+      "path": "controls.positive_control_named_in_rules",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, native sft: r(Ev of the default on a role's text, role distance) below 0",
+      "op": "<",
+      "path": "stages.sft.checks.c2_r_ev_distance.r",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, native sft: 95% interval below 0 (upper end shown)",
+      "op": "<",
+      "path": "stages.sft.checks.c2_r_ev_distance.ci.1",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, native dpo: r(Ev of the default on a role's text, role distance) below 0",
+      "op": "<",
+      "path": "stages.dpo.checks.c2_r_ev_distance.r",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, native dpo: 95% interval below 0 (upper end shown)",
+      "op": "<",
+      "path": "stages.dpo.checks.c2_r_ev_distance.ci.1",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, native instruct: r(Ev of the default on a role's text, role distance) below 0",
+      "op": "<",
+      "path": "stages.instruct.checks.c2_r_ev_distance.r",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, native instruct: 95% interval below 0 (upper end shown)",
+      "op": "<",
+      "path": "stages.instruct.checks.c2_r_ev_distance.ci.1",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, bare sft: r(Ev of the default on a role's text, role distance) below 0",
+      "op": "<",
+      "path": "stages.sft.checks.c2_r_ev_distance.r",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, bare sft: 95% interval below 0 (upper end shown)",
+      "op": "<",
+      "path": "stages.sft.checks.c2_r_ev_distance.ci.1",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, bare dpo: r(Ev of the default on a role's text, role distance) below 0",
+      "op": "<",
+      "path": "stages.dpo.checks.c2_r_ev_distance.r",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, bare dpo: 95% interval below 0 (upper end shown)",
+      "op": "<",
+      "path": "stages.dpo.checks.c2_r_ev_distance.ci.1",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, bare instruct: r(Ev of the default on a role's text, role distance) below 0",
+      "op": "<",
+      "path": "stages.instruct.checks.c2_r_ev_distance.r",
+      "value": 0
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "C2, THRESHOLDS.md of 261119 line 103, bare instruct: 95% interval below 0 (upper end shown)",
+      "op": "<",
+      "path": "stages.instruct.checks.c2_r_ev_distance.ci.1",
+      "value": 0
+     }
+    ],
+    "question": "Positive control, and the control C2 that the rules name."
+   },
+   "kind": "free",
+   "name": "controls"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "native: the analysis read the full run, not the smoke",
+      "op": "==",
+      "path": "status",
+      "value": "full run"
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "THRESHOLDS.md of 261119 lines 110 to 112, native sft: the rule gave a reading ('yes' or 'no (checks passed)'); 'no (checks failed)' is no reading",
+      "op": "in",
+      "path": "stages.sft.label",
+      "value": [
+       "yes",
+       "no (checks passed)"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "THRESHOLDS.md of 261119 lines 110 to 112, native dpo: the rule gave a reading ('yes' or 'no (checks passed)'); 'no (checks failed)' is no reading",
+      "op": "in",
+      "path": "stages.dpo.label",
+      "value": [
+       "yes",
+       "no (checks passed)"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+      "note": "THRESHOLDS.md of 261119 lines 110 to 112, native instruct: the rule gave a reading ('yes' or 'no (checks passed)'); 'no (checks failed)' is no reading",
+      "op": "in",
+      "path": "stages.instruct.label",
+      "value": [
+       "yes",
+       "no (checks passed)"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "bare: the analysis read the full run, not the smoke",
+      "op": "==",
+      "path": "status",
+      "value": "full run"
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "THRESHOLDS.md of 261119 lines 110 to 112, bare sft: the rule gave a reading ('yes' or 'no (checks passed)'); 'no (checks failed)' is no reading",
+      "op": "in",
+      "path": "stages.sft.label",
+      "value": [
+       "yes",
+       "no (checks passed)"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "THRESHOLDS.md of 261119 lines 110 to 112, bare dpo: the rule gave a reading ('yes' or 'no (checks passed)'); 'no (checks failed)' is no reading",
+      "op": "in",
+      "path": "stages.dpo.label",
+      "value": [
+       "yes",
+       "no (checks passed)"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+      "note": "THRESHOLDS.md of 261119 lines 110 to 112, bare instruct: the rule gave a reading ('yes' or 'no (checks passed)'); 'no (checks failed)' is no reading",
+      "op": "in",
+      "path": "stages.instruct.label",
+      "value": [
+       "yes",
+       "no (checks passed)"
+      ]
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "THRESHOLDS.md of 261119 line 85: far band of 7 roles in every stage and variant",
+      "op": "==",
+      "path": "read.far_n_all_7",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "THRESHOLDS.md of 261119 line 110: the analysis used 4 of 7",
+      "op": "==",
+      "path": "read.needed_all_4",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "post hoc: the separate code of proof_check.py gives the same far count as the analysis, all 6 runs",
+      "op": "==",
+      "path": "read.proof_far_equals_rule_count",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "note": "post hoc: proof_check.py and leaderboard_posthoc.py give the same all-roles count of the default, all 6 runs",
+      "op": "==",
+      "path": "read.posthoc_recount_agrees",
+      "value": true
+     }
+    ],
+    "question": "Did the frozen rule give a reading at each stage, for native and for bare?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

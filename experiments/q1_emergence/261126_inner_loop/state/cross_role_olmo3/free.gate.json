@@ -1,0 +1,92 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "G0 and code pins: the OLMo-2 files and this folder's THRESHOLDS.md match approved_hashes.json (OLMo-2 rules line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.pins_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "the stored OLMo-2 cells give the published test values through the unchanged functions (261114_cross_role NOTE.md, Results)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.olmo2_reproduced",
+   "value": true
+  },
+  {
+   "actual": 0.1,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "power, test 1: 'the smallest value found in 80% of the draws' (THRESHOLDS.md of 261114_cross_role line 56) is at most the needed 0.10 (THRESHOLDS.md here, Numbers the owner must set)",
+   "op": "<=",
+   "passed": true,
+   "path": "power.smallest_with_80pct.entropy.1",
+   "value": 0.1
+  },
+  {
+   "actual": 0.1,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "power, test 2 (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+   "op": "<=",
+   "passed": true,
+   "path": "power.smallest_with_80pct.entropy.2",
+   "value": 0.1
+  },
+  {
+   "actual": 0.05,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "power, test 3 (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+   "op": "<=",
+   "passed": true,
+   "path": "power.smallest_with_80pct.entropy.3",
+   "value": 0.1
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "positive control on the OLMo-2 cells: each planted 0.10 moves the tests exactly, and turns test 3 into 'confirmed: above 0' and 'confirmed: below 0' (THRESHOLDS.md here, Positive control 2)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.positive_control_dry_run_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "G1 reference: the OLMo-3 Self cells read the pinned texts and hold replicates 0 and 1 of the 40 questions (THRESHOLDS.md here, setup change 9)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.g1_reference_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/free.json",
+   "note": "the estimate of all steps is under the cap (THRESHOLDS.md here, Cost)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.budget_under_cap",
+   "value": true
+  }
+ ],
+ "order": "cross_role_olmo3",
+ "order_sha256": "420be35b0c17fa86df7426880e51a5dd9a86d4eca03b6ce086ce1906d230ce14",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Can the rule see the effect, does the analysis find a planted effect, and is the G1 reference there?",
+ "step": "free",
+ "time": "2026-11-27T00:33:03+0200"
+}

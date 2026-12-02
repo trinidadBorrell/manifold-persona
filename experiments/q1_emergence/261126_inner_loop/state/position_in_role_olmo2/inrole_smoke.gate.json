@@ -1,0 +1,31 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo2/smoke/inputs.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo2/smoke/inputs.json",
+   "note": "at least 10 kept roles (rules v1.0 line 61)",
+   "op": "==",
+   "passed": true,
+   "path": "enough_roles",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo2/smoke/sft_in_full_s17.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo2/smoke/sft_in_full_s17.json",
+   "note": "one source ran end to end (SFT, in-role, full, state 17, 200 draws)",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "position_in_role_olmo2",
+ "order_sha256": "d2c187d45692df3d73b6104e45c2a94e1aa3b12df796d4414a71c9995250ab1f",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER, 27/11/2026 04:53 SAST. I read results/olmo2/smoke/inputs.json and sft_in_full_s17.json. 13 of 20 roles are kept (rule: 100 or more passed replies and 30 or more questions at SFT and at DPO). Dropped: consultant, counselor, criminal, detective, refugee, teenager, translator. The kept set holds the roles 'assistant' and 'void'. One source ran to the end: SFT, in-role, 6,453 rows, map gate passed (r 0.89), no dropped draws.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Does the in-role set hold enough roles and rows? (read results/<model>/smoke/inputs.json)",
+ "step": "inrole_smoke",
+ "time": "2026-11-27T04:53:22+0200"
+}

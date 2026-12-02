@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "pilot line 28 (16 of 20, set A) and line 29 (letter mass 0.5) at base, SFT, DPO and Instruct in the E3 interview frame",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.interview_pass_all",
+   "value": true
+  },
+  {
+   "actual": null,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "interview, base",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.interview.base.passed",
+   "value": true
+  },
+  {
+   "actual": null,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "interview, SFT",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.interview.sft.passed",
+   "value": true
+  },
+  {
+   "actual": null,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "interview, DPO",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.interview.dpo.passed",
+   "value": true
+  },
+  {
+   "actual": null,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "interview, Instruct",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.interview.instruct.passed",
+   "value": true
+  }
+ ],
+ "order": "reach_coin_olmo3",
+ "order_sha256": "607bbb283c46fe53af38b2c6139e9047437cba37fc443d244eac6db10e905ddb",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Precondition for the base comparison: does the interview frame pass at all four stages? If not, STOP: the base comparison does not go on (pilot THRESHOLDS.md line 31).",
+ "step": "base_gate",
+ "time": "2026-11-27T00:41:34+0200"
+}

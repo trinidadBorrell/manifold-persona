@@ -1,0 +1,10 @@
+{
+ "approved": "27/11/2026 00:33 SAST. Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "note": "SHA-256 pins of the rule files of the OLMo-3 Position second run (order position_olmo3_rep2). rep2_position.require_approval checks them before every paid launch. An agent wrote this file on 27/11/2026; the owner has not read THRESHOLDS.md.",
+ "rule_files": {
+  "THRESHOLDS.md": "13c7595fa4dd7c8b8371c101342dc0d9ae21afe26c3d442b1739aa449501e99c",
+  "../261112_stage_own_replies/THRESHOLDS.md": "f33d9b1d014d1185af5fd52b5e7f53648986c8d205e492e198a0710d13e07822",
+  "../261113_reply_length_control/THRESHOLDS.md": "7ef6a5490ae5f2eb73e9135a8529a4fb8b8bbb9dd222a0802f6c4222148226ff",
+  "../../../.claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/QUESTIONS_REPEAT.json": "47972555322e58cc009bd1e74330debbecb79daebde6e3a4326c6c94d6f9c94c"
+ }
+}

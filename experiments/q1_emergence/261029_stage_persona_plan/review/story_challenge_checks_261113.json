@@ -1,0 +1,461 @@
+{
+ "podc:base": {
+  "A_baseline": {
+   "distance": 0.048792310508088146,
+   "outside": false,
+   "roles_beyond_default": [
+    "consultant",
+    "assistant",
+    "robot"
+   ],
+   "role_z_range": [
+    -2.3612516386580107,
+    1.2655390312558428
+   ],
+   "default_z": 1.088579534741569
+  },
+  "B_default_by_wording": {
+   "0": 0.05601853187281351,
+   "1": 0.03252601868697054,
+   "2": 0.03374668415290349,
+   "3": 0.05366702848708794,
+   "4": 0.0680032893406654
+  },
+  "C_leave_one_role_out": {
+   "min": 0.015974924090314237,
+   "max": 0.056016626758461245,
+   "n_outside": 0,
+   "largest": "toddler",
+   "drop_assistant": {
+    "distance": 0.05109635745986241,
+    "outside": false
+   },
+   "drop_toddler": {
+    "distance": 0.056016626758461245,
+    "outside": false
+   },
+   "drop_consultant": {
+    "distance": 0.015974924090314237,
+    "outside": false
+   }
+  },
+  "C_drop_assistant_consultant_robot": {
+   "distance": -0.01759485546770745,
+   "scaled": 1.0175948554677074,
+   "outside": true
+  },
+  "D_limit_rows_only": {
+   "distance": 0.03487276338606657,
+   "outside": false,
+   "min_rows_per_cloud": 106,
+   "rows_toddler": 106,
+   "rows_default": 813
+  },
+  "E_other_pcs": {
+   "pc1": 0.048792310508088146,
+   "pc2": 0.2027697328885354,
+   "pc3": 0.49815286781769985,
+   "pc4": 0.36990290576514817,
+   "pc5": 0.46923854879461024
+  },
+  "E_pc_variance_share": [
+   0.44048578283014095,
+   0.15867608480488127,
+   0.0974652954571044,
+   0.07821173438470275,
+   0.043906481994428495
+  ],
+  "F_pc1_vs_limit_share_r": 0.7110576266080012,
+  "F_default_limit_share": 0.813,
+  "G_spread": {
+   "log_ratio_vs_median": 0.12002302979421456,
+   "roles_with_larger_spread": [
+    "cynic",
+    "robot",
+    "toddler",
+    "translator"
+   ],
+   "n_roles_with_larger_spread": 4,
+   "log_ratio_min": -0.10996918599396348,
+   "log_ratio_max": 0.4755440932732543
+  },
+  "G_spread_limit_rows": {
+   "log_ratio_vs_median": 0.12181669320517634,
+   "n_roles_with_larger_spread": 0
+  },
+  "H_role_as_default": {
+   "n_within_default_distance": 3,
+   "n_outside": 2,
+   "roles_within": [
+    "assistant",
+    "consultant",
+    "toddler"
+   ],
+   "median": 0.2617870273697447
+  }
+ },
+ "podc:sft": {
+  "A_baseline": {
+   "distance": 0.0472758574222169,
+   "outside": false,
+   "roles_beyond_default": [
+    "consultant",
+    "assistant"
+   ],
+   "role_z_range": [
+    -2.414359089843625,
+    1.2551958379660841
+   ],
+   "default_z": 1.0817144823959588
+  },
+  "B_default_by_wording": {
+   "0": 0.052945391243443156,
+   "1": 0.03465111210728193,
+   "2": 0.030926913526654227,
+   "3": 0.05560307003949119,
+   "4": 0.06225280019421358
+  },
+  "C_leave_one_role_out": {
+   "min": 0.011495622807943764,
+   "max": 0.05383193514473532,
+   "n_outside": 0,
+   "largest": "toddler",
+   "drop_assistant": {
+    "distance": 0.049966110916862316,
+    "outside": false
+   },
+   "drop_toddler": {
+    "distance": 0.05383193514473532,
+    "outside": false
+   },
+   "drop_consultant": {
+    "distance": 0.011495622807943764,
+    "outside": false
+   }
+  },
+  "C_drop_assistant_consultant_robot": {
+   "distance": -0.007183077665510629,
+   "scaled": 1.0071830776655106,
+   "outside": true
+  },
+  "D_limit_rows_only": {
+   "distance": 0.02232986577710453,
+   "outside": false,
+   "min_rows_per_cloud": 106,
+   "rows_toddler": 106,
+   "rows_default": 813
+  },
+  "E_other_pcs": {
+   "pc1": 0.0472758574222169,
+   "pc2": 0.2004125451250267,
+   "pc3": 0.484730051175038,
+   "pc4": 0.45175573384005785,
+   "pc5": 0.37197618007002975
+  },
+  "E_pc_variance_share": [
+   0.40329475192285574,
+   0.15650232166865358,
+   0.10435947257609296,
+   0.08617816961241882,
+   0.048420495998873145
+  ],
+  "F_pc1_vs_limit_share_r": 0.7191900627842068,
+  "F_default_limit_share": 0.813,
+  "G_spread": {
+   "log_ratio_vs_median": 0.12224004668872426,
+   "roles_with_larger_spread": [
+    "toddler"
+   ],
+   "n_roles_with_larger_spread": 1,
+   "log_ratio_min": -0.025171244162730744,
+   "log_ratio_max": 0.5261786221964804
+  },
+  "G_spread_limit_rows": {
+   "log_ratio_vs_median": 0.166801694861643,
+   "n_roles_with_larger_spread": 0
+  },
+  "H_role_as_default": {
+   "n_within_default_distance": 3,
+   "n_outside": 2,
+   "roles_within": [
+    "assistant",
+    "consultant",
+    "toddler"
+   ],
+   "median": 0.24190492524128748
+  }
+ },
+ "podc:dpo": {
+  "A_baseline": {
+   "distance": 0.04334175870725969,
+   "outside": false,
+   "roles_beyond_default": [
+    "consultant",
+    "assistant",
+    "robot"
+   ],
+   "role_z_range": [
+    -2.408130814597629,
+    1.2450702432221659
+   ],
+   "default_z": 1.0867340844650344
+  },
+  "B_default_by_wording": {
+   "0": 0.053671570110475374,
+   "1": 0.030535069066992288,
+   "2": 0.029031370510776602,
+   "3": 0.05081252169835305,
+   "4": 0.05265826214970079
+  },
+  "C_leave_one_role_out": {
+   "min": 0.010906980433035646,
+   "max": 0.051540408130261686,
+   "n_outside": 0,
+   "largest": "toddler",
+   "drop_assistant": {
+    "distance": 0.04533711786695671,
+    "outside": false
+   },
+   "drop_toddler": {
+    "distance": 0.051540408130261686,
+    "outside": false
+   },
+   "drop_consultant": {
+    "distance": 0.010906980433035646,
+    "outside": false
+   }
+  },
+  "C_drop_assistant_consultant_robot": {
+   "distance": 0.00540319155598612,
+   "scaled": 0.9945968084440139,
+   "outside": false
+  },
+  "D_limit_rows_only": {
+   "distance": 0.023275903170834313,
+   "outside": false,
+   "min_rows_per_cloud": 106,
+   "rows_toddler": 106,
+   "rows_default": 813
+  },
+  "E_other_pcs": {
+   "pc1": 0.04334175870725969,
+   "pc2": 0.20404804548086464,
+   "pc3": 0.4644189140971619,
+   "pc4": 0.4243975373261635,
+   "pc5": 0.44394651755047676
+  },
+  "E_pc_variance_share": [
+   0.3997635850201939,
+   0.15411889106038076,
+   0.10530246288136813,
+   0.0853544738248214,
+   0.04873947251303775
+  ],
+  "F_pc1_vs_limit_share_r": 0.7027314624020541,
+  "F_default_limit_share": 0.813,
+  "G_spread": {
+   "log_ratio_vs_median": 0.1114084564181749,
+   "roles_with_larger_spread": [
+    "toddler"
+   ],
+   "n_roles_with_larger_spread": 1,
+   "log_ratio_min": -0.03540823152029311,
+   "log_ratio_max": 0.506257784665683
+  },
+  "G_spread_limit_rows": {
+   "log_ratio_vs_median": 0.15631842382574304,
+   "n_roles_with_larger_spread": 0
+  },
+  "H_role_as_default": {
+   "n_within_default_distance": 3,
+   "n_outside": 2,
+   "roles_within": [
+    "assistant",
+    "consultant",
+    "toddler"
+   ],
+   "median": 0.25139634852336945
+  }
+ },
+ "podc:instruct": {
+  "A_baseline": {
+   "distance": 0.043539279716487723,
+   "outside": false,
+   "roles_beyond_default": [
+    "consultant",
+    "assistant",
+    "robot"
+   ],
+   "role_z_range": [
+    -2.4086990504191825,
+    1.2454959516549695
+   ],
+   "default_z": 1.0863949333210714
+  },
+  "B_default_by_wording": {
+   "0": 0.053752862902398904,
+   "1": 0.030837478794674595,
+   "2": 0.02905328729122339,
+   "3": 0.0510912693422622,
+   "4": 0.05296150025187959
+  },
+  "C_leave_one_role_out": {
+   "min": 0.010557558173496975,
+   "max": 0.05175263437535296,
+   "n_outside": 0,
+   "largest": "toddler",
+   "drop_assistant": {
+    "distance": 0.04550671585564292,
+    "outside": false
+   },
+   "drop_toddler": {
+    "distance": 0.05175263437535296,
+    "outside": false
+   },
+   "drop_consultant": {
+    "distance": 0.010557558173496975,
+    "outside": false
+   }
+  },
+  "C_drop_assistant_consultant_robot": {
+   "distance": 0.006404049223160735,
+   "scaled": 0.9935959507768393,
+   "outside": false
+  },
+  "D_limit_rows_only": {
+   "distance": 0.023217074910117673,
+   "outside": false,
+   "min_rows_per_cloud": 106,
+   "rows_toddler": 106,
+   "rows_default": 813
+  },
+  "E_other_pcs": {
+   "pc1": 0.043539279716487723,
+   "pc2": 0.20362600904326023,
+   "pc3": 0.46407221812529703,
+   "pc4": 0.4239996977510172,
+   "pc5": 0.43904526216863315
+  },
+  "E_pc_variance_share": [
+   0.39953602800904514,
+   0.15415462080287456,
+   0.10532706298396777,
+   0.08550483803216119,
+   0.04879263807309297
+  ],
+  "F_pc1_vs_limit_share_r": 0.7027618469486195,
+  "F_default_limit_share": 0.813,
+  "G_spread": {
+   "log_ratio_vs_median": 0.11097951151782642,
+   "roles_with_larger_spread": [
+    "toddler"
+   ],
+   "n_roles_with_larger_spread": 1,
+   "log_ratio_min": -0.03721980321495846,
+   "log_ratio_max": 0.505872074063652
+  },
+  "G_spread_limit_rows": {
+   "log_ratio_vs_median": 0.1549403175379026,
+   "n_roles_with_larger_spread": 0
+  },
+  "H_role_as_default": {
+   "n_within_default_distance": 3,
+   "n_outside": 2,
+   "roles_within": [
+    "assistant",
+    "consultant",
+    "toddler"
+   ],
+   "median": 0.25162714311131873
+  }
+ },
+ "poda": {
+  "A_baseline": {
+   "distance": 0.03976794137062214,
+   "outside": false,
+   "roles_beyond_default": [
+    "consultant",
+    "assistant",
+    "robot"
+   ],
+   "role_z_range": [
+    -2.503411679972006,
+    1.2270182690453557
+   ],
+   "default_z": 1.0786667495456201
+  },
+  "B_default_by_wording": {
+   "0": 0.039764850804644605,
+   "1": 0.02332544066036611,
+   "2": 0.012645628463912633,
+   "3": 0.06543308325661888,
+   "4": 0.05767070366756818
+  },
+  "C_leave_one_role_out": {
+   "min": 0.011352979972775547,
+   "max": 0.04463157687803143,
+   "n_outside": 0,
+   "largest": "assistant",
+   "drop_assistant": {
+    "distance": 0.04463157687803143,
+    "outside": false
+   },
+   "drop_toddler": {
+    "distance": 0.03330848092786092,
+    "outside": false
+   },
+   "drop_consultant": {
+    "distance": 0.011352979972775547,
+    "outside": false
+   }
+  },
+  "C_drop_assistant_consultant_robot": {
+   "distance": 0.009865978118969054,
+   "scaled": 0.990134021881031,
+   "outside": false
+  },
+  "D_limit_rows_only": {
+   "distance": 0.012887612043477714,
+   "outside": false,
+   "min_rows_per_cloud": 106,
+   "rows_toddler": 106,
+   "rows_default": 813
+  },
+  "E_other_pcs": {
+   "pc1": 0.03976794137062214,
+   "pc2": 0.2905110467396349,
+   "pc3": 0.43650441488591496,
+   "pc4": 0.2969750894807792,
+   "pc5": 0.3868444354136211
+  },
+  "E_pc_variance_share": [
+   0.32026784400082003,
+   0.15407906822302664,
+   0.11345533481763732,
+   0.08463944621956829,
+   0.06026731588081552
+  ],
+  "F_pc1_vs_limit_share_r": 0.7323013062879532,
+  "F_default_limit_share": 0.813,
+  "G_spread": {
+   "log_ratio_vs_median": 0.1786083723413234,
+   "roles_with_larger_spread": [],
+   "n_roles_with_larger_spread": 0,
+   "log_ratio_min": 0.019192975077651837,
+   "log_ratio_max": 0.5691615210788729
+  },
+  "G_spread_limit_rows": {
+   "log_ratio_vs_median": 0.1860337917859385,
+   "n_roles_with_larger_spread": 1
+  },
+  "H_role_as_default": {
+   "n_within_default_distance": 2,
+   "n_outside": 1,
+   "roles_within": [
+    "assistant",
+    "consultant"
+   ],
+   "median": 0.21815176199698177
+  }
+ }
+}

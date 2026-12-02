@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "261114 THRESHOLDS.md line 83: 'No positive control in these two formats at 7B.' Line 124: the owner dropped the v0.4 control before any run ('Wait is that necessary, doesn't seem necessary to me ?')",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_exists",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "pooled.json holds the matched view for every stage",
+   "op": "==",
+   "passed": true,
+   "path": "controls.matched_view_computed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "261114 THRESHOLDS.md line 104: 'If the full view and the matched view differ, \"depends on length\".' Also G6, 261113 THRESHOLDS.md line 95",
+   "op": "==",
+   "passed": true,
+   "path": "controls.full_and_matched_same_reading_pooled_all",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the repeat set (40 new questions) is in every pooled value",
+   "op": "==",
+   "passed": true,
+   "path": "controls.repeat_set_present",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "261114 THRESHOLDS.md line 101 pools the two sets into one interval; 261113 THRESHOLDS.md line 125 confirms a reading only when the result and repeat sets give it. No separate repeat reading exists for the pooled value",
+   "op": "==",
+   "passed": false,
+   "path": "controls.pooled_rule_reads_repeat_separately",
+   "value": true
+  }
+ ],
+ "order": "self_olmo3",
+ "order_sha256": "822b5003915312e6bbfe10f9ea85a01b7c30eae7be0a0e39a94d48a0c907fcee",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Positive control, matched length and repeat set: are they there?",
+ "step": "controls",
+ "time": "2026-11-26T23:43:17+0200"
+}

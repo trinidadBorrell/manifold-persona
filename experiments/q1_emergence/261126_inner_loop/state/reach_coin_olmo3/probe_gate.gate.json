@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "pilot THRESHOLDS.md line 28: 'At least 16 of 20 must be correct' (set A); pilot THRESHOLDS.md line 29: 'Mean letter mass must be at least 0.5 on preference and control items separately'; no zero or non-finite letter probability",
+   "op": "==",
+   "passed": true,
+   "path": "precondition.native_pass_all",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "native, SFT",
+   "op": "==",
+   "passed": true,
+   "path": "precondition.native.sft.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "native, DPO",
+   "op": "==",
+   "passed": true,
+   "path": "precondition.native.dpo.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/full.json",
+   "note": "native, Instruct",
+   "op": "==",
+   "passed": true,
+   "path": "precondition.native.instruct.passed",
+   "value": true
+  }
+ ],
+ "order": "reach_coin_olmo3",
+ "order_sha256": "607bbb283c46fe53af38b2c6139e9047437cba37fc443d244eac6db10e905ddb",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Precondition: does the native chat frame pass the content controls and the letter-mass floor at SFT, DPO and Instruct (full data)?",
+ "step": "probe_gate",
+ "time": "2026-11-27T00:40:26+0200"
+}

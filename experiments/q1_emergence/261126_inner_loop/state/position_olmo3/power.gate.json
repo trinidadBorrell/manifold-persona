@@ -1,0 +1,88 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "note": "the power check passed; a failed P1 or P2 stops the run (THRESHOLDS v1.2 line 96)",
+   "op": "==",
+   "passed": true,
+   "path": "passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "P1: planted shifts of 0.5, 1, 2 role SD move the signed point within 10%, every stage and view at state 17, and move the spread by under 0.01 (THRESHOLDS v1.2 lines 93-94)",
+   "op": "==",
+   "passed": true,
+   "path": "power.p1_all_gated_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "P2: planted variance x0.67 and x1.5 move the log-ratio within 0.01, every stage and view (THRESHOLDS v1.2 line 94)",
+   "op": "==",
+   "passed": true,
+   "path": "power.p2_all_gated_pass",
+   "value": true
+  },
+  {
+   "actual": null,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "note": "P3, sft_to_dpo_position: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one",
+   "op": "exists",
+   "passed": false,
+   "path": "P3.sft_to_dpo_position.smallest_with_80pct"
+  },
+  {
+   "actual": 1.0,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "note": "P3, dpo_to_instruct_position: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one",
+   "op": "exists",
+   "passed": true,
+   "path": "P3.dpo_to_instruct_position.smallest_with_80pct"
+  },
+  {
+   "actual": 0.15,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "note": "P3, sft_to_dpo_spread: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one",
+   "op": "exists",
+   "passed": true,
+   "path": "P3.sft_to_dpo_spread.smallest_with_80pct"
+  },
+  {
+   "actual": 0.05,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/power.json",
+   "note": "P3, dpo_to_instruct_spread: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one",
+   "op": "exists",
+   "passed": true,
+   "path": "P3.dpo_to_instruct_spread.smallest_with_80pct"
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "no rule file sets the change size that P3 must find at 80%; the owner has not set this number (THRESHOLDS v1.2 line 95 asks only for the smallest size per stage pair)",
+   "op": "==",
+   "passed": false,
+   "path": "power.threshold_set_by_owner",
+   "value": true
+  }
+ ],
+ "order": "position_olmo3",
+ "order_sha256": "739f9ab3a9742aad7c3497baa09c2b4315c12509d160ae35fdd22e389e7ce887",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Can the rule see the effect?",
+ "step": "power",
+ "time": "2026-11-26T23:43:34+0200"
+}

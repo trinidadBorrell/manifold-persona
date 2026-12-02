@@ -1,0 +1,92 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "the read of 20 transcripts per stage is in 261118_olmo3_stages/NOTE.md lines 131-135: SFT about 5, DPO about 11, Instruct about 12 of 19 non-default roles play the role",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.role_play_read.found",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "no rule file sets how many roles must play before Position is read; the owner has not set this number (261118 THRESHOLDS.md line 3: no pass rule was set before that run)",
+   "op": "==",
+   "passed": false,
+   "path": "behaviour.threshold_set_by_owner",
+   "value": true
+  },
+  {
+   "actual": 0.40518761034025347,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "D2 map gate, sft, full view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+   "op": ">=",
+   "passed": false,
+   "path": "report_only.sources.sft_full_s17.map_gate.lo",
+   "value": 0.5
+  },
+  {
+   "actual": 0.31543099055795937,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "D2 map gate, sft, first16 view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+   "op": ">=",
+   "passed": false,
+   "path": "report_only.sources.sft_first16_s17.map_gate.lo",
+   "value": 0.5
+  },
+  {
+   "actual": 0.5877151830103613,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "D2 map gate, dpo, full view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.dpo_full_s17.map_gate.lo",
+   "value": 0.5
+  },
+  {
+   "actual": 0.47999113115171704,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "D2 map gate, dpo, first16 view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+   "op": ">=",
+   "passed": false,
+   "path": "report_only.sources.dpo_first16_s17.map_gate.lo",
+   "value": 0.5
+  },
+  {
+   "actual": 0.594738310983752,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "D2 map gate, instruct, full view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.instruct_full_s17.map_gate.lo",
+   "value": 0.5
+  },
+  {
+   "actual": 0.4935675719102156,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "D2 map gate, instruct, first16 view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+   "op": ">=",
+   "passed": false,
+   "path": "report_only.sources.instruct_first16_s17.map_gate.lo",
+   "value": 0.5
+  }
+ ],
+ "order": "position_olmo3",
+ "order_sha256": "739f9ab3a9742aad7c3497baa09c2b4315c12509d160ae35fdd22e389e7ce887",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Does the model do what the test needs: do the roles play, and does the role map repeat (D2) at each stage in both views?",
+ "step": "behaviour",
+ "time": "2026-11-26T23:43:34+0200"
+}

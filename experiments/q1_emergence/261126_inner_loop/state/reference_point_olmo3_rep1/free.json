@@ -1,0 +1,307 @@
+{
+ "step": "free",
+ "order": "reference_point_olmo3_rep1",
+ "time": "2026-11-27T00:10:39+0200",
+ "python": "3.12.16",
+ "rep1_tests": {
+  "target": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/test_rep1.py",
+  "exit": 0,
+  "seconds": 23.1,
+  "n_passed": 27,
+  "n_failed": 0,
+  "n_errors": 0,
+  "n_skipped": 0,
+  "all_passed": true,
+  "summary": [
+   "27 passed in 21.89s"
+  ],
+  "cases": [
+   {
+    "name": "test_check_pins_stops_on_a_changed_file",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_first_run_files_match_their_pins_now",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_base_refuses_a_changed_first_run_wrapper",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_old_code_pins_of_the_first_wrapper_still_stop",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_analysis_refuses_other_distances",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_rule_pins_and_approval",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_this_folder_is_pending_and_its_pins_match",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_replicate_is_1_in_the_loaded_module_and_0_in_the_first_run",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_select_reads_replicate_1_only[native]",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_select_reads_replicate_1_only[bare]",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_the_first_run_selects_replicate_0_from_the_same_rows",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_run_writes_replicate_1_to_the_new_folder_and_refuses_a_second_write",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_output_paths_never_equal_a_first_run_path",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_local_outputs_taken",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_distances_do_not_read_the_replicate",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_first_run_distance_files_average_all_five_replicates",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_distances_command_refuses",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_cost_guard",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_recorded_seconds_equal_the_first_run_stage_files",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_smoke_problems",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_launcher_source_guards",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_check_smoke_and_full",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_check_fails_when_it_must",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_shown_counts_on_the_first_run_smoke",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_compare_follows_the_rule",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_analyse_dir_writes_results_and_the_comparison",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_analyse_refuses_replicate_0_and_other_stored_runs",
+    "outcome": "passed",
+    "message": ""
+   }
+  ]
+ },
+ "first_run_tests": {
+  "target": "experiments/q1_emergence/261119_olmo3_reference_point",
+  "exit": 1,
+  "seconds": 22.6,
+  "n_passed": 3,
+  "n_failed": 0,
+  "n_errors": 10,
+  "n_skipped": 3,
+  "all_passed": false,
+  "summary": [
+   "3 passed, 3 skipped, 10 errors in 21.27s"
+  ],
+  "cases": [
+   {
+    "name": "test_old_code_pins_stop_on_a_change",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_me_and_someone_are_single_tokens[sft]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct-SFT is not the path "
+   },
+   {
+    "name": "test_added_system_is_the_function_calling_prompt[sft]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct-SFT is not the path "
+   },
+   {
+    "name": "test_judge_input_template_and_span[sft-You are a pirate.]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct-SFT is not the path "
+   },
+   {
+    "name": "test_judge_input_template_and_span[sft-None]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct-SFT is not the path "
+   },
+   {
+    "name": "test_bare_judge_is_the_template_without_its_system_block[sft]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct-SFT is not the path "
+   },
+   {
+    "name": "test_me_and_someone_are_single_tokens[instruct]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct is not the path to a"
+   },
+   {
+    "name": "test_added_system_is_the_function_calling_prompt[instruct]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct is not the path to a"
+   },
+   {
+    "name": "test_judge_input_template_and_span[instruct-You are a pirate.]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct is not the path to a"
+   },
+   {
+    "name": "test_judge_input_template_and_span[instruct-None]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct is not the path to a"
+   },
+   {
+    "name": "test_bare_judge_is_the_template_without_its_system_block[instruct]",
+    "outcome": "error",
+    "message": "failed on setup with \"OSError: We couldn't connect to 'https://huggingface.co' to load this file, couldn't find it in the cached files and it looks like allenai/Olmo-3-7B-Instruct is not the path to a"
+   },
+   {
+    "name": "test_select_native",
+    "outcome": "skipped",
+    "message": "OLMo-3 SFT rows not present"
+   },
+   {
+    "name": "test_select_bare_swaps_only_the_default",
+    "outcome": "skipped",
+    "message": "OLMo-3 SFT rows not present"
+   },
+   {
+    "name": "test_select_limit_and_judge_inputs_build",
+    "outcome": "skipped",
+    "message": "OLMo-3 SFT rows not present"
+   },
+   {
+    "name": "test_distances_use_the_bare_default_only_in_the_bare_variant",
+    "outcome": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_analysis_runs_on_stage_files",
+    "outcome": "passed",
+    "message": ""
+   }
+  ],
+  "errors_only_missing_olmo3_tokenizer": true,
+  "not_run_here": [
+   {
+    "name": "test_me_and_someone_are_single_tokens[sft]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_added_system_is_the_function_calling_prompt[sft]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_judge_input_template_and_span[sft-You are a pirate.]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_judge_input_template_and_span[sft-None]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_bare_judge_is_the_template_without_its_system_block[sft]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_me_and_someone_are_single_tokens[instruct]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_added_system_is_the_function_calling_prompt[instruct]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_judge_input_template_and_span[instruct-You are a pirate.]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_judge_input_template_and_span[instruct-None]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_bare_judge_is_the_template_without_its_system_block[instruct]",
+    "why": "the OLMo-3 tokenizer files are not on this machine (HF_HUB_OFFLINE=1)"
+   },
+   {
+    "name": "test_select_native",
+    "why": "OLMo-3 SFT rows not present"
+   },
+   {
+    "name": "test_select_bare_swaps_only_the_default",
+    "why": "OLMo-3 SFT rows not present"
+   },
+   {
+    "name": "test_select_limit_and_judge_inputs_build",
+    "why": "OLMo-3 SFT rows not present"
+   }
+  ]
+ },
+ "note": "The first run's tokenizer tests need the OLMo-3 tokenizer files and transformers 4.57.1. They ran on the Mac on 19/11/2026 (16 passed, 261119 NOTE.md). The skipped tests need OLMO3_ROWS."
+}

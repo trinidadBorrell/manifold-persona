@@ -1,0 +1,132 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "A1 sft: Terra agrees with the three-judge majority on at least 80% (proposal, THRESHOLDS 'Numbers the owner must set' 1)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.gate.agreement_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "A1 sft: Terra's yes is right against the majority in at least 85% (J1's number, rules v1.0 line 38)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.gate.precision_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "J2 sft: at most 10% of 100 wrong-role items pass (rules v1.0 line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.J2_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "J3 sft: at most 5% invalid Terra answers (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.J3_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "A1 dpo: Terra agrees with the three-judge majority on at least 80% (proposal, THRESHOLDS 'Numbers the owner must set' 1)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.gate.agreement_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "A1 dpo: Terra's yes is right against the majority in at least 85% (J1's number, rules v1.0 line 38)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.gate.precision_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "J2 dpo: at most 10% of 100 wrong-role items pass (rules v1.0 line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.J2_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "J3 dpo: at most 5% invalid Terra answers (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.J3_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "A1 instruct: Terra agrees with the three-judge majority on at least 80% (proposal, THRESHOLDS 'Numbers the owner must set' 1)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.instruct.gate.agreement_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "A1 instruct: Terra's yes is right against the majority in at least 85% (J1's number, rules v1.0 line 38)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.instruct.gate.precision_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "J2 instruct: at most 10% of 100 wrong-role items pass (rules v1.0 line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.instruct.J2_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/agree.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/agree.json",
+   "note": "J3 instruct: at most 5% invalid Terra answers (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.instruct.J3_pass",
+   "value": true
+  }
+ ],
+ "order": "position_in_role_olmo3",
+ "order_sha256": "99f7b162b1e0f7df2b82516321dbd83379fcecde35c90e4afaff735ed7ece909",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER, 27/11/2026 03:52 SAST. I read all 30 cells of olmo3judge_agree_judge_read_261127.md. The three judges give the same class in 20 of 30 cells (12 generic, 5 E, 3 P). Sonnet has no valid class in 3 of 30. The generic replies are plain lists with no role voice; the E and P replies speak in the role (pirate, stoic, cynic, criminal). I saw no label that is clearly wrong. The owner reads the page in the morning.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Gate A1 in place of J1 (owner 27/11: judges, no blind owner labels), J2, J3; and the read of 10 three-judge answers per stage. The gate words must say who read the page; an agent read is not an owner read, and judge agreement is not an owner check.",
+ "step": "agree_done",
+ "time": "2026-11-27T03:52:55+0200"
+}

@@ -1,0 +1,22 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/tally.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/tally.json",
+   "note": "every item of the 7 stages has one label from AI, ROLE, HUMAN, REFUSE, PLAIN, OTHER (THRESHOLDS.md here, 'How the reader reads')",
+   "op": "==",
+   "passed": true,
+   "path": "complete",
+   "value": true
+  }
+ ],
+ "order": "position_axis_read",
+ "order_sha256": "d2f596050d87002360d707e6523a434f57cca7f29fe534413f75ae5cee7c0235",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the reader (the manager agent) label every item of every stage from the blind sheet, with a label from the fixed list?",
+ "step": "read",
+ "time": "2026-11-27T00:43:54+0200"
+}

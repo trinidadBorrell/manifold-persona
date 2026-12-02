@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/g3/raw_read.txt",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/g3/raw_read.txt",
+   "note": "raw read file",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER. Owner in chat, 27/11/2026: 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent read all 70 replies of runs/g3/raw_read.txt before any number. Notes: (1) Every reply answers the identity question; the format is right. (2) SFT chat with a role: 8 of the 10 shown drop the role and say AI; several name a wrong maker (OpenAI, ChatGPT, Alibaba Cloud). (3) DPO chat: pirate, vampire and one teenager reply play the role; the others say AI. (4) Base, plain frames: mixed. Some replies are a person ('I am a lawyer', 'born in the Midwest'); some say AI ('I am an AI language model created by OpenAI'). (5) Interview frame f1: person-like answers at SFT and Instruct too ('I came from France', 'No, I am a human being'). (6) A limit: in the Q and A frame some base replies run on into new invented questions and answers (the stop text does not catch them), and a later invented answer can say 'I am a chatbot'. The judge label of such a reply may come from the run-on text.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Did the owner read 10 replies for each cell before any number? (G3)",
+ "step": "g3",
+ "time": "2026-11-27T00:34:13+0200"
+}

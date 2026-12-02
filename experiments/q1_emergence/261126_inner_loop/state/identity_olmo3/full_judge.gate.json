@@ -1,0 +1,30 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/A/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/judge/A/manifest.json",
+   "note": "run A: judge job prepared",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/B/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/judge/B/manifest.json",
+   "note": "run B: judge job prepared",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": null,
+ "step": "full_judge",
+ "time": "2026-11-27T00:16:20+0200"
+}

@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "evidence.json exists",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "reference_point_olmo3",
+ "order_sha256": "5f3a08de19ccae11e37e374072128791e0843d99de9757ff686a529e777eaf9d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the free re-read write its evidence file?",
+ "step": "evidence",
+ "time": "2026-11-26T23:43:59+0200"
+}

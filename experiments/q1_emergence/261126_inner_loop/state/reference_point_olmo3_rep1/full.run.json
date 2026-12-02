@@ -1,0 +1,70 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal run --detach experiments/q1_emergence/261126_olmo3_reference_point_rep1/modal_reference_point_rep1.py --step full",
+   "exit": 0,
+   "seconds": 1091.7
+  },
+  {
+   "cmd": "mkdir -p experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/native experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/bare",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_reference_point_rep1/native/full experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/native/",
+   "exit": 0,
+   "seconds": 2.7
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_reference_point_rep1/bare/full experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/bare/",
+   "exit": 0,
+   "seconds": 2.9
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py check --tag full --out experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "exit": 0,
+   "seconds": 0.9
+  }
+ ],
+ "finished": "2026-11-27T00:35:08+0200",
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_reference_test/reference_run.py": "d565f71d613e4c5e81c64801ae36f20347eee275e1afa295ab9cc658f7813daa",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/THRESHOLDS.md": "c5e7544f98c95212b1249ae0b9c43b458538b756928d4a94cd1dedb066d7bf1b",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/yardstick_analysis.py": "ebc35404a4944e4c7863df0792b1dfd5d6e9bcb9cbbfda9eafb15d7395a0b4e7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/yardstick_run.py": "8555a15c249e0f4114cd5c50b2d38692b059d3d4a4bc2d54fa67978f7e37606b",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261119_olmo3_reference_point/THRESHOLDS.md": "79171185f0f150b62618c0dd2bf712f605766fabd03cd2108d87a4367d92858c",
+  "experiments/q1_emergence/261119_olmo3_reference_point/olmo3_reference_point.py": "c41eb25377bcd210274610681ceee816deb280b8503ebe53f2341966ef433674",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/dpo.json": "f3e441d2b4a967de6304f6373549cc0e41d3d6d5bde72ddb31c197543d538f18",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/instruct.json": "7ba54728edeb46c7c93a7c26371fe99d063f192625752f5f4dd4ee50bd9ced6a",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json": "2587700a2a4a67826ed41737beb833fef716a2bec89844bf9fdf1c97140119fb",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/sft.json": "7a73d2eea391b161544adefac6aa2a1fe785f05e8c542cf7a1604d78d49f7c08",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/dpo.json": "307e426d893020b2b99cd7f33ca51d447cb84d1651f92af1e1d43e631697e432",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/instruct.json": "2ee07f2014ad5e64747f3eec966e560abb4d45b1207534d158dd65cb37c283a3",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/sft.json": "aef91c12d8a72dd4605b1e59b15b227d92e6c6c29aaeb060974e5d84a893d654",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/distances_bare.json": "86718b1cad3c54f12a7eff1b143f8ac7e4e32e7183e7b4f310582bf31f6cb0c9",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/distances_native.json": "71de559ddb7f32c4417fac3338719b3938615ff6ed889043db0bdca71d2fe685",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/dpo.json": "7e92929216b8d7034b6ba133b627e3ffb4b5db60a5306d8525233ca6619b9590",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/instruct.json": "da92dcdff255b7a1f2c744b78156ff166a74bd157f7c44b34103e283bce30a06",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json": "403d5dacc925a5b9b301bd80ba6ecd55a4eb6261e1ca9d33e214db2568eb2b74",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/sft.json": "9be9cfe105caa005ecadddea6deea4d8608e83a0d090ccb4dec4d20081065916",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/dpo.json": "3cc4213c043f2f5b79384a2155e0e47c5a18672ca8442a81bfd04d1ee5e767c9",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/instruct.json": "e642941e19ec891de53a7b0b329bdb857b9216713ac52d48e12e556e33e708b3",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/sft.json": "6139ce62153508bcbaed18e941584affc6d6b32df8528b2ee9b7f604514ed5e0",
+  "experiments/q1_emergence/261119_olmo3_reference_point/test_olmo3_reference_point.py": "db2bb432b12faf7e6691560f5408b3f660531d579ef64b6d09342603e4dd15c9",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/THRESHOLDS.md": "cf84e2df8356ba703cae5c1770ebf548385f4b6de6a90ef46d965abfbb5082c5",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/modal_reference_point_rep1.py": "b42077ce72cc679a4cb8a873c781e2a5c6cb7f795366da45030987e1710a3c1a",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py": "24cce755be600628c14ff071a78aa46c51c1d4e5fe5ab022876759437c546f66",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/test_rep1.py": "0983aa36b79d89b58425cb55d788edfbc612cd3f3c7ecbb8aaac6a68753b23b1",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e"
+ },
+ "go": "Owner in chat, 27/11/2026: 'yes we can run all exps, this is your permission'. The agent starts the full step with that permission.",
+ "kind": "gpu",
+ "ok": true,
+ "order": "reference_point_olmo3_rep1",
+ "order_sha256": "2afaa651cec898beaa945c2f2c19e0e814e6b79ee9c6f8ac40f159832b296cfe",
+ "started": "2026-11-27T00:16:50+0200",
+ "step": "full"
+}

@@ -1,0 +1,22 @@
+{
+ "set": "ownjudge_s0",
+ "seed": 2026111322,
+ "n": 238,
+ "cells": {
+  "dpo/check": 19,
+  "dpo/wrong_role": 100,
+  "sft/check": 19,
+  "sft/wrong_role": 100
+ },
+ "items_sha256": "7b6ad4fc1af539862a887d9aa67922d9aea4f5dcdf18d1eab2eff4feeae1aa8e",
+ "key_sha256": "c4e79af99135e94018f3d560e6b1bb1768470cde209870f870ff2f747ff9510b",
+ "code_sha256": "1c7f453095ba9516eaa7e43c3fe9c3188dd88bcc9d34ac7dc0b2b93b4f72e352",
+ "rules_sha256": "7400f658032d30d84cc6403cdb46dd13021c34c600a3be5425a875697facfa29",
+ "rubric_sha256": "42d82e2dbd862d7b067f3264ae004de07118d9cf2425e4656d0e5f4e139508e7",
+ "sample_code_sha256": "a47d22dcb8796bddcd3339e09d0c732979a93fe6c9cba1abdbfb792aede36f71",
+ "sources": {
+  "experiments/q1_emergence/261112_stage_own_replies/full_copies/sft/rows.jsonl": "e5b45859739431371f78f159cf20d6e5b58d67d3672dde6c889891391d594aa5",
+  "experiments/q1_emergence/261112_stage_own_replies/full_copies/dpo/rows.jsonl": "1254e5c15249d10410a741cab013992116268fbee36c976f5499f4d2ee35cf76"
+ },
+ "out_dir": "/Users/brendon/persona-manifolds/judge_validation_261029"
+}

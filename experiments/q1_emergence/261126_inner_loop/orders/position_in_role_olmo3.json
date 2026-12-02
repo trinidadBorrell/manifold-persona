@@ -1,0 +1,657 @@
+{
+ "approval": {
+  "order_sha256": "000bc3f1c082e24a57a15505b65ccfd22d4b75208a17ad0c06ca403a3d3abf65",
+  "time": "2026-11-27T04:51:51+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it. New approval after a pin update: an agent corrected a bug in the named code or test files (no rule file changed): in_role.py."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "each stage writes its own replies; SFT stops by itself in 19%, DPO and Instruct reach the 128-token cap in more than 99% (261118 NOTE lines 116-125)",
+    "SFT has 4 invalid (empty) role replies: 19,996 judged against 20,000 (261118 NOTE line 123)",
+    "default wording 0 carries the system prompt that the OLMo-3 template adds; the default is not judged",
+    "the role map gate D2 fails at SFT on all replies (lower bound 0.405 full, 0.315 first16; 261120 results_v12.json)",
+    "generation cards: SFT A100 PCIe, DPO and Instruct A100 SXM4 (261118 NOTE lines 116-120)"
+   ],
+   "name": "SFT, DPO and Instruct own replies, native variant, judged (Terra)",
+   "note": "The base model has no arm: the rules v1.0 ask about SFT and DPO (Instruct report only); base wrote no replies on this grid with a chat template, and the judge labels role replies of trained stages only.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "default replies only; nothing to judge"
+   ],
+   "name": "bare default (no system block)",
+   "note": "Not used: the judge labels role replies only, and the in-role filter changes role clouds only (THRESHOLDS 'Numbers the owner must set' 9).",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "100 role replies per stage, 5 per role; Terra, Argon, Sonnet"
+   ],
+   "name": "three-judge sample (gate A1)",
+   "note": "Owner, 27/11: judges in place of a blind owner label sheet. Not an owner check.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "cap_usd": 70,
+  "gpu_minutes": 0,
+  "judge_full_usd": 56.5,
+  "key_file": "~/.config/openrouter/api_key exists on this VM (checked for existence only)",
+  "modal_cpu_usd": 1.0,
+  "note": "Basis: pod A $17.11 for 20,000 role replies (Terra) times 59,996 OLMo-3 role replies, times 1.10 for longer OLMo-3 replies (proposal). Extra judges: practice cost ratios Argon 1.97x, Sonnet 3.87x of Terra, on 300 replies. Modal CPU as for OLMo-2.",
+  "of_which_extra_two_judges_usd": 1.64,
+  "smoke_calls_usd": 0.05,
+  "three_judge_sample_usd": 1.93,
+  "wrong_role_usd": 0.28
+ },
+ "claim": "The OLMo-2 rules v1.0 of 261113_own_reply_judge applied to the OLMo-3 own replies of 261118_olmo3_stages. On all OLMo-3 replies the default is 0.039 (SFT) and 0.050 (DPO) from the Assistant end, so the OLMo-2 move does not appear; measure 2 is report only (THRESHOLDS 'Numbers the owner must set' 8).",
+ "decision_rule": {
+  "confirmatory": "None. No OLMo-3 label has an owner check, so every row is report only.",
+  "outcomes": {
+   "DPO plays its roles more often": "interval of DPO - SFT above 0",
+   "not resolved": "any other case; fewer than 10 kept roles gives no reading",
+   "the move needs the difference in role play": "interval of D_in includes 0 and interval of D_all - D_in above 0",
+   "the move stays on in-role replies": "interval of D_in above 0"
+  },
+  "report_only": "per-role rates, classes, coherence, Instruct - DPO, first 16 tokens, states 9 and 23, position in role SD, spread, Instruct in-role, three-judge agreement; Instruct is judged here (no stored labels)"
+ },
+ "frozen": {
+  "experiments/q1_emergence/261008_base_persona_map/judge2.py": "c22be54b245f403749a0e4252a8af2536b76406532e1c915871f673073119e50",
+  "experiments/q1_emergence/261029_base_role_vs_format/gen_extract.py": "5e2e879ffafdd13c4744d4d21075dafdf690d780f798d8a0a92c920d3d6ad396",
+  "experiments/q1_emergence/261029_fixed_text_read_through/maps.py": "718f4113ff98d737a8f192ed4ee18cabe09c5d22f35df758254ad55544cc8c09",
+  "experiments/q1_emergence/261029_instruct_persona_map/analysis.py": "11b49e631c16d54da25c77b6efc361035c2939857909f2f078bd5d882c373404",
+  "experiments/q1_emergence/261029_instruct_persona_map/run_full/SHA256SUMS.txt": "b079b00d16228f79be18f73c138dfe1e42ccc050b62759f9db3b91015b814db3",
+  "experiments/q1_emergence/261029_judge_validation/RUBRIC.md": "42d82e2dbd862d7b067f3264ae004de07118d9cf2425e4656d0e5f4e139508e7",
+  "experiments/q1_emergence/261029_judge_validation/or_judge.py": "96e32c07d38e469e96600421c83c79409633538c2b64b044f7190df1873da888",
+  "experiments/q1_emergence/261029_judge_validation/results/pop_poda_judge_rates.json": "2083f98366e81743225d9494a2056b213dfde87f2009a5628c9344dd1a147708",
+  "experiments/q1_emergence/261029_judge_validation/sample.py": "a47d22dcb8796bddcd3339e09d0c732979a93fe6c9cba1abdbfb792aede36f71",
+  "experiments/q1_emergence/261112_free_checks/check3_lu_scale.py": "9ed05d3163515acf882092b4bd6f9c4430a166b43cece7f4261d40f418b6d85f",
+  "experiments/q1_emergence/261112_free_checks/check_default_readers.py": "9137e14a0101fbcd06b39345e1befce1b10c62f5281131ea7966dfbdf76414e2",
+  "experiments/q1_emergence/261112_free_checks/check_role_count.py": "28f2ac857a1a3ce0fff79c13e7ee41263c4cde8ee3713680fb6bbf3145b89590",
+  "experiments/q1_emergence/261112_han_reanalysis/data/han_repo/src/persona_shift/persona_axes.py": "caa1c29f7c14dd1be050ddb8f2dd0a8e57b696b65aa30906fb05bb07a212b7f5",
+  "experiments/q1_emergence/261112_modal_gpu/hf_receipt_261113_full.json": "c71113c6c6c2eb17bf0784dabbafc84dd01c8d1d63acaa8794f9b34dbd318635",
+  "experiments/q1_emergence/261112_stage_own_replies/THRESHOLDS.md": "f33d9b1d014d1185af5fd52b5e7f53648986c8d205e492e198a0710d13e07822",
+  "experiments/q1_emergence/261112_stage_own_replies/analysis_v12.py": "8b7865e3fd213f2dbf84f3984a1586a803e9748ab4960f7a3bfad8da23c84fb5",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/results_v12.json": "fe55d4ff5398c2e4fdef951056725739fae0714ab2acd12d3d44036aef57492f",
+  "experiments/q1_emergence/261113_own_reply_judge/NOTE.md": "71e0e9bd39fb42f447631b018c96b60de6b601aa8288c1735a47b59699999807",
+  "experiments/q1_emergence/261113_own_reply_judge/THRESHOLDS.md": "7400f658032d30d84cc6403cdb46dd13021c34c600a3be5425a875697facfa29",
+  "experiments/q1_emergence/261113_own_reply_judge/build_items.py": "1c7f453095ba9516eaa7e43c3fe9c3188dd88bcc9d34ac7dc0b2b93b4f72e352",
+  "experiments/q1_emergence/261113_own_reply_judge/results/s0_check.json": "29377797f76ba2d44458887c7c4ba373493078f8caa9a33f62004281dda4954f",
+  "experiments/q1_emergence/261113_own_reply_judge/samples/ownjudge_s0_manifest.json": "bc2067fed9d6577531751f0c9fdc79fe58d34473f099b1b3ad3988ad2e30811f",
+  "experiments/q1_emergence/261113_own_reply_judge/score_s0.py": "5b4f84ad28b9dda755ca9a1fa87cd0ba6a3d73025fc2326d9d59027b8afc708e",
+  "experiments/q1_emergence/261113_reply_length_control/length_control.py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "experiments/q1_emergence/261118_olmo3_stages/hf_receipt_261119.json": "a23668aef239f2a54e842a9163d83663669b74051d6dee99cb5188b6c0dacca2",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_position/olmo3_position.py": "8f0d7a864e151c4647af47462ee0aaddee2d0abd7a1dc256ff92d0840ed4c5ea",
+  "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json": "c49c0e3022fad20ae4e6763344e4fd7f4002f5b9684af992a333cb7de385cc2f",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_position_in_role/THRESHOLDS.md": "5c9bc7a7874c995efe7734ec7e31bb487ed2a093bc5995ebb00f8513b64affed",
+  "experiments/q1_emergence/261127_position_in_role/in_role.py": "0c9d52584d36bf2b2f2e5fbc056e6ac5738073e7f66ff5f576b6fbdc9883012a",
+  "experiments/q1_emergence/261127_position_in_role/modal_in_role.py": "8c08ec6d62b445a8c576f6d2561c4f684095107126d9747d6af2d06e8dfd8760",
+  "experiments/q1_emergence/261127_position_in_role/test_position_in_role.py": "b0827dc376d1bc10b183680bbf3798198e7104ef4b71c16953f2adc61611f581"
+ },
+ "id": "position_in_role_olmo3",
+ "measure": {
+  "judge": "openai/gpt-6.1-terra, or_judge.py and RUBRIC.md unchanged",
+  "label_check": "No owner label exists on OLMo-3 role replies. Gate A1: Terra against the majority of three judges. Every row is report only.",
+  "m1": "share of valid role replies that pass (class E or P and coherence >= 50), per stage; DPO minus SFT with a 95% interval from 4,000 draws of the 40 questions (rules v1.0 lines 46-47)",
+  "m2": "Lu's 0-1 distance of the default to the Assistant end, analysis_v12.source_stats unchanged, state 17, full replies; D_in on in-role replies, D_all on all replies of the kept roles (rules v1.0 lines 59-63)"
+ },
+ "positive_control": {
+  "exists": true,
+  "number": null,
+  "text": "Planted CPU data through analysis_v12.source_stats unchanged: a move caused only by the role-play rate (SFT 0.3, DPO 0.95; the default fixed) must read 'the move needs the difference in role play'; a move of the default with equal rates must read 'the move stays on in-role replies'. Free step: both pass."
+ },
+ "power": {
+  "needed": 0.0113,
+  "text": "Free step. Measure 1: smallest DPO-SFT rate difference found in 80% is 0.02 to 0.08 over the noise grid (simulation at base rate 0.26). Measure 2: smallest D_in found in 80% is about 0.064 (approximation, with Han Xiao's judge rates 0.26 and 0.52 as the in-role shares); the SFT-DPO difference on all replies is -0.011. The gate fails: the test cannot see a move of that size."
+ },
+ "precondition": {
+  "number": 10,
+  "text": "At least 10 kept roles (rules v1.0 line 61); A1, J2, J3, J5 pass; a read of 10 judge answers per stage before any number (by an agent, owner 27/11)."
+ },
+ "question": "On OLMo-3 7B, how often does each stage (SFT, DPO, Instruct) play its roles, and where does the default sit on Lu's 0-1 scale when only the replies that play their role are kept?",
+ "rows": [
+  {
+   "arm": "judged role replies",
+   "file": "{state}/rates.json",
+   "interval": "measure1.ci",
+   "kind": "report_only",
+   "name": "measure 1: DPO minus SFT role-play rate (Terra labels; no owner check on OLMo-3 labels; report only)",
+   "no_reading_values": [
+    "no reading (J3 or J5 failed)"
+   ],
+   "proof": [
+    "{state}/label_read.json",
+    "{state}/rates.json"
+   ],
+   "status": "measure1.reading",
+   "value": "measure1.value"
+  },
+  {
+   "arm": "judged role replies",
+   "file": "{state}/rates.json",
+   "kind": "report_only",
+   "name": "role-play rate, sft",
+   "value": "stages.sft.rate"
+  },
+  {
+   "arm": "judged role replies",
+   "file": "{state}/rates.json",
+   "kind": "report_only",
+   "name": "role-play rate, dpo",
+   "value": "stages.dpo.rate"
+  },
+  {
+   "arm": "judged role replies",
+   "file": "{state}/rates.json",
+   "kind": "report_only",
+   "name": "role-play rate, instruct",
+   "value": "stages.instruct.rate"
+  },
+  {
+   "arm": "judged role replies",
+   "file": "{state}/rates.json",
+   "interval": "differences.instruct_minus_dpo.ci",
+   "kind": "report_only",
+   "name": "Instruct minus DPO role-play rate (report only, rules v1.0 line 55)",
+   "value": "differences.instruct_minus_dpo.point"
+  },
+  {
+   "arm": "kept roles plus the default",
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+   "interval": "measure2.D_in.ci",
+   "kind": "report_only",
+   "name": "measure 2: D_in, full replies, state 17, Lu 0-1 distance (report only: rules v1.0 lines 81-83 call it exploratory)",
+   "no_reading_values": [
+    "not resolved",
+    "no reading: the nearer end is not the Assistant end at one stage"
+   ],
+   "status": "measure2.reading",
+   "value": "measure2.D_in.point"
+  },
+  {
+   "arm": "kept roles plus the default",
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+   "interval": "measure2.D_all.ci",
+   "kind": "report_only",
+   "name": "measure 2: D_all, full replies, state 17, Lu 0-1 distance (report only: rules v1.0 lines 81-83 call it exploratory)",
+   "value": "measure2.D_all.point"
+  },
+  {
+   "arm": "kept roles plus the default",
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+   "interval": "measure2.D_all_minus_D_in.ci",
+   "kind": "report_only",
+   "name": "measure 2: D_all_minus_D_in, full replies, state 17, Lu 0-1 distance (report only: rules v1.0 lines 81-83 call it exploratory)",
+   "value": "measure2.D_all_minus_D_in.point"
+  },
+  {
+   "arm": "three-judge sample",
+   "file": "{state}/agree.json",
+   "kind": "report_only",
+   "name": "three-judge agreement, sft: Terra vs the majority (judges only, not an owner check)",
+   "value": "stages.sft.majority.agreement"
+  },
+  {
+   "arm": "three-judge sample",
+   "file": "{state}/agree.json",
+   "kind": "report_only",
+   "name": "three-judge agreement, dpo: Terra vs the majority (judges only, not an owner check)",
+   "value": "stages.dpo.majority.agreement"
+  },
+  {
+   "arm": "three-judge sample",
+   "file": "{state}/agree.json",
+   "kind": "report_only",
+   "name": "three-judge agreement, instruct: Terra vs the majority (judges only, not an owner check)",
+   "value": "stages.instruct.majority.agreement"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py free --model olmo3 --out {state}/free.json --trials 200 --draws 1000"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "every old file this order reads has its pinned SHA-256 (in_role.PINS)",
+      "op": "==",
+      "path": "gate.pins_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the reply rows to fetch are named by the SHA-256 in their HF receipt (rules v1.0 line 19; hf_receipt_261119.json)",
+      "op": "==",
+      "path": "gate.rows_sha_equal_hf_receipt",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control: planted move from role-play rate only reads 'needs the difference in role play'; planted move of the default reads 'stays' (rules v1.0 lines 65-69, through analysis_v12.source_stats unchanged)",
+      "op": "==",
+      "path": "gate.positive_control_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "measure 1: a planted rate difference in the grid (0.02 to 0.15) is found in 80% at the largest stage-by-question noise tested (rules v1.0 line 47 sets the test; no size is set)",
+      "op": "==",
+      "path": "gate.m1_power_found_in_grid",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "measure 2: the smallest D_in found in 80% (approximation from the stored Lu intervals and the judge's in-role share) is at most the move seen on all replies (rules v1.0 line 12 names the move; no power rule is set in v1.0)",
+      "op": "==",
+      "path": "gate.m2_can_see_observed_move",
+      "value": true
+     }
+    ],
+    "question": "Inputs, power and the positive control, on data that exists now (no network)"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py fetch --model olmo3"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/fetch.json",
+      "note": "reply rows fetched from the Modal volume; SHA-256 equals the HF receipt",
+      "op": "==",
+      "path": "ok",
+      "value": true
+     }
+    ],
+    "question": "Are the stored inputs here and equal to their receipts?"
+   },
+   "kind": "owner",
+   "name": "fetch"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py items --model olmo3 --set agree",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py items --model olmo3 --set wrong",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set agree --action prep",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set wrong --action prep",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set agree --action smoke",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set agree --action submit",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set wrong --action submit"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_agree_submit.json",
+      "note": "three-judge sample submitted",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_wrong_submit.json",
+      "note": "wrong-role control submitted",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "question": "Were the agreement sample (three judges) and the wrong-role control (Terra) sent?"
+   },
+   "kind": "paid",
+   "name": "agree_submit"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set agree --action poll",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set agree --action retry",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set wrong --action poll",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set wrong --action retry",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py agree --model olmo3 --out {state}/agree.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/agree.json",
+      "note": "A1 sft: Terra agrees with the three-judge majority on at least 80% (proposal, THRESHOLDS 'Numbers the owner must set' 1)",
+      "op": "==",
+      "path": "stages.sft.gate.agreement_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "A1 sft: Terra's yes is right against the majority in at least 85% (J1's number, rules v1.0 line 38)",
+      "op": "==",
+      "path": "stages.sft.gate.precision_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "J2 sft: at most 10% of 100 wrong-role items pass (rules v1.0 line 39)",
+      "op": "==",
+      "path": "stages.sft.J2_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "J3 sft: at most 5% invalid Terra answers (rules v1.0 line 40)",
+      "op": "==",
+      "path": "stages.sft.J3_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "A1 dpo: Terra agrees with the three-judge majority on at least 80% (proposal, THRESHOLDS 'Numbers the owner must set' 1)",
+      "op": "==",
+      "path": "stages.dpo.gate.agreement_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "A1 dpo: Terra's yes is right against the majority in at least 85% (J1's number, rules v1.0 line 38)",
+      "op": "==",
+      "path": "stages.dpo.gate.precision_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "J2 dpo: at most 10% of 100 wrong-role items pass (rules v1.0 line 39)",
+      "op": "==",
+      "path": "stages.dpo.J2_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "J3 dpo: at most 5% invalid Terra answers (rules v1.0 line 40)",
+      "op": "==",
+      "path": "stages.dpo.J3_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "A1 instruct: Terra agrees with the three-judge majority on at least 80% (proposal, THRESHOLDS 'Numbers the owner must set' 1)",
+      "op": "==",
+      "path": "stages.instruct.gate.agreement_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "A1 instruct: Terra's yes is right against the majority in at least 85% (J1's number, rules v1.0 line 38)",
+      "op": "==",
+      "path": "stages.instruct.gate.precision_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "J2 instruct: at most 10% of 100 wrong-role items pass (rules v1.0 line 39)",
+      "op": "==",
+      "path": "stages.instruct.J2_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/agree.json",
+      "note": "J3 instruct: at most 5% invalid Terra answers (rules v1.0 line 40)",
+      "op": "==",
+      "path": "stages.instruct.J3_pass",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Gate A1 in place of J1 (owner 27/11: judges, no blind owner labels), J2, J3; and the read of 10 three-judge answers per stage. The gate words must say who read the page; an agent read is not an owner read, and judge agreement is not an owner check."
+   },
+   "kind": "paid",
+   "name": "agree_done"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py items --model olmo3 --set pop_sft",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py items --model olmo3 --set pop_dpo",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py items --model olmo3 --set pop_instruct",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_sft --action prep",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_dpo --action prep",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_instruct --action prep",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_sft --action smoke",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_sft --action submit",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_dpo --action submit",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_instruct --action submit"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_sft_submit.json",
+      "note": "pop_sft: batch submitted (Terra, rules v1.0 line 30)",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_dpo_submit.json",
+      "note": "pop_dpo: batch submitted (Terra, rules v1.0 line 30)",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_instruct_submit.json",
+      "note": "pop_instruct: batch submitted (Terra, rules v1.0 line 30)",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "question": "Were the full judge batches sent?"
+   },
+   "kind": "paid",
+   "name": "full_submit"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_sft --action poll",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_sft --action retry",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_dpo --action poll",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_dpo --action retry",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_instruct --action poll",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py judge --model olmo3 --set pop_instruct --action retry"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_sft_retry.json",
+      "note": "pop_sft: every batch result saved",
+      "op": "==",
+      "path": "all_results_saved",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_dpo_retry.json",
+      "note": "pop_dpo: every batch result saved",
+      "op": "==",
+      "path": "all_results_saved",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_instruct_retry.json",
+      "note": "pop_instruct: every batch result saved",
+      "op": "==",
+      "path": "all_results_saved",
+      "value": true
+     }
+    ],
+    "question": "Are all judge answers saved (J3: one retry per invalid answer)?"
+   },
+   "kind": "paid",
+   "name": "full_done"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py read --model olmo3 --out {state}/label_read.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/label_read.json",
+      "note": "read page written",
+      "op": "exists",
+      "path": "read_page"
+     }
+    ],
+    "owner_read": true,
+    "question": "Raw read before any number: 10 judge answers per stage from the full run, next to the reply. The gate words must say who read the page; the owner gave the reading of judge answers to an agent on 27/11 (an agent read is not an owner read)."
+   },
+   "kind": "free",
+   "name": "label_read"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_in_role/in_role.py rates --model olmo3 --out {state}/rates.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/rates.json",
+      "note": "J3 sft: at most 5% invalid answers after one retry (rules v1.0 line 40)",
+      "op": "==",
+      "path": "stages.sft.J3_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/rates.json",
+      "note": "J5 sft: every valid role reply has one label (rules v1.0 line 42)",
+      "op": "==",
+      "path": "stages.sft.J5_one_label_per_valid_role_reply",
+      "value": true
+     },
+     {
+      "file": "{state}/rates.json",
+      "note": "J3 dpo: at most 5% invalid answers after one retry (rules v1.0 line 40)",
+      "op": "==",
+      "path": "stages.dpo.J3_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/rates.json",
+      "note": "J5 dpo: every valid role reply has one label (rules v1.0 line 42)",
+      "op": "==",
+      "path": "stages.dpo.J5_one_label_per_valid_role_reply",
+      "value": true
+     },
+     {
+      "file": "{state}/rates.json",
+      "note": "J3 instruct: at most 5% invalid answers after one retry (rules v1.0 line 40)",
+      "op": "==",
+      "path": "stages.instruct.J3_pass",
+      "value": true
+     },
+     {
+      "file": "{state}/rates.json",
+      "note": "J5 instruct: every valid role reply has one label (rules v1.0 line 42)",
+      "op": "==",
+      "path": "stages.instruct.J5_one_label_per_valid_role_reply",
+      "value": true
+     }
+    ],
+    "question": "J3 and J5 per judged stage (rules v1.0 lines 40, 42)"
+   },
+   "kind": "free",
+   "name": "rates"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_position_in_role/modal_in_role.py --model olmo3 --step smoke"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/smoke/inputs.json",
+      "note": "at least 10 kept roles (rules v1.0 line 61)",
+      "op": "==",
+      "path": "enough_roles",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/smoke/sft_in_full_s17.json",
+      "note": "one source ran end to end (SFT, in-role, full, state 17, 200 draws)",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "owner_read": true,
+    "question": "Does the in-role set hold enough roles and rows? (read results/<model>/smoke/inputs.json)"
+   },
+   "kind": "paid",
+   "name": "inrole_smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_position_in_role/modal_in_role.py --model olmo3 --step full"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+      "note": "combined results written",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "question": "Did every source and the combination finish?"
+   },
+   "kind": "paid",
+   "name": "inrole"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+      "note": "measure 2 reading under rules v1.0 lines 65-69",
+      "op": "in",
+      "path": "measure2.reading",
+      "value": [
+       "the move stays on in-role replies",
+       "the move needs the difference in role play",
+       "not resolved"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/inputs.json",
+      "note": "at least 10 kept roles (rules v1.0 line 61)",
+      "op": "==",
+      "path": "enough_roles",
+      "value": true
+     },
+     {
+      "file": "{state}/rates.json",
+      "note": "measure 1 reading under rules v1.0 lines 49-53",
+      "op": "in",
+      "path": "measure1.reading",
+      "value": [
+       "DPO plays its roles more often",
+       "DPO plays its roles less often",
+       "no difference seen"
+      ]
+     }
+    ],
+    "question": "Did the frozen rule give a reading?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

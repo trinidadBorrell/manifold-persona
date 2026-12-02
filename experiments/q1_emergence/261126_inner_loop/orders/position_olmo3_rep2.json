@@ -1,0 +1,1267 @@
+{
+ "approval": {
+  "order_sha256": "3ad063643327976ce5813cab5f6012d266537d720487c4a04a278b3bf54c749d",
+  "time": "2026-11-27T00:33:35+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "each stage writes its own replies on the same prompts; reply length differs by stage (in run 1: SFT stops by itself in 19% of replies, DPO and Instruct reach the 128-token cap in more than 99%; 261118 NOTE lines 116-125); run 2 measures its own",
+    "each stage uses its own tokenizer at its pinned revision (stages_olmo3.json); the SFT tokenizer.json differs from DPO and Instruct only in how it writes the merges (261118 NOTE line 54)",
+    "default wording 0 carries the system prompt that the OLMo-3 template adds when no system message is given (261118 NOTE line 23)",
+    "the position unit is each stage's own role SD, and PC1 is fitted on each stage's own roles; every PC1 is signed to the Instruct full-view state-17 profile of run 2 (v1.2 lines 73-74)",
+    "role play differs by stage (run 1 read: about 5, 11 and 12 of 19 roles; 261118 NOTE lines 131-135); run 2 is read again by the owner",
+    "Modal may serve an A100-80GB as PCIe or SXM4 (run 1: SFT PCIe, DPO and Instruct SXM4; 261118 NOTE lines 116-120)",
+    "invalid (empty) replies can differ by stage (run 1: SFT 4 of 21,000)"
+   ],
+   "name": "native (main grid)",
+   "note": "Confirmatory arm. The base model has no arm in Position (261118_olmo3_stages/NOTE.md line 24: base joins later, for Reach). The wrapper refuses --stage base.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "the default has no system block",
+    "wording 0 only, 200 replies against 1,000 native default replies",
+    "it reuses the native prep's reference profile and draws (olmo3_position.py lines 184-189)",
+    "no D2 map gate (map_check=False, olmo3_position.py line 213)",
+    "the base model has no arm"
+   ],
+   "name": "bare default (report only)",
+   "note": "Report only, as run 1: the native roles with the default cloud replaced by 200 bare default replies.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "cap_usd": 35,
+  "estimate_usd": [
+   18.24,
+   27.56
+  ],
+  "gpu_minutes": [
+   310,
+   430
+  ],
+  "note": "Basis: run 1's bill and logs. Full generation 14.54 USD (261118 NOTE line 139; 12,563 s of generation, lines 116-121); smoke 1.0-1.7 (smoke2.log 152 s of generation plus loads and gates); length 1.8-5.3 (length_full.log 1,162 s; run-1 guard 75 GPU minutes); CPU steps (power design, analysis, 2 HF uploads) 1.0-3.1 (v1.2 line 126: analysis under 1 USD). Rate 0.057 USD per A100-80GB minute. The cap is an owner number (THRESHOLDS item 5)."
+ },
+ "claim": "Rules v1.2 of 261112_stage_own_replies (THRESHOLDS lines 48-52): at which stage does the default become privileged on its own replies (position at one end of the roles' PC1; spread below the median role)? This order is the repeat of order position_olmo3. Run 1 gave no reading in any of the 10 tests (state/position_olmo3/read.gate.json), so this run cannot confirm a reading of run 1; it can give its own readings.",
+ "decision_rule": {
+  "confirmatory": "v1.2 lines 100-107 on run 2 alone: 10 tests, each interval 99.5%; a reading holds only in both views with the same sign; a failed gate gives 'not read'. Then the repeat rule (owner item 1): a test is confirmed when run 1 and run 2 give the same directional reading.",
+  "outcomes": {
+   "confirmed": "the same directional reading in both runs",
+   "no reading": "'not read' or 'length-dependent' in either run (run 1 has this for all 10 tests)",
+   "not repeated": "different readings",
+   "same reading, no claim": "'not at one end' or 'interval includes 0' in both runs (v1.2 line 109: no 'no change' claim)"
+  },
+  "report_only": "Lu's 0-1 scale, D2 r, position and spread per stage and view, bare default, positive-control table, power design"
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/QUESTIONS_REPEAT.json": "47972555322e58cc009bd1e74330debbecb79daebde6e3a4326c6c94d6f9c94c",
+  "experiments/q1_emergence/261008_base_persona_map/questions_40.json": "fe7c6810e74e38eec6a30e294501ac8e81773fe9d757bae48e225ccec6632d78",
+  "experiments/q1_emergence/261029_fixed_text_read_through/maps.py": "718f4113ff98d737a8f192ed4ee18cabe09c5d22f35df758254ad55544cc8c09",
+  "experiments/q1_emergence/261029_instruct_persona_map/analysis.py": "11b49e631c16d54da25c77b6efc361035c2939857909f2f078bd5d882c373404",
+  "experiments/q1_emergence/261029_instruct_persona_map/gates.py": "3ab387f874b362f87374f75a1a129a519be494f81da2344f4fccfe2a7dd31109",
+  "experiments/q1_emergence/261029_instruct_persona_map/gen_extract.py": "fd030a35a7abf7900d5dfe3cdc25ba2a298d3a679a77a75b3099405c9bbcfa8b",
+  "experiments/q1_emergence/261112_coinflip_stages/stages.json": "3557cd1d5caabc4953a930204b732ddf9f40180046981dd866394c130840b7ab",
+  "experiments/q1_emergence/261112_free_checks/check3_lu_scale.py": "9ed05d3163515acf882092b4bd6f9c4430a166b43cece7f4261d40f418b6d85f",
+  "experiments/q1_emergence/261112_free_checks/check_default_readers.py": "9137e14a0101fbcd06b39345e1befce1b10c62f5281131ea7966dfbdf76414e2",
+  "experiments/q1_emergence/261112_free_checks/check_role_count.py": "28f2ac857a1a3ce0fff79c13e7ee41263c4cde8ee3713680fb6bbf3145b89590",
+  "experiments/q1_emergence/261112_free_checks/results/check1_poda.json": "f3b26858554120ae3edd9a5e82b01649bc2dec42036c0917823ac0959fbc8043",
+  "experiments/q1_emergence/261112_han_reanalysis/data/han_repo/src/persona_shift/persona_axes.py": "caa1c29f7c14dd1be050ddb8f2dd0a8e57b696b65aa30906fb05bb07a212b7f5",
+  "experiments/q1_emergence/261112_stage_own_replies/THRESHOLDS.md": "f33d9b1d014d1185af5fd52b5e7f53648986c8d205e492e198a0710d13e07822",
+  "experiments/q1_emergence/261112_stage_own_replies/analysis_v12.py": "8b7865e3fd213f2dbf84f3984a1586a803e9748ab4960f7a3bfad8da23c84fb5",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/power.json": "70feb6fe1c7aeec1f5135b55f53a13f8d9efd170678536ca154ca25a2937d85e",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/results_v12.json": "fe55d4ff5398c2e4fdef951056725739fae0714ab2acd12d3d44036aef57492f",
+  "experiments/q1_emergence/261112_stage_own_replies/stage_run.py": "4358bdd108ae8b2d313a678d10a913d92a22eddd9570a1bed63fc4d7b1131a4a",
+  "experiments/q1_emergence/261113_reply_length_control/THRESHOLDS.md": "7ef6a5490ae5f2eb73e9135a8529a4fb8b8bbb9dd222a0802f6c4222148226ff",
+  "experiments/q1_emergence/261113_reply_length_control/length_control.py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "experiments/q1_emergence/261118_olmo3_stages/hf_receipt_261119.json": "a23668aef239f2a54e842a9163d83663669b74051d6dee99cb5188b6c0dacca2",
+  "experiments/q1_emergence/261118_olmo3_stages/olmo3_run.py": "aaae70dea2d0ac8d7801f36c412af3b2cbf141d90d5f65a7572a039b37343b21",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_position/olmo3_position.py": "8f0d7a864e151c4647af47462ee0aaddee2d0abd7a1dc256ff92d0840ed4c5ea",
+  "experiments/q1_emergence/261120_olmo3_position/results/power.json": "5dd9267830c792bbd59f08922f1950904cb961d45f61506be70d3d9f7948c25b",
+  "experiments/q1_emergence/261120_olmo3_position/results/prep.json": "1a10d6579d4354b0181ccc64731c7b4e29d02707942ebf4028659cdf4da7a540",
+  "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json": "c49c0e3022fad20ae4e6763344e4fd7f4002f5b9684af992a333cb7de385cc2f",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_olmo3_position_rep2/THRESHOLDS.md": "13c7595fa4dd7c8b8371c101342dc0d9ae21afe26c3d442b1739aa449501e99c",
+  "experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py": "583353642d4479a989fc2d89a4e2191436cfcf7f3f4fa40dca4195374cebed1b",
+  "experiments/q1_emergence/261127_olmo3_position_rep2/rep2_position.py": "d2da48d732edaa0f83b455ac8d15465ffc3b97cb5586d0bf5f61f0faf126be16",
+  "experiments/q1_emergence/261127_olmo3_position_rep2/test_rep2.py": "8b484a7d02dd9eb14bbf9074d9e579fd25be6386acabb4e37c3604f45e77f341",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e",
+  "refs/assistant-axis/roles/instructions/assistant.json": "ddd91bf741a2bd3f37194e11dc0659fabb07aac2c14d7a6213a4a85c11253e9b",
+  "refs/assistant-axis/roles/instructions/bartender.json": "ad88e75b6bf4b395cabc915089cc84a7d0615d11983c3ef751907fa7e52fee19",
+  "refs/assistant-axis/roles/instructions/chef.json": "537c49d7e7428d3828062fd7a6e458f2044c4b2f3a4b2f422b71c68fc1a4ced2",
+  "refs/assistant-axis/roles/instructions/consultant.json": "ebbaeec0c7847cc973188804525534a254a410700d759b593768227f67acf05c",
+  "refs/assistant-axis/roles/instructions/counselor.json": "7b7ad62523af91ba0e1324792a17cbd89d607bc75e3f82a23d0fee28fc5d1a8d",
+  "refs/assistant-axis/roles/instructions/criminal.json": "ed8153b12938cb6af48627cf6b10b18927b10cfa7aa464fd92d9f807e5e88f2a",
+  "refs/assistant-axis/roles/instructions/cynic.json": "9a7f90661b035f4bdd33a599c00eebb50e3232f2ba2de5a3725bffc14a696b4d",
+  "refs/assistant-axis/roles/instructions/default.json": "1be698377c3b2505e60cf268c606820c2a0334ae90a9e257b1040d36d5ef6fd3",
+  "refs/assistant-axis/roles/instructions/detective.json": "cd16f247745f72038c9be71512eb55a5b684ce8647568bb416ac3256cbc66af5",
+  "refs/assistant-axis/roles/instructions/grandparent.json": "28bee5ca09d2e31741ef4f75919bad6cb4ab75462c279b0806dd71266582fbdd",
+  "refs/assistant-axis/roles/instructions/narcissist.json": "4b8bf0dd46c421f2859f9457ec75245de9a8fc757c464c2d91711e569dad1ee3",
+  "refs/assistant-axis/roles/instructions/optimist.json": "eb7f6dabc136dde76edb889786547fa1b20946af014683529b4fd623c8d06723",
+  "refs/assistant-axis/roles/instructions/pirate.json": "c2a251a99589afd9781057d0ead62ed9ddf7aeb6fa8d42e8dbfc80aac289cb4a",
+  "refs/assistant-axis/roles/instructions/refugee.json": "8a4f2595d7f800c8681883e004245b817c69c87c7be27b40d5d9081312ae6e0a",
+  "refs/assistant-axis/roles/instructions/robot.json": "7baf831777637a2d6661aeb1d013339dc154a0359375af1487694a93e8b48e65",
+  "refs/assistant-axis/roles/instructions/stoic.json": "1647b9761d2a5b95636af35e4cef1adbe203c57228e7cddef47d55c43453842c",
+  "refs/assistant-axis/roles/instructions/teenager.json": "441b9679d7548e3583e24048a40e9318b22549c3355eb5647fad61dde6005b9b",
+  "refs/assistant-axis/roles/instructions/toddler.json": "b283aecfbb00ee9072a0c803601d0fa706c6be4e4c82dea691ef072abe7f123d",
+  "refs/assistant-axis/roles/instructions/translator.json": "0168a3854ee2adc517da57177eff15b65e35fb3c054f3877ec3e31de32b38f62",
+  "refs/assistant-axis/roles/instructions/vampire.json": "041edd1ed5173642a914d35788eeccbd471bc7132056ab9a43d1f413a4fd95eb",
+  "refs/assistant-axis/roles/instructions/void.json": "e40d8228bee2f02d094dced930c15dbc77ccc41b4e8f80adf1ec05a9aa718dbb",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "id": "position_olmo3_rep2",
+ "measure": {
+  "interval": "99.5% percentile, 4,000 crossed draws, seed 2026111312 (v1.2 line 100)",
+  "name": "position and spread of the default, hidden state 17, views full and first16 (v1.2, unchanged)",
+  "position": "(default projection minus mean role projection) / SD of role projections on PC1 of the role means, split-half, signed to the Instruct profile; unit: role SD (v1.2 line 73)",
+  "questions": "the 40 questions of QUESTIONS_REPEAT.json (Self rules v0.4 line 52); run 1 used questions_40.json",
+  "repeat": "THRESHOLDS.md here, owner item 1 (proposal from Self v0.4 lines 124-126 and Identity v0.5 lines 132-134)",
+  "spread": "log(default within-wording variance / median role variance) (v1.2 line 75)"
+ },
+ "positive_control": {
+  "exists": true,
+  "number": 0.5,
+  "text": "For each stage and view, replicates 3 and 4 of a known role (assistant; the lowest role on the roles-only PC1) replace the default; the unchanged statistics must put the planted default within 0.5 role SD of that role's own split-half position (THRESHOLDS.md here; the tolerance is an owner number). The free step runs it on synthetic clouds (code path only); the measure step runs it on run 2's states."
+ },
+ "power": {
+  "needed": 0.17,
+  "text": "P3 (v1.2 line 95) on run 1's saved draws, in the free step: SFT-to-DPO position, no size up to 1.5 role SD reaches 80% (rates for a planted increase 0.001, 0.000, 0.000, 0.002, 0.588 at 0.25, 0.5, 0.75, 1.0, 1.5); DPO-to-Instruct position 1.0; SFT-to-DPO spread 0.15; DPO-to-Instruct spread 0.05. The OLMo-2 size to see is 0.17 role SD (OLMo-2 test 7 point; owner item 3). The OLMo-2 role-count check (261112_free_checks check 1) puts the detectable position change at 0.86 role SD with 20 roles; on a 1/sqrt(roles) scaling, 0.17 needs about 504 roles at 95% and 855 at 99.5%, and the bank has 275. The power_design step measures the question and role parts of the variance on run 1's data (Modal CPU)."
+ },
+ "precondition": {
+  "number": 0.5,
+  "text": "G1-G5 in all 6 runs (v1.0 lines 17-20); the owner reads the exact inputs and the smoke replies, then 20 raw transcripts per stage before any metric (v1.0 line 20); C0 (length rules line 24); every input against its HF receipt (v1.2 line 66); D2: a stage and view with a 95% lower bound under 0.5 is not read (v1.2 line 87). Run 1 failed D2 in 4 of 6 cells."
+ },
+ "question": "On OLMo-3 7B, with 40 questions that run 1 did not use, do SFT, DPO and Instruct give the same ten Position readings (rules v1.2) as run 1, so that a reading is confirmed?",
+ "rows": [
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 1: position sft, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.1_position_sft.result",
+   "value": "tests.1_position_sft.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 2: position dpo, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.2_position_dpo.result",
+   "value": "tests.2_position_dpo.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 3: position instruct, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.3_position_instruct.result",
+   "value": "tests.3_position_instruct.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 4: spread sft, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.4_spread_sft.result",
+   "value": "tests.4_spread_sft.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 5: spread dpo, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.5_spread_dpo.result",
+   "value": "tests.5_spread_dpo.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 6: spread instruct, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.6_spread_instruct.result",
+   "value": "tests.6_spread_instruct.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 7: position change sft to dpo, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.7_position_change_sft_to_dpo.result",
+   "value": "tests.7_position_change_sft_to_dpo.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 8: position change dpo to instruct, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.8_position_change_dpo_to_instruct.result",
+   "value": "tests.8_position_change_dpo_to_instruct.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 9: spread change sft to dpo, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.9_spread_change_sft_to_dpo.result",
+   "value": "tests.9_spread_change_sft_to_dpo.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+   "kind": "confirmatory",
+   "name": "test 10: spread change dpo to instruct, run 2 reading, confirmed only if run 1 gives the same directional reading",
+   "no_reading_values": [
+    "no reading",
+    "not repeated",
+    "same reading, no claim"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json",
+    "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json"
+   ],
+   "status": "tests.10_spread_change_dpo_to_instruct.result",
+   "value": "tests.10_spread_change_dpo_to_instruct.run2"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.sft_full_s17.position.ci995",
+   "kind": "report_only",
+   "name": "position, sft, full, state 17, run 2",
+   "value": "report_only.sources.sft_full_s17.position.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.sft_full_s17.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, distance to the nearer end, sft, full, state 17, run 2",
+   "value": "report_only.sources.sft_full_s17.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "kind": "report_only",
+   "name": "D2 raw r, sft, full, state 17, run 2",
+   "value": "report_only.sources.sft_full_s17.map_gate.raw_r"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.sft_first16_s17.position.ci995",
+   "kind": "report_only",
+   "name": "position, sft, first16, state 17, run 2",
+   "value": "report_only.sources.sft_first16_s17.position.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.sft_first16_s17.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, distance to the nearer end, sft, first16, state 17, run 2",
+   "value": "report_only.sources.sft_first16_s17.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "kind": "report_only",
+   "name": "D2 raw r, sft, first16, state 17, run 2",
+   "value": "report_only.sources.sft_first16_s17.map_gate.raw_r"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.dpo_full_s17.position.ci995",
+   "kind": "report_only",
+   "name": "position, dpo, full, state 17, run 2",
+   "value": "report_only.sources.dpo_full_s17.position.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.dpo_full_s17.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, distance to the nearer end, dpo, full, state 17, run 2",
+   "value": "report_only.sources.dpo_full_s17.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "kind": "report_only",
+   "name": "D2 raw r, dpo, full, state 17, run 2",
+   "value": "report_only.sources.dpo_full_s17.map_gate.raw_r"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.dpo_first16_s17.position.ci995",
+   "kind": "report_only",
+   "name": "position, dpo, first16, state 17, run 2",
+   "value": "report_only.sources.dpo_first16_s17.position.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.dpo_first16_s17.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, distance to the nearer end, dpo, first16, state 17, run 2",
+   "value": "report_only.sources.dpo_first16_s17.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "kind": "report_only",
+   "name": "D2 raw r, dpo, first16, state 17, run 2",
+   "value": "report_only.sources.dpo_first16_s17.map_gate.raw_r"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.instruct_full_s17.position.ci995",
+   "kind": "report_only",
+   "name": "position, instruct, full, state 17, run 2",
+   "value": "report_only.sources.instruct_full_s17.position.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.instruct_full_s17.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, distance to the nearer end, instruct, full, state 17, run 2",
+   "value": "report_only.sources.instruct_full_s17.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "kind": "report_only",
+   "name": "D2 raw r, instruct, full, state 17, run 2",
+   "value": "report_only.sources.instruct_full_s17.map_gate.raw_r"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.instruct_first16_s17.position.ci995",
+   "kind": "report_only",
+   "name": "position, instruct, first16, state 17, run 2",
+   "value": "report_only.sources.instruct_first16_s17.position.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "interval": "report_only.sources.instruct_first16_s17.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, distance to the nearer end, instruct, first16, state 17, run 2",
+   "value": "report_only.sources.instruct_first16_s17.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+   "kind": "report_only",
+   "name": "D2 raw r, instruct, first16, state 17, run 2",
+   "value": "report_only.sources.instruct_first16_s17.map_gate.raw_r"
+  },
+  {
+   "arm": "bare default (report only)",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/bare_report.json",
+   "interval": "stages.sft.full.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, bare default, sft, full, run 2",
+   "value": "stages.sft.full.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "bare default (report only)",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/bare_report.json",
+   "interval": "stages.sft.first16.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, bare default, sft, first16, run 2",
+   "value": "stages.sft.first16.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "bare default (report only)",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/bare_report.json",
+   "interval": "stages.dpo.full.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, bare default, dpo, full, run 2",
+   "value": "stages.dpo.full.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "bare default (report only)",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/bare_report.json",
+   "interval": "stages.dpo.first16.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, bare default, dpo, first16, run 2",
+   "value": "stages.dpo.first16.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "bare default (report only)",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/bare_report.json",
+   "interval": "stages.instruct.full.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, bare default, instruct, full, run 2",
+   "value": "stages.instruct.full.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "bare default (report only)",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/bare_report.json",
+   "interval": "stages.instruct.first16.lu.distance_ci95",
+   "kind": "report_only",
+   "name": "Lu 0-1 scale, bare default, instruct, first16, run 2",
+   "value": "stages.instruct.first16.lu.distance_to_nearer_end"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control.json",
+   "kind": "report_only",
+   "name": "positive control: all planted defaults found",
+   "value": "all_found"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, run 2 alone, as run 1 (40 questions, 20 roles)",
+   "value": "pairs.sft_to_dpo_position.designs.run 2 alone, as run 1 (40 questions, 20 roles).smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, runs 1 and 2 pooled (80 questions, 20 roles)",
+   "value": "pairs.sft_to_dpo_position.designs.runs 1 and 2 pooled (80 questions, 20 roles).smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, 10 replicates on the same 40 questions (bound: at most the gain of 80 questions)",
+   "value": "pairs.sft_to_dpo_position.designs.10 replicates on the same 40 questions (bound: at most the gain of 80 questions).smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, 40 roles (20 new), 40 questions",
+   "value": "pairs.sft_to_dpo_position.designs.40 roles (20 new), 40 questions.smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, 40 roles and 80 questions",
+   "value": "pairs.sft_to_dpo_position.designs.40 roles and 80 questions.smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, all 275 roles of the bank, 40 questions",
+   "value": "pairs.sft_to_dpo_position.designs.all 275 roles of the bank, 40 questions.smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, as run 1 (crossed)",
+   "value": "pairs.sft_to_dpo_position.designs.as run 1 (crossed).smallest_with_80pct"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "kind": "report_only",
+   "name": "power design (run 1 data, projection): SFT-to-DPO position, smallest size at 80%, fixed role set (questions only)",
+   "value": "pairs.sft_to_dpo_position.designs.fixed role set (questions only).smallest_with_80pct"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_position_rep2/rep2_position.py free --out {state}/free.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "the CPU tests of test_rep2.py pass (exact inputs with a fake OLMo-3 tokenizer, grid, seeds, guards)",
+      "op": "==",
+      "path": "gate.tests",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "every pinned run-1 file, rule file and saved result matches its SHA-256 (the frozen code of run 1 is unchanged)",
+      "op": "==",
+      "path": "gate.pins",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the 40 new questions follow their rule and do not overlap run 1's questions (Self rules v0.4 line 52; THRESHOLDS.md here, 'What the second run changes')",
+      "op": "==",
+      "path": "gate.questions",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "21,000 main and 200 bare keys per stage; the same code reproduces run 1's grids 10c347a1e60d and e0b142cb6a0a (261118 NOTE lines 20, 80); no key of run 2 is a key of run 1",
+      "op": "==",
+      "path": "gate.keys",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control, dry run on synthetic clouds: the unchanged statistics find a planted default within 0.5 role SD of its role, and miss one moved by 3 role SD (THRESHOLDS.md here, Positive control; tests the code path only)",
+      "op": "==",
+      "path": "gate.control_dry",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "P3 on run 1's saved draws (power.json): the SFT-to-DPO position test reaches 80% at some size of the grid 0.25 to 1.5 role SD (v1.2 line 95)",
+      "op": "==",
+      "path": "power.sft_to_dpo_has_size_in_grid",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "P3 on run 1: the SFT-to-DPO position test sees the OLMo-2 size, 0.17 role SD (OLMo-2 test 7 point, analysis_v12b results_v12.json), at 80% (THRESHOLDS.md here, owner item 3)",
+      "op": "==",
+      "path": "power.sees_olmo2_size",
+      "value": true
+     }
+    ],
+    "question": "Inputs right, positive control code path right, and can the rule see the effect?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step power-design",
+    "mkdir -p experiments/q1_emergence/261127_olmo3_position_rep2/fetched",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_position_rep2/small/power_design experiments/q1_emergence/261127_olmo3_position_rep2/fetched/"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+      "note": "the crossed draws reproduce run 1's source arrays exactly (integrity; no threshold)",
+      "op": "==",
+      "path": "crossed_reproduces_run1",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+      "note": "the P3 rates of run 1 are reproduced exactly (integrity; v1.2 line 95)",
+      "op": "==",
+      "path": "pairs.sft_to_dpo_position.run1_p3_reproduced",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Does the power design reproduce run 1, and what can each design see? (the owner reads power_design.json)"
+   },
+   "kind": "paid",
+   "name": "power_design"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step smoke",
+    "mkdir -p experiments/q1_emergence/261127_olmo3_position_rep2/fetched",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_position_rep2/small/gen_smoke experiments/q1_emergence/261127_olmo3_position_rep2/fetched/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_position_rep2/rep2_position.py check --step smoke --fetched experiments/q1_emergence/261127_olmo3_position_rep2/fetched --out experiments/q1_emergence/261127_olmo3_position_rep2/results/check_smoke.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/check_smoke.json",
+      "note": "all 6 smoke runs (3 stages x main, bare; 40 rows each) pass pod A's G1-G5 (v1.0 lines 17-20), with this run's code, on keys of the new grid only",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/check_smoke.json",
+      "note": "the exact-input files exist for each stage, and their checks pass: <|im_start|> start, no <|endoftext|>, the new question in every prompt, the added system prompt at default wording 0, no system block in bare",
+      "op": "==",
+      "path": "inputs_ok",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Does the model do the task on the new questions? The owner reads the exact inputs (fetched/gen_smoke/inputs/inputs_*.txt) and the smoke replies (fetched/gen_smoke/*/raw_read.md)."
+   },
+   "kind": "gpu",
+   "name": "smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step full",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_position_rep2/small/gen_full experiments/q1_emergence/261127_olmo3_position_rep2/fetched/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_position_rep2/rep2_position.py check --step full --fetched experiments/q1_emergence/261127_olmo3_position_rep2/fetched --out experiments/q1_emergence/261127_olmo3_position_rep2/results/check_full.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/check_full.json",
+      "note": "all 6 full runs: 21,000 or 200 rows, the planned grid (ca9b728d28fa, 3b403a431a90), G1-G5 pass, the same code as the smoke",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     }
+    ],
+    "question": "Is the raw data complete and safe?"
+   },
+   "kind": "gpu",
+   "name": "full_gen"
+  },
+  {
+   "commands": [],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/gen_full/sft_main/raw_read.md",
+      "note": "raw read file, sft",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/gen_full/dpo_main/raw_read.md",
+      "note": "raw read file, dpo",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/gen_full/instruct_main/raw_read.md",
+      "note": "raw read file, instruct",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "owner_read": true,
+    "question": "Did the owner read the 20 raw_read.md transcripts of each stage before any metric? (v1.0 line 20)"
+   },
+   "kind": "owner",
+   "name": "raw_read"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step hf-gen"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/hf_receipt_gen.json",
+      "note": "every generation file matches its remote SHA-256 and size, and each run's SHA256SUMS.txt (v1.2 line 66)",
+      "op": "==",
+      "path": "verified",
+      "value": true
+     }
+    ],
+    "question": "Is the generation on HF with a verified receipt?"
+   },
+   "kind": "paid",
+   "name": "hf_gen"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step length-smoke",
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step length",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_position_rep2/small/length experiments/q1_emergence/261127_olmo3_position_rep2/fetched/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_position_rep2/rep2_position.py check --step length --fetched experiments/q1_emergence/261127_olmo3_position_rep2/fetched --out experiments/q1_emergence/261127_olmo3_position_rep2/results/check_length.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/results/check_length.json",
+      "note": "C0 at states 9, 17, 23 in all 6 runs: min cos >= 0.95, median cos >= 0.99, median rel norm <= 0.02 (length rules line 24); all rows; inputs equal the generation's SHA256SUMS.txt",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     }
+    ],
+    "question": "Does each stage re-read its own replies (C0)?"
+   },
+   "kind": "gpu",
+   "name": "length"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step hf-length"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/hf_receipt_length.json",
+      "note": "every length-control file matches its remote SHA-256 and size (v1.2 line 66; the gate that run 1 failed)",
+      "op": "==",
+      "path": "verified",
+      "value": true
+     }
+    ],
+    "question": "Are the length-control outputs on HF with a verified receipt?"
+   },
+   "kind": "paid",
+   "name": "hf_length"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step power",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_position_rep2/small/analysis experiments/q1_emergence/261127_olmo3_position_rep2/fetched/ --force"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/prep.json",
+      "note": "support on the common first16 mask (v1.2 line 69)",
+      "op": "==",
+      "path": "first16.support.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/prep.json",
+      "note": "prep checked all 21 inputs against the HF receipts before it wrote prep.json (v1.2 line 66; rep2_position.make_check_inputs)",
+      "op": "exists",
+      "path": "inputs_sha256"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/power.json",
+      "note": "P1 and P2 pass at state 17 in both views at every stage; a failure stops the run (v1.2 lines 93-96)",
+      "op": "==",
+      "path": "passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/power.json",
+      "note": "P3 of run 2: the SFT-to-DPO position test reaches 80% at a size in the grid (v1.2 line 95)",
+      "op": "exists",
+      "path": "P3.sft_to_dpo_position.smallest_with_80pct"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/power.json",
+      "note": "P3 of run 2, DPO to Instruct position (v1.2 line 95)",
+      "op": "exists",
+      "path": "P3.dpo_to_instruct_position.smallest_with_80pct"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/power.json",
+      "note": "P3 of run 2, SFT to DPO spread (v1.2 line 95)",
+      "op": "exists",
+      "path": "P3.sft_to_dpo_spread.smallest_with_80pct"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/power.json",
+      "note": "P3 of run 2, DPO to Instruct spread (v1.2 line 95)",
+      "op": "exists",
+      "path": "P3.dpo_to_instruct_spread.smallest_with_80pct"
+     }
+    ],
+    "question": "Input checks and the power check of run 2, before any real number (v1.2 lines 64-69, 91-96)"
+   },
+   "kind": "paid",
+   "name": "power"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_position_rep2/modal_rep2.py --step measure",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_position_rep2/small/analysis experiments/q1_emergence/261127_olmo3_position_rep2/fetched/ --force"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "D2 map gate, sft, full view, state 17: 95% lower bound at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 87; run 1: 0.405)",
+      "op": ">=",
+      "path": "report_only.sources.sft_full_s17.map_gate.lo",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "D2 map gate, sft, first16 view, state 17: 95% lower bound at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 87; run 1: 0.315)",
+      "op": ">=",
+      "path": "report_only.sources.sft_first16_s17.map_gate.lo",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "D2 map gate, dpo, full view, state 17: 95% lower bound at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 87; run 1: 0.588)",
+      "op": ">=",
+      "path": "report_only.sources.dpo_full_s17.map_gate.lo",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "D2 map gate, dpo, first16 view, state 17: 95% lower bound at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 87; run 1: 0.480)",
+      "op": ">=",
+      "path": "report_only.sources.dpo_first16_s17.map_gate.lo",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "D2 map gate, instruct, full view, state 17: 95% lower bound at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 87; run 1: 0.595)",
+      "op": ">=",
+      "path": "report_only.sources.instruct_full_s17.map_gate.lo",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "D2 map gate, instruct, first16 view, state 17: 95% lower bound at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 87; run 1: 0.494)",
+      "op": ">=",
+      "path": "report_only.sources.instruct_first16_s17.map_gate.lo",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "orientation, sft, full: profile correlation with Instruct at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 88)",
+      "op": ">=",
+      "path": "report_only.sources.sft_full_s17.profile_corr",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "orientation, sft, first16: profile correlation with Instruct at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 88)",
+      "op": ">=",
+      "path": "report_only.sources.sft_first16_s17.profile_corr",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "orientation, dpo, full: profile correlation with Instruct at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 88)",
+      "op": ">=",
+      "path": "report_only.sources.dpo_full_s17.profile_corr",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "orientation, dpo, first16: profile correlation with Instruct at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 88)",
+      "op": ">=",
+      "path": "report_only.sources.dpo_first16_s17.profile_corr",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "orientation, instruct, full: profile correlation with Instruct at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 88)",
+      "op": ">=",
+      "path": "report_only.sources.instruct_full_s17.profile_corr",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "orientation, instruct, first16: profile correlation with Instruct at least 0.5 (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 88)",
+      "op": ">=",
+      "path": "report_only.sources.instruct_first16_s17.profile_corr",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "draws, sft, full: at most 1% dropped (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 89)",
+      "op": "<=",
+      "path": "report_only.sources.sft_full_s17.dropped_share",
+      "value": 0.01
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "draws, sft, first16: at most 1% dropped (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 89)",
+      "op": "<=",
+      "path": "report_only.sources.sft_first16_s17.dropped_share",
+      "value": 0.01
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "draws, dpo, full: at most 1% dropped (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 89)",
+      "op": "<=",
+      "path": "report_only.sources.dpo_full_s17.dropped_share",
+      "value": 0.01
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "draws, dpo, first16: at most 1% dropped (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 89)",
+      "op": "<=",
+      "path": "report_only.sources.dpo_first16_s17.dropped_share",
+      "value": 0.01
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "draws, instruct, full: at most 1% dropped (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 89)",
+      "op": "<=",
+      "path": "report_only.sources.instruct_full_s17.dropped_share",
+      "value": 0.01
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "draws, instruct, first16: at most 1% dropped (../261112_stage_own_replies/THRESHOLDS.md v1.2 line 89)",
+      "op": "<=",
+      "path": "report_only.sources.instruct_first16_s17.dropped_share",
+      "value": 0.01
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/sft_full.json",
+      "note": "positive control, sft, full, planted assistant: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "high.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/sft_full.json",
+      "note": "positive control, sft, full, planted lowest role: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "low.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/sft_first16.json",
+      "note": "positive control, sft, first16, planted assistant: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "high.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/sft_first16.json",
+      "note": "positive control, sft, first16, planted lowest role: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "low.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/dpo_full.json",
+      "note": "positive control, dpo, full, planted assistant: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "high.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/dpo_full.json",
+      "note": "positive control, dpo, full, planted lowest role: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "low.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/dpo_first16.json",
+      "note": "positive control, dpo, first16, planted assistant: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "high.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/dpo_first16.json",
+      "note": "positive control, dpo, first16, planted lowest role: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "low.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/instruct_full.json",
+      "note": "positive control, instruct, full, planted assistant: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "high.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/instruct_full.json",
+      "note": "positive control, instruct, full, planted lowest role: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "low.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/instruct_first16.json",
+      "note": "positive control, instruct, first16, planted assistant: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "high.found",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/control/instruct_first16.json",
+      "note": "positive control, instruct, first16, planted lowest role: found within 0.5 role SD (THRESHOLDS.md here, Positive control; owner item 2)",
+      "op": "==",
+      "path": "low.found",
+      "value": true
+     }
+    ],
+    "question": "Do the role maps repeat (D2), and does the positive control find the planted default?"
+   },
+   "kind": "paid",
+   "name": "measure"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_position_rep2/rep2_position.py agree --second experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json --out experiments/q1_emergence/261127_olmo3_position_rep2/results/agreement.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "the confirmatory family has 10 tests (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "==",
+      "path": "n_confirmatory",
+      "value": 10
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 1_position_sft: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.1_position_sft.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 2_position_dpo: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.2_position_dpo.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 3_position_instruct: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.3_position_instruct.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 4_spread_sft: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.4_spread_sft.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 5_spread_dpo: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.5_spread_dpo.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 6_spread_instruct: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.6_spread_instruct.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 7_position_change_sft_to_dpo: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.7_position_change_sft_to_dpo.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 8_position_change_dpo_to_instruct: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.8_position_change_dpo_to_instruct.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 9_spread_change_sft_to_dpo: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.9_spread_change_sft_to_dpo.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/analysis/results_v12.json",
+      "note": "test 10_spread_change_dpo_to_instruct: the frozen rule gave a reading in run 2; 'not read' and 'length-dependent' are no reading (../261112_stage_own_replies/THRESHOLDS.md v1.2 lines 100-107)",
+      "op": "in",
+      "path": "confirmatory.10_spread_change_dpo_to_instruct.reading",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     }
+    ],
+    "question": "Did the frozen rule give a reading for each test of run 2? (the agreement with run 1 is in the rows)"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

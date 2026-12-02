@@ -110,6 +110,8 @@ def text_ok(role, raw, descs):
 
 
 def prep():
+    if (OUT / "pool.json").exists():   # the ids are random: a second prep would orphan the saved answers
+        raise SystemExit(f"{OUT / 'pool.json'} exists; prep needs a new version folder")
     olmo = pd.read_parquet(hf_hub_download(OLMO[0], OLMO[1], repo_type="dataset", revision=OLMO[2]))
     src = {"O": olmo, "Q": pd.read_parquet(QWEN)}
     rng = np.random.default_rng(SEED)
@@ -130,8 +132,8 @@ def prep():
                 pool.append({"id": i, **ok[k]})
             print(f"{role:12s} {s}: {len(ok):3d} pass rules 2-4, {min(len(ok), N_POOL[s])} in pool")
     order = rng.permutation(len(pool))
-    (OUT / "batches").mkdir(exist_ok=True)
-    (OUT / "answers").mkdir(exist_ok=True)
+    (OUT / "batches").mkdir(parents=True, exist_ok=True)
+    (OUT / "answers").mkdir(parents=True, exist_ok=True)
     shutil.copy(E0 / "candidates.txt", OUT / "candidates.txt")
     shutil.copy(E0 / "prompt_judge.txt", HERE / "prompt_judge.txt")
     chunks = np.array_split(order, int(np.ceil(len(pool) / 125)))

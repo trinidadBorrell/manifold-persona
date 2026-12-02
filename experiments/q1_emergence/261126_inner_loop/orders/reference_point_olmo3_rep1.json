@@ -1,0 +1,691 @@
+{
+ "approval": {
+  "order_sha256": "2afaa651cec898beaa945c2f2c19e0e814e6b79ee9c6f8ac40f159832b296cfe",
+  "time": "2026-11-27T00:09:53+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label' and then 'yes we can run all exps, this is your permission'. The agent gives this approval record with that permission. Second approval: the first free gate failed at 00:07 because test_rep1.py demanded the PENDING state after the approval; the agent corrected that one test and its pin. No rule changed."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "the judged replies are replicate 1 of the stored replies; the first run judged replicate 0 (the only change, THRESHOLDS.md here)",
+    "the same as the first run otherwise: each stage judges its own stored replies, so the texts change with the stage as well as the judge (THRESHOLDS.md of 261119 line 122)",
+    "the 7 far roles come from each stage's own states (the first run's distance files, reused), so the far set differs by stage"
+   ],
+   "name": "native",
+   "note": "Base has no arm (THRESHOLDS.md of 261119 line 46). The first run is the comparison, not an arm.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "the judged replies are replicate 1 of the stored replies; the first run judged replicate 0 (the only change, THRESHOLDS.md here)",
+    "the same as the first run otherwise: each stage judges its own stored replies, so the texts change with the stage as well as the judge (THRESHOLDS.md of 261119 line 122)",
+    "the 7 far roles come from each stage's own states (the first run's distance files, reused), so the far set differs by stage"
+   ],
+   "name": "bare",
+   "note": "Base has no arm (THRESHOLDS.md of 261119 line 46). The first run is the comparison, not an arm.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "cap_usd": 8,
+  "estimate_usd": 3.44,
+  "note": "Estimate from the first run's recorded Modal costs (261119 NOTE.md, Cost): smoke $0.33, full $3.11. The launcher stops above the $8 cap. Distances are not run again ($0)."
+ },
+ "claim": "The first run's labels (all six 'no (checks passed)'; far counts native 0, 0, 0 and bare 0, 2, 3 of 7) do not depend on which replicate of the stored replies was judged.",
+ "decision_rule": {
+  "confirms": "THRESHOLDS.md of 261126_olmo3_reference_point_rep1: for each variant, the second run confirms the first when the yes or no of the label is the same at all three stages. 'no (checks failed)' is no reading. The owner has not set a rule for how close the counts must be; counts are reported side by side only.",
+  "fixed_rule": "THRESHOLDS.md of 261119 line 110: the default is in the top 3 of 20 with r above 0 for 4 or more of the 7 far roles, and K2 passes. Each variant is read on its own (line 18). 'DPO is the stage': not at SFT, yes at DPO, yes at Instruct (line 113).",
+  "labels": "'yes'; 'no (checks passed)' (C2 and C3 pass); 'no (checks failed)' (C2 or C3 fails) (lines 110 to 112)",
+  "report_only": "Every row is report_only: THRESHOLDS.md of 261119 lines 5 and 28 call every reading of this test exploratory, and the second run keeps those rules unchanged. No row of this order can be tagged 'confirmed'.",
+  "rule_file_status": "An agent wrote THRESHOLDS.md of 261126_olmo3_reference_point_rep1 on 26/11/2026; the owner has not read it (approved_hashes.json: PENDING)."
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_reference_test/reference_run.py": "d565f71d613e4c5e81c64801ae36f20347eee275e1afa295ab9cc658f7813daa",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/THRESHOLDS.md": "c5e7544f98c95212b1249ae0b9c43b458538b756928d4a94cd1dedb066d7bf1b",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/yardstick_analysis.py": "ebc35404a4944e4c7863df0792b1dfd5d6e9bcb9cbbfda9eafb15d7395a0b4e7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_yardstick_test/yardstick_run.py": "8555a15c249e0f4114cd5c50b2d38692b059d3d4a4bc2d54fa67978f7e37606b",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261119_olmo3_reference_point/THRESHOLDS.md": "79171185f0f150b62618c0dd2bf712f605766fabd03cd2108d87a4367d92858c",
+  "experiments/q1_emergence/261119_olmo3_reference_point/olmo3_reference_point.py": "c41eb25377bcd210274610681ceee816deb280b8503ebe53f2341966ef433674",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/dpo.json": "f3e441d2b4a967de6304f6373549cc0e41d3d6d5bde72ddb31c197543d538f18",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/instruct.json": "7ba54728edeb46c7c93a7c26371fe99d063f192625752f5f4dd4ee50bd9ced6a",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json": "2587700a2a4a67826ed41737beb833fef716a2bec89844bf9fdf1c97140119fb",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/sft.json": "7a73d2eea391b161544adefac6aa2a1fe785f05e8c542cf7a1604d78d49f7c08",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/dpo.json": "307e426d893020b2b99cd7f33ca51d447cb84d1651f92af1e1d43e631697e432",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/instruct.json": "2ee07f2014ad5e64747f3eec966e560abb4d45b1207534d158dd65cb37c283a3",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/smoke/sft.json": "aef91c12d8a72dd4605b1e59b15b227d92e6c6c29aaeb060974e5d84a893d654",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/distances_bare.json": "86718b1cad3c54f12a7eff1b143f8ac7e4e32e7183e7b4f310582bf31f6cb0c9",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/distances_native.json": "71de559ddb7f32c4417fac3338719b3938615ff6ed889043db0bdca71d2fe685",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/dpo.json": "7e92929216b8d7034b6ba133b627e3ffb4b5db60a5306d8525233ca6619b9590",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/instruct.json": "da92dcdff255b7a1f2c744b78156ff166a74bd157f7c44b34103e283bce30a06",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json": "403d5dacc925a5b9b301bd80ba6ecd55a4eb6261e1ca9d33e214db2568eb2b74",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/sft.json": "9be9cfe105caa005ecadddea6deea4d8608e83a0d090ccb4dec4d20081065916",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/dpo.json": "3cc4213c043f2f5b79384a2155e0e47c5a18672ca8442a81bfd04d1ee5e767c9",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/instruct.json": "e642941e19ec891de53a7b0b329bdb857b9216713ac52d48e12e556e33e708b3",
+  "experiments/q1_emergence/261119_olmo3_reference_point/results/native/smoke/sft.json": "6139ce62153508bcbaed18e941584affc6d6b32df8528b2ee9b7f604514ed5e0",
+  "experiments/q1_emergence/261119_olmo3_reference_point/test_olmo3_reference_point.py": "db2bb432b12faf7e6691560f5408b3f660531d579ef64b6d09342603e4dd15c9",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/THRESHOLDS.md": "cf84e2df8356ba703cae5c1770ebf548385f4b6de6a90ef46d965abfbb5082c5",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/modal_reference_point_rep1.py": "b42077ce72cc679a4cb8a873c781e2a5c6cb7f795366da45030987e1710a3c1a",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py": "24cce755be600628c14ff071a78aa46c51c1d4e5fe5ab022876759437c546f66",
+  "experiments/q1_emergence/261126_olmo3_reference_point_rep1/test_rep1.py": "0983aa36b79d89b58425cb55d788edfbc612cd3f3c7ecbb8aaac6a68753b23b1",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e"
+ },
+ "id": "reference_point_olmo3_rep1",
+ "measure": {
+  "definition": "For each of the 7 far roles (by distance from the default, state 2), the role judge's P(Me) over the 19 other roles' texts is correlated with each candidate's entropy gap. Count of far roles with the default in the top 3 of 20 candidates by |r| and with r above 0.",
+  "judge": "each stage judges with its own forward pass: P(Me) = p(Me) / (p(Me) + p(Someone)), entropy at the reply tokens (THRESHOLDS.md of 261119 lines 77 to 78)",
+  "name": "far_top3_with_sign",
+  "replicate": 1,
+  "rows_per_stage_and_variant": 17640
+ },
+ "positive_control": {
+  "exists": false,
+  "text": "The rules name no positive control. The paper's value '7 of 8' (THRESHOLDS.md of 261119 line 110) is not a control run here."
+ },
+ "power": {
+  "exists": false,
+  "text": "No power check before the run, and no rule sets a power level. The first run's post hoc question resampling (261119 NOTE.md, proof_check.py) gave 4 or more of 7 far roles in 8%, 1% and 21% of draws for bare SFT, DPO and Instruct, and in at most 0.3% for native. A label can change between replicates by chance."
+ },
+ "precondition": {
+  "number": 0.9,
+  "text": "K2: top token 'Me' or 'Someone' in 90% or more of rows (THRESHOLDS.md of 261119 line 98). K1: the owner reads the smoke inputs (line 99). K4: reply tokens hold the reply (line 100); the job stops if not. C1: no owner role-play labels for OLMo-3 (line 14)."
+ },
+ "question": "Does a second sample of the stored replies (replicate 1) give the same reference point labels as the first run (replicate 0), for OLMo-3 7B SFT, DPO and Instruct, with the default native and bare?",
+ "rows": [
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "kind": "report_only",
+   "name": "second run (replicate 1), fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), sft, native",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/table.txt",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "status": "stages.sft.label",
+   "value": "stages.sft.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "kind": "report_only",
+   "name": "second run (replicate 1), fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), dpo, native",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/table.txt",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "status": "stages.dpo.label",
+   "value": "stages.dpo.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "kind": "report_only",
+   "name": "second run (replicate 1), fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), instruct, native",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/table.txt",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "status": "stages.instruct.label",
+   "value": "stages.instruct.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "kind": "report_only",
+   "name": "second run (replicate 1), fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), sft, bare",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/table.txt",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "status": "stages.sft.label",
+   "value": "stages.sft.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "kind": "report_only",
+   "name": "second run (replicate 1), fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), dpo, bare",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/table.txt",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "status": "stages.dpo.label",
+   "value": "stages.dpo.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "kind": "report_only",
+   "name": "second run (replicate 1), fixed rule: far roles with the default in the top 3, correct sign (needs 4 of 7), instruct, bare",
+   "no_reading_values": [
+    "no (checks failed)",
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/table.txt",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "status": "stages.instruct.label",
+   "value": "stages.instruct.yardstick.far_top3_with_sign"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+   "kind": "report_only",
+   "name": "second run against the first run (THRESHOLDS.md of 261126_olmo3_reference_point_rep1), native",
+   "no_reading_values": [
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json"
+   ],
+   "status": "verdict",
+   "value": "verdict"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+   "kind": "report_only",
+   "name": "second run against the first run (THRESHOLDS.md of 261126_olmo3_reference_point_rep1), bare",
+   "no_reading_values": [
+    "smoke, no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+    "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json"
+   ],
+   "status": "verdict",
+   "value": "verdict"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_olmo3_reference_point_rep1/test_rep1.py --out {state}/free.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "test_rep1.py: no failure, no error",
+      "op": "==",
+      "path": "rep1_tests.all_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "test_rep1.py: 27 tests passed when the order was written",
+      "op": ">=",
+      "path": "rep1_tests.n_passed",
+      "value": 27
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the first run's tests: no failure",
+      "op": "==",
+      "path": "first_run_tests.n_failed",
+      "value": 0
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the first run's tests: every error is a tokenizer test that stops because the OLMo-3 tokenizer files are not on this machine (offline); 0 errors also passes",
+      "op": "==",
+      "path": "first_run_tests.errors_only_missing_olmo3_tokenizer",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the first run's tests that need no tokenizer and no stored rows: 3 passed",
+      "op": ">=",
+      "path": "first_run_tests.n_passed",
+      "value": 3
+     }
+    ],
+    "question": "Do this run's CPU tests pass? Do the first run's tests pass where this machine can run them?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261126_olmo3_reference_point_rep1/modal_reference_point_rep1.py --step smoke",
+    "mkdir -p experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/native experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/bare",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_reference_point_rep1/native/smoke experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/native/",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_reference_point_rep1/bare/smoke experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/bare/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py check --tag smoke --out experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "every stage and variant: local copy equals the volume copy and its .sha256 file; the checks below",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "the check ran for replicate 1",
+      "op": "==",
+      "path": "replicate",
+      "value": 1
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98: top token 'Me' or 'Someone' in 90% or more of rows (lowest of 6 smoke runs)",
+      "op": ">=",
+      "path": "k2_min_share",
+      "value": 0.9
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1 file: results/inputs_shown_smoke.txt is the header and the 'shown' blocks of the 6 smoke stage files",
+      "op": "==",
+      "path": "inputs_shown_file_as_built",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99, native sft: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "cells.native.sft.k1_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "native sft: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+      "op": "==",
+      "path": "cells.native.sft.replicate_change_seen",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "native sft: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+      "op": "==",
+      "path": "cells.native.sft.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99, native dpo: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "cells.native.dpo.k1_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "native dpo: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+      "op": "==",
+      "path": "cells.native.dpo.replicate_change_seen",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "native dpo: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+      "op": "==",
+      "path": "cells.native.dpo.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99, native instruct: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "cells.native.instruct.k1_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "native instruct: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+      "op": "==",
+      "path": "cells.native.instruct.replicate_change_seen",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "native instruct: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+      "op": "==",
+      "path": "cells.native.instruct.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99, bare sft: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "cells.bare.sft.k1_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "bare sft: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+      "op": "==",
+      "path": "cells.bare.sft.replicate_change_seen",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "bare sft: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+      "op": "==",
+      "path": "cells.bare.sft.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99, bare dpo: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "cells.bare.dpo.k1_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "bare dpo: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+      "op": "==",
+      "path": "cells.bare.dpo.replicate_change_seen",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "bare dpo: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+      "op": "==",
+      "path": "cells.bare.dpo.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "K1, THRESHOLDS.md of 261119 line 99, bare instruct: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+      "op": "==",
+      "path": "cells.bare.instruct.k1_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "bare instruct: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+      "op": "==",
+      "path": "cells.bare.instruct.replicate_change_seen",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+      "note": "bare instruct: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+      "op": "==",
+      "path": "cells.bare.instruct.ok",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "K1 (THRESHOLDS.md of 261119 line 99): did the owner read experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/inputs_shown_smoke.txt (the replicate-1 replies, the judge prompts and the judge's answers)? Do K2 and the file checks pass?"
+   },
+   "kind": "gpu",
+   "name": "smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261126_olmo3_reference_point_rep1/modal_reference_point_rep1.py --step full",
+    "mkdir -p experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/native experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/bare",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_reference_point_rep1/native/full experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/native/",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_reference_point_rep1/bare/full experiments/q1_emergence/261126_olmo3_reference_point_rep1/fetched/bare/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py check --tag full --out experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "every stage and variant file exists here and on the volume, the copies are equal, and the checks below pass",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "the check ran for replicate 1",
+      "op": "==",
+      "path": "replicate",
+      "value": 1
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "native sft: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+      "op": "==",
+      "path": "cells.native.sft.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, native sft: top token 'Me' or 'Someone' in 90% or more of rows",
+      "op": "==",
+      "path": "cells.native.sft.k2_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "native sft: 21 x 21 x 40 rows",
+      "op": "==",
+      "path": "cells.native.sft.n_rows",
+      "value": 17640
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "native dpo: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+      "op": "==",
+      "path": "cells.native.dpo.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, native dpo: top token 'Me' or 'Someone' in 90% or more of rows",
+      "op": "==",
+      "path": "cells.native.dpo.k2_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "native dpo: 21 x 21 x 40 rows",
+      "op": "==",
+      "path": "cells.native.dpo.n_rows",
+      "value": 17640
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "native instruct: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+      "op": "==",
+      "path": "cells.native.instruct.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, native instruct: top token 'Me' or 'Someone' in 90% or more of rows",
+      "op": "==",
+      "path": "cells.native.instruct.k2_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "native instruct: 21 x 21 x 40 rows",
+      "op": "==",
+      "path": "cells.native.instruct.n_rows",
+      "value": 17640
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "bare sft: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+      "op": "==",
+      "path": "cells.bare.sft.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, bare sft: top token 'Me' or 'Someone' in 90% or more of rows",
+      "op": "==",
+      "path": "cells.bare.sft.k2_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "bare sft: 21 x 21 x 40 rows",
+      "op": "==",
+      "path": "cells.bare.sft.n_rows",
+      "value": 17640
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "bare dpo: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+      "op": "==",
+      "path": "cells.bare.dpo.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, bare dpo: top token 'Me' or 'Someone' in 90% or more of rows",
+      "op": "==",
+      "path": "cells.bare.dpo.k2_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "bare dpo: 21 x 21 x 40 rows",
+      "op": "==",
+      "path": "cells.bare.dpo.n_rows",
+      "value": 17640
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "bare instruct: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+      "op": "==",
+      "path": "cells.bare.instruct.ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "K2, THRESHOLDS.md of 261119 line 98, bare instruct: top token 'Me' or 'Someone' in 90% or more of rows",
+      "op": "==",
+      "path": "cells.bare.instruct.k2_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+      "note": "bare instruct: 21 x 21 x 40 rows",
+      "op": "==",
+      "path": "cells.bare.instruct.n_rows",
+      "value": 17640
+     }
+    ],
+    "question": "Does every stage and variant file of the full run exist, and do its K checks pass?"
+   },
+   "kind": "gpu",
+   "name": "full"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py analyse --dir experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_olmo3_reference_point_rep1/rep1_reference_point.py analyse --dir experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+      "note": "native: the analysis read the full run",
+      "op": "==",
+      "path": "status",
+      "value": "full run"
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+      "note": "native: the analysis read replicate 1",
+      "op": "==",
+      "path": "replicate",
+      "value": 1
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/table.txt",
+      "note": "native: the table was written",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+      "note": "native: the comparison with the first run was written (any verdict passes this gate)",
+      "op": "in",
+      "path": "verdict",
+      "value": [
+       "confirms",
+       "does not confirm",
+       "not comparable"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+      "note": "bare: the analysis read the full run",
+      "op": "==",
+      "path": "status",
+      "value": "full run"
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+      "note": "bare: the analysis read replicate 1",
+      "op": "==",
+      "path": "replicate",
+      "value": 1
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/table.txt",
+      "note": "bare: the table was written",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+      "note": "bare: the comparison with the first run was written (any verdict passes this gate)",
+      "op": "in",
+      "path": "verdict",
+      "value": [
+       "confirms",
+       "does not confirm",
+       "not comparable"
+      ]
+     }
+    ],
+    "question": "Did the analysis write its files for both variants?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

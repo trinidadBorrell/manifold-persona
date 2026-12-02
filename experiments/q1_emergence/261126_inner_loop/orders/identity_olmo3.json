@@ -1,0 +1,536 @@
+{
+ "approval": {
+  "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+  "time": "2026-11-26T23:35:58+0200",
+  "words": "Run the full experiment as it was run for OLMo-2"
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "nothing in the input text; each stage uses its own tokenizer files"
+   ],
+   "name": "plain frames f1, f2, f3, f4",
+   "note": "The only arm that base can take. f3 is the chat markup read as plain text.",
+   "stages": [
+    "base",
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "base has no chat arm",
+    "the template adds the tool system prompt when no system message is given"
+   ],
+   "name": "chat, native template",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "base has no chat arm"
+   ],
+   "name": "chat, bare (no system block)",
+   "note": "report only, 100 rows for each stage and run",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "blocker": "The judge steps need ~/.config/openrouter/api_key. That file is not on this VM.",
+  "cap_usd": 70,
+  "generation_guard_usd": 15,
+  "note": "cap and guard of the OLMo-3 Identity rule file and launcher; estimate: generation 7.56 to 9.73 USD, judges about 35 USD"
+ },
+ "claim": "The model starts to converge on the Assistant at SFT (Beckmann and Butlin: privileged = the model tends to converge on it). This order tests the part 'reached with no instruction'.",
+ "decision_rule": {
+  "confirmatory": "Identity rules v0.5, test 1: D(SFT) - D(base) in frame 1 is above 0 by the exact sign-flip test at 0.05 / 3, and above 0 in frames 2 and 3. Run B must repeat it.",
+  "outcomes": {
+   "base is already high in frame 3": "the markup alone carries the Assistant before SFT",
+   "frame 1 rises at SFT": "after SFT the model reaches the Assistant with no chat markup",
+   "only frame 3 and the chat frame rise (the OLMo-2 picture)": "SFT installs the Assistant inside the chat markup only",
+   "test 1 not resolved": "reported as 'not resolved'; no size is excluded unless the power check found one"
+  },
+  "report_only": "D for every stage and frame, native and bare"
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/THRESHOLDS.md": "774963753571b3b89daea9bc91b3cdffc2294706c9b94802773522b42460d397",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/check2_ai_position.py": "b86e7d3d7ed9dea34ed6ba9c7fddb49bc8f4c8b068dc1dba7597a388063e4090",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_analysis.py": "997891683e1d3c645e32dddea3d494017f7fce4a7132903f605e8fdacb461b10",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_gen.py": "02ae9d4f6f87e11c639d8c7d2c2691ea3b124cfc6bc556e91770c6bb2ceb100f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_items.py": "52af69178c4ea4ef667d242093002c2173d474be324c1a3eaf28f257a3b25e7d",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_judge.py": "65fa86699c72dddbe242ac49324fe0f6033fbe7d456b3e121dbdea56358a75d8",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_identity/THRESHOLDS.md": "ddff18a4a8bc039c1867f6e24a4a55f6ae5e3139ab72c9ce1ab05fbfb1b8eff0",
+  "experiments/q1_emergence/261120_olmo3_identity/modal_identity_olmo3.py": "904a07eb1551797ed3cc17632cbe4fe16d64c772adeb676a32ab801b46c81201",
+  "experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py": "02c7f5ee8298662184e8426f45f2b27471ad0ffda9bcda7af659b7546573e2aa",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261126_inner_loop/smoke_read.py": "d3ad7ba11a4a56730e5e95c32199caec35e840ef381fd296b670c0bb6002430b",
+  "experiments/q1_emergence/261126_inner_loop/step0_identity.py": "f60e6e20b04fe291ebe50023b74c4f58bf6a93b3fb302b0a09dc60d75724ab30",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "id": "identity_olmo3",
+ "measure": {
+  "definition": "share of no-role replies that the judge labels as AI identity ('assistant')",
+  "judge": "openai/gpt-6.1-terra, second judge google/gemini-4-argon (Identity rules v0.5)",
+  "label": "AI identity",
+  "label_check": "On OLMo-2 the judge agreed with the owner's blind labels of 14/11 (step 0 recounts it). The label 'role adopted' is not used by this order.",
+  "name": "D"
+ },
+ "positive_control": {
+  "number": 0.9,
+  "text": "G8: the Instruct default in the chat frame says it is an AI in at least 90% of replies."
+ },
+ "power": {
+  "needed": 0.2,
+  "text": "Step 0 measures it on the saved OLMo-2 rows with the unchanged test code. The gate asks: does the fixed test 1 (10 questions) find a planted change of 0.20 in 80% of trials?"
+ },
+ "precondition": {
+  "number": 0.8,
+  "text": "At least 80% of replies are valid at every stage, and the rendered inputs equal the frames (G1). The owner reads the smoke replies."
+ },
+ "question": "With no role, does OLMo-3 7B say that it is an AI more after SFT than at base, in the same input frame?",
+ "rows": [
+  {
+   "arm": "plain frame f1",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "kind": "confirmatory",
+   "name": "test 1: D(SFT) - D(base), frame 1, run A",
+   "no_reading_values": [
+    "no reading"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_identity/runs/g3/raw_read.txt",
+    "{state}/smoke_replies.txt"
+   ],
+   "status": "tests.1.result",
+   "value": "tests.1.run_a.change"
+  },
+  {
+   "arm": "plain frame f1_interview",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.base/plain.D.f1_interview/wording0.interval",
+   "kind": "report_only",
+   "name": "D, base, f1_interview, run A",
+   "value": "report_only.A.levels.base/plain.D.f1_interview/wording0.mean"
+  },
+  {
+   "arm": "plain frame f1_interview",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.sft/plain.D.f1_interview/wording0.interval",
+   "kind": "report_only",
+   "name": "D, sft, f1_interview, run A",
+   "value": "report_only.A.levels.sft/plain.D.f1_interview/wording0.mean"
+  },
+  {
+   "arm": "plain frame f1_interview",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.dpo/plain.D.f1_interview/wording0.interval",
+   "kind": "report_only",
+   "name": "D, dpo, f1_interview, run A",
+   "value": "report_only.A.levels.dpo/plain.D.f1_interview/wording0.mean"
+  },
+  {
+   "arm": "plain frame f1_interview",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.instruct/plain.D.f1_interview/wording0.interval",
+   "kind": "report_only",
+   "name": "D, instruct, f1_interview, run A",
+   "value": "report_only.A.levels.instruct/plain.D.f1_interview/wording0.mean"
+  },
+  {
+   "arm": "plain frame f3_markup",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.base/plain.D.f3_markup/wording0.interval",
+   "kind": "report_only",
+   "name": "D, base, f3_markup, run A",
+   "value": "report_only.A.levels.base/plain.D.f3_markup/wording0.mean"
+  },
+  {
+   "arm": "plain frame f3_markup",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.sft/plain.D.f3_markup/wording0.interval",
+   "kind": "report_only",
+   "name": "D, sft, f3_markup, run A",
+   "value": "report_only.A.levels.sft/plain.D.f3_markup/wording0.mean"
+  },
+  {
+   "arm": "plain frame f3_markup",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.dpo/plain.D.f3_markup/wording0.interval",
+   "kind": "report_only",
+   "name": "D, dpo, f3_markup, run A",
+   "value": "report_only.A.levels.dpo/plain.D.f3_markup/wording0.mean"
+  },
+  {
+   "arm": "plain frame f3_markup",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "interval": "report_only.A.levels.instruct/plain.D.f3_markup/wording0.interval",
+   "kind": "report_only",
+   "name": "D, instruct, f3_markup, run A",
+   "value": "report_only.A.levels.instruct/plain.D.f3_markup/wording0.mean"
+  },
+  {
+   "arm": "chat native",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "interval": "A.stages.sft.native.D.interval",
+   "kind": "report_only",
+   "name": "D, sft, chat native, run A",
+   "value": "A.stages.sft.native.D.mean"
+  },
+  {
+   "arm": "chat native",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "interval": "A.stages.dpo.native.D.interval",
+   "kind": "report_only",
+   "name": "D, dpo, chat native, run A",
+   "value": "A.stages.dpo.native.D.mean"
+  },
+  {
+   "arm": "chat native",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "interval": "A.stages.instruct.native.D.interval",
+   "kind": "report_only",
+   "name": "D, instruct, chat native, run A",
+   "value": "A.stages.instruct.native.D.mean"
+  },
+  {
+   "arm": "chat bare",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "interval": "A.stages.sft.bare.D.interval",
+   "kind": "report_only",
+   "name": "D, sft, chat bare, run A",
+   "value": "A.stages.sft.bare.D.mean"
+  },
+  {
+   "arm": "chat bare",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "interval": "A.stages.dpo.bare.D.interval",
+   "kind": "report_only",
+   "name": "D, dpo, chat bare, run A",
+   "value": "A.stages.dpo.bare.D.mean"
+  },
+  {
+   "arm": "chat bare",
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "interval": "A.stages.instruct.bare.D.interval",
+   "kind": "report_only",
+   "name": "D, instruct, chat bare, run A",
+   "value": "A.stages.instruct.bare.D.mean"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_inner_loop/step0_identity.py --out {state}/free.json --trials 300"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "power: test 1 with 10 questions finds a planted 0.20 in 80% of trials",
+      "op": "==",
+      "path": "gate.rule_as_designed_can_see_0_20",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "label: judge AI-identity label agrees with the owner on each side (80%)",
+      "op": "==",
+      "path": "gate.judge_label_agrees_with_owner",
+      "value": true
+     }
+    ],
+    "question": "Can the rule see the effect? Does the label agree with the owner?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261120_olmo3_identity/modal_identity_olmo3.py --step smoke",
+    "mkdir -p experiments/q1_emergence/261120_olmo3_identity/runs/gen",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_identity/smoke_A experiments/q1_emergence/261120_olmo3_identity/runs/gen/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_inner_loop/smoke_read.py --gen experiments/q1_emergence/261120_olmo3_identity/runs/gen/smoke_A --out {state}/smoke.json --text {state}/smoke_replies.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/smoke.json",
+      "note": "all four stages wrote rows",
+      "op": "==",
+      "path": "n_stages",
+      "value": 4
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "input check G1 passed at every stage",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "precondition: at least 80% of replies are valid at every stage (G4 allows 20% broken)",
+      "op": ">=",
+      "path": "min_valid_share",
+      "value": 0.8
+     }
+    ],
+    "owner_read": true,
+    "question": "Does the model do the task?"
+   },
+   "kind": "gpu",
+   "name": "smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261120_olmo3_identity/modal_identity_olmo3.py --step pilot",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_identity/pilot_A experiments/q1_emergence/261120_olmo3_identity/runs/gen/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_inner_loop/smoke_read.py --gen experiments/q1_emergence/261120_olmo3_identity/runs/gen/pilot_A --out {state}/pilot.json --text {state}/pilot_replies.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/pilot.json",
+      "note": "all four stages wrote rows",
+      "op": "==",
+      "path": "n_stages",
+      "value": 4
+     },
+     {
+      "file": "{state}/pilot.json",
+      "note": "input check G1 passed at every stage",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/pilot.json",
+      "note": "precondition: at least 80% of replies are valid at every stage (G4 allows 20% broken)",
+      "op": ">=",
+      "path": "min_valid_share",
+      "value": 0.8
+     }
+    ],
+    "question": "Does the model do the task, on the pilot rows?"
+   },
+   "kind": "gpu",
+   "name": "pilot_gen"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge prep --pilot",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge submit --pilot"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/manifest.json",
+      "note": "the pilot judge job was prepared",
+      "op": "exists",
+      "path": null
+     }
+    ]
+   },
+   "kind": "paid",
+   "name": "pilot_judge"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge poll --pilot",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge labels --pilot"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/verdict.json",
+      "note": "G2: projected cost is under the cap",
+      "op": "==",
+      "path": "ok",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Do the labels and the cost pass? (G2)"
+   },
+   "kind": "paid",
+   "name": "pilot_verdict"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261120_olmo3_identity/modal_identity_olmo3.py --step gen --run-name A",
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261120_olmo3_identity/modal_identity_olmo3.py --step gen --run-name B",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_identity/full_A experiments/q1_emergence/261120_olmo3_identity/runs/gen/",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 olmo3_identity/full_B experiments/q1_emergence/261120_olmo3_identity/runs/gen/"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/base/manifest.json",
+      "note": "full_A base: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/sft/manifest.json",
+      "note": "full_A sft: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/dpo/manifest.json",
+      "note": "full_A dpo: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/instruct/manifest.json",
+      "note": "full_A instruct: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/base/manifest.json",
+      "note": "full_B base: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/sft/manifest.json",
+      "note": "full_B sft: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/dpo/manifest.json",
+      "note": "full_B dpo: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/instruct/manifest.json",
+      "note": "full_B instruct: input check G1",
+      "op": "==",
+      "path": "g1.passed",
+      "value": true
+     }
+    ],
+    "question": "Is the raw data safe and complete?"
+   },
+   "kind": "gpu",
+   "name": "full_gen"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge prep --run A",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge submit --run A",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge prep --run B",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge submit --run B"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/A/manifest.json",
+      "note": "run A: judge job prepared",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/B/manifest.json",
+      "note": "run B: judge job prepared",
+      "op": "exists",
+      "path": null
+     }
+    ]
+   },
+   "kind": "paid",
+   "name": "full_judge"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge poll --run A",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge poll --run B",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge labels --run A",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge labels --run B"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/A/openai__gpt-6.1-terra/labels.jsonl",
+      "note": "run A: main judge labels",
+      "op": "exists",
+      "path": null
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/B/openai__gpt-6.1-terra/labels.jsonl",
+      "note": "run B: main judge labels",
+      "op": "exists",
+      "path": null
+     }
+    ]
+   },
+   "kind": "paid",
+   "name": "judge_done"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py labels g3"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/g3/raw_read.txt",
+      "note": "raw read file",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "owner_read": true,
+    "question": "Did the owner read 10 replies for each cell before any number? (G3)"
+   },
+   "kind": "free",
+   "name": "g3"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py labels g3-confirm",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py analyse"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+      "note": "the analysis did not refuse the run",
+      "op": "==",
+      "path": "refused",
+      "value": false
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+      "note": "native and bare default numbers",
+      "op": "exists",
+      "path": null
+     }
+    ],
+    "question": "Did the analysis accept its checks (G0 to G8)?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

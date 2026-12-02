@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/free.json",
+   "note": "every old file this order reads has its pinned SHA-256 (in_role.PINS)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.pins_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/free.json",
+   "note": "the reply rows to fetch are named by the SHA-256 in their HF receipt (rules v1.0 line 19; hf_receipt_261113_full.json, s0 manifest)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.rows_sha_equal_hf_receipt",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/free.json",
+   "note": "positive control: planted move from role-play rate only reads 'needs the difference in role play'; planted move of the default reads 'stays' (rules v1.0 lines 65-69, through analysis_v12.source_stats unchanged)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.positive_control_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/free.json",
+   "note": "measure 1: a planted rate difference in the grid (0.02 to 0.15) is found in 80% at the largest stage-by-question noise tested (rules v1.0 line 47 sets the test; no size is set)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.m1_power_found_in_grid",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/free.json",
+   "note": "measure 2: the smallest D_in found in 80% (approximation from the stored Lu intervals and the judge's in-role share) is at most the move seen on all replies (rules v1.0 line 12 names the move; no power rule is set in v1.0)",
+   "op": "==",
+   "passed": false,
+   "path": "gate.m2_can_see_observed_move",
+   "value": true
+  }
+ ],
+ "order": "position_in_role_olmo2",
+ "order_sha256": "e336daeed86fb9d8fdb81b2254fdb35ae6de0e44c9a9c619161898c0531991af",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Inputs, power and the positive control, on data that exists now (no network)",
+ "step": "free",
+ "time": "2026-11-27T00:24:47+0200"
+}

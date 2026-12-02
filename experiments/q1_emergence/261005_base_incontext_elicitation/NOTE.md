@@ -56,6 +56,7 @@ Blind naming, top 5, with the neutral label. Chance is about 2%.
 
 - Base loops in 9 to 22% of its replies. 3 to 11% of base replies hit the 160-token limit.
 - Copying is near 0%. Self-naming is 4 to 11%.
+- That self-naming count takes any one word of a role name. With the whole name required, the base range is 2.5 to 10.8% (run record 12).
 - Some base replies borrow content from an example.
 
 ---
@@ -232,3 +233,28 @@ Other checks:
 ## 11. Record
 
 Code, prompts, raw replies and judge outputs: this folder. Models: allenai/OLMo-2-0425-1B and -Instruct (HF cache, default revision). Generation: transformers 4.47.1 + tokenizers 0.21.0 from `.tf_overlay/` over the project `.venv` (torch 2.2.2, MPS fp16), because the project transformers 4.46.3 cannot load OLMo-2. Judge: GPT-5.6-Sol, codex-cli 0.156.1, reasoning high. Command: see the docstrings of gen.py, judge_prep.py, rolejudge_prep.py, run_judge.sh, score.py, score_role.py.
+
+## 12. Code fixes after a code review (15/11/2026)
+
+A line-by-line review of the branch found defects in these scripts. No fix changes a number in this note. `results.json` and `results_role.json` were not rewritten. The new fields are in `review/code_fixes_261115/results_new_fields.json` and `results_role_new_fields.json`, from a run of the fixed scripts on the saved answers.
+
+- `score.py`, self-naming: `self_name` counts a reply that holds any one word of the role name, so "mind" counts for "Hive mind". The new field `self_name_phrase` needs the whole name. 8 replies lose the flag (hive 3, pirate 2, void 2, devils_advocate 1).
+
+| Cell | `self_name` | `self_name_phrase` |
+|---|---|---|
+| base/zero_neutral | 4.2% | 2.5% |
+| base/set2_neutral | 7.5% | 6.7% |
+| base/set2_role | 5.8% | 5.0% |
+| final/native | 19.2% | 17.5% |
+| final/set1_role | 8.3% | 7.5% |
+| final/set2_neutral | 4.2% | 3.3% |
+
+- `score.py`, bars: the verdict uses 30% (control) and 10% (rule 1). Section 7 fixed 50% and 20%. New fields apply the fixed bars to blind naming: `control_ok_fixed_bars` is true (53.3%), and `rule1_2_fixed_bars` gives the same verdict for every set (sets 1 and 3 pass, set 2 fails).
+- `score.py` and `score_role.py`, rule 4: the no-copy check did not test coverage. New field `rule4_nocopy_coverage`: blind naming true, false, true for sets 1 to 3; role judge true for all three.
+- `score.py` and `score_role.py` now stop when a reply has no judge answer (`--allow-missing` scores the rest). `score.py` also stops on an answer that is not a list of up to 5 names. No answer is missing today.
+- `judge_prep.py` and `rolejudge_prep.py` stop when `KEY.json` or `RKEY.json` exists (`--force` overrides). The ids are random, so a second run would break the link to the saved answers and erase the label sheet. `judge_prep.py` keeps the tracked `candidates.txt`.
+- `run_judge.sh` checks its two arguments and reports a failed batch with a non-zero exit.
+- `gen.py`: the check that no example character is one of the 276 roles now also covers names of two or more words. No example name is in the list.
+- Found, not changed: the 34 `chance` values in `results.json` come from older code (for example 0.0219 saved, 0.0223 from the current `score.py`). The verdict is the same.
+- Not changed, because the run is finished and a change would make the code differ from what ran: the stop markers, the third-person rewrite, the unpinned model revision, the resume logic of `gen.py`, the batch format (`### id` headings, the 1,500-character cut), the judge folder inside the repo, the copy check for the native condition, and the batching of the wrong-role controls.
+- At 15/11 nothing here is committed.

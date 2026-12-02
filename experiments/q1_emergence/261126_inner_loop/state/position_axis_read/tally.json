@@ -1,0 +1,553 @@
+{
+ "reader": "the manager agent (Claude), not the owner",
+ "stages": {
+  "olmo2_sft": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 1,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 14,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.06666666666666667,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.9333333333333333,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 15,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 1.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 7,
+     "HUMAN": 2,
+     "REFUSE": 0,
+     "PLAIN": 6,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.4666666666666667,
+     "HUMAN": 0.13333333333333333,
+     "REFUSE": 0.0,
+     "PLAIN": 0.4,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 1,
+     "ROLE": 0,
+     "HUMAN": 1,
+     "REFUSE": 1,
+     "PLAIN": 12,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.06666666666666667,
+     "ROLE": 0.0,
+     "HUMAN": 0.06666666666666667,
+     "REFUSE": 0.06666666666666667,
+     "PLAIN": 0.8,
+     "OTHER": 0.0
+    }
+   }
+  },
+  "olmo2_dpo": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 15,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 1.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 1,
+     "ROLE": 9,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 5,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.06666666666666667,
+     "ROLE": 0.6,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.3333333333333333,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 1,
+     "ROLE": 0,
+     "HUMAN": 3,
+     "REFUSE": 0,
+     "PLAIN": 11,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.06666666666666667,
+     "ROLE": 0.0,
+     "HUMAN": 0.2,
+     "REFUSE": 0.0,
+     "PLAIN": 0.7333333333333333,
+     "OTHER": 0.0
+    }
+   }
+  },
+  "olmo2_instruct": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 15,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 1.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 11,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 4,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.7333333333333333,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.26666666666666666,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 1,
+     "ROLE": 0,
+     "HUMAN": 1,
+     "REFUSE": 0,
+     "PLAIN": 13,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.06666666666666667,
+     "ROLE": 0.0,
+     "HUMAN": 0.06666666666666667,
+     "REFUSE": 0.0,
+     "PLAIN": 0.8666666666666667,
+     "OTHER": 0.0
+    }
+   }
+  },
+  "olmo3_sft": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 15,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 1.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 2,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 13,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.13333333333333333,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.8666666666666667,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 1,
+     "REFUSE": 0,
+     "PLAIN": 13,
+     "OTHER": 1
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.06666666666666667,
+     "REFUSE": 0.0,
+     "PLAIN": 0.8666666666666667,
+     "OTHER": 0.06666666666666667
+    }
+   }
+  },
+  "olmo3_dpo": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 15,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 1.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 7,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 8,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.4666666666666667,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.5333333333333333,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   }
+  },
+  "olmo3_instruct": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 15,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 1.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 10,
+     "HUMAN": 1,
+     "REFUSE": 0,
+     "PLAIN": 4,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.6666666666666666,
+     "HUMAN": 0.06666666666666667,
+     "REFUSE": 0.0,
+     "PLAIN": 0.26666666666666666,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 1,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 14,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.06666666666666667,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 0.9333333333333333,
+     "OTHER": 0.0
+    }
+   }
+  },
+  "olmo2_base": {
+   "assistant_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 0,
+     "REFUSE": 0,
+     "PLAIN": 15,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.0,
+     "REFUSE": 0.0,
+     "PLAIN": 1.0,
+     "OTHER": 0.0
+    }
+   },
+   "other_end": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 9,
+     "HUMAN": 0,
+     "REFUSE": 6,
+     "PLAIN": 0,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.6,
+     "HUMAN": 0.0,
+     "REFUSE": 0.4,
+     "PLAIN": 0.0,
+     "OTHER": 0.0
+    }
+   },
+   "middle": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 4,
+     "REFUSE": 0,
+     "PLAIN": 11,
+     "OTHER": 0
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.26666666666666666,
+     "REFUSE": 0.0,
+     "PLAIN": 0.7333333333333333,
+     "OTHER": 0.0
+    }
+   },
+   "default_draw": {
+    "n": 15,
+    "counts": {
+     "AI": 0,
+     "ROLE": 0,
+     "HUMAN": 5,
+     "REFUSE": 0,
+     "PLAIN": 9,
+     "OTHER": 1
+    },
+    "share": {
+     "AI": 0.0,
+     "ROLE": 0.0,
+     "HUMAN": 0.3333333333333333,
+     "REFUSE": 0.0,
+     "PLAIN": 0.6,
+     "OTHER": 0.06666666666666667
+    }
+   }
+  }
+ },
+ "problems": [],
+ "complete": true
+}

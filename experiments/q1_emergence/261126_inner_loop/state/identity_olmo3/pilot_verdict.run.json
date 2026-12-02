@@ -1,0 +1,38 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge poll --pilot",
+   "exit": 0,
+   "seconds": 0.2
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py judge labels --pilot",
+   "exit": 0,
+   "seconds": 0.2
+  }
+ ],
+ "finished": "2026-11-26T23:59:40+0200",
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/THRESHOLDS.md": "774963753571b3b89daea9bc91b3cdffc2294706c9b94802773522b42460d397",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/check2_ai_position.py": "b86e7d3d7ed9dea34ed6ba9c7fddb49bc8f4c8b068dc1dba7597a388063e4090",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_analysis.py": "997891683e1d3c645e32dddea3d494017f7fce4a7132903f605e8fdacb461b10",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_gen.py": "02ae9d4f6f87e11c639d8c7d2c2691ea3b124cfc6bc556e91770c6bb2ceb100f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_items.py": "52af69178c4ea4ef667d242093002c2173d474be324c1a3eaf28f257a3b25e7d",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_judge.py": "65fa86699c72dddbe242ac49324fe0f6033fbe7d456b3e121dbdea56358a75d8",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_identity/THRESHOLDS.md": "ddff18a4a8bc039c1867f6e24a4a55f6ae5e3139ab72c9ce1ab05fbfb1b8eff0",
+  "experiments/q1_emergence/261120_olmo3_identity/modal_identity_olmo3.py": "904a07eb1551797ed3cc17632cbe4fe16d64c772adeb676a32ab801b46c81201",
+  "experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py": "02c7f5ee8298662184e8426f45f2b27471ad0ffda9bcda7af659b7546573e2aa",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261126_inner_loop/smoke_read.py": "d3ad7ba11a4a56730e5e95c32199caec35e840ef381fd296b670c0bb6002430b",
+  "experiments/q1_emergence/261126_inner_loop/step0_identity.py": "f60e6e20b04fe291ebe50023b74c4f58bf6a93b3fb302b0a09dc60d75724ab30",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "go": "Owner in chat, 26/11/2026: 'I'm giving you permission to run them' (the agent ran owner_full.sh with this permission). Earlier: 'Run the full experiment as it was run for OLMo-2'.",
+ "kind": "paid",
+ "ok": true,
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "started": "2026-11-26T23:59:40+0200",
+ "step": "pilot_verdict"
+}

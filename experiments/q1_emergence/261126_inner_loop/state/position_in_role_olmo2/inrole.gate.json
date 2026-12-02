@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo2/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo2/full/results.json",
+   "note": "combined results written",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "position_in_role_olmo2",
+ "order_sha256": "d2c187d45692df3d73b6104e45c2a94e1aa3b12df796d4414a71c9995250ab1f",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did every source and the combination finish?",
+ "step": "inrole",
+ "time": "2026-11-27T04:57:05+0200"
+}

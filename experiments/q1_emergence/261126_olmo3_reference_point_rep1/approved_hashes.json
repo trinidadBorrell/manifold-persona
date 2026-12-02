@@ -1,0 +1,8 @@
+{
+ "approved": "27/11/2026 00:06 SAST, the owner ran owner_refpoint_rep1.sh with the words: \"Owner in chat, 27/11/2026, after the agent showed the design and the cost (3.44 USD, cap 8 USD): 'run all these then, and you can use judges no need for me to blind label'. The agent ran this script with this permission. The owner has not read THRESHOLDS.md of this folder himself.\"",
+ "note": "SHA-256 pins of the rule files of the second run (replicate 1). rep1_reference_point.require_approval checks them before every launch. An agent wrote this file on 26/11/2026.",
+ "rule_files": {
+  "THRESHOLDS.md": "cf84e2df8356ba703cae5c1770ebf548385f4b6de6a90ef46d965abfbb5082c5",
+  "../261119_olmo3_reference_point/THRESHOLDS.md": "79171185f0f150b62618c0dd2bf712f605766fabd03cd2108d87a4367d92858c"
+ }
+}

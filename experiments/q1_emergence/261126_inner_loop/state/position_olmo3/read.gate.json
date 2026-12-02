@@ -1,0 +1,212 @@
+{
+ "checks": [
+  {
+   "actual": 10,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "the confirmatory family has 10 tests (THRESHOLDS v1.2 lines 100-107)",
+   "op": "==",
+   "passed": true,
+   "path": "n_confirmatory",
+   "value": 10
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 1_position_sft: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.1_position_sft.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 2_position_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.2_position_dpo.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 3_position_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.3_position_instruct.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 4_spread_sft: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.4_spread_sft.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 5_spread_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.5_spread_dpo.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 6_spread_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.6_spread_instruct.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 7_position_change_sft_to_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.7_position_change_sft_to_dpo.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 8_position_change_dpo_to_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.8_position_change_dpo_to_instruct.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 9_spread_change_sft_to_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.9_spread_change_sft_to_dpo.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  },
+  {
+   "actual": "not read",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "test 10_spread_change_dpo_to_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+   "op": "in",
+   "passed": false,
+   "path": "confirmatory.10_spread_change_dpo_to_instruct.reading",
+   "value": [
+    "high end",
+    "low end",
+    "not at one end",
+    "wider",
+    "tighter",
+    "interval includes 0",
+    "increase",
+    "decrease"
+   ]
+  }
+ ],
+ "order": "position_olmo3",
+ "order_sha256": "739f9ab3a9742aad7c3497baa09c2b4315c12509d160ae35fdd22e389e7ce887",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Did the frozen rule give a reading for each of the ten tests?",
+ "step": "read",
+ "time": "2026-11-26T23:43:35+0200"
+}

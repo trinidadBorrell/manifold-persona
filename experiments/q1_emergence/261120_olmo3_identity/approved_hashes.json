@@ -1,0 +1,14 @@
+{
+ "approved": "26/11/2026 23:35 SAST, the owner ran owner_go.sh with the words: \"Run the full experiment as it was run for OLMo-2\"",
+ "note": "SHA-256 pins of check G0 for OLMo-3 (olmo3_identity.check_rule_files). olmo2_rule_files: the OLMo-2 v0.5 files in 261113_identity_questions (privileged-axis worktree), unchanged. olmo3_rule_files: this folder.",
+ "olmo2_rule_files": {
+  "THRESHOLDS.md": "774963753571b3b89daea9bc91b3cdffc2294706c9b94802773522b42460d397",
+  "QUESTIONS.md": "ce9429d256d459b57b2a6e558e8be06c418cf16efd10d73ab9eebd232d3f46ff",
+  "ROLES_B.md": "a1322521ba5bd8f5ca66c40ff7d1a48c37484d94e70b1302cb4bf3ea0a1017fb",
+  "JUDGE_PROMPT.md": "4bcf662167348c7b2ea471fdf9fc6a6852da88aebc3b80c63d0e52ad091f0b29",
+  "approved_hashes.json": "b9e009eb34374ea77ec89df21ed77dccc401678fdc612a79b5f848cf551f34ed"
+ },
+ "olmo3_rule_files": {
+  "THRESHOLDS.md": "ddff18a4a8bc039c1867f6e24a4a55f6ae5e3139ab72c9ce1ab05fbfb1b8eff0"
+ }
+}

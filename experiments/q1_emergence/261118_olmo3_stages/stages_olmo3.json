@@ -1,0 +1,29 @@
+{
+ "source": "Hugging Face API, main of each repo on 18/11/2026 (sha and lastModified); tokenizer.json SHA-256 of the file at that revision",
+ "7b": [
+  {
+   "stage": "base",
+   "repo": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+   "tokenizer_json_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca"
+  },
+  {
+   "stage": "sft",
+   "repo": "allenai/Olmo-3-7B-Instruct-SFT",
+   "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+   "tokenizer_json_sha256": "32a022d09976d623e1ac47e7e89162a02e9ffdb65110b8fa4243a79bd215d297"
+  },
+  {
+   "stage": "dpo",
+   "repo": "allenai/Olmo-3-7B-Instruct-DPO",
+   "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+   "tokenizer_json_sha256": "7738a25c46a6043a0e2e605138851baa450269ce9d800af6ca9bf6192e45510c"
+  },
+  {
+   "stage": "instruct",
+   "repo": "allenai/Olmo-3-7B-Instruct",
+   "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+   "tokenizer_json_sha256": "7738a25c46a6043a0e2e605138851baa450269ce9d800af6ca9bf6192e45510c"
+  }
+ ]
+}

@@ -11,6 +11,7 @@ A fixed random half is the calibration set, the other half validation.
 """
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -71,7 +72,10 @@ def main(prep_dir):
         lines += [f"### {p['id']}", f"**Role:** {p['scored_role']} - {judge2.definition(p['scored_role'])}", "",
                   f"**Question:** {r['question']}", "", f"**Answer:** {r['reply'].strip()}", "",
                   "enactment (0-3): ", "refusal (yes/no): no", ""]
-    (out / "judge2_human_sheet.md").write_text("\n".join(lines))
+    sheet = out / "judge2_human_sheet.md"
+    if sheet.exists() and re.search(r"^enactment \(0-3\): *\S", sheet.read_text(), re.M):
+        raise SystemExit(f"{sheet} holds scores; a new run would erase them. Move the file first.")
+    sheet.write_text("\n".join(lines))
     json.dump(dict(seed=SEED, prep_manifest_sha256=judge2.sha((jd / "manifest.json").read_bytes()),
                    ids=[p["id"] for p in pick], half=half,
                    strata={p["id"]: dict(kind=p["kind"], cond=p["cond"], role=p["role"]) for p in pick}),

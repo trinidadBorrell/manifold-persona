@@ -76,7 +76,9 @@ def check(ans, ids):
 
 
 def prep(jd):
-    jd = Path(jd)
+    jd = Path(jd).resolve()
+    if jd == judge2.REPO or judge2.REPO in jd.parents or jd in judge2.REPO.parents:
+        raise SystemExit("judge dir must be outside the repo (the key is written into it)")
     if jd.exists():
         raise SystemExit(f"{jd} exists; prep needs a new folder")
     rows = []
@@ -151,9 +153,6 @@ def cost(usage):
 
 def job(jd, judge, name, meta, man_sha):
     f = jd / f"answers_{judge}" / f"{name}.json"
-    with LOCK:
-        if SPENT["usd"] >= COST_CAP_USD:
-            return name, f"cost cap ${COST_CAP_USD} reached; not submitted"
     prompt = (jd / "batches" / f"{name}.txt").read_text()
     if judge2.sha(prompt) != meta["prompt_sha256"]:
         return name, "batch file changed since prep"
@@ -164,6 +163,9 @@ def job(jd, judge, name, meta, man_sha):
                 return name, None
         except (ValueError, KeyError, TypeError):
             pass
+    with LOCK:   # after the cache test: a saved valid answer costs nothing
+        if SPENT["usd"] >= COST_CAP_USD:
+            return name, f"cost cap ${COST_CAP_USD} reached; not submitted"
     err = None
     for attempt in (1, 2, 3):
         with LOCK:  # checked before every attempt; up to `workers` calls in flight can still finish past the cap
@@ -240,7 +242,12 @@ def score(jd, jev_dir, label_files):
     jd = Path(jd)
     if len(label_files) < 2:
         raise SystemExit("score needs both label sets (owner 50 and fresh 30): the gate is kappa >= 0.6 on each")
+    if len({Path(lf).resolve() for lf in label_files}) < len(label_files) or \
+            len({Path(lf).name for lf in label_files}) < len(label_files):
+        raise SystemExit("score needs distinct label files with distinct names")
     (jd / "mask_majority.json").unlink(missing_ok=True)  # a mask exists only if THIS scoring passes the gate
+    if (jd / "score.json").exists():   # an early stop below must not leave the old verdict in place
+        (jd / "score.json").replace(jd / "score.stale.json")
     key = json.loads((jd / "key.json").read_text())
     man_text = (jd / "manifest.json").read_text()
     man, man_sha = json.loads(man_text), judge2.sha(man_text)
@@ -274,9 +281,11 @@ def score(jd, jev_dir, label_files):
     calls["majority"] = {k: sum(calls[j][k] for j in ("opus", "gpt", "jev")) >= 2 for k in keys}
     out = dict(rule="majority of opus, gpt, jev; usable if kappa >= 0.6 on every label set", label_sets={})
     for lf in label_files:
-        raw = json.loads(Path(lf).read_text()).values()
+        raw = list(json.loads(Path(lf).read_text()).values())
         bad = [v.get("item") for v in raw if v.get("verdict") not in ("fine", "broken")]
         labs = {f"run_main/{v['item']}": v["verdict"] == "broken" for v in raw if v.get("verdict") in ("fine", "broken")}
+        if not raw or len(labs) != len(raw) - len(bad):
+            raise SystemExit(f"{Path(lf).name}: empty, or an item is labelled twice")
         outside = sorted(k for k in labs if k not in keys)
         if bad or outside:
             raise SystemExit(f"{Path(lf).name}: undecided items {bad}, items outside the judged set {outside}")

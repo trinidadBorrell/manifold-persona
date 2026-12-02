@@ -1,0 +1,136 @@
+{
+ "rule": "THRESHOLDS.md here, Power; P3 as rules v1.2 line 95 (analysis_v12.p3_rates)",
+ "grid": [
+  0.1,
+  0.15,
+  0.17,
+  0.2,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5
+ ],
+ "crossed_reproduces_run1": true,
+ "pairs": {
+  "sft_to_dpo_position": {
+   "variance": {
+    "crossed": {
+     "full": 0.04626874221877579,
+     "first16": 0.06459358256455644
+    },
+    "questions_only": {
+     "full": 0.008400643677965515,
+     "first16": 0.011985460426826024
+    },
+    "roles_only": {
+     "full": 0.03669634648701935,
+     "first16": 0.051420042950707776
+    }
+   },
+   "share_questions": {
+    "full": 0.1815619633281612,
+    "first16": 0.18555187606829912
+   },
+   "share_roles": {
+    "full": 0.7931131197279019,
+    "first16": 0.7960549780516865
+   },
+   "run1_p3_reproduced": true,
+   "designs": {
+    "as run 1 (crossed)": {
+     "smallest_with_80pct": null,
+     "rate_at_0_17": 0.00225
+    },
+    "fixed role set (questions only)": {
+     "smallest_with_80pct": 0.5,
+     "rate_at_0_17": 0.0445
+    },
+    "run 2 alone, as run 1 (40 questions, 20 roles)": {
+     "smallest_with_80pct": null,
+     "rate_at_0_17": 0.00225
+    },
+    "runs 1 and 2 pooled (80 questions, 20 roles)": {
+     "smallest_with_80pct": null,
+     "rate_at_0_17": 0.00225
+    },
+    "10 replicates on the same 40 questions (bound: at most the gain of 80 questions)": {
+     "smallest_with_80pct": null,
+     "rate_at_0_17": 0.00225
+    },
+    "40 roles (20 new), 40 questions": {
+     "smallest_with_80pct": 1.5,
+     "rate_at_0_17": 0.001
+    },
+    "40 roles and 80 questions": {
+     "smallest_with_80pct": 1.5,
+     "rate_at_0_17": 0.00075
+    },
+    "all 275 roles of the bank, 40 questions": {
+     "smallest_with_80pct": 1.0,
+     "rate_at_0_17": 0.0005
+    }
+   }
+  },
+  "dpo_to_instruct_position": {
+   "variance": {
+    "crossed": {
+     "full": 0.0037917531574260936,
+     "first16": 0.010114197312715616
+    },
+    "questions_only": {
+     "full": 0.00032060993867694316,
+     "first16": 0.0007883869507126915
+    },
+    "roles_only": {
+     "full": 0.002221883963783152,
+     "first16": 0.0073006165368458865
+    }
+   },
+   "share_questions": {
+    "full": 0.08455453859095054,
+    "first16": 0.07794854364977909
+   },
+   "share_roles": {
+    "full": 0.5859780084659847,
+    "first16": 0.7218186783510262
+   },
+   "run1_p3_reproduced": true,
+   "designs": {
+    "as run 1 (crossed)": {
+     "smallest_with_80pct": 1.0,
+     "rate_at_0_17": 0.001
+    },
+    "fixed role set (questions only)": {
+     "smallest_with_80pct": 0.15,
+     "rate_at_0_17": 0.99925
+    },
+    "run 2 alone, as run 1 (40 questions, 20 roles)": {
+     "smallest_with_80pct": 1.0,
+     "rate_at_0_17": 0.001
+    },
+    "runs 1 and 2 pooled (80 questions, 20 roles)": {
+     "smallest_with_80pct": 1.0,
+     "rate_at_0_17": 0.001
+    },
+    "10 replicates on the same 40 questions (bound: at most the gain of 80 questions)": {
+     "smallest_with_80pct": 1.0,
+     "rate_at_0_17": 0.001
+    },
+    "40 roles (20 new), 40 questions": {
+     "smallest_with_80pct": 0.75,
+     "rate_at_0_17": 0.001
+    },
+    "40 roles and 80 questions": {
+     "smallest_with_80pct": 0.75,
+     "rate_at_0_17": 0.00125
+    },
+    "all 275 roles of the bank, 40 questions": {
+     "smallest_with_80pct": 0.5,
+     "rate_at_0_17": 0.00125
+    }
+   }
+  }
+ },
+ "note": "Variance shares come from run 1's draws. The designs are projections by variance scaling (inferred), not new samples."
+}

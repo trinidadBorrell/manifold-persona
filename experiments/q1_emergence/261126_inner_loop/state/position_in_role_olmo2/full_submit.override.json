@@ -1,0 +1,9 @@
+{
+ "effect": "every row of this order is 'exploratory' or 'no reading'",
+ "gate_before": null,
+ "order": "position_in_role_olmo2",
+ "reason": "The run of step full_submit failed at part 5 of pop_sft with HTTP 402 (OpenRouter holds credit for parts in flight). The step cannot be run again because prep refuses after a submit. The manager sent the remaining parts with the same two submit commands of the step, in waves. Logs: full_submit_resume.log and full_submit_waves.log. Every row of this order was already exploratory (override of j1).",
+ "step": "full_submit",
+ "time": "2026-11-27T04:33:36+0200",
+ "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it."
+}

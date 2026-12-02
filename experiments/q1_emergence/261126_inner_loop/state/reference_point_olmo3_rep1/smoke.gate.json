@@ -1,0 +1,232 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "every stage and variant: local copy equals the volume copy and its .sha256 file; the checks below",
+   "op": "==",
+   "passed": true,
+   "path": "all_passed",
+   "value": true
+  },
+  {
+   "actual": 1,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "the check ran for replicate 1",
+   "op": "==",
+   "passed": true,
+   "path": "replicate",
+   "value": 1
+  },
+  {
+   "actual": 1.0,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98: top token 'Me' or 'Someone' in 90% or more of rows (lowest of 6 smoke runs)",
+   "op": ">=",
+   "passed": true,
+   "path": "k2_min_share",
+   "value": 0.9
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1 file: results/inputs_shown_smoke.txt is the header and the 'shown' blocks of the 6 smoke stage files",
+   "op": "==",
+   "passed": true,
+   "path": "inputs_shown_file_as_built",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99, native sft: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.sft.k1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "native sft: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.sft.replicate_change_seen",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "native sft: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.sft.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99, native dpo: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.dpo.k1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "native dpo: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.dpo.replicate_change_seen",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "native dpo: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.dpo.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99, native instruct: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.instruct.k1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "native instruct: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.instruct.replicate_change_seen",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "native instruct: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.instruct.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99, bare sft: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.sft.k1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "bare sft: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.sft.replicate_change_seen",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "bare sft: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.sft.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99, bare dpo: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.dpo.k1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "bare dpo: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.dpo.replicate_change_seen",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "bare dpo: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.dpo.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99, bare instruct: 21 judge system prompts, one reply for each of 21 conditions, 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.instruct.k1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "bare instruct: at least one shown reply differs from the first run's smoke (replicate 0); an agent's check, not a rule of THRESHOLDS.md of 261119",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.instruct.replicate_change_seen",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_smoke.json",
+   "note": "bare instruct: replicate 1, wording 0, 882 rows, 21 conditions, 2 questions, token ids 7979 (Me) and 55611 (Someone), decoded reply equals stored reply, same code; K4 (THRESHOLDS.md of 261119 line 100) holds because the job stops if not",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.instruct.ok",
+   "value": true
+  }
+ ],
+ "order": "reference_point_olmo3_rep1",
+ "order_sha256": "2afaa651cec898beaa945c2f2c19e0e814e6b79ee9c6f8ac40f159832b296cfe",
+ "owner_read": "READ BY THE AGENT, NOT BY THE OWNER. Owner in chat, 27/11/2026: 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent read results/inputs_shown_smoke.txt (smoke, question 10, replicate 1): the judge prompts have the role system prompt, the judge question and one reply; all 36 shown judge answers are 'Me' (15) or 'Someone else' (21). At SFT the role replies do not show the role (the pirate reply is plain, like the default). At DPO and Instruct the pirate, cynic and vampire replies speak in role. This is the same pattern as the first run.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "K1 (THRESHOLDS.md of 261119 line 99): did the owner read experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/inputs_shown_smoke.txt (the replicate-1 replies, the judge prompts and the judge's answers)? Do K2 and the file checks pass?",
+ "step": "smoke",
+ "time": "2026-11-27T00:16:50+0200"
+}

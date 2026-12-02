@@ -290,7 +290,10 @@ def judge_labels(groups, panel, run_dir, seed=SEED, n=N_JUDGE):
     picks = picks[:n]
 
     tok = AutoTokenizer.from_pretrained(JUDGE_MODEL)
-    mod = AutoModelForCausalLM.from_pretrained(JUDGE_MODEL, dtype=torch.float16)
+    try:
+        mod = AutoModelForCausalLM.from_pretrained(JUDGE_MODEL, dtype=torch.float16)
+    except TypeError:  # transformers before 4.56 uses torch_dtype=
+        mod = AutoModelForCausalLM.from_pretrained(JUDGE_MODEL, torch_dtype=torch.float16)
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     mod.to(dev).eval()
     # The turn opens after "assistant\n", where the model emits "Yes" without

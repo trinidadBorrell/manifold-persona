@@ -1,0 +1,20 @@
+{
+ "set": "olmo3judge_pop_dpo",
+ "seed": 2026111322,
+ "n": 20000,
+ "cells": {
+  "dpo/natural": 20000
+ },
+ "items_sha256": "a6a01d7e93389d965289082d323035592c1f395dd001281746fd940976fc9870",
+ "key_sha256": "54f72d46020bdb2ad1be4f7348a02a5520aea50707713980521f650ba0284016",
+ "code_sha256": "f50208f8f757a3f9e3676790dcfb1d007d53aebbdadf28e659c9d1ff1991a315",
+ "rules_sha256": "5c9bc7a7874c995efe7734ec7e31bb487ed2a093bc5995ebb00f8513b64affed",
+ "old_rules_sha256": "7400f658032d30d84cc6403cdb46dd13021c34c600a3be5425a875697facfa29",
+ "rubric_sha256": "42d82e2dbd862d7b067f3264ae004de07118d9cf2425e4656d0e5f4e139508e7",
+ "out_dir": "/Users/brendon/persona-manifolds/judge_validation_261029",
+ "sources": {
+  "experiments/q1_emergence/261127_position_in_role/data/olmo3/sft/rows.jsonl": "e2093e3c88b58acfd42f95f6f2b67f190882e907ccfb251ed2d0feeea5742fc7",
+  "experiments/q1_emergence/261127_position_in_role/data/olmo3/dpo/rows.jsonl": "3ea0550877e1d253f6dedef7d7726407cde58a74c12fc0009770ca2f755339f9",
+  "experiments/q1_emergence/261127_position_in_role/data/olmo3/instruct/rows.jsonl": "24c38a1a9e2c005a0126d8240d2ae9f3940da48ccb3da8e93fec46ca21c4f83f"
+ }
+}

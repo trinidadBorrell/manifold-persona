@@ -1,0 +1,42 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_sft_retry.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_sft_retry.json",
+   "note": "pop_sft: every batch result saved",
+   "op": "==",
+   "passed": true,
+   "path": "all_results_saved",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_dpo_retry.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_dpo_retry.json",
+   "note": "pop_dpo: every batch result saved",
+   "op": "==",
+   "passed": true,
+   "path": "all_results_saved",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_instruct_retry.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_pop_instruct_retry.json",
+   "note": "pop_instruct: every batch result saved",
+   "op": "==",
+   "passed": true,
+   "path": "all_results_saved",
+   "value": true
+  }
+ ],
+ "order": "position_in_role_olmo3",
+ "order_sha256": "000bc3f1c082e24a57a15505b65ccfd22d4b75208a17ad0c06ca403a3d3abf65",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Are all judge answers saved (J3: one retry per invalid answer)?",
+ "step": "full_done",
+ "time": "2026-11-28T00:57:43+0200"
+}

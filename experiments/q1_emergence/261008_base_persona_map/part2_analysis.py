@@ -20,7 +20,9 @@ Per condition (desc, ex2, ex2_other, ex2_filler); primary set = valid replies of
   map        50 fixed halves that split questions AND wordings; mean-centred role vectors; cosine distance
              matrices; Spearman r of upper triangles, mean over the 50 halves. Null: block permutations on
              the same 50 halves. CI: crossed bootstrap that recomputes the 50-half mean on each draw, using
-             distinct-role pairs only. Same for the text-embedding geometry.
+             distinct-role pairs only. Same for the text-embedding geometry. ci95 is the frozen percentile
+             interval and sets geometry_interpretable; it is biased low. ci95_shifted moves it so the draw
+             mean sits on the estimate and sets geometry_interpretable_shifted.
   geometry   top-3 PCs per half: principal angles; eigengaps of both halves.
   axis       desc only: mean of the default_ai and default_llm frame means (equal weight) minus the mean
              of the role vectors; split-half cosine; axis_interpretable = cosine >= 0.80.
@@ -418,6 +420,14 @@ def ci(a):
     return [float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))]
 
 
+def shifted_ci(a, est):
+    """Percentile interval moved so that the mean of the draws sits on the estimate; clipped to [-1, 1].
+    A map draw keeps about 11.5 of 18 distinct questions, so its split-half r is lower than the estimate
+    and the plain percentile interval is biased low."""
+    d = est - float(np.mean(a))
+    return [float(np.clip(np.percentile(a, 2.5) + d, -1, 1)), float(np.clip(np.percentile(a, 97.5) + d, -1, 1))]
+
+
 def analyse_condition(rows, X, cond, args, emb_all, out):
     idx = subset(rows, cond)
     sub = [rows[k] for k in idx]
@@ -475,6 +485,7 @@ def analyse_condition(rows, X, cond, args, emb_all, out):
                        ckpt=cache_path(out, HERE / args.run, f"{cond}_{name}_null", args.n_perm_map))
         bt_m = map_boot(S, Nc, args.n_boot_map, SEED, args.jobs)
         res[name] = dict(spearman_r=r, spearman_brown=float(2 * r / (1 + r)), ci95=ci(bt_m),
+                         ci95_shifted=shifted_ci(bt_m, r), boot_mean=float(np.mean(bt_m)),
                          null_p99=float(np.percentile(nul, 99)), p=float((1 + np.sum(nul >= r)) / (1 + len(nul))),
                          pc_principal_angles_deg=ang, eigengaps_top3_half_a=ga, eigengaps_top3_half_b=gb)
 
@@ -499,6 +510,7 @@ def analyse_condition(rows, X, cond, args, emb_all, out):
                            rule2_gain=bool(g["ci95"][0] > 0),
                            information_present=bool(d["ci95"][0] >= 0.10 and d["p"] < 0.01 and g["ci95"][0] > 0),
                            geometry_interpretable=bool(m["ci95"][0] >= 0.5 and m["p"] < 0.01),
+                           geometry_interpretable_shifted=bool(m["ci95_shifted"][0] >= 0.5 and m["p"] < 0.01),
                            p_intersection_union=max(d["p"], g["p_one_sided"]),
                            note="raw p; Holm over the 4 primary decisions is applied in the report")
     return res
@@ -595,14 +607,19 @@ def selftest(a):
         r = map_stat(S, N, halves)
         nul = map_null(S, N, halves, 99, 4, a.jobs)
         mb = map_boot(S, N, 50, 8, a.jobs)
-        res[name] = (acc, ci(bt), p, r, float(np.percentile(nul, 99)), ci(mb))
+        res[name] = (acc, ci(bt), p, r, float(np.percentile(nul, 99)), ci(mb), shifted_ci(mb, r))
         print(f"{name}: acc {acc:.3f} CI {ci(bt)[0]:.3f}-{ci(bt)[1]:.3f} p {p:.3f} | map r {r:.3f} "
-              f"null p99 {np.percentile(nul, 99):.3f} boot CI {ci(mb)[0]:.3f}-{ci(mb)[1]:.3f}")
+              f"null p99 {np.percentile(nul, 99):.3f} boot CI {ci(mb)[0]:.3f}-{ci(mb)[1]:.3f} "
+              f"shifted {shifted_ci(mb, r)[0]:.3f}-{shifted_ci(mb, r)[1]:.3f}")
     s, n = res["signal"], res["noise"]
     assert s[1][0] > 0.10 and s[2] < 0.01 and s[3] > s[4], "planted signal must pass"
     assert n[2] > 0.05 and abs(n[0] - 0.05) < 0.03 and n[3] < n[4] + 0.05, "noise must not pass"
     assert n[5][0] < 0 < n[5][1] and n[1][0] < 0.05 < n[1][1], "noise intervals must cover the null value"
     assert s[5][0] < s[3] < s[5][1], "signal map interval must cover the estimate"
+    assert s[6][0] > s[5][0] and s[6][0] < s[3] < s[6][1], "shifted signal map interval must sit above the plain one"
+    assert n[6][0] < 0 < n[6][1], "shifted noise map interval must cover the null value"
+    a_ = np.linspace(0.0, 1.0, 101)
+    assert np.allclose(shifted_ci(a_, 0.7), [0.225, 1.0]) and np.allclose(shifted_ci(a_, 0.5), ci(a_))
     # gain path, through gain_draws with three baselines (best-of-three selection inside each draw)
     rng_g = np.random.default_rng(10)
     Xs, ys, qs_, ws_ = synth(rng_g, 0.6, 0.3)

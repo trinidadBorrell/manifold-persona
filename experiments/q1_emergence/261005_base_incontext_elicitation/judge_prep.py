@@ -1,14 +1,18 @@
 """Blind judge batches for E0: every reply, shuffled, random ids, reply text only. Keys go to KEY.json.
-Also writes the blind human-label sheet (60 base + 60 final character replies) and the raw-read sheet.
+Also writes the blind human-label sheet (60 base + 60 final character replies).
 
 Run from the repo root: .venv/bin/python experiments/q1_emergence/261005_base_incontext_elicitation/judge_prep.py
+The ids are random. A second run makes new ids, so it stops if KEY.json exists (--force overrides).
 """
-import json, secrets, shutil
+import json, secrets, shutil, sys
 from pathlib import Path
 import numpy as np
 
 A = Path(__file__).resolve().parent
 REPO = A.parents[2]
+if (A / "KEY.json").exists() and "--force" not in sys.argv:
+    raise SystemExit("KEY.json exists. A new run makes new ids: the saved answers lose their key and the human "
+                     "label sheet is overwritten. Pass --force to do that.")
 rows = [json.loads(l) for st in ("base", "final") for l in open(A / f"replies_{st}.jsonl")]
 ids = set()
 
@@ -22,7 +26,8 @@ def new_id():
 
 for r in rows:
     r["id"] = new_id()
-shutil.copy(REPO / "output/results_2026-09/audit_2026-10-01/candidates.txt", A / "candidates.txt")
+if not (A / "candidates.txt").exists():   # keep the tracked list; the source path is not in git
+    shutil.copy(REPO / "output/results_2026-09/audit_2026-10-01/candidates.txt", A / "candidates.txt")
 rng = np.random.default_rng(7)
 order = rng.permutation(len(rows))
 (A / "batches").mkdir(exist_ok=True)

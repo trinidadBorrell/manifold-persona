@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3_rep1/free.json",
+   "note": "test_rep1.py: no failure, no error",
+   "op": "==",
+   "passed": true,
+   "path": "rep1_tests.all_passed",
+   "value": true
+  },
+  {
+   "actual": 27,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3_rep1/free.json",
+   "note": "test_rep1.py: 27 tests passed when the order was written",
+   "op": ">=",
+   "passed": true,
+   "path": "rep1_tests.n_passed",
+   "value": 27
+  },
+  {
+   "actual": 0,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3_rep1/free.json",
+   "note": "the first run's tests: no failure",
+   "op": "==",
+   "passed": true,
+   "path": "first_run_tests.n_failed",
+   "value": 0
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3_rep1/free.json",
+   "note": "the first run's tests: every error is a tokenizer test that stops because the OLMo-3 tokenizer files are not on this machine (offline); 0 errors also passes",
+   "op": "==",
+   "passed": true,
+   "path": "first_run_tests.errors_only_missing_olmo3_tokenizer",
+   "value": true
+  },
+  {
+   "actual": 3,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3_rep1/free.json",
+   "note": "the first run's tests that need no tokenizer and no stored rows: 3 passed",
+   "op": ">=",
+   "passed": true,
+   "path": "first_run_tests.n_passed",
+   "value": 3
+  }
+ ],
+ "order": "reference_point_olmo3_rep1",
+ "order_sha256": "2afaa651cec898beaa945c2f2c19e0e814e6b79ee9c6f8ac40f159832b296cfe",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Do this run's CPU tests pass? Do the first run's tests pass where this machine can run them?",
+ "step": "free",
+ "time": "2026-11-27T00:10:39+0200"
+}

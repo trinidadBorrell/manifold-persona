@@ -1,0 +1,72 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_judges/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/../common_frame_roles_judge_261127/cfr_olmo3_main_judges/manifest.json",
+   "note": "openai/gpt-6.1-terra: requests prepared",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": true,
+   "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_judges/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/../common_frame_roles_judge_261127/cfr_olmo3_argon_judges/manifest.json",
+   "note": "google/gemini-4-argon: requests prepared",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": true,
+   "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_judges/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_judges/manifest.json",
+   "note": "anthropic/claude-sonnet-5.5: requests prepared",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": true,
+   "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_judges/openai__gpt-6.1-terra/batch.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/../common_frame_roles_judge_261127/cfr_olmo3_main_judges/openai__gpt-6.1-terra/batch.json",
+   "note": "openai/gpt-6.1-terra: batch sent",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": true,
+   "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_judges/google__gemini-4-argon/batch.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/../common_frame_roles_judge_261127/cfr_olmo3_argon_judges/google__gemini-4-argon/batch.json",
+   "note": "google/gemini-4-argon: batch sent",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": true,
+   "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_judges/anthropic__claude-sonnet-5.5/batch.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_judges/anthropic__claude-sonnet-5.5/batch.json",
+   "note": "anthropic/claude-sonnet-5.5: batch sent",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  }
+ ],
+ "order": "common_frame_roles_olmo3",
+ "order_sha256": "9af22ff491fda8ecfd5e6e3a613bcb79535d2ce07b8d79de0cc20f1b2b08ac3f",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Were the three judge batches prepared and sent?",
+ "step": "judge",
+ "time": "2026-11-27T00:36:52+0200"
+}

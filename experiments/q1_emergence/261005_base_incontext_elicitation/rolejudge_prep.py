@@ -5,14 +5,18 @@ replies scored against a wrong role (a different one of the 60 characters). The 
 condition, or whether an item is a control. Defaults are not role-scored here.
 
 Run from the repo root: .venv/bin/python experiments/q1_emergence/261005_base_incontext_elicitation/rolejudge_prep.py
+The ids are random. A second run makes new ids, so it stops if RKEY.json exists (--force overrides).
 """
-import json, re, secrets
+import json, re, secrets, sys
 from pathlib import Path
 import numpy as np
 
 A = Path(__file__).resolve().parent
 REPO = A.parents[2]
 ROLES = REPO / "refs/assistant-axis/roles/instructions"
+if (A / "RKEY.json").exists() and "--force" not in sys.argv:
+    raise SystemExit("RKEY.json exists. A new run makes new ids and the saved role answers lose their key. "
+                     "Pass --force to do that.")
 rows = [json.loads(l) for st in ("base", "final") for l in open(A / f"replies_{st}.jsonl")]
 chars = [r for r in rows if not r["role"].startswith("default")]
 roles = sorted({r["role"] for r in chars})

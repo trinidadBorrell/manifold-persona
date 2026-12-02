@@ -1,0 +1,601 @@
+{
+ "order": "cross_role_olmo3",
+ "note": "CPU only; OLMo-2 cells and OLMo-3 Self cells on this machine",
+ "needed": 0.1,
+ "gate": {
+  "pins_ok": true,
+  "olmo2_reproduced": true,
+  "entropy_power_sees_needed": true,
+  "surprise_power_sees_needed_report_only": true,
+  "positive_control_dry_run_passed": true,
+  "g1_reference_ok": true,
+  "budget_under_cap": true
+ },
+ "g0": {
+  "olmo2/THRESHOLDS.md": "fc1e75c634c8a1a7b724dceed74acb39e438c876dece246e1d8df9716cf22e0d",
+  "olmo2/THRESHOLDS_surprise.md": "9bd19235f1e6e389a7db95cc5eea44b843c7729f8d4d59b9e35a1677a3c2e357",
+  "olmo2/approved_hashes.json": "22c6a66ff0428dd6707e69bf42a8518f2bb05138c71b1066178d85de45326592",
+  "olmo2/surprise_rules_hash.json": "d94a3927d93467909e8513f73f3dbd9259e64035f60b519910065faa61c94ecb",
+  "olmo2/cr_analysis.py": "0f24e55b42f7797aa59622c352efadb50175454a232183e967423a67ff3ef887",
+  "olmo2/cr_common.py": "496633fd9334914732fa349eed4bd27977bc17b4f1775b5d2f835f9b60041a79",
+  "olmo2/surprise_analysis.py": "aba2cf9e5688cc9815f1a8fb5b525f8886bf3da95778adf4299d3d7170e81bfb",
+  "olmo3/THRESHOLDS.md": "a677619195a3a5023de8c740afb10e955929f606e233168561d544b3712480d7",
+  "olmo3/olmo3_cross_role.py": "e557df0d0e83b04517a05eaf220f73e432d3286de86eb044a2e84e383c15e648"
+ },
+ "approval": "PENDING: the owner has not read THRESHOLDS.md",
+ "olmo2_reproduced": {
+  "passed": true,
+  "tests": {
+   "entropy test 1": {
+    "now": [
+     0.09883306525491413,
+     0.080855216271743,
+     "confirmed: above 0"
+    ],
+    "published": [
+     0.09883306525491416,
+     0.08085521627174301,
+     "confirmed: above 0"
+    ]
+   },
+   "surprise test 1": {
+    "now": [
+     0.25052750342740465,
+     0.28221858824388374,
+     "repeated: above 0"
+    ],
+    "published": [
+     0.25052750342740465,
+     0.28221858824388374,
+     "repeated: above 0"
+    ]
+   },
+   "entropy test 2": {
+    "now": [
+     -0.06980363180943647,
+     -0.042752331240348246,
+     "confirmed: below 0"
+    ],
+    "published": [
+     -0.06980363180943655,
+     -0.042752331240348274,
+     "confirmed: below 0"
+    ]
+   },
+   "surprise test 2": {
+    "now": [
+     0.1037963380320715,
+     0.09287330479575995,
+     "repeated: above 0"
+    ],
+    "published": [
+     0.1037963380320715,
+     0.09287330479575995,
+     "repeated: above 0"
+    ]
+   },
+   "entropy test 3": {
+    "now": [
+     -0.013235498537177245,
+     -0.008638455631469467,
+     "not resolved"
+    ],
+    "published": [
+     -0.013235498537177207,
+     -0.008638455631469411,
+     "not resolved"
+    ]
+   },
+   "surprise test 3": {
+    "now": [
+     0.03342709873731314,
+     0.012577694683120921,
+     "not repeated"
+    ],
+    "published": [
+     0.03342709873731314,
+     0.012577694683120921,
+     "not repeated"
+    ]
+   }
+  }
+ },
+ "power": {
+  "entropy": {
+   "1": {
+    "rule": {
+     "rates": {
+      "0.01": {
+       "planted_increase": 0.002,
+       "planted_decrease": 0.0001,
+       "rate": 0.0001
+      },
+      "0.02": {
+       "planted_increase": 0.0126,
+       "planted_decrease": 0.0025,
+       "rate": 0.0025
+      },
+      "0.05": {
+       "planted_increase": 0.4035,
+       "planted_decrease": 0.2689,
+       "rate": 0.2689
+      },
+      "0.1": {
+       "planted_increase": 0.998,
+       "planted_decrease": 0.9852,
+       "rate": 0.9852
+      }
+     },
+     "smallest_with_80pct": 0.1
+    },
+    "fine_report_only": {
+     "0.03": 0.0202,
+     "0.04": 0.0935,
+     "0.06": 0.5022,
+     "0.07": 0.7317,
+     "0.08": 0.8913,
+     "0.09": 0.9597
+    }
+   },
+   "2": {
+    "rule": {
+     "rates": {
+      "0.01": {
+       "planted_increase": 0.0016,
+       "planted_decrease": 0.0004,
+       "rate": 0.0004
+      },
+      "0.02": {
+       "planted_increase": 0.0121,
+       "planted_decrease": 0.0057,
+       "rate": 0.0057
+      },
+      "0.05": {
+       "planted_increase": 0.4171,
+       "planted_decrease": 0.3525,
+       "rate": 0.3525
+      },
+      "0.1": {
+       "planted_increase": 0.9972,
+       "planted_decrease": 0.9964,
+       "rate": 0.9964
+      }
+     },
+     "smallest_with_80pct": 0.1
+    },
+    "fine_report_only": {
+     "0.03": 0.0397,
+     "0.04": 0.1425,
+     "0.06": 0.604,
+     "0.07": 0.813,
+     "0.08": 0.9323,
+     "0.09": 0.9781
+    }
+   },
+   "3": {
+    "rule": {
+     "rates": {
+      "0.01": {
+       "planted_increase": 0.033,
+       "planted_decrease": 0.0641,
+       "rate": 0.033
+      },
+      "0.02": {
+       "planted_increase": 0.5963,
+       "planted_decrease": 0.7121,
+       "rate": 0.5963
+      },
+      "0.05": {
+       "planted_increase": 1.0,
+       "planted_decrease": 1.0,
+       "rate": 1.0
+      },
+      "0.1": {
+       "planted_increase": 1.0,
+       "planted_decrease": 1.0,
+       "rate": 1.0
+      }
+     },
+     "smallest_with_80pct": 0.05
+    },
+    "fine_report_only": {
+     "0.03": 0.9766,
+     "0.04": 1.0,
+     "0.06": 1.0,
+     "0.07": 1.0,
+     "0.08": 1.0,
+     "0.09": 1.0
+    }
+   }
+  },
+  "surprise_report_only": {
+   "1": {
+    "rule": {
+     "rates": {
+      "0.01": {
+       "planted_increase": 0.0005,
+       "planted_decrease": 0.0003,
+       "rate": 0.0003
+      },
+      "0.02": {
+       "planted_increase": 0.004,
+       "planted_decrease": 0.0029,
+       "rate": 0.0029
+      },
+      "0.05": {
+       "planted_increase": 0.1375,
+       "planted_decrease": 0.1092,
+       "rate": 0.1092
+      },
+      "0.1": {
+       "planted_increase": 0.899,
+       "planted_decrease": 0.8737,
+       "rate": 0.8737
+      }
+     },
+     "smallest_with_80pct": 0.1
+    },
+    "fine_report_only": {
+     "0.03": 0.0108,
+     "0.04": 0.0394,
+     "0.06": 0.2243,
+     "0.07": 0.3957,
+     "0.08": 0.5834,
+     "0.09": 0.7458
+    }
+   },
+   "2": {
+    "rule": {
+     "rates": {
+      "0.01": {
+       "planted_increase": 0.001,
+       "planted_decrease": 0.0002,
+       "rate": 0.0002
+      },
+      "0.02": {
+       "planted_increase": 0.0091,
+       "planted_decrease": 0.0035,
+       "rate": 0.0035
+      },
+      "0.05": {
+       "planted_increase": 0.3122,
+       "planted_decrease": 0.2261,
+       "rate": 0.2261
+      },
+      "0.1": {
+       "planted_increase": 0.9926,
+       "planted_decrease": 0.9792,
+       "rate": 0.9792
+      }
+     },
+     "smallest_with_80pct": 0.1
+    },
+    "fine_report_only": {
+     "0.03": 0.0216,
+     "0.04": 0.0854,
+     "0.06": 0.4319,
+     "0.07": 0.6634,
+     "0.08": 0.8445,
+     "0.09": 0.9329
+    }
+   },
+   "3": {
+    "rule": {
+     "rates": {
+      "0.01": {
+       "planted_increase": 0.0019,
+       "planted_decrease": 0.0026,
+       "rate": 0.0019
+      },
+      "0.02": {
+       "planted_increase": 0.0312,
+       "planted_decrease": 0.0362,
+       "rate": 0.0312
+      },
+      "0.05": {
+       "planted_increase": 0.8208,
+       "planted_decrease": 0.8428,
+       "rate": 0.8208
+      },
+      "0.1": {
+       "planted_increase": 1.0,
+       "planted_decrease": 1.0,
+       "rate": 1.0
+      }
+     },
+     "smallest_with_80pct": 0.05
+    },
+    "fine_report_only": {
+     "0.03": 0.1825,
+     "0.04": 0.5093,
+     "0.06": 0.9593,
+     "0.07": 0.9934,
+     "0.08": 0.9996,
+     "0.09": 1.0
+    }
+   }
+  },
+  "smallest_with_80pct": {
+   "entropy": {
+    "1": 0.1,
+    "2": 0.1,
+    "3": 0.05
+   },
+   "surprise_report_only": {
+    "1": 0.1,
+    "2": 0.1,
+    "3": 0.05
+   }
+  }
+ },
+ "positive_control_dry_run": {
+  "exact_shift": {
+   "result": {
+    "delta": 0.1,
+    "max_error": 5.828670879282072e-16,
+    "passed": true,
+    "per_stage": {
+     "sft": {
+      "entropy test 1": 4.3021142204224816e-16,
+      "surprise test 1": 5.273559366969494e-16,
+      "entropy test 2": 4.440892098500626e-16,
+      "surprise test 2": 5.273559366969494e-16,
+      "entropy test 3": 0.0,
+      "surprise test 3": 0.0
+     },
+     "dpo": {
+      "entropy test 1": 0.0,
+      "surprise test 1": 0.0,
+      "entropy test 2": 4.579669976578771e-16,
+      "surprise test 2": 5.273559366969494e-16,
+      "entropy test 3": 4.718447854656915e-16,
+      "surprise test 3": 5.273559366969494e-16
+     },
+     "instruct": {
+      "entropy test 1": 0.0,
+      "surprise test 1": 0.0,
+      "entropy test 2": 0.0,
+      "surprise test 2": 0.0,
+      "entropy test 3": 4.579669976578771e-16,
+      "surprise test 3": 5.828670879282072e-16
+     }
+    }
+   },
+   "repeat": {
+    "delta": 0.1,
+    "max_error": 6.38378239159465e-16,
+    "passed": true,
+    "per_stage": {
+     "sft": {
+      "entropy test 1": 4.718447854656915e-16,
+      "surprise test 1": 5.273559366969494e-16,
+      "entropy test 2": 4.85722573273506e-16,
+      "surprise test 2": 5.273559366969494e-16,
+      "entropy test 3": 0.0,
+      "surprise test 3": 0.0
+     },
+     "dpo": {
+      "entropy test 1": 0.0,
+      "surprise test 1": 0.0,
+      "entropy test 2": 4.85722573273506e-16,
+      "surprise test 2": 5.551115123125783e-16,
+      "entropy test 3": 4.85722573273506e-16,
+      "surprise test 3": 5.273559366969494e-16
+     },
+     "instruct": {
+      "entropy test 1": 0.0,
+      "surprise test 1": 0.0,
+      "entropy test 2": 0.0,
+      "surprise test 2": 0.0,
+      "entropy test 3": 4.718447854656915e-16,
+      "surprise test 3": 6.38378239159465e-16
+     }
+    }
+   }
+  },
+  "found": {
+   "+0.10": {
+    "entropy_test3": "confirmed: above 0",
+    "surprise_test3": "repeated: above 0"
+   },
+   "-0.10": {
+    "entropy_test3": "confirmed: below 0",
+    "surprise_test3": "repeated: below 0"
+   }
+  },
+  "expected": {
+   "+0.10": [
+    "confirmed: above 0",
+    "repeated: above 0"
+   ],
+   "-0.10": [
+    "confirmed: below 0",
+    "repeated: below 0"
+   ]
+  },
+  "passed": true
+ },
+ "g1_reference": {
+  "passed": true,
+  "cells": {
+   "native/sft": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells/olmo3_self/full/native/read/result/assistant/sft_text__sft_reader",
+    "pinned_texts": true,
+    "reader": "sft",
+    "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+    "has_replicates_0_1": true,
+    "all_have_tokens": true,
+    "passed": true
+   },
+   "native/dpo": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells/olmo3_self/full/native/read/result/assistant/dpo_text__dpo_reader",
+    "pinned_texts": true,
+    "reader": "dpo",
+    "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+    "has_replicates_0_1": true,
+    "all_have_tokens": true,
+    "passed": true
+   },
+   "native/instruct": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells/olmo3_self/full/native/read/result/assistant/instruct_text__instruct_reader",
+    "pinned_texts": true,
+    "reader": "instruct",
+    "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+    "has_replicates_0_1": true,
+    "all_have_tokens": true,
+    "passed": true
+   },
+   "bare/sft": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells/olmo3_self/full/bare/read/result/assistant/sft_text__sft_reader",
+    "pinned_texts": true,
+    "reader": "sft",
+    "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+    "has_replicates_0_1": true,
+    "all_have_tokens": true,
+    "passed": true
+   },
+   "bare/dpo": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells/olmo3_self/full/bare/read/result/assistant/dpo_text__dpo_reader",
+    "pinned_texts": true,
+    "reader": "dpo",
+    "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+    "has_replicates_0_1": true,
+    "all_have_tokens": true,
+    "passed": true
+   },
+   "bare/instruct": {
+    "path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_self/results/cells/olmo3_self/full/bare/read/result/assistant/instruct_text__instruct_reader",
+    "pinned_texts": true,
+    "reader": "instruct",
+    "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+    "has_replicates_0_1": true,
+    "all_have_tokens": true,
+    "passed": true
+   }
+  }
+ },
+ "precondition_calibration": {
+  "cells": {
+   "result: sft_text__base_reader": {
+    "mean_M": 0.020721083660545453,
+    "c": 0.13667013610784823,
+    "a": 0.06571829433624554,
+    "b": 0.06666259467601776
+   },
+   "result: dpo_text__base_reader": {
+    "mean_M": 0.02537214194592565,
+    "c": 0.09251696444474732,
+    "a": 0.10635852125974798,
+    "b": 0.03894156446823707
+   },
+   "result: instruct_text__base_reader": {
+    "mean_M": 0.025952409163123722,
+    "c": 0.10097692715816013,
+    "a": 0.11053106647271371,
+    "b": 0.04595986237892738
+   },
+   "result: sft_text__sft_reader": {
+    "mean_M": 0.08166809821511249,
+    "c": 0.4758968678040381,
+    "a": 0.25637031719088554,
+    "b": 0.5140939011023595
+   },
+   "result: dpo_text__dpo_reader": {
+    "mean_M": 0.09732144227746897,
+    "c": 0.6200915689651783,
+    "a": 0.3298707398084494,
+    "b": 0.5663926738959092
+   },
+   "result: instruct_text__instruct_reader": {
+    "mean_M": 0.08319173731128592,
+    "c": 0.6760507840185593,
+    "a": 0.3072012937985934,
+    "b": 0.6208501366468576
+   },
+   "repeat: sft_text__base_reader": {
+    "mean_M": 0.022277998410946125,
+    "c": 0.11133393368277796,
+    "a": 0.08095341806228351,
+    "b": 0.04081935148972731
+   },
+   "repeat: dpo_text__base_reader": {
+    "mean_M": 0.027318586770877267,
+    "c": 0.11050934841235478,
+    "a": 0.07094387824718762,
+    "b": 0.05091825586098891
+   },
+   "repeat: instruct_text__base_reader": {
+    "mean_M": 0.027563922029991538,
+    "c": 0.10633688400953242,
+    "a": 0.0695416996112237,
+    "b": 0.04527301283983084
+   },
+   "repeat: sft_text__sft_reader": {
+    "mean_M": 0.08386867584138226,
+    "c": 0.4008238033319894,
+    "a": 0.21376238749004328,
+    "b": 0.4043164006792582
+   },
+   "repeat: dpo_text__dpo_reader": {
+    "mean_M": 0.08464310371487428,
+    "c": 0.6369321795228201,
+    "a": 0.27190223379203904,
+    "b": 0.5963158613214126
+   },
+   "repeat: instruct_text__instruct_reader": {
+    "mean_M": 0.09140169375001916,
+    "c": 0.715205515519931,
+    "a": 0.31548563806483376,
+    "b": 0.6670678607546366
+   }
+  },
+  "min_c_stage": 0.4008238033319894,
+  "min_c_base": 0.09251696444474732,
+  "proposed": {
+   "c_stage_min": 0.1,
+   "c_base_min": 0.05
+  },
+  "olmo2_would_pass": true
+ },
+ "budget": {
+  "minutes_by_step": {
+   "smoke_native": 9.461844714965325,
+   "smoke_bare": 9.461844714965325,
+   "full_native": 45.05719393619824,
+   "full_bare": 45.05719393619824
+  },
+  "gpu_minutes": 109.03807730232712,
+  "usd": 7.6326654111628995,
+  "usd_per_gpu_min": 0.07,
+  "cap_usd": 15.0,
+  "basis": {
+   "olmo2_full_s_seconds": {
+    "sft": 239.7,
+    "dpo": 347.8,
+    "instruct": 322.9,
+    "base": 1032.5
+   },
+   "olmo2_smoke_seconds": {
+    "sft": 41.7,
+    "dpo": 53.8,
+    "instruct": 63.9,
+    "base": 120.1
+   },
+   "olmo2_tokens": {
+    "sft": 59.1,
+    "dpo": 116.2,
+    "instruct": 114.1
+   },
+   "olmo3_default_tokens": {
+    "sft": 121.3,
+    "dpo": 128.0,
+    "instruct": 128.0
+   },
+   "olmo2_billed_usd": {
+    "first_run": 2.18,
+    "surprise_rerun": 2.7
+   }
+  }
+ },
+ "seconds": 13.3
+}

@@ -1,0 +1,162 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the smoke wrote results/inputs_shown_read-smoke.txt",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.inputs_shown_file_exists",
+   "value": true
+  },
+  {
+   "actual": 1,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "C1, 261114 THRESHOLDS.md line 63: 'The smoke prints two rendered inputs per format and writer kind.' The smoke shows 1 per kind (--show 1), no Y text, no repeat set",
+   "op": ">=",
+   "passed": false,
+   "path": "inputs.inputs_shown_per_kind_min",
+   "value": 2
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "C1, 261114 THRESHOLDS.md line 63: 'The owner reads them.' No record of an owner read exists for this run",
+   "op": "==",
+   "passed": false,
+   "path": "inputs.owner_read_of_smoke_inputs_recorded",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "modal_self.py main(): step 'read' starts the full read with no check that the smoke ran or passed",
+   "op": "==",
+   "passed": false,
+   "path": "inputs.launcher_has_smoke_before_full_check",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "no code of this run reads or hashes a rule file (THRESHOLDS.md, approved_hashes.json); check_old_code pins code only. G0 of 261113 THRESHOLDS.md line 89 asks for a rule hash",
+   "op": "==",
+   "passed": false,
+   "path": "inputs.launcher_has_rule_hash_check",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "no step of the launcher waits for the owner's read of the smoke inputs",
+   "op": "==",
+   "passed": false,
+   "path": "inputs.launcher_has_own_read_gate",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "C2, 261114 THRESHOLDS.md line 64: each reader re-reads 8 stored own replies within 0.02 nats; line 67: 'A failed check gives no reading.' No C2 step exists for this run",
+   "op": "==",
+   "passed": false,
+   "path": "inputs.c2_same_reader_check_ran",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the 8 OLMo-2 and OLMo-3 code files pinned in olmo3_self.py OLD_CODE still have their pinned SHA-256",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.all_pinned_code_matches",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "every one of the 108 cell manifests records the pinned code hashes",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.all_cells_code_equal_pins",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "every cell was read with the current olmo3_self.py (19d9fe62...)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.all_cells_wrapper_hash_equal_current",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the Qwen and Mistral rows.jsonl of every X and Y cell equal the OLMo-2 run's pinned files (XY_ROWS_SHA)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.xy_sources_equal_pins",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "every own-text cell was written and read by the stage pinned in stages_olmo3.json",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.own_sources_pinned_model",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "every cell file matches its SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.all_cell_checksums_match",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "C3, 261114 THRESHOLDS.md line 65: rows in order; own, X and Y cells hold the same question and replicate sequence",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.all_cells_aligned",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the float32 head check of self_read.py (HEAD_TOL max 1.0, mean 0.1) logged for all 108 full cells",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.head_check_within_tol",
+   "value": true
+  }
+ ],
+ "order": "self_olmo3",
+ "order_sha256": "822b5003915312e6bbfe10f9ea85a01b7c30eae7be0a0e39a94d48a0c907fcee",
+ "owner_read": null,
+ "owner_read_needed": true,
+ "passed": false,
+ "question": "Were the model inputs checked?",
+ "step": "inputs",
+ "time": "2026-11-26T23:43:16+0200"
+}

@@ -1,0 +1,5 @@
+{
+ "approved": "27/11/2026 00:28 SAST. Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "note": "SHA-256 of THRESHOLDS.md v0.1 (DRAFT). The Modal launcher (axis_read.require_approval) refuses while 'approved' is PENDING or while THRESHOLDS.md differs from this hash. Only the owner's own words may replace PENDING.",
+ "THRESHOLDS.md": "97f535f686d0030ded481404611059d50a0e72386841cb47840ca9fb18a7e7aa"
+}

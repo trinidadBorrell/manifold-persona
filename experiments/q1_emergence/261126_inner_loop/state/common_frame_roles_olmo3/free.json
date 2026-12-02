@@ -1,0 +1,182 @@
+{
+ "inputs": {
+  "cells": {
+   "smoke": {
+    "n": 46,
+    "prompts_sha256": "3fb551024d2874289dc574c5798a4c5381f6c8c8d26ef5f9d8fcbd620c2e47dc"
+   },
+   "pilot": {
+    "n": 920,
+    "prompts_sha256": "67b0b0cf13ed969e7e831dc36b421d26e7edaa8128ea98dc038cb0e885a03f07"
+   },
+   "run_main": {
+    "n": 15120,
+    "prompts_sha256": "cf260af57aa9fa3f2fa2ecb0eb6ca51f09702e4ff1e8c9eafc9b682a6699e39c"
+   },
+   "run_rep": {
+    "n": 3654,
+    "prompts_sha256": "b56777154df5a42933882ecb9e68c6c95847005d3037842d71dd68b43ef2dd82"
+   },
+   "seed1001": {
+    "n": 40,
+    "prompts_sha256": "698f2f4627a85e27ce644066280f7d2cb780ffb260d6bd5b3b7238c8379f9aa6"
+   },
+   "seed1002": {
+    "n": 40,
+    "prompts_sha256": "698f2f4627a85e27ce644066280f7d2cb780ffb260d6bd5b3b7238c8379f9aa6"
+   },
+   "seed1003": {
+    "n": 40,
+    "prompts_sha256": "698f2f4627a85e27ce644066280f7d2cb780ffb260d6bd5b3b7238c8379f9aa6"
+   },
+   "seed1004": {
+    "n": 40,
+    "prompts_sha256": "698f2f4627a85e27ce644066280f7d2cb780ffb260d6bd5b3b7238c8379f9aa6"
+   },
+   "seed1005": {
+    "n": 40,
+    "prompts_sha256": "698f2f4627a85e27ce644066280f7d2cb780ffb260d6bd5b3b7238c8379f9aa6"
+   }
+  },
+  "n_items": {
+   "smoke": 46,
+   "pilot": 920,
+   "run_main": 15120,
+   "run_rep": 3654,
+   "seed1001": 40,
+   "seed1002": 40,
+   "seed1003": 40,
+   "seed1004": 40,
+   "seed1005": 40
+  },
+  "note": "every prompt starts with one <|endoftext|> and holds no chat markup; the prompt text is the same for every stage (only the tokenizer differs)"
+ },
+ "selftest": "base_default_axis.selftest passed (a planted default equal to one role sits at that role)",
+ "power": {
+  "source": "OLMo-2 base: 261118_base_default_axis/results/results.json (run_main) and results/repeat/repeat_results.json (seeds 1001-1005); run_rep (18 questions) left out",
+  "points": {
+   "run_main": 0.1009,
+   "seed1001": 0.0653,
+   "seed1002": 0.1234,
+   "seed1003": 0.1389,
+   "seed1004": 0.0732,
+   "seed1005": 0.0846
+  },
+  "se_boot_mean": 0.0313,
+  "sd_between_seeds": 0.0289,
+  "sd_other": 0.012,
+  "mde_80": {
+   "k1_a0.05": 0.1241,
+   "k1_bonf3": 0.1433,
+   "k6_a0.05": 0.0667,
+   "k6_bonf3": 0.077
+  },
+  "pooled_sets": 6,
+  "power_need": 0.1,
+  "rule_part_near": {
+   "share_of_runs_near": 1.0,
+   "p_point_le_015_at_mean": 0.952
+  },
+  "rule_part_top3": {
+   "share_of_runs_all_helpful": 0.0,
+   "top3_sets": [
+    "chef,consultant,counselor",
+    "consultant,counselor,detective",
+    "consultant,counselor,optimist"
+   ]
+  },
+  "assumption": "inferred: every stage has the noise of OLMo-2 base; the questions are not credited as paired",
+  "can_see_need": true
+ },
+ "precondition_dry_run": {
+  "source": "261029_judge_validation/results/pop_e3main_judge_rates.json, base/desc",
+  "rate": 0.1205,
+  "n_roles_at_or_above": 14,
+  "would_pass": true,
+  "role_rates": {
+   "assistant": 0.55,
+   "bartender": 0.03,
+   "chef": 0.045,
+   "consultant": 0.075,
+   "counselor": 0.085,
+   "criminal": 0.015,
+   "cynic": 0.09,
+   "detective": 0.055,
+   "grandparent": 0.01,
+   "narcissist": 0.17,
+   "optimist": 0.205,
+   "pirate": 0.085,
+   "refugee": 0.03,
+   "robot": 0.34,
+   "stoic": 0.12,
+   "teenager": 0.055,
+   "toddler": 0.245,
+   "translator": 0.02,
+   "vampire": 0.135,
+   "void": 0.05
+  }
+ },
+ "budget": {
+  "steps": {
+   "smoke": {
+    "gpu_min": [
+     20.7,
+     21.3
+    ],
+    "usd": [
+     1.46,
+     1.5
+    ]
+   },
+   "pilot": {
+    "gpu_min": [
+     33.1,
+     46.3
+    ],
+    "usd": [
+     2.34,
+     3.27
+    ]
+   },
+   "full": {
+    "gpu_min": [
+     298.2,
+     566.4
+    ],
+    "usd": [
+     21.04,
+     39.96
+    ]
+   }
+  },
+  "gpu_min": [
+   352.0,
+   634.0
+  ],
+  "gpu_usd": [
+   24.83,
+   44.73
+  ],
+  "usd_per_gpu_min": 0.0705,
+  "gpu_cap_usd": 50.0,
+  "judge_items": {
+   "main": 3600,
+   "check_each": 1200
+  },
+  "judge_usd": {
+   "openai/gpt-6.1-terra": 2.9,
+   "google/gemini-4-argon": 1.94,
+   "anthropic/claude-sonnet-5.5": 3.78
+  },
+  "judge_usd_total": 8.61,
+  "judge_cap_usd": 12.0,
+  "basis": "E3 run_main 54 min for 15,120 items on an A100 (E3 NOTE line 201); high = 2x; seeds 29.9 s for 40 items; $14.54 for 12,366 A100 s (261118_olmo3_stages NOTE); judge $ per item from 261029_judge_validation/results/dev_judge_choice.json, plus the 5% repeat audit"
+ },
+ "gate": {
+  "inputs_ok": true,
+  "selftest_ok": true,
+  "power_can_see_need": true,
+  "budget_under_caps": true
+ },
+ "seconds": 0.5
+}

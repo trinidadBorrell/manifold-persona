@@ -1,0 +1,88 @@
+{
+ "checks": [
+  {
+   "actual": "confirmed: above 0",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "note": "native: the entropy analysis wrote its tests",
+   "op": "exists",
+   "passed": true,
+   "path": "tests.1.result"
+  },
+  {
+   "actual": "repeated: below 0",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/surprise_results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/surprise_results.json",
+   "note": "native: the surprise analysis wrote its tests",
+   "op": "exists",
+   "passed": true,
+   "path": "tests.1.result"
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+   "note": "native: positive control 1 (real data, 95% interval above 0 in every stage-reader cell) and 2 (planted 0.10 moves each test exactly) (THRESHOLDS.md here)",
+   "op": "==",
+   "passed": true,
+   "path": "positive_control_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+   "note": "native: power on the OLMo-3 cells before any estimate (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+   "op": "==",
+   "passed": true,
+   "path": "entropy_power_sees_needed",
+   "value": true
+  },
+  {
+   "actual": "confirmed: above 0",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/results.json",
+   "note": "bare: the entropy analysis wrote its tests",
+   "op": "exists",
+   "passed": true,
+   "path": "tests.1.result"
+  },
+  {
+   "actual": "repeated: below 0",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/surprise_results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/surprise_results.json",
+   "note": "bare: the surprise analysis wrote its tests",
+   "op": "exists",
+   "passed": true,
+   "path": "tests.1.result"
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/controls.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/controls.json",
+   "note": "bare: positive control 1 (real data, 95% interval above 0 in every stage-reader cell) and 2 (planted 0.10 moves each test exactly) (THRESHOLDS.md here)",
+   "op": "==",
+   "passed": true,
+   "path": "positive_control_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/controls.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/controls.json",
+   "note": "bare: power on the OLMo-3 cells before any estimate (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+   "op": "==",
+   "passed": true,
+   "path": "entropy_power_sees_needed",
+   "value": true
+  }
+ ],
+ "order": "cross_role_olmo3",
+ "order_sha256": "420be35b0c17fa86df7426880e51a5dd9a86d4eca03b6ce086ce1906d230ce14",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the analysis pass its checks (G0, G1, power, positive control) before the readings?",
+ "step": "read",
+ "time": "2026-11-27T01:02:10+0200"
+}

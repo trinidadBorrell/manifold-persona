@@ -16,6 +16,7 @@ replies are left out. A fixed random half is the calibration set, the other half
 import hashlib
 import json
 import random
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -35,8 +36,15 @@ def rid(run, i):
 
 
 def main(judge_dir):
-    judge_dir = Path(judge_dir)
-    assert HERE not in judge_dir.resolve().parents, "judge dir must be outside the experiment folder"
+    judge_dir = Path(judge_dir).resolve()
+    repo = HERE.parents[2]
+    if judge_dir == repo or repo in judge_dir.parents or judge_dir in repo.parents:
+        raise SystemExit("judge dir must be outside the repo")
+    filled = [p.name for p in ((HERE / "human" / "pass1_blind.md"), (HERE / "human" / "pass2_target.md"))
+              if p.exists() and re.search(r"^(?:guesses|clear character \(yes/no\)|plays target \(yes/no\)): *\S",
+                                          p.read_text(), re.M)]
+    if filled:
+        raise SystemExit(f"human sheets with labels exist ({filled}); a new run would erase them. Move them first.")
     rows = []
     for run in RUNS:
         for l in open(HERE / run / "replies.jsonl"):

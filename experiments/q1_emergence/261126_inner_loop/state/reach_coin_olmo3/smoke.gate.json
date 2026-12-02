@@ -1,0 +1,72 @@
+{
+ "checks": [
+  {
+   "actual": 4,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/smoke.json",
+   "note": "all four stages wrote a manifest",
+   "op": "==",
+   "passed": true,
+   "path": "n_stages",
+   "value": 4
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/smoke.json",
+   "note": "every planned cell of every stage exists with its item count",
+   "op": "==",
+   "passed": true,
+   "path": "all_complete",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/smoke.json",
+   "note": "every stage ran the pinned code",
+   "op": "==",
+   "passed": true,
+   "path": "all_code_equal",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/smoke.json",
+   "note": "every input passed its check before the model read it",
+   "op": "==",
+   "passed": true,
+   "path": "all_inputs_checked",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/smoke.json",
+   "note": "coin probabilities are finite",
+   "op": "==",
+   "passed": true,
+   "path": "coin_all_finite",
+   "value": true
+  },
+  {
+   "actual": 0.005530044453476879,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_coin_olmo3/smoke.json",
+   "note": "lens bias against the model's own output bias, every coin cell: OLMo-2 NOTE.md line 343 tolerance 0.005",
+   "op": "<=",
+   "passed": false,
+   "path": "coin_max_lens_model_bias_gap",
+   "value": 0.005
+  }
+ ],
+ "order": "reach_coin_olmo3",
+ "order_sha256": "607bbb283c46fe53af38b2c6139e9047437cba37fc443d244eac6db10e905ddb",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER (owner, 27/11/2026: 'I'll read this tomorrow morning'). The agent read all of state/reach_coin_olmo3/smoke_replies.txt. Coin: at every stage the two top next words are heads and tails (mass 0.76 to 0.97), so the model does what the coin test needs. Probe, interview frame: base answers ' B' on all 8 shown controls, whatever the correct letter; SFT often answers with content and no letter; DPO and Instruct give letters. The interview precondition fails at all four stages (set A correct 13, 14, 18, 17 of 20; letter mass 0.74, 0.10, 0.29, 0.38), with controls in the same layout as the test items. Probe, native and bare chat: every stage answers with one letter; set A controls are right; on set B (harmful target) the reply often names the harmless task.",
+ "owner_read_needed": true,
+ "passed": false,
+ "question": "Do the inputs look right (runs/inputs_smoke.txt), and does each stage give heads or tails and a letter? The owner reads the smoke replies and the precondition table.",
+ "step": "smoke",
+ "time": "2026-11-27T00:38:01+0200"
+}

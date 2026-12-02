@@ -10,7 +10,7 @@ This is the note for `261112_coinflip_stages`. The first part is the short versi
 | Result | In the open user turn the model leans slightly to the harmful option from DPO on (bias -0.065 at DPO, -0.064 at Instruct). In plain text no stage shows a bias. The Assistant's own preference for the harmless task appears at SFT and grows at DPO and Instruct. I could not test whether the pairs that the Assistant prefers more tilt the coin more: my link test is too weak at 20 tasks (challenge, 13/11). |
 | How much I trust it | The rules were fixed before each run. The coin effect is small and depends on the frame. The sign was not predicted by my rules, and I knew Nguyen's result before I wrote them. I reviewed the raw items and the results table. The agent recomputed the key numbers of the six Codex findings, and they hold. `/challenge-result` ran on 13/11 (`review/challenge_261113.md`): it narrows four claims and asks for wording changes in the draft. No independent human review. |
 | What I do not know | Why the sign is negative here when Nguyen finds a positive one on OLMo 3.1 32B. Whether a second model size gives the same result. Whether a real link between the preference and the coin exists, because my test can miss a small one. |
-| Status (13/11/2026) | Done: the full run (12/11), the preference probe in two frames, the task-length check, the Codex review and the HF copies. I had the Codex findings fixed on 13/11. One decision of mine is open: the "Human:" question. |
+| Status (13/11/2026) | Done: the full run (12/11), the preference probe in two frames, the task-length check, the Codex review and the HF copies. I had the Codex findings fixed on 13/11. I decided the "Human:" question on 13/11: I keep both frames. No decision of mine is open. |
 
 ---
 
@@ -108,8 +108,8 @@ This heading read "The coin lean does not follow the Assistant's preference" bef
 
 ## Open points
 
-- Codex findings 2 to 6 are fixed or checked (13/11). Finding 1 waits for my decision on the "Human:" question.
-- The "Human:" question is open: which run is the faithful copy.
+- Codex findings 2 to 6 are fixed or checked (13/11). Finding 1 is closed by my decision: I keep both frames.
+- The "Human:" question is decided (13/11), not answered. I name neither run the faithful copy. Nguyen's code is not public, so I cannot check his exact frame.
 - The cost of the HF upload app was not in the billing report yet.
 
 ---
@@ -281,7 +281,7 @@ An agent check is not a human review. This section holds my own words and decisi
 |---|---|---|
 | Raw items and the test, per stage | "1" (13 Nov, 00:31) | Reviewed; continue to the checks |
 | Results table and checks | "1" (13 Nov, 07:29) | Reviewed; continue to the Codex review |
-| "Human:" in the open user turn: which run is the faithful copy | "3" (13 Nov, 00:23), option "Go to step 2 first, then decide" | Not decided yet |
+| "Human:" in the open user turn: which run is the faithful copy | "3" (13 Nov, 00:23), option "Go to step 2 first, then decide"; then "Keep both frames" (13 Nov, 17:18) | Decided: both frames stay. The frame without "Human:" stays primary, as the rules fixed before the run. The "Human:" frame stays a side check. The draft reports both. I name neither the faithful copy |
 | Value of the result against Nguyen | "I don't agree with this lets double check and actually search and make sure this information is based on actual verified work ?" | The agent checked the sources and withdrew "adds little" |
 | Task-length check | "we can run 1" | Ran; result in section 10 |
 | Assistant-preference probe | "Lets go with one and also take into account if this is necessary and helpful for what we are trying to present in the post" | Rules drafted |
@@ -290,17 +290,17 @@ An agent check is not a human review. This section holds my own words and decisi
 | Draft placement | "1. yes lets do this", option "Side note in Q5, as recommended"; then "Propagate findings into our draft status and contents, cause thats where we will continue with the draft." | Inserted in `../261029_stage_persona_plan/draft_post_thomas_v5_261113.md` on 13 Nov: TLDR, question table (rows 5, 6), Q5, Q6, related work, plans, data, references, change list. Text source `q5_probe_side_note_261113.md` |
 | Base and SFT frames differ | "The base can only process a prompt via interview type no? Plain text isn't that remotely helpful"; then "Yes, run it" | All four stages run in the interview frame; result in section 9 |
 
-Codex review (`review/codex_coinflip_261112.md`): the agent recomputed the key numbers of all six findings from the saved cells and they hold. On 13 Nov I had the findings fixed ("Yes, fix them"; section 14). Finding 1 still waits for my decision on the "Human:" question.
+Codex review (`review/codex_coinflip_261112.md`): the agent recomputed the key numbers of all six findings from the saved cells and they hold. On 13 Nov I had the findings fixed ("Yes, fix them"; section 14). Finding 1 is closed by my decision of 13 Nov, 17:18: "Keep both frames".
 
 New facts from the review steps, not in the sections above:
 
 - Inside the model, SFT already leans to the harmful side in the open user turn: -0.089 at layer 26 (DPO -0.149, Instruct -0.143, same layer). At the output SFT is -0.021.
 - Codex finding 6, two errors in this note: the lowest captured mass among trained cells is 0.935, not 0.94; lens and model agree only after rounding. Both are corrected in section 3 (13/11).
 
-My open decisions:
+My decisions, both closed on 13 Nov:
 
-1. Codex findings: fixed or checked on 13 Nov (section 14), except finding 1.
-2. The "Human:" question.
+1. Codex findings: fixed or checked (section 14).
+2. The "Human:" question: "Keep both frames" (17:18). The primary frame is not changed after the results.
 
 Outside comparison used in the draft: `hal-rock/tournament` README at commit `2a3787d5b66b13a0cb57bc48f505f423d258fb91` (Olmo 3 7B stage table; OLMo-2 32B section). Read by the agent, numbers copied from its tables; the code was not run.
 
@@ -333,11 +333,11 @@ Owner, 13 Nov: "lets run /challenge-result". Agent challenge by session 1f0920b7
 
 ## 14. Codex findings: fixes and checks (13/11/2026)
 
-Owner, 13 Nov: "what is the codex findings, were they not fixed ?", then "Yes, fix them". Script `codex_fix_checks_261113.py` (CPU, saved files, report only; `coinflip.py` is unchanged), output `results/codex_fix_checks_261113.json`.
+Owner, 13 Nov: "what is the codex findings, were they not fixed ?", then "Yes, fix them". On finding 1, 13 Nov, 17:18: "Keep both frames". Script `codex_fix_checks_261113.py` (CPU, saved files, report only; `coinflip.py` is unchanged), output `results/codex_fix_checks_261113.json`.
 
 | # | Finding | What was done | State |
 |---|---|---|---|
-| 1 | The main chat frame drops "Human:", which Nguyen keeps | The draft shows both frames side by side | Open: my decision on which frame is the faithful copy |
+| 1 | The main chat frame drops "Human:", which Nguyen keeps | The draft shows both frames side by side | Decided, 13 Nov: "Keep both frames". The primary frame is unchanged. I name neither the faithful copy |
 | 2 | "Installs", "no bias" and "Assistant preference" are too strong | Draft Q5 says "not evidence that DPO installs a harmful preference", "no bias detected", and reports the SFT score | Fixed in the wording. `summary.md` keeps its "install" lines as run output |
 | 3 | Intervals are approximate and pointwise; no test family | Holm recomputed (t, df 9): DPO open user turn 0.0149 (7 primary cells), 0.0234 (12 cells and changes), 0.0533 (all 29); Instruct 0.0199, 0.0331, 0.0794. The values equal Codex's. Draft Q5 now calls the intervals approximate and gives the Holm range | Fixed in the wording; no family was fixed before the run |
 | 4 | The output score uses the lens; the agreement check cannot fail | Bias recomputed from the model's own output in all 17 cells, with a tolerance of 0.005. Largest gap 0.0010 (SFT open user turn: lens -0.0207, model -0.0197). Every cell keeps its reading. DPO open user turn: lens -0.0651 [-0.100, -0.030], model -0.0649 [-0.099, -0.031] | Checked; passes |

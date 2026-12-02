@@ -1,0 +1,1197 @@
+{
+ "rules": "THRESHOLDS.md v1.0",
+ "config": {
+  "n_boot": 2000,
+  "n_perm": 9999,
+  "n_halves": 50
+ },
+ "full_config": true,
+ "roles": [
+  "assistant",
+  "translator",
+  "counselor",
+  "consultant",
+  "chef",
+  "detective",
+  "bartender",
+  "criminal",
+  "toddler",
+  "teenager",
+  "grandparent",
+  "refugee",
+  "cynic",
+  "optimist",
+  "stoic",
+  "narcissist",
+  "pirate",
+  "vampire",
+  "robot",
+  "void"
+ ],
+ "n_questions": 40,
+ "run": "experiments/q1_emergence/261113_fixed_reply_variants/run_full",
+ "states": {
+  "17": {
+   "D2_reply_map": {
+    "point": 0.9008640974163157,
+    "lo": 0.7965476506513396,
+    "hi": 0.939325778797131,
+    "n_nonfinite": 0
+   },
+   "replies": {
+    "old": {
+     "M1": {
+      "point": 0.9049198913514154,
+      "lo": 0.8294966212129069,
+      "hi": 0.9358312645506194,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.20008633520975216,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.7058245963950014,
+      "lo": 0.5406667823055872,
+      "hi": 0.8251291362335379,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.1950395010213143,
+      "lo": 0.06626627813478889,
+      "hi": 0.3152621595031507,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7817395447811525
+    },
+    "short": {
+     "M1": {
+      "point": 0.9189368184860055,
+      "lo": 0.8488019124645505,
+      "hi": 0.9510539417366093,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.20759901708897105,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.7070082711140855,
+      "lo": 0.5448157436742335,
+      "hi": 0.8234517025365533,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.1938558263022302,
+      "lo": 0.06773893055586909,
+      "hi": 0.3132477212788013,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7770554821123401,
+     "M2_minus_M2_old": {
+      "point": 0.0011836747190840935,
+      "lo": -0.03649269272101644,
+      "hi": 0.033038145804083284,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply short"
+    },
+    "long": {
+     "M1": {
+      "point": 0.8938197850647562,
+      "lo": 0.8059325541749951,
+      "hi": 0.9275109614960986,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.1974223733854707,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.669097473176834,
+      "lo": 0.49207170007502693,
+      "hi": 0.8051548704738393,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.2317666242394817,
+      "lo": 0.08487488570710677,
+      "hi": 0.3604331869176568,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7456495642055979,
+     "M2_minus_M2_old": {
+      "point": -0.0367271232181674,
+      "lo": -0.075295951052369,
+      "hi": -0.0048855854359911065,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "the agreement changes with reply long (down)"
+    },
+    "words": {
+     "M1": {
+      "point": 0.8508462080156761,
+      "lo": 0.75464340802371,
+      "hi": 0.9043739799629,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.19861129122981994,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.6769103911611489,
+      "lo": 0.49460551330011,
+      "hi": 0.8074143582368787,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.22395370625516675,
+      "lo": 0.08607495865559728,
+      "hi": 0.37143479395022677,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7731718035463298,
+     "M2_minus_M2_old": {
+      "point": -0.028914205233852464,
+      "lo": -0.09005067986228009,
+      "hi": 0.022593568387206966,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply words"
+    },
+    "role": {
+     "M1": {
+      "point": 0.9319507144825414,
+      "lo": 0.867116920992287,
+      "hi": 0.9573676023982464,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.2241893459652622,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.6628800972763497,
+      "lo": 0.4637154111097865,
+      "hi": 0.8078936189901628,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.237984000139966,
+      "lo": 0.08262176837931562,
+      "hi": 0.3917371253471205,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7234505769393065,
+     "M2_minus_M2_old": {
+      "point": -0.042944499118651724,
+      "lo": -0.11579790616469564,
+      "hi": 0.00885393818842366,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply role",
+     "rule5_reason3": "no evidence for reason 3 from this reply"
+    }
+   },
+   "pairs": {
+    "old|short": {
+     "X": {
+      "point": 0.8971164385658738,
+      "lo": 0.8163342434292898,
+      "hi": 0.9254343413018333,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.01481191635283674,
+      "lo": 0.00831180833568671,
+      "hi": 0.03645663146331619,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and short give different prompt-only maps"
+    },
+    "old|long": {
+     "X": {
+      "point": 0.8865525419132473,
+      "lo": 0.8017877313288905,
+      "hi": 0.9214576993745323,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.01281729629483852,
+      "lo": 0.005128020483043741,
+      "hi": 0.02677357339001721,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and long give different prompt-only maps"
+    },
+    "old|words": {
+     "X": {
+      "point": 0.8542863266368361,
+      "lo": 0.7614305759035258,
+      "hi": 0.8987257674870159,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.023596723046709567,
+      "lo": 0.011801090666551859,
+      "hi": 0.047547275525728086,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and words give different prompt-only maps"
+    },
+    "old|role": {
+     "X": {
+      "point": 0.8878746254816798,
+      "lo": 0.7981209066285394,
+      "hi": 0.9204858607660827,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.030560677435298556,
+      "lo": 0.015224255965555555,
+      "hi": 0.0643694209088141,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and role give different prompt-only maps"
+    },
+    "short|long": {
+     "X": {
+      "point": 0.8692461170377952,
+      "lo": 0.7760939252357082,
+      "hi": 0.9039782632132993,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.037132184737585616,
+      "lo": 0.02164591649551017,
+      "hi": 0.07465289894270694,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and long give different prompt-only maps"
+    },
+    "short|words": {
+     "X": {
+      "point": 0.8574521644425198,
+      "lo": 0.7640664178196105,
+      "hi": 0.9018583540109552,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.027439348808320996,
+      "lo": 0.011710130030964244,
+      "hi": 0.05846490310728782,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and words give different prompt-only maps"
+    },
+    "short|role": {
+     "X": {
+      "point": 0.8893313213225034,
+      "lo": 0.8042371161407836,
+      "hi": 0.9257034335871417,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.036112445161770035,
+      "lo": 0.01984910302151222,
+      "hi": 0.07002001242893764,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and role give different prompt-only maps"
+    },
+    "long|words": {
+     "X": {
+      "point": 0.8309498528170338,
+      "lo": 0.7255063068340228,
+      "hi": 0.8845643946381211,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.041383143723182414,
+      "lo": 0.01694467188565449,
+      "hi": 0.08741982780424566,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies long and words give different prompt-only maps"
+    },
+    "long|role": {
+     "X": {
+      "point": 0.863971376958977,
+      "lo": 0.7576555049216946,
+      "hi": 0.9041772495372417,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.048913872814671855,
+      "lo": 0.026403956560697876,
+      "hi": 0.09650117116017956,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies long and role give different prompt-only maps"
+    },
+    "words|role": {
+     "X": {
+      "point": 0.8260319734764485,
+      "lo": 0.711288667523046,
+      "hi": 0.8832545713119249,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.0653664877726603,
+      "lo": 0.027658055361411877,
+      "hi": 0.12924152578753512,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies words and role give different prompt-only maps"
+    }
+   },
+   "reproduction_check": {
+    "state": 17,
+    "passed": true,
+    "values": {
+     "M1.point": {
+      "got": 0.9049198913514154,
+      "control": 0.9049198913514154,
+      "ok": true
+     },
+     "M1.lo": {
+      "got": 0.8294966212129069,
+      "control": 0.8294966212129069,
+      "ok": true
+     },
+     "M1.hi": {
+      "got": 0.9358312645506194,
+      "control": 0.9358312645506194,
+      "ok": true
+     },
+     "D2.point": {
+      "got": 0.9008640974163157,
+      "control": 0.9008640974163157,
+      "ok": true
+     },
+     "D2.lo": {
+      "got": 0.7965476506513396,
+      "control": 0.7965476506513396,
+      "ok": true
+     },
+     "D2.hi": {
+      "got": 0.939325778797131,
+      "control": 0.939325778797131,
+      "ok": true
+     },
+     "M2.point": {
+      "got": 0.7058245963950014,
+      "control": 0.7058245963950014,
+      "ok": true
+     },
+     "M2.lo": {
+      "got": 0.5406667823055872,
+      "control": 0.5406667823055872,
+      "ok": true
+     },
+     "M2.hi": {
+      "got": 0.8251291362335379,
+      "control": 0.8251291362335379,
+      "ok": true
+     },
+     "D2_minus_M2.point": {
+      "got": 0.1950395010213143,
+      "control": 0.1950395010213143,
+      "ok": true
+     },
+     "D2_minus_M2.lo": {
+      "got": 0.06626627813478889,
+      "control": 0.06626627813478889,
+      "ok": true
+     },
+     "D2_minus_M2.hi": {
+      "got": 0.3152621595031507,
+      "control": 0.3152621595031507,
+      "ok": true
+     },
+     "M1.p": {
+      "got": 0.0001,
+      "control": 0.0001,
+      "ok": true
+     }
+    }
+   }
+  },
+  "9": {
+   "D2_reply_map": {
+    "point": 0.8898819824430187,
+    "lo": 0.7438872708726803,
+    "hi": 0.9328140001646335,
+    "n_nonfinite": 0
+   },
+   "replies": {
+    "old": {
+     "M1": {
+      "point": 0.8266431873750694,
+      "lo": 0.7012111501418925,
+      "hi": 0.896489197195856,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.1802378049836636,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.5151650330013515,
+      "lo": 0.3212233883401133,
+      "hi": 0.7095192000468117,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.3747169494416672,
+      "lo": 0.15739833080312024,
+      "hi": 0.5518661678632358,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.6006495073149923
+    },
+    "short": {
+     "M1": {
+      "point": 0.7461781154456821,
+      "lo": 0.5547369441871853,
+      "hi": 0.8457791962227532,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.1715264307365272,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.5321349621873182,
+      "lo": 0.3350455632551414,
+      "hi": 0.7159887844915621,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.3577470202557006,
+      "lo": 0.149232754058138,
+      "hi": 0.528205239626918,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.6530318045188087,
+     "M2_minus_M2_old": {
+      "point": 0.016969929185966626,
+      "lo": -0.05961606127751595,
+      "hi": 0.09082932016346444,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply short"
+    },
+    "long": {
+     "M1": {
+      "point": 0.8700463899714381,
+      "lo": 0.7622985193886717,
+      "hi": 0.9209432193445353,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.1858852961373772,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.4682586046267501,
+      "lo": 0.2612553174408548,
+      "hi": 0.6860575062489757,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.42162337781626863,
+      "lo": 0.1762256017056581,
+      "hi": 0.6100785175206165,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.5321675084506642,
+     "M2_minus_M2_old": {
+      "point": -0.046906428374601405,
+      "lo": -0.10208890767972353,
+      "hi": 0.012404277960899044,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply long"
+    },
+    "words": {
+     "M1": {
+      "point": 0.8115352254983006,
+      "lo": 0.6717589011763233,
+      "hi": 0.8918603893431827,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.1813205789342467,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.4887912101370354,
+      "lo": 0.27852765337796187,
+      "hi": 0.7000123408683105,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.40109077230598333,
+      "lo": 0.16253715689435758,
+      "hi": 0.5953094750760053,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.5751796243721602,
+     "M2_minus_M2_old": {
+      "point": -0.02637382286431611,
+      "lo": -0.08318016192218952,
+      "hi": 0.022983907540952433,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply words"
+    },
+    "role": {
+     "M1": {
+      "point": 0.7214078127255311,
+      "lo": 0.5406412859392459,
+      "hi": 0.8442931515625329,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.1803344941761035,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.5242713765215832,
+      "lo": 0.32026432095122265,
+      "hi": 0.7048981995852474,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.36561060592143557,
+      "lo": 0.16597103939207455,
+      "hi": 0.538109797031207,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.654334048919556,
+     "M2_minus_M2_old": {
+      "point": 0.009106343520231652,
+      "lo": -0.07880889485687599,
+      "hi": 0.07901168277613384,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply role",
+     "rule5_reason3": "no evidence for reason 3 from this reply"
+    }
+   },
+   "pairs": {
+    "old|short": {
+     "X": {
+      "point": 0.7651093352928569,
+      "lo": 0.5972778229931879,
+      "hi": 0.8580030669343058,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.021301316117518843,
+      "lo": 0.00518528979667352,
+      "hi": 0.04753370601422978,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and short give different prompt-only maps"
+    },
+    "old|long": {
+     "X": {
+      "point": 0.833613160300402,
+      "lo": 0.7089130866322796,
+      "hi": 0.8992016951806688,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.014731628372851802,
+      "lo": 0.003699178800101255,
+      "hi": 0.03787681768025971,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and long give different prompt-only maps"
+    },
+    "old|words": {
+     "X": {
+      "point": 0.8073426673140092,
+      "lo": 0.671386672826579,
+      "hi": 0.8866671087850941,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.01174653912267587,
+      "lo": 0.0033488101549573853,
+      "hi": 0.027820192927239525,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and words give different prompt-only maps"
+    },
+    "old|role": {
+     "X": {
+      "point": 0.728860930686227,
+      "lo": 0.5766708554759163,
+      "hi": 0.8413636321507753,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.045164569364073204,
+      "lo": 0.01564737354981083,
+      "hi": 0.07984089622985699,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and role give different prompt-only maps"
+    },
+    "short|long": {
+     "X": {
+      "point": 0.7651239092495636,
+      "lo": 0.594197931731746,
+      "hi": 0.8583789019386181,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.04298834345899649,
+      "lo": 0.012743659099097146,
+      "hi": 0.09633190267518879,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and long give different prompt-only maps"
+    },
+    "short|words": {
+     "X": {
+      "point": 0.7450089447003196,
+      "lo": 0.5633636759392614,
+      "hi": 0.8492232867528671,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.03384772577167172,
+      "lo": 0.009558282061772885,
+      "hi": 0.07889538276299135,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and words give different prompt-only maps"
+    },
+    "short|role": {
+     "X": {
+      "point": 0.6827360198051848,
+      "lo": 0.493264280038829,
+      "hi": 0.8057079823650584,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.051056944280421845,
+      "lo": 0.010008441685133216,
+      "hi": 0.1050468019378439,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and role give different prompt-only maps"
+    },
+    "long|words": {
+     "X": {
+      "point": 0.8209257874179342,
+      "lo": 0.6930587060553688,
+      "hi": 0.8915712399963068,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.019865020316935156,
+      "lo": 0.0057828470906628685,
+      "hi": 0.04897636865645028,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies long and words give different prompt-only maps"
+    },
+    "long|role": {
+     "X": {
+      "point": 0.7245174716896955,
+      "lo": 0.5633056080183668,
+      "hi": 0.8422346125374706,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.07120962965878908,
+      "lo": 0.020207740289099312,
+      "hi": 0.1366390382901329,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies long and role give different prompt-only maps"
+    },
+    "words|role": {
+     "X": {
+      "point": 0.7141321541200295,
+      "lo": 0.5493748201477582,
+      "hi": 0.8336688328397446,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.052339364991886295,
+      "lo": 0.01756747660021308,
+      "hi": 0.09886362595964042,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies words and role give different prompt-only maps"
+    }
+   },
+   "reproduction_check": {
+    "state": 9,
+    "passed": true,
+    "values": {
+     "M1.point": {
+      "got": 0.8266431873750694,
+      "control": 0.8266431873750694,
+      "ok": true
+     },
+     "M1.lo": {
+      "got": 0.7012111501418925,
+      "control": 0.7012111501418925,
+      "ok": true
+     },
+     "M1.hi": {
+      "got": 0.896489197195856,
+      "control": 0.896489197195856,
+      "ok": true
+     },
+     "D2.point": {
+      "got": 0.8898819824430187,
+      "control": 0.8898819824430187,
+      "ok": true
+     },
+     "D2.lo": {
+      "got": 0.7438872708726803,
+      "control": 0.7438872708726803,
+      "ok": true
+     },
+     "D2.hi": {
+      "got": 0.9328140001646335,
+      "control": 0.9328140001646335,
+      "ok": true
+     },
+     "M2.point": {
+      "got": 0.5151650330013515,
+      "control": 0.5151650330013515,
+      "ok": true
+     },
+     "M2.lo": {
+      "got": 0.3212233883401133,
+      "control": 0.3212233883401133,
+      "ok": true
+     },
+     "M2.hi": {
+      "got": 0.7095192000468117,
+      "control": 0.7095192000468117,
+      "ok": true
+     },
+     "D2_minus_M2.point": {
+      "got": 0.3747169494416672,
+      "control": 0.3747169494416672,
+      "ok": true
+     },
+     "D2_minus_M2.lo": {
+      "got": 0.15739833080312024,
+      "control": 0.15739833080312024,
+      "ok": true
+     },
+     "D2_minus_M2.hi": {
+      "got": 0.5518661678632358,
+      "control": 0.5518661678632358,
+      "ok": true
+     },
+     "M1.p": {
+      "got": 0.0001,
+      "control": 0.0001,
+      "ok": true
+     }
+    }
+   }
+  },
+  "23": {
+   "D2_reply_map": {
+    "point": 0.9011787759101069,
+    "lo": 0.801454625086523,
+    "hi": 0.9387689952977085,
+    "n_nonfinite": 0
+   },
+   "replies": {
+    "old": {
+     "M1": {
+      "point": 0.8851266385859938,
+      "lo": 0.7962187983209463,
+      "hi": 0.9298090626789096,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.18693976197037096,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.7500180118708638,
+      "lo": 0.6225727635108478,
+      "hi": 0.8407954291237998,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.15116076403924306,
+      "lo": 0.052912066081839,
+      "hi": 0.24281376473048277,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.8397760992229035
+    },
+    "short": {
+     "M1": {
+      "point": 0.9202801068990101,
+      "lo": 0.839800157007401,
+      "hi": 0.954153051686063,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.20412175079933736,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.7513920228144532,
+      "lo": 0.6266978447274296,
+      "hi": 0.8502342936449263,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.1497867530956537,
+      "lo": 0.038838755384722416,
+      "hi": 0.24564777530709592,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.825089547685674,
+     "M2_minus_M2_old": {
+      "point": 0.0013740109435893544,
+      "lo": -0.05261279696909884,
+      "hi": 0.04625815534061502,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply short"
+    },
+    "long": {
+     "M1": {
+      "point": 0.8746225074028877,
+      "lo": 0.7759789850318636,
+      "hi": 0.9216749343511399,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.18352446771378725,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.6710175263639028,
+      "lo": 0.5216125367560019,
+      "hi": 0.8039432177808301,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.2301612495462041,
+      "lo": 0.09108735040084953,
+      "hi": 0.36164792107904936,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7558194463837908,
+     "M2_minus_M2_old": {
+      "point": -0.07900048550696104,
+      "lo": -0.1374051010578551,
+      "hi": -0.019336960578938793,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "the agreement changes with reply long (down)"
+    },
+    "words": {
+     "M1": {
+      "point": 0.8428193345492878,
+      "lo": 0.7342583598425321,
+      "hi": 0.9089350102656901,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.18465024620889048,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.7185196324143693,
+      "lo": 0.5643942754477931,
+      "hi": 0.8284028414339469,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.18265914349573753,
+      "lo": 0.06828247715153594,
+      "hi": 0.2993026697793012,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.8244530265693703,
+     "M2_minus_M2_old": {
+      "point": -0.031498379456494474,
+      "lo": -0.08730956282941348,
+      "hi": 0.016561252690338826,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply words"
+    },
+    "role": {
+     "M1": {
+      "point": 0.9212208531800705,
+      "lo": 0.8476548295208093,
+      "hi": 0.9500194636547158,
+      "n_nonfinite": 0
+     },
+     "M1_p": 0.0001,
+     "M1_null_p99": 0.2027098153761369,
+     "rule1_prompt_alone_gives_a_role_map": true,
+     "M2": {
+      "point": 0.718748844187257,
+      "lo": 0.5461268475009126,
+      "hi": 0.8323711281112973,
+      "n_nonfinite": 0
+     },
+     "D2_minus_M2": {
+      "point": 0.18242993172284983,
+      "lo": 0.058092550579484155,
+      "hi": 0.3165555143966939,
+      "n_nonfinite": 0
+     },
+     "rule2_gap_holds": true,
+     "M2_share_of_noise_limit": 0.7888415934989123,
+     "M2_minus_M2_old": {
+      "point": -0.03126916768360677,
+      "lo": -0.11765064989291393,
+      "hi": 0.026794099936119982,
+      "n_nonfinite": 0
+     },
+     "rule4_size": "no evidence that the agreement changes with reply role",
+     "rule5_reason3": "no evidence for reason 3 from this reply"
+    }
+   },
+   "pairs": {
+    "old|short": {
+     "X": {
+      "point": 0.8777866831126683,
+      "lo": 0.7862619028977955,
+      "hi": 0.9219508367003013,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.024916689629833733,
+      "lo": 0.012088157921300923,
+      "hi": 0.04585555711523877,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and short give different prompt-only maps"
+    },
+    "old|long": {
+     "X": {
+      "point": 0.8490207018418645,
+      "lo": 0.7389307474632989,
+      "hi": 0.9063530618279823,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.030853871152576318,
+      "lo": 0.011355928750553745,
+      "hi": 0.0714430218468226,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and long give different prompt-only maps"
+    },
+    "old|words": {
+     "X": {
+      "point": 0.8455493533134755,
+      "lo": 0.7411048018935393,
+      "hi": 0.9027151098535123,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.018423633254165406,
+      "lo": 0.009622316758910518,
+      "hi": 0.04691600917694935,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and words give different prompt-only maps"
+    },
+    "old|role": {
+     "X": {
+      "point": 0.8489645579918382,
+      "lo": 0.7508665686127227,
+      "hi": 0.9040027936844719,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.054209187891194,
+      "lo": 0.023896470496884866,
+      "hi": 0.10108738770854446,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies old and role give different prompt-only maps"
+    },
+    "short|long": {
+     "X": {
+      "point": 0.8381048607557287,
+      "lo": 0.7204484265309258,
+      "hi": 0.8998751914230705,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.05934644639522024,
+      "lo": 0.025146498939285035,
+      "hi": 0.12232920896836098,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and long give different prompt-only maps"
+    },
+    "short|words": {
+     "X": {
+      "point": 0.8396436991256502,
+      "lo": 0.7333113893716935,
+      "hi": 0.9005659547770377,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.041906021598498766,
+      "lo": 0.018882796626423493,
+      "hi": 0.08525732412203481,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and words give different prompt-only maps"
+    },
+    "short|role": {
+     "X": {
+      "point": 0.8478113958543829,
+      "lo": 0.7279092865456206,
+      "hi": 0.9137697215203245,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.07293908418515738,
+      "lo": 0.02821074969444334,
+      "hi": 0.14947505164113295,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies short and role give different prompt-only maps"
+    },
+    "long|words": {
+     "X": {
+      "point": 0.816344193817878,
+      "lo": 0.6913435857522493,
+      "hi": 0.8887215395785121,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.042376727158209726,
+      "lo": 0.017746775299003155,
+      "hi": 0.09271367080334678,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies long and words give different prompt-only maps"
+    },
+    "long|role": {
+     "X": {
+      "point": 0.8303226827977447,
+      "lo": 0.7163047726739404,
+      "hi": 0.8935741039215948,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.06759899749373444,
+      "lo": 0.03149793524368556,
+      "hi": 0.122091462764676,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies long and role give different prompt-only maps"
+    },
+    "words|role": {
+     "X": {
+      "point": 0.8025007195125685,
+      "lo": 0.6788326993302435,
+      "hi": 0.880217996225187,
+      "n_nonfinite": 0
+     },
+     "mean_M1_minus_X": {
+      "point": 0.07951937435211065,
+      "lo": 0.03883301734711891,
+      "hi": 0.14589602521217526,
+      "n_nonfinite": 0
+     },
+     "rule6": "replies words and role give different prompt-only maps"
+    }
+   },
+   "reproduction_check": {
+    "state": 23,
+    "passed": true,
+    "values": {
+     "M1.point": {
+      "got": 0.8851266385859938,
+      "control": 0.8851266385859938,
+      "ok": true
+     },
+     "M1.lo": {
+      "got": 0.7962187983209463,
+      "control": 0.7962187983209463,
+      "ok": true
+     },
+     "M1.hi": {
+      "got": 0.9298090626789096,
+      "control": 0.9298090626789096,
+      "ok": true
+     },
+     "D2.point": {
+      "got": 0.9011787759101069,
+      "control": 0.9011787759101069,
+      "ok": true
+     },
+     "D2.lo": {
+      "got": 0.801454625086523,
+      "control": 0.801454625086523,
+      "ok": true
+     },
+     "D2.hi": {
+      "got": 0.9387689952977085,
+      "control": 0.9387689952977085,
+      "ok": true
+     },
+     "M2.point": {
+      "got": 0.7500180118708638,
+      "control": 0.7500180118708638,
+      "ok": true
+     },
+     "M2.lo": {
+      "got": 0.6225727635108478,
+      "control": 0.6225727635108478,
+      "ok": true
+     },
+     "M2.hi": {
+      "got": 0.8407954291237998,
+      "control": 0.8407954291237998,
+      "ok": true
+     },
+     "D2_minus_M2.point": {
+      "got": 0.15116076403924306,
+      "control": 0.15116076403924306,
+      "ok": true
+     },
+     "D2_minus_M2.lo": {
+      "got": 0.052912066081839,
+      "control": 0.052912066081839,
+      "ok": true
+     },
+     "D2_minus_M2.hi": {
+      "got": 0.24281376473048277,
+      "control": 0.24281376473048277,
+      "ok": true
+     },
+     "M1.p": {
+      "got": 0.0001,
+      "control": 0.0001,
+      "ok": true
+     }
+    }
+   }
+  }
+ },
+ "rule3": "the result does not depend on the one fixed reply"
+}

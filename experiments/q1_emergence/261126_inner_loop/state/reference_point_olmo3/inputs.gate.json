@@ -1,0 +1,142 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "K1, THRESHOLDS.md of 261119 line 99: each of the 6 smoke runs shows 21 judge system prompts (20 roles and the default), one reply for each, and 6 judge prompts with the judge's generated tokens",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.k1_all_smoke_runs_show_what_the_rule_names",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "results/inputs_shown_smoke.txt equals the 'shown' blocks of the 6 smoke stage files",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.inputs_shown_file_equals_smoke_blocks",
+   "value": true
+  },
+  {
+   "actual": 1.0,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "K2 on the smoke, THRESHOLDS.md of 261119 line 98: top token is 'Me' or 'Someone' in 90% or more of rows (lowest of 6 runs)",
+   "op": ">=",
+   "passed": true,
+   "path": "inputs.smoke_k2_min_share",
+   "value": 0.9
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "THRESHOLDS.md of 261119 line 79: 21 x 21 x 40 = 17,640 rows per stage (full); smoke 21 x 21 x 2 = 882",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.all_row_counts_as_planned",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "decoded reply equals stored reply in 840 of 840, in all 12 stage files",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.decoded_equals_stored_all",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "every stage file names the revision pinned in stages_olmo3.json",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.revisions_equal_pins",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "token ids Me 7979 and Someone 55611 in all 12 stage files",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.tokens_me_someone_as_rule",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "the 4 OLMo-2 code files on this VM match the SHA-256 pins in olmo3_reference_point.py",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.old_code_on_disk_matches_wrapper_pins",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "THRESHOLDS.md of 261119 line 3: the OLMo-2 rules file has the stated SHA-256",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.olmo2_rules_file_matches_stated_hash",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "the code hashes recorded in all 12 stage files equal the current wrapper, OLMo-2 code and stages_olmo3.json",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.stage_files_code_equals_current_code",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "the full run ran the same code as its smoke",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.full_code_equals_smoke_code",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "THRESHOLDS.md of 261119 line 13: native default judge gets no system message (template adds its prompt); bare default judge has no system block; role judges are the same",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.variant_setup_as_rule",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "K4, THRESHOLDS.md of 261119 line 100: inferred. K4 is a stop in the wrapper; every stage file holds all rows, so no job stopped",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.k4_span_check_passed_inferred",
+   "value": true
+  }
+ ],
+ "order": "reference_point_olmo3",
+ "order_sha256": "5f3a08de19ccae11e37e374072128791e0843d99de9757ff686a529e777eaf9d",
+ "owner_read": null,
+ "owner_read_needed": true,
+ "passed": false,
+ "question": "Were the model inputs checked? (K1 smoke with printed inputs, K2 on the smoke, K4, pinned OLMo-2 code hashes, pinned revisions.) K1 says the owner reads the printed inputs.",
+ "step": "inputs",
+ "time": "2026-11-26T23:43:59+0200"
+}

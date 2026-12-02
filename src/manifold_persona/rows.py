@@ -6,6 +6,7 @@ follow experiments/q1_emergence/261029_stage_persona_plan/DESIGN.md, "Shared row
 from __future__ import annotations
 
 import hashlib
+import inspect
 import itertools
 import json
 from pathlib import Path
@@ -195,9 +196,12 @@ def generate_batch(model, prompts, seeds, eos_id, pad_id, temperature, repetitio
     sampler = SeededSampler(seeds, temperature, repetition_penalty, pad_id)
     cfg = GenerationConfig(do_sample=False, num_beams=1, max_new_tokens=max_new_tokens, eos_token_id=eos_id,
                            pad_token_id=pad_id)
+    # transformers >= 4.50 fills settings left at their global default (do_sample, temperature, top_p) from the
+    # model's own generation_config; this run's config must stay as written.
+    extra = {"use_model_defaults": False} if "use_model_defaults" in inspect.signature(model.generate).parameters else {}
     with torch.no_grad():
         out = model.generate(ids.to(model.device), attention_mask=mask.to(model.device), generation_config=cfg,
-                             logits_processor=LogitsProcessorList([sampler]))
+                             logits_processor=LogitsProcessorList([sampler]), **extra)
     gen = out[:, P:].cpu()
     picked = torch.stack(sampler.picked, 1)
     if picked.shape != gen.shape:

@@ -1,0 +1,42 @@
+{
+ "checks": [
+  {
+   "actual": 4,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/identity_olmo3/smoke.json",
+   "note": "all four stages wrote rows",
+   "op": "==",
+   "passed": true,
+   "path": "n_stages",
+   "value": 4
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/identity_olmo3/smoke.json",
+   "note": "input check G1 passed at every stage",
+   "op": "==",
+   "passed": true,
+   "path": "all_g1_passed",
+   "value": true
+  },
+  {
+   "actual": 1.0,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/identity_olmo3/smoke.json",
+   "note": "precondition: at least 80% of replies are valid at every stage (G4 allows 20% broken)",
+   "op": ">=",
+   "passed": true,
+   "path": "min_valid_share",
+   "value": 0.8
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": "I read the smoke replies. Run the pilot.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Does the model do the task?",
+ "step": "smoke",
+ "time": "2026-11-26T23:40:28+0200"
+}

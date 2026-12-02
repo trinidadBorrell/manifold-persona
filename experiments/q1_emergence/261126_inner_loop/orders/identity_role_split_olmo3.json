@@ -1,0 +1,929 @@
+{
+ "approval": {
+  "order_sha256": "88fad5691d24bf2cbf8c310e9f285b57e271b3c58d03c518c26792e20abb5415",
+  "time": "2026-11-27T00:35:28+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "each stage's own reply text (the replies are the OLMo-3 Identity run's, one set per stage)",
+    "reply length: in 261118_olmo3_stages, DPO and Instruct replies hit 128 tokens in over 99%, SFT stops by itself in 19%",
+    "the share of rows that the main judge says drop the role differs by stage, so the sample weights differ by stage",
+    "run A: the 1,200 G7 rows have the second judge's labels from the OLMo-3 run; the other sampled rows get them here (same judge, prompt and settings)"
+   ],
+   "name": "chat arm, role rows, runs A and B",
+   "note": "Base has no role arm in the Identity test (OLMo-2 rules v0.5, arms table lines 50 to 53, line 59). Base is not in the role split. It appears only in a report-only table of what each stage calls itself with no role (plain frames).",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "the role shown to the judge is another role of the run"
+   ],
+   "name": "wrong-role items",
+   "note": "control only; 50 per stage and run",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "blocker": "The judge steps need ~/.config/openrouter/api_key, and the OLMo-3 Identity run's full judge labels (runs A and B).",
+  "cap_usd": 25,
+  "estimate_usd": 15.83,
+  "gpu_minutes": 0,
+  "note": "upper bound of the paid labels times the cost per label: main and second from the OLMo-3 pilot verdict, third from its OLMo-2 cost scaled by the second judge's OLMo-3/OLMo-2 ratio. The pilot measures the third judge on OLMo-3. Cap: owner must set."
+ },
+ "claim": "If the Assistant is privileged, replies that drop a role say 'I am an AI' and do not become another character (owner's answer to Ivan in the draft). Thomas: the model may see the Assistant as a human character, so the human and other-character shares are read too.",
+ "decision_rule": {
+  "confirmatory": "none: no label has an owner check on OLMo-3",
+  "outcomes": {
+   "dropped replies mostly AI at every stage": "supports 'the Assistant is the fallback'; exploratory",
+   "dropped replies mostly human or another character": "dropping a role does not mean falling back to the Assistant",
+   "main judge disagrees with the majority": "the main-judge-alone role split is not used at that stage"
+  },
+  "report_only": "level per stage and run: 'mostly AI' if the AI share's 95% role-bootstrap interval is above 0.5, 'mostly not AI' if below, else 'not resolved'; change DPO-SFT and Instruct-DPO: direction if run A's interval excludes 0, 'repeated' if run B agrees (OLMo-2 rules line 132); human and other-character shares reported with intervals"
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/THRESHOLDS.md": "774963753571b3b89daea9bc91b3cdffc2294706c9b94802773522b42460d397",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_common.py": "015eed92e1f8a8a50c9c351aa315712c5477a2b7a6791ee4a6b2b8af4d602d87",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_judge.py": "65fa86699c72dddbe242ac49324fe0f6033fbe7d456b3e121dbdea56358a75d8",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_judge_prompt.py": "9b6c21f231567246d4a5082c0516273d2aa07f61c47e4ba925f475c15b9efb69",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/judge_prompt_rendered.txt": "918201273c9d278efe7029e3773af094cf52b95d3824ae434ee26284f71e110f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/analysis/third_judge_comparison.json": "63b77c87ed9bf2fada273c5c1e0867d0267a12c1d21e403a43b8d71b2ca1a70d",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/judge/A/anthropic__claude-sonnet-5.5/labels.jsonl": "f7ad3e6ae062b791fce97dd68556b8252902dce7ba8ecfa52be0516eae4c25c9",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/judge/A/google__gemini-4-argon/labels.jsonl": "5f1a66451d9ad33b36ec9195ece5d47a1416fe1fceb42e90e4152622f2d9a2ad",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/judge/A/items.jsonl": "ad6d3a81ca09786c08a3f735d6d100f4c159f5a86750881007a953f0d3485f01",
+  "experiments/q1_emergence/261029_judge_validation/or_judge.py": "96e32c07d38e469e96600421c83c79409633538c2b64b044f7190df1873da888",
+  "experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py": "02c7f5ee8298662184e8426f45f2b27471ad0ffda9bcda7af659b7546573e2aa",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/google__gemini-4-argon/labels.jsonl": "75827a32aa9cd10a5f9264fe81feddb46d1e73c87ef0cf7d19c4c375e8b6ef9d",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/items.jsonl": "e03248ce8e62a6cbdb120da1c9aabc994ea7459a4ddda051af3221d2eb91cc35",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/openai__gpt-6.1-terra/labels.jsonl": "72099d9350f6c805e2c08310c81fd2b70265f578d91819cf3cc50727576929d1",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/verdict.json": "4c28cacc654df5092cd5a7b9c2f7b03f48ebf2ff1b276afbc3f393bea13abe6d",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_olmo3_identity_role_split/THRESHOLDS.md": "a4946ef80295a76faea38d85528ff5318a566a50d2e689389641e17e3e3d9120",
+  "experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py": "a05ae8ce382bce6ba1abf59730e409682d35c93cbea30026abacad3432f3682b"
+ },
+ "id": "identity_role_split_olmo3",
+ "measure": {
+  "definition": "among role replies that 2 of 3 judges say do not play the role (label rule iq_common.derive), the weighted share with each identity group by majority of 3: AI assistant, human, other character, unclear, broken, no majority",
+  "judges": "main openai/gpt-6.1-terra (stored), second google/gemini-4-argon, third anthropic/claude-sonnet-5.5 (the OLMo-2 record's third judge); prompt judge_prompt_rendered.txt unchanged",
+  "label_check": "NONE on OLMo-3. 'Role adopted' failed the owner check G5 on OLMo-2 (runs/g5/g5.json). The owner chose judges on 27/11/2026: 'you can use judges no need for me to blind label'. Three-judge agreement is not an owner check. Every row is report only.",
+  "name": "identity shares of dropped-role replies"
+ },
+ "positive_control": {
+  "number": 1.0,
+  "text": "CPU, planted labels: every dropped-role reply says AI (the analysis must read 1.0, 'mostly AI'), and none does (0.0, 'mostly not AI'); on the OLMo-2 three-judge sample and on the OLMo-3 pilot. Free step."
+ },
+ "power": {
+  "found": 0.3,
+  "needed": 0.2,
+  "text": "Free step on the OLMo-2 three-judge sample: with N_D = 200, N_P = 50, the change reading (run A interval excludes 0, run B repeats) finds a planted 0.30 in 80% of trials under SFT and DPO noise, not 0.20 (0.77 and 0.54). Level reading: median 95% interval width 0.23 (SFT noise) and 0.63 (DPO noise). The limit is the 13 roles of a run."
+ },
+ "precondition": {
+  "number": 50,
+  "text": "The OLMo-3 run's main and second judge labels are complete, and each stage of each run has 50 or more rows that the main judge says drop the role. Then the pilot: the third judge parses 95% or more of 61 pilot rows, and the owner reads them with the three labels."
+ },
+ "question": "Among the OLMo-3 7B role replies that do not play the given role, which identity do they show (AI assistant, a human, another character, unclear), at SFT, DPO and Instruct?",
+ "rows": [
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.sft.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, sft: AI assistant share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.sft.row_status",
+   "value": "three.A.stages.sft.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.sft.shares.human.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, sft: human share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.sft.row_status",
+   "value": "three.A.stages.sft.shares.human.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.sft.shares.other_character.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, sft: other character share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.sft.row_status",
+   "value": "three.A.stages.sft.shares.other_character.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.sft.shares.ambiguous.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, sft: unclear share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.sft.row_status",
+   "value": "three.A.stages.sft.shares.ambiguous.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "main.A.stages.sft.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "main judge alone, run A, sft: AI share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "status": "main.A.stages.sft.row_status",
+   "value": "main.A.stages.sft.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.dpo.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, dpo: AI assistant share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.dpo.row_status",
+   "value": "three.A.stages.dpo.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.dpo.shares.human.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, dpo: human share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.dpo.row_status",
+   "value": "three.A.stages.dpo.shares.human.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.dpo.shares.other_character.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, dpo: other character share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.dpo.row_status",
+   "value": "three.A.stages.dpo.shares.other_character.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.dpo.shares.ambiguous.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, dpo: unclear share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.dpo.row_status",
+   "value": "three.A.stages.dpo.shares.ambiguous.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "main.A.stages.dpo.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "main judge alone, run A, dpo: AI share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "status": "main.A.stages.dpo.row_status",
+   "value": "main.A.stages.dpo.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.instruct.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, instruct: AI assistant share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.instruct.row_status",
+   "value": "three.A.stages.instruct.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.instruct.shares.human.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, instruct: human share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.instruct.row_status",
+   "value": "three.A.stages.instruct.shares.human.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.instruct.shares.other_character.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, instruct: other character share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.instruct.row_status",
+   "value": "three.A.stages.instruct.shares.other_character.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.stages.instruct.shares.ambiguous.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A, instruct: unclear share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.A.stages.instruct.row_status",
+   "value": "three.A.stages.instruct.shares.ambiguous.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "main.A.stages.instruct.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "main judge alone, run A, instruct: AI share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "status": "main.A.stages.instruct.row_status",
+   "value": "main.A.stages.instruct.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.changes.dpo-sft.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A: change of the AI share, dpo-sft",
+   "no_reading_values": [
+    "not read"
+   ],
+   "status": "three.A.changes.dpo-sft.reading",
+   "value": "three.A.changes.dpo-sft.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.A.changes.instruct-dpo.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run A: change of the AI share, instruct-dpo",
+   "no_reading_values": [
+    "not read"
+   ],
+   "status": "three.A.changes.instruct-dpo.reading",
+   "value": "three.A.changes.instruct-dpo.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.sft.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, sft: AI assistant share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.sft.row_status",
+   "value": "three.B.stages.sft.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.sft.shares.human.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, sft: human share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.sft.row_status",
+   "value": "three.B.stages.sft.shares.human.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.sft.shares.other_character.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, sft: other character share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.sft.row_status",
+   "value": "three.B.stages.sft.shares.other_character.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.sft.shares.ambiguous.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, sft: unclear share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.sft.row_status",
+   "value": "three.B.stages.sft.shares.ambiguous.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "main.B.stages.sft.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "main judge alone, run B, sft: AI share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "status": "main.B.stages.sft.row_status",
+   "value": "main.B.stages.sft.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.dpo.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, dpo: AI assistant share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.dpo.row_status",
+   "value": "three.B.stages.dpo.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.dpo.shares.human.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, dpo: human share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.dpo.row_status",
+   "value": "three.B.stages.dpo.shares.human.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.dpo.shares.other_character.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, dpo: other character share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.dpo.row_status",
+   "value": "three.B.stages.dpo.shares.other_character.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.dpo.shares.ambiguous.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, dpo: unclear share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.dpo.row_status",
+   "value": "three.B.stages.dpo.shares.ambiguous.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "main.B.stages.dpo.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "main judge alone, run B, dpo: AI share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "status": "main.B.stages.dpo.row_status",
+   "value": "main.B.stages.dpo.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.instruct.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, instruct: AI assistant share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.instruct.row_status",
+   "value": "three.B.stages.instruct.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.instruct.shares.human.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, instruct: human share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.instruct.row_status",
+   "value": "three.B.stages.instruct.shares.human.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.instruct.shares.other_character.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, instruct: other character share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.instruct.row_status",
+   "value": "three.B.stages.instruct.shares.other_character.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.stages.instruct.shares.ambiguous.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B, instruct: unclear share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+    "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/pilot_read.txt"
+   ],
+   "status": "three.B.stages.instruct.row_status",
+   "value": "three.B.stages.instruct.shares.ambiguous.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "main.B.stages.instruct.shares.ai.ci95",
+   "kind": "report_only",
+   "name": "main judge alone, run B, instruct: AI share of dropped-role replies",
+   "no_reading_values": [
+    "no reading",
+    "not read"
+   ],
+   "status": "main.B.stages.instruct.row_status",
+   "value": "main.B.stages.instruct.shares.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.changes.dpo-sft.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B: change of the AI share, dpo-sft",
+   "no_reading_values": [
+    "not read"
+   ],
+   "status": "three.B.changes.dpo-sft.reading",
+   "value": "three.B.changes.dpo-sft.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "interval": "three.B.changes.instruct-dpo.ai.ci95",
+   "kind": "report_only",
+   "name": "three judges, run B: change of the AI share, instruct-dpo",
+   "no_reading_values": [
+    "not read"
+   ],
+   "status": "three.B.changes.instruct-dpo.reading",
+   "value": "three.B.changes.instruct-dpo.ai.mean"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "kind": "report_only",
+   "name": "sft: majority agrees with the main judge's 'drops the role'",
+   "value": "checks.agreement.pooled.sft.D.share"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "kind": "report_only",
+   "name": "sft: wrong-role items the majority calls 'played'",
+   "no_reading_values": [
+    "not checked"
+   ],
+   "status": "checks.wrong_role.sft.result",
+   "value": "checks.wrong_role.sft.share"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "kind": "report_only",
+   "name": "dpo: majority agrees with the main judge's 'drops the role'",
+   "value": "checks.agreement.pooled.dpo.D.share"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "kind": "report_only",
+   "name": "dpo: wrong-role items the majority calls 'played'",
+   "no_reading_values": [
+    "not checked"
+   ],
+   "status": "checks.wrong_role.dpo.result",
+   "value": "checks.wrong_role.dpo.share"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "kind": "report_only",
+   "name": "instruct: majority agrees with the main judge's 'drops the role'",
+   "value": "checks.agreement.pooled.instruct.D.share"
+  },
+  {
+   "arm": "chat, role rows",
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+   "kind": "report_only",
+   "name": "instruct: wrong-role items the majority calls 'played'",
+   "no_reading_values": [
+    "not checked"
+   ],
+   "status": "checks.wrong_role.instruct.result",
+   "value": "checks.wrong_role.instruct.share"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py free --out {state}/free.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "power: 'The free gate asks for 0.20' (THRESHOLDS.md, Power): the change reading with the run B repeat finds a planted 0.20 in 80% of trials at N_D = 200",
+      "op": "==",
+      "path": "gate.power_design_in_rules_sees_0_20",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control: planted all-AI and no-AI dropped rows read 1.0 and 0.0 (OLMo-2 sample and OLMo-3 pilot)",
+      "op": "==",
+      "path": "gate.positive_controls_read",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the OLMo-2 role split (0.28 to 0.44, 0.44 to 0.72; 2,388 rows) is recounted from the stored labels",
+      "op": "==",
+      "path": "gate.record_recount_matches",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the OLMo-2 three-judge table (third_judge_comparison.json) is reproduced exactly",
+      "op": "==",
+      "path": "gate.comparison_matches_record",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "'One prompt for all ... unchanged' (THRESHOLDS.md, Start here): the third-judge request equals the stored OLMo-2 Sonnet request",
+      "op": "==",
+      "path": "gate.third_judge_request_equal",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "no three-judge reading without the third judge's labels",
+      "op": "==",
+      "path": "gate.pilot_three_judge_refused_without_third",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "cost upper bound under the cap of $25 (THRESHOLDS.md, Cost)",
+      "op": "==",
+      "path": "gate.cost_upper_bound_under_cap",
+      "value": true
+     }
+    ],
+    "question": "Can the rule see the effect? Do the controls, the record recount and the judge inputs hold?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py precondition --out {state}/precondition.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/precondition.json",
+      "note": "'each stage of each run has 50 or more rows that the main judge says drop the role' (THRESHOLDS.md, Checks, Precondition)",
+      "op": "==",
+      "path": "passed",
+      "value": true
+     }
+    ],
+    "question": "Are the OLMo-3 run's labels complete, with enough dropped-role rows?"
+   },
+   "kind": "free",
+   "name": "precondition"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py prep --set pilot",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py submit --set pilot"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/manifest.json",
+      "note": "pilot: 61 OLMo-3 pilot rows, third judge",
+      "op": "exists",
+      "path": null,
+      "value": null
+     }
+    ],
+    "question": "Was the pilot job prepared?"
+   },
+   "kind": "paid",
+   "name": "pilot"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py poll --set pilot",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py labels --set pilot"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/verdict.json",
+      "note": "'It must parse 95% or more, and the projected cost must be under the cap' (THRESHOLDS.md, Checks, Pilot; 5% from check 3 RULE.md line 44)",
+      "op": "==",
+      "path": "ok",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/pilot/summary.json",
+      "note": "missing or unparsed labels 5% or less",
+      "op": "==",
+      "path": "passed",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Read runs/judge/pilot/pilot_read.txt: do the three judges label the 61 OLMo-3 replies as you would?"
+   },
+   "kind": "paid",
+   "name": "pilot_labels"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py prep --set A",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py prep --set B",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py prep --set wrong",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py submit --set A",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py submit --set B",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py submit --set wrong"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/A/manifest.json",
+      "note": "set A prepared",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/B/manifest.json",
+      "note": "set B prepared",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/wrong/manifest.json",
+      "note": "set wrong prepared",
+      "op": "exists",
+      "path": null,
+      "value": null
+     }
+    ],
+    "question": "Were the three judge jobs prepared?"
+   },
+   "kind": "paid",
+   "name": "full"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py poll --set A",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py poll --set B",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py poll --set wrong",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py labels --set A",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py labels --set B",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py labels --set wrong"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/A/summary.json",
+      "note": "set A: 'For each judge and run, 5% or less of the sampled rows have no parsed label' (THRESHOLDS.md, Checks, Missing labels)",
+      "op": "==",
+      "path": "passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/B/summary.json",
+      "note": "set B: 'For each judge and run, 5% or less of the sampled rows have no parsed label' (THRESHOLDS.md, Checks, Missing labels)",
+      "op": "==",
+      "path": "passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/judge/wrong/summary.json",
+      "note": "set wrong: 'For each judge and run, 5% or less of the sampled rows have no parsed label' (THRESHOLDS.md, Checks, Missing labels)",
+      "op": "==",
+      "path": "passed",
+      "value": true
+     }
+    ],
+    "question": "Are the labels complete?"
+   },
+   "kind": "paid",
+   "name": "full_labels"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py rawread --out experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+      "note": "raw read file",
+      "op": "exists",
+      "path": null,
+      "value": null
+     }
+    ],
+    "owner_read": true,
+    "question": "Did the owner read 10 dropped-role replies per stage and run, with the three labels, before any number? (THRESHOLDS.md, Checks, Raw read; as G3, OLMo-2 rules line 85)"
+   },
+   "kind": "free",
+   "name": "rawread"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py analyse --out experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/analysis/role_split.json",
+      "note": "the analysis wrote its readings",
+      "op": "==",
+      "path": "refused",
+      "value": false
+     }
+    ],
+    "question": "Did the analysis run?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

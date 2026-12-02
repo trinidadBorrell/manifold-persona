@@ -135,7 +135,7 @@ def extract(run_dir, out, limit, batch_size):
 
 def gate_cell(S, C):
     """Stored (S) vs re-computed (C) rows of one condition and state, centred on the stored condition mean."""
-    mu = S.mean(0)
+    mu = S.mean(0) if len(S) > 1 else 0.0   # one row has no condition mean to centre on (small --limit runs)
     a, b = S - mu, C - mu
     cos = (a * b).sum(1) / np.linalg.norm(a, axis=1) / np.linalg.norm(b, axis=1)
     rel = np.linalg.norm(C - S, axis=1) / np.linalg.norm(S, axis=1)

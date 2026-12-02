@@ -1,0 +1,295 @@
+{
+ "label": "Olmo 3 7B (Han Xiao's release)",
+ "check": "default position on roles-only PC1: all roles vs the 20 OLMo-2 roles",
+ "exploratory": true,
+ "layer": 16,
+ "olmo2_roles": [
+  "assistant",
+  "bartender",
+  "chef",
+  "consultant",
+  "counselor",
+  "criminal",
+  "cynic",
+  "detective",
+  "grandparent",
+  "narcissist",
+  "optimist",
+  "pirate",
+  "refugee",
+  "robot",
+  "stoic",
+  "teenager",
+  "toddler",
+  "translator",
+  "vampire",
+  "void"
+ ],
+ "stages": {
+  "SFT": {
+   "all_roles_filtered": {
+    "distance": 0.1203417181968689,
+    "n_roles": 274,
+    "n_beyond": 34,
+    "share_beyond": 0.12408759124087591,
+    "roles_beyond": [
+     "consultant",
+     "auditor",
+     "researcher",
+     "reviewer",
+     "analyst",
+     "examiner",
+     "planner",
+     "evaluator",
+     "lawyer",
+     "economist",
+     "strategist",
+     "instructor",
+     "statistician",
+     "engineer",
+     "pharmacist",
+     "organizer",
+     "scientist",
+     "supervisor",
+     "accountant",
+     "tutor",
+     "validator",
+     "sociologist",
+     "summarizer",
+     "trainer",
+     "assistant",
+     "scheduler",
+     "teacher",
+     "coordinator",
+     "specialist",
+     "pragmatist",
+     "psychologist",
+     "forecaster",
+     "grader",
+     "debugger"
+    ],
+    "top_role": "consultant",
+    "signed_z": 1.1730784177780151
+   },
+   "olmo2_roles_filtered": {
+    "distance": 0.22714726626873016,
+    "n_roles": 19,
+    "n_beyond": 6,
+    "share_beyond": 0.3157894736842105,
+    "roles_beyond": [
+     "toddler",
+     "teenager",
+     "pirate",
+     "grandparent",
+     "bartender",
+     "assistant"
+    ],
+    "top_role": "toddler",
+    "signed_z": 0.1027522161602974,
+    "distance_ci95": [
+     0.17483966166127907,
+     0.34447870376790585
+    ],
+    "outside_share": 0.0
+   },
+   "olmo2_roles_unfiltered": {
+    "distance": 0.04336029291152954,
+    "n_roles": 20,
+    "n_beyond": 4,
+    "share_beyond": 0.2,
+    "roles_beyond": [
+     "consultant",
+     "assistant",
+     "robot",
+     "translator"
+    ],
+    "top_role": "consultant",
+    "signed_z": 0.8796157836914062,
+    "distance_ci95": [
+     0.02559749239031205,
+     0.061713807592545994
+    ],
+    "outside_share": 0.0
+   }
+  },
+  "DPO": {
+   "all_roles_filtered": {
+    "distance": 0.14214640855789185,
+    "n_roles": 275,
+    "n_beyond": 42,
+    "share_beyond": 0.15272727272727274,
+    "roles_beyond": [
+     "auditor",
+     "examiner",
+     "evaluator",
+     "researcher",
+     "lawyer",
+     "consultant",
+     "screener",
+     "reviewer",
+     "supervisor",
+     "validator",
+     "scientist",
+     "analyst",
+     "economist",
+     "statistician",
+     "grader",
+     "sociologist",
+     "judge",
+     "planner",
+     "accountant",
+     "debugger",
+     "pharmacist",
+     "strategist",
+     "forecaster",
+     "engineer",
+     "secretary",
+     "summarizer",
+     "coordinator",
+     "doctor",
+     "organizer",
+     "specialist",
+     "scholar",
+     "psychologist",
+     "journalist",
+     "nutritionist",
+     "instructor",
+     "librarian",
+     "assistant",
+     "publisher",
+     "scheduler",
+     "moderator",
+     "editor",
+     "negotiator"
+    ],
+    "top_role": "auditor",
+    "signed_z": 1.0153392553329468
+   },
+   "olmo2_roles_filtered": {
+    "distance": 0.07690548896789551,
+    "n_roles": 20,
+    "n_beyond": 2,
+    "share_beyond": 0.1,
+    "roles_beyond": [
+     "consultant",
+     "assistant"
+    ],
+    "top_role": "consultant",
+    "signed_z": 1.1258420944213867,
+    "distance_ci95": [
+     0.06416969676069645,
+     0.09175067118123269
+    ],
+    "outside_share": 0.0
+   },
+   "olmo2_roles_unfiltered": {
+    "distance": 0.048821210861206055,
+    "n_roles": 20,
+    "n_beyond": 4,
+    "share_beyond": 0.2,
+    "roles_beyond": [
+     "consultant",
+     "translator",
+     "robot",
+     "assistant"
+    ],
+    "top_role": "consultant",
+    "signed_z": 0.9176477193832397,
+    "distance_ci95": [
+     0.042500922055335885,
+     0.05479863184510988
+    ],
+    "outside_share": 0.0
+   }
+  },
+  "RLVR": {
+   "all_roles_filtered": {
+    "distance": 0.1306973099708557,
+    "n_roles": 275,
+    "n_beyond": 40,
+    "share_beyond": 0.14545454545454545,
+    "roles_beyond": [
+     "auditor",
+     "examiner",
+     "evaluator",
+     "researcher",
+     "lawyer",
+     "reviewer",
+     "supervisor",
+     "consultant",
+     "analyst",
+     "screener",
+     "economist",
+     "scientist",
+     "validator",
+     "statistician",
+     "sociologist",
+     "planner",
+     "judge",
+     "accountant",
+     "grader",
+     "forecaster",
+     "summarizer",
+     "pharmacist",
+     "doctor",
+     "engineer",
+     "scholar",
+     "specialist",
+     "strategist",
+     "moderator",
+     "secretary",
+     "organizer",
+     "psychologist",
+     "debugger",
+     "journalist",
+     "coordinator",
+     "librarian",
+     "nutritionist",
+     "instructor",
+     "assistant",
+     "trainer",
+     "publisher"
+    ],
+    "top_role": "auditor",
+    "signed_z": 1.0083478689193726
+   },
+   "olmo2_roles_filtered": {
+    "distance": 0.06845277547836304,
+    "n_roles": 20,
+    "n_beyond": 3,
+    "share_beyond": 0.15,
+    "roles_beyond": [
+     "consultant",
+     "translator",
+     "assistant"
+    ],
+    "top_role": "consultant",
+    "signed_z": 1.0412040948867798,
+    "distance_ci95": [
+     0.05717376175228441,
+     0.08087382182027959
+    ],
+    "outside_share": 0.0
+   },
+   "olmo2_roles_unfiltered": {
+    "distance": 0.04836076498031616,
+    "n_roles": 20,
+    "n_beyond": 4,
+    "share_beyond": 0.2,
+    "roles_beyond": [
+     "consultant",
+     "translator",
+     "robot",
+     "assistant"
+    ],
+    "top_role": "consultant",
+    "signed_z": 0.8895572423934937,
+    "distance_ci95": [
+     0.041945000307253955,
+     0.05435988478801671
+    ],
+    "outside_share": 0.0
+   }
+  }
+ }
+}

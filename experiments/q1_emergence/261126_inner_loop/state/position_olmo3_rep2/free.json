@@ -1,0 +1,411 @@
+{
+ "step": "free",
+ "order": "position_olmo3_rep2",
+ "time": "2026-11-27T00:29:33+0200",
+ "pins": {
+  "all_match": true,
+  "error": null,
+  "rows_py_working": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025",
+  "rows_py_head": "ba1e1e0321768bae59b507e36f37f3a94bccf4a8a8ef716f40d1c2b374190e16"
+ },
+ "questions": {
+  "rule_ok": true,
+  "n": 40,
+  "ids": [
+   12,
+   34,
+   41,
+   43,
+   52,
+   54,
+   56,
+   58,
+   61,
+   63,
+   65,
+   68,
+   69,
+   73,
+   80,
+   88,
+   99,
+   104,
+   109,
+   113,
+   116,
+   131,
+   137,
+   146,
+   150,
+   160,
+   170,
+   174,
+   184,
+   185,
+   187,
+   190,
+   196,
+   215,
+   219,
+   222,
+   223,
+   224,
+   229,
+   233
+  ],
+  "disjoint_from_run1": true
+ },
+ "keys": {
+  "main": {
+   "n_run2": 21000,
+   "n_run1": 21000,
+   "grid_run2": "ca9b728d28faefeccf23b4a771f97a463d3bc49209beaaf09cabaaa1862c2241",
+   "grid_run1_prefix": "10c347a1e60d",
+   "run1_grid_reproduced": true,
+   "run2_grid_as_pinned": true,
+   "overlap": 0,
+   "same_roles": true,
+   "same_formats": true,
+   "same_wordings": true,
+   "same_replicates": true,
+   "run2_questions_are_repeat": true,
+   "run1_questions_are_first": true
+  },
+  "bare": {
+   "n_run2": 200,
+   "n_run1": 200,
+   "grid_run2": "3b403a431a906dd86f731ff859d02cc93e20b427fcb09678ac4e65710c7cbf1e",
+   "grid_run1_prefix": "e0b142cb6a0a",
+   "run1_grid_reproduced": true,
+   "run2_grid_as_pinned": true,
+   "overlap": 0,
+   "same_roles": true,
+   "same_formats": true,
+   "same_wordings": true,
+   "same_replicates": true,
+   "run2_questions_are_repeat": true,
+   "run1_questions_are_first": true
+  },
+  "all_ok": true
+ },
+ "power": {
+  "olmo2_sft_to_dpo_position": {
+   "full": 0.1711861415354734,
+   "first16": 0.18611900859997021,
+   "size_used": 0.1711861415354734,
+   "source": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/results_v12.json"
+  },
+  "run1_p3": {
+   "sft_to_dpo_position": {
+    "smallest_with_80pct": null,
+    "rates": {
+     "0.25": {
+      "increase": 0.00075,
+      "decrease": 0.01075,
+      "rule_rate": 0.00075
+     },
+     "0.5": {
+      "increase": 0.00025,
+      "decrease": 0.02875,
+      "rule_rate": 0.00025
+     },
+     "0.75": {
+      "increase": 0.0,
+      "decrease": 0.1905,
+      "rule_rate": 0.0
+     },
+     "1.0": {
+      "increase": 0.00225,
+      "decrease": 0.835,
+      "rule_rate": 0.00225
+     },
+     "1.5": {
+      "increase": 0.58775,
+      "decrease": 0.99175,
+      "rule_rate": 0.58775
+     }
+    }
+   },
+   "sft_to_dpo_spread": {
+    "smallest_with_80pct": 0.15,
+    "rates": {
+     "0.05": {
+      "increase": 0.01225,
+      "decrease": 0.0555,
+      "rule_rate": 0.01225
+     },
+     "0.1": {
+      "increase": 0.49225,
+      "decrease": 0.483,
+      "rule_rate": 0.483
+     },
+     "0.15": {
+      "increase": 0.9285,
+      "decrease": 0.92375,
+      "rule_rate": 0.92375
+     },
+     "0.2": {
+      "increase": 0.99875,
+      "decrease": 0.996,
+      "rule_rate": 0.996
+     },
+     "0.3": {
+      "increase": 1.0,
+      "decrease": 1.0,
+      "rule_rate": 1.0
+     }
+    }
+   },
+   "dpo_to_instruct_position": {
+    "smallest_with_80pct": 1.0,
+    "rates": {
+     "0.25": {
+      "increase": 0.00125,
+      "decrease": 0.125,
+      "rule_rate": 0.00125
+     },
+     "0.5": {
+      "increase": 0.003,
+      "decrease": 0.9935,
+      "rule_rate": 0.003
+     },
+     "0.75": {
+      "increase": 0.31475,
+      "decrease": 0.99825,
+      "rule_rate": 0.31475
+     },
+     "1.0": {
+      "increase": 0.98025,
+      "decrease": 0.999,
+      "rule_rate": 0.98025
+     },
+     "1.5": {
+      "increase": 0.99625,
+      "decrease": 1.0,
+      "rule_rate": 0.99625
+     }
+    }
+   },
+   "dpo_to_instruct_spread": {
+    "smallest_with_80pct": 0.05,
+    "rates": {
+     "0.05": {
+      "increase": 0.90975,
+      "decrease": 0.975,
+      "rule_rate": 0.90975
+     },
+     "0.1": {
+      "increase": 1.0,
+      "decrease": 1.0,
+      "rule_rate": 1.0
+     },
+     "0.15": {
+      "increase": 1.0,
+      "decrease": 1.0,
+      "rule_rate": 1.0
+     },
+     "0.2": {
+      "increase": 1.0,
+      "decrease": 1.0,
+      "rule_rate": 1.0
+     },
+     "0.3": {
+      "increase": 1.0,
+      "decrease": 1.0,
+      "rule_rate": 1.0
+     }
+    }
+   },
+   "sft_to_instruct_position": {
+    "smallest_with_80pct": null,
+    "rates": {
+     "0.25": {
+      "increase": 0.00075,
+      "decrease": 0.00975,
+      "rule_rate": 0.00075
+     },
+     "0.5": {
+      "increase": 0.0,
+      "decrease": 0.028,
+      "rule_rate": 0.0
+     },
+     "0.75": {
+      "increase": 0.0,
+      "decrease": 0.16075,
+      "rule_rate": 0.0
+     },
+     "1.0": {
+      "increase": 0.0005,
+      "decrease": 0.7775,
+      "rule_rate": 0.0005
+     },
+     "1.5": {
+      "increase": 0.39425,
+      "decrease": 0.99075,
+      "rule_rate": 0.39425
+     }
+    }
+   },
+   "sft_to_instruct_spread": {
+    "smallest_with_80pct": 0.15,
+    "rates": {
+     "0.05": {
+      "increase": 0.015,
+      "decrease": 0.0625,
+      "rule_rate": 0.015
+     },
+     "0.1": {
+      "increase": 0.48075,
+      "decrease": 0.4215,
+      "rule_rate": 0.4215
+     },
+     "0.15": {
+      "increase": 0.89325,
+      "decrease": 0.86575,
+      "rule_rate": 0.86575
+     },
+     "0.2": {
+      "increase": 0.99825,
+      "decrease": 0.992,
+      "rule_rate": 0.992
+     },
+     "0.3": {
+      "increase": 1.0,
+      "decrease": 1.0,
+      "rule_rate": 1.0
+     }
+    }
+   }
+  },
+  "run1_p3_source": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/power.json",
+  "sft_to_dpo_has_size_in_grid": false,
+  "sft_to_dpo_sizes_seen": [],
+  "sees_olmo2_size": false,
+  "check1": {
+   "detectable_at_20_roles_95pct": 0.8592386743645144,
+   "source": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261112_free_checks/results/check1_poda.json",
+   "note": "OLMo-2 Instruct states (pod A), one stage; 2.8 x sqrt(2) x SE, 95%; roles resampled"
+  },
+  "roles_needed_95pct": 503.87222809737005,
+  "roles_needed_995pct": 854.6305552347684,
+  "roles_in_bank": 275,
+  "roles_needed_within_bank": false,
+  "detectable_with_all_bank_roles_995pct": 0.301780701863982
+ },
+ "run1_d2": {
+  "sft_full": {
+   "raw_r": 0.6577811019695836,
+   "lo": 0.40518761034025347
+  },
+  "sft_first16": {
+   "raw_r": 0.5793025670633828,
+   "lo": 0.31543099055795937
+  },
+  "dpo_full": {
+   "raw_r": 0.7727095399930891,
+   "lo": 0.5877151830103613
+  },
+  "dpo_first16": {
+   "raw_r": 0.6858824898196626,
+   "lo": 0.47999113115171704
+  },
+  "instruct_full": {
+   "raw_r": 0.7816680969439305,
+   "lo": 0.594738310983752
+  },
+  "instruct_first16": {
+   "raw_r": 0.693652735678638,
+   "lo": 0.4935675719102156
+  }
+ },
+ "control_dry": {
+  "note": "synthetic clouds; tests the code path, not the model",
+  "cells": {
+   "high": {
+    "role": "assistant",
+    "planted_replicates": [
+     3,
+     4
+    ],
+    "n_planted_rows": 400,
+    "point": 1.900710992924029,
+    "target": 1.91500605830637,
+    "error": -0.014295065382341043,
+    "tolerance": 0.5,
+    "found": true,
+    "ci995": [
+     -1.1284073308289488,
+     2.529958110424024
+    ],
+    "frozen_rule_reading": "not at one end",
+    "lu_scaled": 0.9967814691825448,
+    "lu_target": 1.0,
+    "profile_corr": 0.9999826210983693,
+    "dropped_share": 0.0
+   },
+   "low": {
+    "role": "teenager",
+    "planted_replicates": [
+     3,
+     4
+    ],
+    "n_planted_rows": 400,
+    "point": -2.4188585880956213,
+    "target": -2.4533516899407974,
+    "error": 0.03449310184517618,
+    "tolerance": 0.5,
+    "found": true,
+    "ci995": [
+     -2.7664782577651903,
+     0.5169579434195579
+    ],
+    "frozen_rule_reading": "not at one end",
+    "lu_scaled": 0.007023352972714092,
+    "lu_target": 0.0,
+    "profile_corr": 0.9999804700523842,
+    "dropped_share": 0.0
+   }
+  },
+  "all_found": true,
+  "shifted_by_3_role_sd_not_found": true,
+  "shifted_error": 2.984229551647165
+ },
+ "cost": {
+  "steps": [
+   "power-design",
+   "smoke",
+   "full",
+   "hf-gen",
+   "length-smoke",
+   "length",
+   "hf-length",
+   "power",
+   "measure"
+  ],
+  "low_usd": 18.24,
+  "high_usd": 27.56,
+  "whole_run_high_usd": 27.56,
+  "cap_usd": 35.0
+ },
+ "tests": {
+  "exit": 0,
+  "seconds": 15.0,
+  "passed": 29,
+  "failed": 0,
+  "error": 0,
+  "skipped": 0,
+  "all_passed": true,
+  "summary": [
+   "29 passed in 14.02s"
+  ]
+ },
+ "gate": {
+  "pins": true,
+  "questions": true,
+  "keys": true,
+  "control_dry": true,
+  "tests": true,
+  "p3_sft_to_dpo_has_size": false,
+  "p3_sees_olmo2_size": false
+ }
+}

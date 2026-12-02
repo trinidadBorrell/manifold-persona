@@ -1,0 +1,31 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/smoke/inputs.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/smoke/inputs.json",
+   "note": "at least 10 kept roles (rules v1.0 line 61)",
+   "op": "==",
+   "passed": true,
+   "path": "enough_roles",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/smoke/sft_in_full_s17.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/smoke/sft_in_full_s17.json",
+   "note": "one source ran end to end (SFT, in-role, full, state 17, 200 draws)",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "position_in_role_olmo3",
+ "order_sha256": "000bc3f1c082e24a57a15505b65ccfd22d4b75208a17ad0c06ca403a3d3abf65",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER, 28/11/2026 01:02 SAST. I read results/olmo3/smoke/inputs.json: 11 of 20 roles are kept (assistant, bartender, chef, cynic, detective, optimist, pirate, stoic, toddler, vampire, void), rule v1.0 line 61; 9 roles are dropped for too few in-role replies or questions at SFT. The first run of this step at 01:00 wrote the source file on the Modal volume but did not download it, so the gate failed on the missing file; this second run of the same pinned step skipped the finished source and downloaded it. The owner has not read this file.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Does the in-role set hold enough roles and rows? (read results/<model>/smoke/inputs.json)",
+ "step": "inrole_smoke",
+ "time": "2026-11-28T01:02:07+0200"
+}

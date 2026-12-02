@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/recheck.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/recheck.json",
+   "note": "J1 to J3 recomputed from the stored answers equal results/s0_check.json of 13/11",
+   "op": "==",
+   "passed": true,
+   "path": "equal_to_stored",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/recheck.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/recheck.json",
+   "note": "J2 SFT: 1 of 100 wrong-role items pass (rules v1.0 line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.rules.J2_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/recheck.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/recheck.json",
+   "note": "J2 DPO: 2 of 100 (rules v1.0 line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.rules.J2_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/recheck.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/recheck.json",
+   "note": "J3 SFT (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.rules.J3_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/recheck.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/recheck.json",
+   "note": "J3 DPO (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.rules.J3_pass",
+   "value": true
+  }
+ ],
+ "order": "position_in_role_olmo2",
+ "order_sha256": "aa9f1fb545a5f23aaabe9add9afc9f218680255a00c803ff76d89bb273b8d48e",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER (owner, 27/11/2026: 'I'll read this tomorrow morning'). The agent read all 20 entries of ownjudge_s0_judge_read_261127.md (10 SFT, 10 DPO; reply, owner label, judge class, quotes, reason). What it shows: when the judge says E it quotes clear role text (teenager, pirate, narcissist, chef). The judge is stricter than the owner: it gives G (not enough evidence) to replies with a light role voice that the owner called yes (SFT consultant, SFT toddler, DPO refugee, DPO chef with food comparisons). It passed two DPO replies the owner called no (toddler with adult advice, criminal). So the filter keeps strongly marked role replies and drops lightly marked ones, more at SFT. A rate difference from this judge can be larger than the true one.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Step 2 of rules v1.0 (line 29): the read of 10 judge answers per stage on the check replies. The owner gave this read to an agent on 27/11. The gate words must say that an agent read the page and the owner did not.",
+ "step": "recheck",
+ "time": "2026-11-27T00:37:02+0200"
+}

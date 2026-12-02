@@ -19,3 +19,7 @@ packages = ["manifold_persona", "manifold", "extraction"]
 manifold_persona = "src/manifold_persona"
 manifold = "manifold"
 extraction = "extraction"
+
+# Frozen pre-fix copies keep test files with the same names as the live tests; do not collect them.
+[tool.pytest.ini_options]
+norecursedirs = ["code_before_fixes_*", "refs", ".venv", "output", "data", "wiki", ".git"]

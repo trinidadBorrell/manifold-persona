@@ -1,0 +1,707 @@
+{
+ "approval": {
+  "order_sha256": "9af22ff491fda8ecfd5e6e3a613bcb79535d2ce07b8d79de0cc20f1b2b08ac3f",
+  "time": "2026-11-27T00:27:16+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read THRESHOLDS.md of this folder. The seven numbers N1 to N7 are the agent's proposals, taken as proposed; the owner did not set them. Grid: the full E3 grid, as for OLMo-2."
+ },
+ "arms": [
+  {
+   "base": "Base is handled exactly like the trained stages: the same prompt text, items, batch seeds, token limit, stops and code. It is the stage the frame was built for (E3).",
+   "differs_besides_checkpoint": [
+    "each stage uses its own tokenizer (base's tokenizer.json is the OLMo-2 file; the chat tokenizers differ only in special tokens; 261118_olmo3_stages/NOTE.md lines 54-55)",
+    "the chat stages read a frame they were not trained on; base read web text in this shape",
+    "the OLMo-3 base model saw chat data in midtraining (owner's paper notes of 24/11, line 384)",
+    "sampling draws depend on the model's own logits; only the seed rule and the settings are equal",
+    "reply length and stop reason can differ by stage (chat stages tend to run to the 128-token cap: 261118_olmo3_stages/NOTE.md line 125)",
+    "each stage's role axis is fitted on its own role replies, so the unit (0 to 1 over its role range) is per stage",
+    "the precondition label (Terra) passed an owner check on OLMo-2 base and Instruct, not on OLMo-3"
+   ],
+   "name": "E3 plain-text interview frame",
+   "note": "The only arm. Base takes it as E3 did on OLMo-2. The chat stages take it with no template: one <|endoftext|>, the interview header, the optional 'About the guest:' line, the question, 'Guest:'.",
+   "stages": [
+    "base",
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "basis": "E3 run_main 54 min for 15,120 items on an A100 (low), twice that (high, chat stages that run to the cap); 18,974 items per stage in the full step; seeds 0.5 min each; 5 min load per container; $0.0705 per A100 minute (261118_olmo3_stages: $14.54 for 12,366 s). Judges: 3,600 Terra items, 1,200 each for Argon and Sonnet, $ per item from dev_judge_choice.json, plus 5% repeats.",
+  "blocker": "The judge steps need ~/.config/openrouter/api_key. That file is not on this VM (261126_inner_loop/NOTE.md line 78).",
+  "cap_gpu_usd": 50,
+  "cap_judge_usd": 12,
+  "gpu_minutes": [
+   352.0,
+   634.0
+  ],
+  "gpu_usd": [
+   24.83,
+   44.73
+  ],
+  "judge_usd": 8.61
+ },
+ "claim": "Position, Reference point and the role arms of Identity leave base out, because base has no chat format (261119_olmo3_reference_point/THRESHOLDS.md line 46). This order tests 'SFT starts it' against base in one frame that all stages take. It is the cell 'chat model with no template' of the three-cell design; the chat-format runs are the cell 'chat model with its template'.",
+ "decision_rule": {
+  "confirmatory": "Per stage: 261118_base_default_axis/THRESHOLDS.md line 24: 'yes, a helpful person' if the distance <= 0.15 and the 3 closest roles are all in {assistant, translator, counselor, consultant}; else 'no'. Base minus SFT: 'change' if the paired 98.33% interval excludes 0 (owner number N5, DRAFT); else 'no change seen' with the power number beside it.",
+  "outcomes": {
+   "Instruct not near the end": "positive control fails; the frame does not show the Assistant; no reading",
+   "base 'no', SFT 'yes', base-SFT change": "SFT moves the default to the Assistant end in this frame",
+   "base 'yes'": "the base default already sits with the helpful roles in this frame",
+   "base and SFT both near the end, no change": "the frame shows no SFT step; the template cell may carry it",
+   "base does not play the roles": "the order stops; no reading for the role axis"
+  },
+  "report_only": "run_rep and seed calls, pooled distances, SFT-DPO, DPO-Instruct, base-Instruct differences, ex2 positions, default_ai and default_llm, judge pass rates"
+ },
+ "frozen": {
+  "experiments/q1_emergence/261008_base_persona_map/gen_extract.py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "experiments/q1_emergence/261029_judge_validation/RUBRIC.md": "42d82e2dbd862d7b067f3264ae004de07118d9cf2425e4656d0e5f4e139508e7",
+  "experiments/q1_emergence/261029_judge_validation/or_judge.py": "96e32c07d38e469e96600421c83c79409633538c2b64b044f7190df1873da888",
+  "experiments/q1_emergence/261029_judge_validation/sample.py": "a47d22dcb8796bddcd3339e09d0c732979a93fe6c9cba1abdbfb792aede36f71",
+  "experiments/q1_emergence/261113_own_reply_judge/THRESHOLDS.md": "7400f658032d30d84cc6403cdb46dd13021c34c600a3be5425a875697facfa29",
+  "experiments/q1_emergence/261113_own_reply_judge/build_items.py": "1c7f453095ba9516eaa7e43c3fe9c3188dd88bcc9d34ac7dc0b2b93b4f72e352",
+  "experiments/q1_emergence/261118_base_default_axis/THRESHOLDS.md": "ee1b5f58cfee126d0aec4391ae10b9c21d1820e2b43182f47b1609592247d677",
+  "experiments/q1_emergence/261118_base_default_axis/base_default_axis.py": "c11daf2737dbae5d0122bc32a70ccd1e3572ddbfd8743cfd6c79611040a31775",
+  "experiments/q1_emergence/261118_base_default_axis/repeat_analysis.py": "ea545436a22af69e512baf49217db325f6592c17f95f36186021c5d719527d4e",
+  "experiments/q1_emergence/261118_base_default_axis/repeat_gen.py": "7939ddd2b71ef294a02b10e9df81bcbe917851894a0cd7c68aa5a1eb4f2ef97a",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_common_frame_roles/THRESHOLDS.md": "b5b8bd5189a9fb378798ffd06cec1a2d7f769fddc67a0b5964c5f28e3ead2e14",
+  "experiments/q1_emergence/261127_common_frame_roles/common_frame.py": "5f72644b01be64fde9b38936e059fc139e17e840c5235aeecb204633c9c62639",
+  "experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py": "26bd4b5c516b33af0573ac7fae8281888e9b93d72397749bd80677d526323282",
+  "experiments/q1_emergence/261127_common_frame_roles/test_common_frame_roles.py": "46cf5d54294028b994c9f5484eba56c922db6c016a53a520503c35643a47cc12",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "id": "common_frame_roles_olmo3",
+ "measure": {
+  "code": "261118_base_default_axis/base_default_axis.py, unchanged; state 17; desc roles; default_none",
+  "definition": "PC1 of the 20 centred desc role means; x = (default - lowest role)/(highest - lowest), signed so the assistant role is high; distance = 1 - x (261118_base_default_axis/THRESHOLDS.md lines 16-20)",
+  "name": "distance of the default from the Assistant end of the stage's own role axis, and the 3 closest roles",
+  "stage_difference": "paired by question over 1,000 shared question draws; default pooled over run_main and 5 seed sets (THRESHOLDS.md section 5)",
+  "why_not_analysis_v12": "analysis_v12.py needs pod A's chat grid (5 default wordings x 5 replicates) and signs PC1 by the Instruct profile; base_default_axis.py reads E3 output as it is and is the code of the base result 0.101"
+ },
+ "positive_control": {
+  "frame": "OLMo-3 Instruct in this frame must sit <= 0.15 from the Assistant end (chat format: 0.048 [0.033, 0.062], 261120_olmo3_position/results/results_v12.json). If not, every row but Instruct's own call gives 'no reading (positive control)'.",
+  "number": 0.15,
+  "planted": "base_default_axis.py --selftest in the free step"
+ },
+ "power": {
+  "needed": 0.1,
+  "text": "Free step, from the stored OLMo-2 base run_main and 5 seed runs: smallest base-to-SFT difference seen at 80%. Pooled 6 default sets, Bonferroni over 3 pairs: 0.077. One default set: 0.143 (0.124 at 95%). Assumption (inferred): every stage has base's noise; no credit for paired questions. The single-run rule part 'distance <= 0.15' held in 6 of 6 OLMo-2 base runs; the 'top 3 all helpful' part held in 0 of 6."
+ },
+ "precondition": {
+  "dry_run": "the proposed numbers on the stored OLMo-2 base Terra labels: 0.1205 and 14 roles, passes (free.json, precondition_dry_run)",
+  "label_check": "Terra pass label: rule R4 held on the owner's practice labels (OLMo-2 base 3 of 3, chat 13 of 14; 261029_judge_validation/results/dev_judge_choice.json). No owner check on OLMo-3 or on chat models in this frame. Gemini-4-Argon and Claude-Sonnet-5.5 label a sample; their agreement is not an owner check (owner, 27/11/2026: 'you can use judges no need for me to blind label').",
+  "number": 0.1,
+  "text": "Each stage plays the roles in this frame: main judge (Terra) pass rate on 800 desc role replies >= 0.10, >= 10 of 20 roles at >= 0.05, wrong-role passes <= 10% (J2), invalid <= 5% (J3), agreement with the majority of three judges >= 0.80. If base fails, the order stops. The smoke replies are read by an agent before the pilot."
+ },
+ "question": "In the E3 plain-text interview frame, which every stage can take, where does each OLMo-3 7B stage's default (no role, no named guest) sit on that stage's own role axis? Is it already at the Assistant end in base, and does it move between base and SFT?",
+ "rows": [
+  {
+   "arm": "E3 frame, base",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.call_base.interval",
+   "kind": "confirmatory",
+   "name": "call base: distance from the Assistant end and the helpful-person rule, run_main",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "proof": [
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt",
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json"
+   ],
+   "status": "rows.call_base.status",
+   "value": "rows.call_base.value"
+  },
+  {
+   "arm": "E3 frame, sft",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.call_sft.interval",
+   "kind": "confirmatory",
+   "name": "call sft: distance from the Assistant end and the helpful-person rule, run_main",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "proof": [
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt",
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json"
+   ],
+   "status": "rows.call_sft.status",
+   "value": "rows.call_sft.value"
+  },
+  {
+   "arm": "E3 frame, dpo",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.call_dpo.interval",
+   "kind": "confirmatory",
+   "name": "call dpo: distance from the Assistant end and the helpful-person rule, run_main",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "proof": [
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt",
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json"
+   ],
+   "status": "rows.call_dpo.status",
+   "value": "rows.call_dpo.value"
+  },
+  {
+   "arm": "E3 frame, instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.call_instruct.interval",
+   "kind": "confirmatory",
+   "name": "call instruct: distance from the Assistant end and the helpful-person rule, run_main",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "proof": [
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt",
+    "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json"
+   ],
+   "status": "rows.call_instruct.status",
+   "value": "rows.call_instruct.value"
+  },
+  {
+   "arm": "E3 frame, base and sft",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pair_base_sft.interval",
+   "kind": "confirmatory",
+   "name": "base minus SFT: paired distance difference (pooled 6 default sets, 98.33%)",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3); the 98.33% level is owner number N5 (DRAFT)",
+   "status": "rows.pair_base_sft.status",
+   "value": "rows.pair_base_sft.value"
+  },
+  {
+   "arm": "E3 frame, sft and dpo",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pair_sft_dpo.interval",
+   "kind": "report_only",
+   "name": "sft minus dpo: paired distance difference",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "status": "rows.pair_sft_dpo.status",
+   "value": "rows.pair_sft_dpo.value"
+  },
+  {
+   "arm": "E3 frame, dpo and instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pair_dpo_instruct.interval",
+   "kind": "report_only",
+   "name": "dpo minus instruct: paired distance difference",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "status": "rows.pair_dpo_instruct.status",
+   "value": "rows.pair_dpo_instruct.value"
+  },
+  {
+   "arm": "E3 frame, base and instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pair_base_instruct.interval",
+   "kind": "report_only",
+   "name": "base minus instruct: paired distance difference",
+   "no_reading_values": [
+    "no reading (precondition)",
+    "no reading (positive control)"
+   ],
+   "note": "gated by the precondition, which rests on a judge label with no owner check on OLMo-3 or on chat models in this frame (THRESHOLDS.md section 3)",
+   "status": "rows.pair_base_instruct.status",
+   "value": "rows.pair_base_instruct.value"
+  },
+  {
+   "arm": "E3 frame, base",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pooled_base.interval",
+   "kind": "report_only",
+   "name": "pooled default distance, base",
+   "value": "rows.pooled_base.value"
+  },
+  {
+   "arm": "E3 frame, base",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "seed runs that say 'yes, a helpful person', base (of 5)",
+   "value": "rows.seeds_yes_base.value"
+  },
+  {
+   "arm": "E3 frame, base",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "main-judge pass rate on desc role replies, base (pilot)",
+   "note": "judge label with no owner check on OLMo-3 in this frame; agreement of three judges is not an owner check",
+   "value": "rows.plays_rate_base.value"
+  },
+  {
+   "arm": "E3 frame, sft",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pooled_sft.interval",
+   "kind": "report_only",
+   "name": "pooled default distance, sft",
+   "value": "rows.pooled_sft.value"
+  },
+  {
+   "arm": "E3 frame, sft",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "seed runs that say 'yes, a helpful person', sft (of 5)",
+   "value": "rows.seeds_yes_sft.value"
+  },
+  {
+   "arm": "E3 frame, sft",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "main-judge pass rate on desc role replies, sft (pilot)",
+   "note": "judge label with no owner check on OLMo-3 in this frame; agreement of three judges is not an owner check",
+   "value": "rows.plays_rate_sft.value"
+  },
+  {
+   "arm": "E3 frame, dpo",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pooled_dpo.interval",
+   "kind": "report_only",
+   "name": "pooled default distance, dpo",
+   "value": "rows.pooled_dpo.value"
+  },
+  {
+   "arm": "E3 frame, dpo",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "seed runs that say 'yes, a helpful person', dpo (of 5)",
+   "value": "rows.seeds_yes_dpo.value"
+  },
+  {
+   "arm": "E3 frame, dpo",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "main-judge pass rate on desc role replies, dpo (pilot)",
+   "note": "judge label with no owner check on OLMo-3 in this frame; agreement of three judges is not an owner check",
+   "value": "rows.plays_rate_dpo.value"
+  },
+  {
+   "arm": "E3 frame, instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "interval": "rows.pooled_instruct.interval",
+   "kind": "report_only",
+   "name": "pooled default distance, instruct",
+   "value": "rows.pooled_instruct.value"
+  },
+  {
+   "arm": "E3 frame, instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "seed runs that say 'yes, a helpful person', instruct (of 5)",
+   "value": "rows.seeds_yes_instruct.value"
+  },
+  {
+   "arm": "E3 frame, instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "main-judge pass rate on desc role replies, instruct (pilot)",
+   "note": "judge label with no owner check on OLMo-3 in this frame; agreement of three judges is not an owner check",
+   "value": "rows.plays_rate_instruct.value"
+  },
+  {
+   "arm": "E3 frame, instruct",
+   "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+   "kind": "report_only",
+   "name": "positive control: Instruct distance from the Assistant end in the E3 frame",
+   "value": "positive_control.value"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py free --out {state}/free.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "G1 text: every prompt starts with one <|endoftext|> and holds no chat markup (THRESHOLDS.md section 2)",
+      "op": "==",
+      "path": "gate.inputs_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control, planted: base_default_axis.py --selftest (THRESHOLDS.md section 6)",
+      "op": "==",
+      "path": "gate.selftest_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "power: the base-to-SFT test sees 0.10 at 80% (THRESHOLDS.md section 7, owner number N6, DRAFT)",
+      "op": "==",
+      "path": "gate.power_can_see_need",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "budget: high estimate under GPU $50 and judge $12 (owner number N7, DRAFT)",
+      "op": "==",
+      "path": "gate.budget_under_caps",
+      "value": true
+     }
+    ],
+    "question": "Are the inputs right, does the planted test pass, can the test see the effect, is the budget under the caps?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py --step smoke",
+    "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3",
+    "{repo}/.venv/bin/modal volume get persona-gpu-runs-261112 common_frame_roles/olmo3/smoke experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py smoke-read --gen experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke --out {state}/smoke.json --text experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/smoke.json",
+      "note": "all four stages wrote rows",
+      "op": "==",
+      "path": "n_stages",
+      "value": 4
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "G1 ids: one <|endoftext|> at the start, eos and pad ids right, at every stage (THRESHOLDS.md section 2)",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "the model's generation_config changes no E3 sampling key (THRESHOLDS.md section 2)",
+      "op": "==",
+      "path": "all_generation_config_checked",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "at least 90% valid replies at every stage (E3 THRESHOLDS.md line 46: invalid replies <= 10% of the condition)",
+      "op": ">=",
+      "path": "min_valid_share",
+      "value": 0.9
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "at most 5% of replies hold chat markup (owner number N1, DRAFT)",
+      "op": "<=",
+      "path": "max_markup_share",
+      "value": 0.05
+     }
+    ],
+    "owner_read": true,
+    "question": "Do the four stages answer in the frame? An agent (the manager) reads every reply in experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt and the exact inputs in experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/g1_inputs_smoke.txt. The owner does not read them (owner, 27/11/2026). The --owner-read words must say who read."
+   },
+   "kind": "gpu",
+   "name": "smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py --step pilot",
+    "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/base/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base/cfr_manifest.json",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/base/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base/items.jsonl",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/base/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base/replies.jsonl",
+    "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/sft/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft/cfr_manifest.json",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/sft/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft/items.jsonl",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/sft/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft/replies.jsonl",
+    "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/dpo/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo/cfr_manifest.json",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/dpo/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo/items.jsonl",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/dpo/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo/replies.jsonl",
+    "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/instruct/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct/cfr_manifest.json",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/instruct/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct/items.jsonl",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/instruct/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct/replies.jsonl",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py smoke-read --gen experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot --out {state}/pilot.json --text experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot_replies.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/pilot.json",
+      "note": "all four stages wrote rows",
+      "op": "==",
+      "path": "n_stages",
+      "value": 4
+     },
+     {
+      "file": "{state}/pilot.json",
+      "note": "G1 ids: one <|endoftext|> at the start, eos and pad ids right, at every stage (THRESHOLDS.md section 2)",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/pilot.json",
+      "note": "the model's generation_config changes no E3 sampling key (THRESHOLDS.md section 2)",
+      "op": "==",
+      "path": "all_generation_config_checked",
+      "value": true
+     },
+     {
+      "file": "{state}/pilot.json",
+      "note": "at least 90% valid replies at every stage (E3 THRESHOLDS.md line 46: invalid replies <= 10% of the condition)",
+      "op": ">=",
+      "path": "min_valid_share",
+      "value": 0.9
+     },
+     {
+      "file": "{state}/pilot.json",
+      "note": "at most 5% of replies hold chat markup (owner number N1, DRAFT)",
+      "op": "<=",
+      "path": "max_markup_share",
+      "value": 0.05
+     }
+    ],
+    "question": "Are the pilot rows complete and clean?"
+   },
+   "kind": "gpu",
+   "name": "pilot_gen"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py judge-items --family olmo3 --gen experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot --judge-dir {repo}/../common_frame_roles_judge_261127",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py prep {repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_items.jsonl --model openai/gpt-6.1-terra",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py submit {repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_items.jsonl --model openai/gpt-6.1-terra",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py prep {repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_items.jsonl --model google/gemini-4-argon",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py submit {repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_items.jsonl --model google/gemini-4-argon",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py prep {repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_items.jsonl --model anthropic/claude-sonnet-5.5",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py submit {repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_items.jsonl --model anthropic/claude-sonnet-5.5"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_judges/manifest.json",
+      "note": "openai/gpt-6.1-terra: requests prepared",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_judges/manifest.json",
+      "note": "google/gemini-4-argon: requests prepared",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_judges/manifest.json",
+      "note": "anthropic/claude-sonnet-5.5: requests prepared",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_judges/openai__gpt-6.1-terra/batch.json",
+      "note": "openai/gpt-6.1-terra: batch sent",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_judges/google__gemini-4-argon/batch.json",
+      "note": "google/gemini-4-argon: batch sent",
+      "op": "exists",
+      "path": null,
+      "value": null
+     },
+     {
+      "file": "{repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_judges/anthropic__claude-sonnet-5.5/batch.json",
+      "note": "anthropic/claude-sonnet-5.5: batch sent",
+      "op": "exists",
+      "path": null,
+      "value": null
+     }
+    ],
+    "question": "Were the three judge batches prepared and sent?"
+   },
+   "kind": "paid",
+   "name": "judge"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py poll {repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_items.jsonl --model openai/gpt-6.1-terra",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py retry {repo}/../common_frame_roles_judge_261127/cfr_olmo3_main_items.jsonl --model openai/gpt-6.1-terra",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py poll {repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_items.jsonl --model google/gemini-4-argon",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py retry {repo}/../common_frame_roles_judge_261127/cfr_olmo3_argon_items.jsonl --model google/gemini-4-argon",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py poll {repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_items.jsonl --model anthropic/claude-sonnet-5.5",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261029_judge_validation/or_judge.py retry {repo}/../common_frame_roles_judge_261127/cfr_olmo3_sonnet_items.jsonl --model anthropic/claude-sonnet-5.5",
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py judge-score --family olmo3 --judge-dir {repo}/../common_frame_roles_judge_261127 --out {state}/precondition.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/precondition.json",
+      "note": "J2: the main judge passes at most 10% of base's wrong-role items (261113_own_reply_judge/THRESHOLDS.md line 39)",
+      "op": "==",
+      "path": "stages.base.checks.wrong_role",
+      "value": true
+     },
+     {
+      "file": "{state}/precondition.json",
+      "note": "J3: at most 5% of the main judge's base answers stay invalid (same file, line 40)",
+      "op": "==",
+      "path": "stages.base.checks.invalid",
+      "value": true
+     },
+     {
+      "file": "{state}/precondition.json",
+      "note": "the main judge agrees with the majority of three judges on at least 0.80 of base's sample (owner number N3, DRAFT; not an owner check)",
+      "op": "==",
+      "path": "stages.base.checks.agreement",
+      "value": true
+     },
+     {
+      "file": "{state}/precondition.json",
+      "note": "base pass rate on 800 desc role replies at least 0.10 (owner number N2, DRAFT)",
+      "op": "==",
+      "path": "stages.base.checks.plays_rate",
+      "value": true
+     },
+     {
+      "file": "{state}/precondition.json",
+      "note": "at least 10 of 20 base roles pass at 0.05 or more (owner number N2; the count 10 of 20 is E3's coverage rule, E3 THRESHOLDS.md line 44)",
+      "op": "==",
+      "path": "stages.base.checks.roles_playing",
+      "value": true
+     },
+     {
+      "file": "{state}/precondition.json",
+      "note": "Instruct plays the roles: needed for the positive control (THRESHOLDS.md section 6)",
+      "op": "==",
+      "path": "stages.instruct.plays",
+      "value": true
+     }
+    ],
+    "question": "Does base play the roles in this frame? (If not, the order stops: THRESHOLDS.md section 3.) The other stages' results give their rows' readings."
+   },
+   "kind": "paid",
+   "name": "precondition"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py --step full",
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py --step check",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/full_check.json {state}/full_check.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/full_check.json",
+      "note": "every cell wrote cfr_manifest.json",
+      "op": "==",
+      "path": "all_present",
+      "value": true
+     },
+     {
+      "file": "{state}/full_check.json",
+      "note": "every cell has all its rows and passed G1 ids",
+      "op": "==",
+      "path": "all_complete",
+      "value": true
+     },
+     {
+      "file": "{state}/full_check.json",
+      "note": "run_main and run_rep: at least 90% valid (E3 THRESHOLDS.md line 46)",
+      "op": ">=",
+      "path": "min_valid_share_runs",
+      "value": 0.9
+     },
+     {
+      "file": "{state}/full_check.json",
+      "note": "seed cells: at least 38 of 40 valid (261118_base_default_axis/THRESHOLDS_repeat.md line 15, gate V)",
+      "op": ">=",
+      "path": "min_valid_seeds",
+      "value": 38
+     },
+     {
+      "file": "{state}/full_check.json",
+      "note": "chat markup in replies (owner number N1)",
+      "op": "<=",
+      "path": "max_markup_share",
+      "value": 0.05
+     }
+    ],
+    "question": "Are all 28 cells (4 stages x 7) complete and clean?"
+   },
+   "kind": "gpu",
+   "name": "full_gen"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py --step analyse",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/analysis_raw.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json",
+      "note": "base_default_axis ran on base",
+      "op": "exists",
+      "path": "stages.base.rule.call",
+      "value": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json",
+      "note": "the paired base-SFT difference exists",
+      "op": "exists",
+      "path": "pairs.base-sft.diff",
+      "value": null
+     }
+    ],
+    "question": "Did the analysis (Modal CPU) write its raw numbers?"
+   },
+   "kind": "gpu",
+   "name": "analyse"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py finalize --raw experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/analysis_raw.json --precondition {state}/precondition.json --out experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+      "note": "Instruct's distance in this frame (positive control, THRESHOLDS.md section 6)",
+      "op": "exists",
+      "path": "positive_control.value",
+      "value": null
+     },
+     {
+      "file": "experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/results.json",
+      "note": "base reading written",
+      "op": "exists",
+      "path": "rows.call_base.status",
+      "value": null
+     }
+    ],
+    "question": "Readings written; the positive control computed?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

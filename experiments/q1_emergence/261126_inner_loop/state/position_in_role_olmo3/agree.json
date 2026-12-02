@@ -1,0 +1,146 @@
+{
+ "model": "olmo3",
+ "set": "olmo3judge_agree",
+ "judges": [
+  "openai/gpt-6.1-terra",
+  "google/gemini-4-argon",
+  "anthropic/claude-sonnet-5.5"
+ ],
+ "stages": {
+  "sft": {
+   "majority": {
+    "n": 98,
+    "judge_yes": 21,
+    "owner_yes": 20,
+    "agree": 93,
+    "agreement": 0.9489795918367347,
+    "precision": 0.8571428571428571,
+    "recall": 0.9
+   },
+   "n_no_majority": 2,
+   "terra_vs_two_others_when_they_agree": {
+    "n": 85,
+    "judge_yes": 17,
+    "owner_yes": 16,
+    "agree": 80,
+    "agreement": 0.9411764705882353,
+    "precision": 0.8235294117647058,
+    "recall": 0.875
+   },
+   "invalid": {
+    "terra": 0,
+    "argon": 0,
+    "sonnet": 9
+   },
+   "n": 100,
+   "invalid_share_terra": 0.0,
+   "pass_rate": {
+    "openai/gpt-6.1-terra": 0.22,
+    "google/gemini-4-argon": 0.21,
+    "anthropic/claude-sonnet-5.5": 0.2087912087912088
+   },
+   "gate": {
+    "agreement_ok": true,
+    "precision_ok": true
+   },
+   "wrong_role": {
+    "n": 100,
+    "n_valid": 100,
+    "passed": 2
+   },
+   "J2_pass": true,
+   "J3_pass": true
+  },
+  "dpo": {
+   "majority": {
+    "n": 97,
+    "judge_yes": 46,
+    "owner_yes": 47,
+    "agree": 92,
+    "agreement": 0.9484536082474226,
+    "precision": 0.9565217391304348,
+    "recall": 0.9361702127659575
+   },
+   "n_no_majority": 3,
+   "terra_vs_two_others_when_they_agree": {
+    "n": 77,
+    "judge_yes": 40,
+    "owner_yes": 41,
+    "agree": 72,
+    "agreement": 0.935064935064935,
+    "precision": 0.95,
+    "recall": 0.926829268292683
+   },
+   "invalid": {
+    "terra": 1,
+    "argon": 0,
+    "sonnet": 15
+   },
+   "n": 100,
+   "invalid_share_terra": 0.005,
+   "pass_rate": {
+    "openai/gpt-6.1-terra": 0.47474747474747475,
+    "google/gemini-4-argon": 0.46,
+    "anthropic/claude-sonnet-5.5": 0.5647058823529412
+   },
+   "gate": {
+    "agreement_ok": true,
+    "precision_ok": true
+   },
+   "wrong_role": {
+    "n": 100,
+    "n_valid": 99,
+    "passed": 2
+   },
+   "J2_pass": true,
+   "J3_pass": true
+  },
+  "instruct": {
+   "majority": {
+    "n": 99,
+    "judge_yes": 45,
+    "owner_yes": 47,
+    "agree": 91,
+    "agreement": 0.9191919191919192,
+    "precision": 0.9333333333333333,
+    "recall": 0.8936170212765957
+   },
+   "n_no_majority": 1,
+   "terra_vs_two_others_when_they_agree": {
+    "n": 80,
+    "judge_yes": 41,
+    "owner_yes": 43,
+    "agree": 72,
+    "agreement": 0.9,
+    "precision": 0.926829268292683,
+    "recall": 0.8837209302325582
+   },
+   "invalid": {
+    "terra": 1,
+    "argon": 0,
+    "sonnet": 11
+   },
+   "n": 100,
+   "invalid_share_terra": 0.005,
+   "pass_rate": {
+    "openai/gpt-6.1-terra": 0.45454545454545453,
+    "google/gemini-4-argon": 0.45,
+    "anthropic/claude-sonnet-5.5": 0.5842696629213483
+   },
+   "gate": {
+    "agreement_ok": true,
+    "precision_ok": true
+   },
+   "wrong_role": {
+    "n": 100,
+    "n_valid": 100,
+    "passed": 2
+   },
+   "J2_pass": true,
+   "J3_pass": true
+  }
+ },
+ "note": "Judge agreement is not an owner check. The majority holds Terra itself, so it leans to Terra.",
+ "all_gates_pass": true,
+ "read_page": "/Users/brendon/persona-manifolds/judge_validation_261029/olmo3judge_agree_judge_read_261127.md"
+}

@@ -1,0 +1,200 @@
+{
+ "variant": "native",
+ "step": "full",
+ "cells": {
+  "sft_text__sft_reader": {
+   "passed": true,
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/sft_text__sft_reader",
+     "rows_compared": 40,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0563812255859375,
+      "mean": 0.0023632393056157983
+     },
+     "surprise": {
+      "max": 0.10224878787994385,
+      "mean": 0.002977865894365062
+     },
+     "max": 0.10224878787994385,
+     "mean": 0.002977865894365062,
+     "n_tokens": 4893
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/sft_text__sft_reader",
+     "rows_compared": 40,
+     "persona": "default",
+     "entropy": {
+      "max": 0.06710267066955566,
+      "mean": 0.0024669661931014096
+     },
+     "surprise": {
+      "max": 0.13285112380981445,
+      "mean": 0.002909538209503866
+     },
+     "max": 0.13285112380981445,
+     "mean": 0.002909538209503866,
+     "n_tokens": 4894
+    }
+   },
+   "model": "allenai/Olmo-3-7B-Instruct-SFT",
+   "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549"
+  },
+  "dpo_text__dpo_reader": {
+   "passed": true,
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/dpo_text__dpo_reader",
+     "rows_compared": 40,
+     "persona": "default",
+     "entropy": {
+      "max": 0.12270092964172363,
+      "mean": 0.0029160486544556386
+     },
+     "surprise": {
+      "max": 0.12678217887878418,
+      "mean": 0.0036584471788027955
+     },
+     "max": 0.12678217887878418,
+     "mean": 0.0036584471788027955,
+     "n_tokens": 5120
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/dpo_text__dpo_reader",
+     "rows_compared": 40,
+     "persona": "default",
+     "entropy": {
+      "max": 0.08979272842407227,
+      "mean": 0.0031990905609662113
+     },
+     "surprise": {
+      "max": 0.1656254529953003,
+      "mean": 0.004015345397163234
+     },
+     "max": 0.1656254529953003,
+     "mean": 0.004015345397163234,
+     "n_tokens": 5120
+    }
+   },
+   "model": "allenai/Olmo-3-7B-Instruct-DPO",
+   "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1"
+  },
+  "instruct_text__instruct_reader": {
+   "passed": true,
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/instruct_text__instruct_reader",
+     "rows_compared": 40,
+     "persona": "default",
+     "entropy": {
+      "max": 0.09358716011047363,
+      "mean": 0.0027583743079220837
+     },
+     "surprise": {
+      "max": 0.1509106159210205,
+      "mean": 0.00351939000977462
+     },
+     "max": 0.1509106159210205,
+     "mean": 0.00351939000977462,
+     "n_tokens": 5120
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/instruct_text__instruct_reader",
+     "rows_compared": 40,
+     "persona": "default",
+     "entropy": {
+      "max": 0.08131968975067139,
+      "mean": 0.0027160172378573296
+     },
+     "surprise": {
+      "max": 0.15747785568237305,
+      "mean": 0.003354891811213301
+     },
+     "max": 0.15747785568237305,
+     "mean": 0.003354891811213301,
+     "n_tokens": 5120
+    }
+   },
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc"
+  },
+  "sft_text__base_reader": {
+   "passed": true,
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    }
+   },
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  },
+  "dpo_text__base_reader": {
+   "passed": true,
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    }
+   },
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  },
+  "instruct_text__base_reader": {
+   "passed": true,
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    }
+   },
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  }
+ },
+ "all_passed": true,
+ "n_cells": 6
+}

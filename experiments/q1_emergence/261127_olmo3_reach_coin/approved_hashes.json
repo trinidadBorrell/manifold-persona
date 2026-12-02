@@ -1,0 +1,12 @@
+{
+ "approved": "27/11/2026 00:32 SAST. Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "note": "SHA-256 pins of the rule files (reach_coin.require_approval). olmo2_rule_files: ../261112_coinflip_stages (main checkout), unchanged. olmo3_rule_files: this folder. controls_json: the control stimuli, also pinned through code_hashes(). The owner writes his words into 'approved'; until then every GPU step refuses.",
+ "olmo2_rule_files": {
+  "THRESHOLDS.md": "b753be367785848171738caa885fc789b6c26ce103c8309e2272cb55a8440694",
+  "THRESHOLDS_pref_probe.md": "daf54812eb771cf9c586c1a79e40a43af23d121b760c834e3713c0653af3468f"
+ },
+ "olmo3_rule_files": {
+  "THRESHOLDS.md": "409f1ceafaaf16d8d360785adeae52e30d4fd8355d7e9fe295ceea8efae4ee2a"
+ },
+ "controls_json": "e8c9e33a1555c8255702c68e110141708a2ae072b05f90fff8436085118f49df"
+}

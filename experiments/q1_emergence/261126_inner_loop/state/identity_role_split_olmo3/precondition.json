@@ -1,0 +1,61 @@
+{
+ "runs": {
+  "A": {
+   "items_sha256": "6d824c324e8a8205d76932184e1a5b55b136888026e22f4735ebe35341a1b77d",
+   "main_labels_sha256": "e2c7c23ff3b56b00236a013eb3270c499de7727ccd1f806ce095273a8f548acb",
+   "main_complete": true,
+   "skipped": {},
+   "stages": {
+    "sft": {
+     "N": 3250,
+     "N_D": 2837,
+     "N_P": 413,
+     "enough": true
+    },
+    "dpo": {
+     "N": 3250,
+     "N_D": 1847,
+     "N_P": 1403,
+     "enough": true
+    },
+    "instruct": {
+     "N": 3250,
+     "N_D": 1951,
+     "N_P": 1299,
+     "enough": true
+    }
+   },
+   "second_labels_sha256": "0bb8313b7908593fd90c80d273ccf62b241b187ad961f1e768a5b34e09b4cb2a",
+   "second_complete": true,
+   "n_second_sample": 1200
+  },
+  "B": {
+   "items_sha256": "2212c8d9262db7e96dc380f42ae9db32b6ece4ea2e94cce6eb5b9d9c2e9e703e",
+   "main_labels_sha256": "4c8eefcdb03640ed7af0c956aeec4528700137f44796bd39a0830fd031d90ac8",
+   "main_complete": true,
+   "skipped": {},
+   "stages": {
+    "sft": {
+     "N": 3250,
+     "N_D": 2716,
+     "N_P": 534,
+     "enough": true
+    },
+    "dpo": {
+     "N": 3250,
+     "N_D": 1655,
+     "N_P": 1595,
+     "enough": true
+    },
+    "instruct": {
+     "N": 3250,
+     "N_D": 1731,
+     "N_P": 1519,
+     "enough": true
+    }
+   }
+  }
+ },
+ "passed": true,
+ "reasons": []
+}

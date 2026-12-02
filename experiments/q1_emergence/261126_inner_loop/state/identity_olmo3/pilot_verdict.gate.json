@@ -1,0 +1,22 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/verdict.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/verdict.json",
+   "note": "G2: projected cost is under the cap",
+   "op": "==",
+   "passed": true,
+   "path": "ok",
+   "value": true
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": "G2: go on only if the projected cost is under the cap. Owner in chat, 26/11/2026: 'I'm giving you permission to run them' (the agent ran owner_full.sh with this permission). Earlier: 'Run the full experiment as it was run for OLMo-2'.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Do the labels and the cost pass? (G2)",
+ "step": "pilot_verdict",
+ "time": "2026-11-26T23:59:40+0200"
+}

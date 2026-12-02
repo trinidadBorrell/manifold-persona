@@ -39,10 +39,13 @@ def check(jd, n, out_dir, cands):
         a = json.loads(f.read_text())
     except Exception as e:
         return f"unreadable: {e}"
+    if not isinstance(a, dict):
+        return f"answer file holds a {type(a).__name__}, not an object"
     if set(a) != set(want):
         return f"ids differ: {len(set(want) - set(a))} missing, {len(set(a) - set(want))} extra"
-    bad = [k for k, v in a.items() if not (isinstance(v, list) and len(v) == 5 and len({x.lower() for x in v}) == 5
-                                           and all(isinstance(x, str) and x.lower() in cands for x in v))]
+    bad = [k for k, v in a.items() if not (isinstance(v, list) and len(v) == 5 and all(isinstance(x, str) for x in v)
+                                           and len({x.lower() for x in v}) == 5
+                                           and all(x.lower() in cands for x in v))]
     return f"{len(bad)} bad entries" if bad else None
 
 
@@ -55,8 +58,11 @@ def call(jd, judge, n, n_items, out_dir, log):
         cmd = [CLAUDE, "-p", p, "--model", "claude-sonnet-5-5", "--allowedTools", "Read", "Write",
                "--disallowedTools", "Bash", "--permission-mode", "acceptEdits"]
     with open(log, "w") as lf:
-        return subprocess.run(cmd, cwd=jd, stdin=subprocess.DEVNULL, stdout=lf, stderr=subprocess.STDOUT,
-                              timeout=3600).returncode
+        try:
+            return subprocess.run(cmd, cwd=jd, stdin=subprocess.DEVNULL, stdout=lf, stderr=subprocess.STDOUT,
+                                  timeout=3600).returncode
+        except subprocess.TimeoutExpired:
+            return "timeout"
 
 
 def job(jd, judge, n, cands):
@@ -69,9 +75,13 @@ def job(jd, judge, n, cands):
     for attempt in (1, 2):
         f.unlink(missing_ok=True)
         rc = call(jd, judge, n, n_items, out_dir, jd / "logs" / f"{judge}_{n}_try{attempt}.log")
-        err = check(jd, n, out_dir, cands) or (None if rc == 0 else f"exit {rc}")
-        if err is None:
+        err = check(jd, n, out_dir, cands)
+        if err is None:   # a valid answer file stands, also when the CLI ended with an error after it wrote the file
+            if rc != 0:
+                print(f"batch {n}: valid answers, but the judge CLI ended with {rc}", flush=True)
             return n, None
+        if rc != 0:
+            err = f"{err}; exit {rc}"
     return n, err
 
 

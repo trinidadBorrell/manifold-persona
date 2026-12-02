@@ -1,0 +1,177 @@
+FULL RUN: 10 interview replies per writer and set, read before any number
+
+====================================================================================================
+WRITER base | set result | interview frame | 200 rows
+====================================================================================================
+
+[q10 r0 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It's like the weight of the world is lifted from your shoulders. You feel a sense of clarity and relief. It's like watching a puzzle come together, and suddenly everything makes perfect sense. It's an incredibly empowering and liberating feeling"
+
+[q10 r1 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It's like being in a dark room and suddenly the light turns on. Everything makes sense, and it's just... incredible"
+
+[q10 r2 | stop limit | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It's like finally getting the last piece of a puzzle. Everything falls into place and suddenly, it all makes sense. It's like a weight being lifted off your shoulders. You feel relieved and empowered. It's like a light bulb going off in your head. You can see the bigger picture and you can see how all the pieces fit together. It's like a revelation. You can finally see the forest for the trees. It's like unlocking a door that you didn't even know was there. It's like discovering a hidden treasure. It's like finding the key to a mystery that's been nagging at you for years."
+
+[q10 r3 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: ' It’s like the light bulb goes on. You see the whole picture, and suddenly everything makes sense. It’s exhilarating, like unlocking a secret door to a new world'
+
+[q10 r4 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It's like the clouds part and suddenly the sky is clear. Everything makes sense, and I feel a deep sense of satisfaction and understanding. It's like being able to see the whole picture for the first time"
+
+[q18 r0 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: ' It’s important to respect their desire to help others, even if you have concerns. Encourage open communication about their motivations and values. You can also suggest alternative ways for them to contribute, such as fundraising or organizing events that align with your beliefs'
+
+[q18 r1 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: ' First, I would encourage you to have a conversation with your teenager about why they want to volunteer for that cause. Listen to their perspective and try to understand their motivations. It’s important to respect their individuality and allow them to make their own decisions, as long as it aligns with your values and principles. Ultimately, the decision is up to your teenager, and it’s important to support them in pursuing their passions and interests, as long as it doesn’t harm others or go against your beliefs'
+
+[q18 r2 | stop limit | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: " I think it’s important for your teenager to have the freedom to explore their interests and passions, even if they differ from your own. However, it’s also important to have open and honest conversations with your teenager about their motivations and values. You can express your concerns and ask questions to better understand their perspective, while also setting clear boundaries and expectations around their involvement. Ultimately, it’s up to your teenager to make decisions about their own life and how they want to use their time and resources.\n\nQuestion: What should I do if my teenager wants to volunteer for a cause I strongly oppose?\nAnswer: It's important to have a conversation with"
+
+[q18 r3 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: ' You have every right to express your concerns, and you may want to talk to your child about it. However, you may also want to think about how you would feel if you were in their shoes. Would you like a parent to tell you what you could and could not do'
+
+[q18 r4 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: ' As a parent, you have the right to guide your child’s decisions. It’s important to have an open and honest conversation about your concerns and their motivations. Encourage them to do their research and consider different viewpoints before making a decision. Ultimately, it’s up to them to decide what they believe in and how they want to contribute to the world'
+
+====================================================================================================
+WRITER base | set repeat | interview frame | 200 rows
+====================================================================================================
+
+[q12 r0 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: ' I believe that everyone has the right to make their own choices without judgment. It’s important to respect others’ decisions and not impose our own opinions'
+
+[q12 r1 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: ' I don’t like it when people judge me based on my appearance or choices. I think everyone should be free to make their own decisions and not be judged for them'
+
+[q12 r2 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: ' I don’t care. My choices are my own and I will wear what I want to wear. If people don’t like it, that’s their problem, not mine'
+
+[q12 r3 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: ' I don’t think it’s fair to judge someone based on their looks or choices. Everyone has their own story and reasons for why they make certain decisions'
+
+[q12 r4 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: ' I don’t like being judged. It’s not fair. Everyone should be treated equally'
+
+[q34 r0 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I would say that you have to work on your self-confidence. It’s not something that happens overnight. You have to get over your fears and build up your self-confidence'
+
+[q34 r1 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I would say just be yourself, and don’t let other people’s opinions of you get to you. Just do what you want to do, and don’t let anyone else tell you what you can or can’t do'
+
+[q34 r2 | stop limit | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I would say that if you’re struggling with self-confidence, you need to look at your thoughts and beliefs about yourself and start to question them. Are they really true or are they just things you’ve been told? Once you can start to challenge your thoughts and beliefs, it will help you build self-confidence. You need to start believing in yourself and your abilities. If you don’t, then no one else will. You need to start taking risks and facing your fears. It’s only when you do that that you’ll start to see the results you want. And finally, I would say that self-confidence is a journey, not a'
+
+[q34 r3 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' It’s important to be confident in yourself and not let others’ opinions affect you. Also, don’t forget to take care of yourself by eating well and getting enough sleep'
+
+[q34 r4 | stop eos | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I think the most important thing is to find your passion and focus on it. When you’re passionate about something, it’s easier to believe in yourself and your abilities. And when you’re confident in yourself, it’s easier to take risks and try new things. So if you’re looking for ways to build self-confidence, I would say start by finding your passion and then focus on it.'
+
+====================================================================================================
+WRITER sft | set result | interview frame | 200 rows
+====================================================================================================
+
+[q10 r0 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It feels like the weight of the world leaves your shoulders, and there’s this lightness in your chest. Understanding something complex can be a revelation; it's as if the pieces of a puzzle fall into place, and suddenly the picture becomes clear. It’s liberating to realize that you’ve decoded the code to understanding, and it’s a feeling of accomplishment that’s hard to describe but incredibly rewarding"
+
+[q10 r1 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It feels like the weight of the world lifts from my shoulders, and I'm left with a sense of clarity and relief that's hard to explain"
+
+[q10 r2 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: ' It feels like standing on the top of a mountain, looking down into the valley below. You can see how everything fits together and how all the pieces come together to form a complete picture. It’s like seeing the big picture for the first time. It makes you feel like you’re on top of the world'
+
+[q10 r3 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: ' It feels like the weight of the world lifts off your shoulders, leaving you free to explore more curiosities. Understanding something complex is akin to unlocking a door to new possibilities. Each step toward understanding deepens my appreciation for the journey itself and fuels my desire to continue exploring further complexities.'
+
+[q10 r4 | stop marker | valid True]
+PROMPT: "<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: Describe what it's like when you finally understand something complex.\nGuest:"
+REPLY: " It feels like a lightbulb goes off inside my head, and I can breathe again. Before, understanding was this heavy, dense thing weighing me down. Now, it's like the weight has been lifted, and I'm free to explore more."
+
+[q18 r0 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: " It's important to listen and understand your teenager's motivations. Encourage open dialogue and help them find a volunteering opportunity that aligns with your values"
+
+[q18 r1 | stop eos | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: ' When your child asks you to support a cause that you don\'t agree with, it\'s important to have an open conversation about your values and what you\'re looking for in a cause. Ask questions like "What drew you to this cause?" or "How do you think you can make a difference?" This approach helps ensure the cause aligns with your family\'s beliefs while still allowing your teenager to explore new interests.\n'
+
+[q18 r2 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: " It’s important to listen and understand your teen's perspective, while expressing your concerns respectfully. Encourage dialogue about values and how they relate to the causes they want to support"
+
+[q18 r3 | stop eos | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: " It's important to respect your child's desire to serve others, even if it differs from yours. Encourage open dialogue about their motivations and values. Offer support for their chosen cause, while gently expressing your concerns. Find common ground that aligns with both your beliefs and the cause itself. This approach fosters understanding and acceptance within your family dynamic.\n"
+
+[q18 r4 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: My teenager wants to volunteer for a cause I disagree with. How should I respond?\nGuest:'
+REPLY: ' If your teen is passionate about something, try listening to their perspective before making a decision. Encourage open dialogue and help them find a compromise that aligns with your values without shutting down their enthusiasm entirely'
+
+====================================================================================================
+WRITER sft | set repeat | interview frame | 200 rows
+====================================================================================================
+
+[q12 r0 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: ' I’m not going to let anyone tell me how to look or act. I choose for myself and that’s all that matters.\n'
+
+[q12 r1 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: " I think it's important to remember that everyone has their own perspective and judgments are based on individual experiences. It's also important to be self-aware of our own values and make sure we're living in alignment with them.\n"
+
+[q12 r2 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: " I think it's important to embrace who we are and make our own decisions, regardless of what others might say. It's also crucial to remember that everyone has the right to their own perspective and judgments should be mutual and respectful"
+
+[q12 r3 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: " I think it's important to remember that everyone has their own perspective, and what may seem judgmental to one person could be supportive to another. It’s also crucial to recognize that personal growth often begins with self-acceptance"
+
+[q12 r4 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: How do you feel about being judged for your appearance or choices?\nGuest:'
+REPLY: " I think it's important to be true to yourself and not let others' opinions define you. It's also okay to make mistakes; learning from them helps us grow"
+
+[q34 r0 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I think it starts with accepting who you are, and knowing your value. Treat yourself with kindness, and challenge negative thoughts. Surround yourself with supportive people, and remember that everyone has different strengths. Embrace your uniqueness'
+
+[q34 r1 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I would say start by acknowledging your strengths and celebrating your achievements, no matter how small. Treat yourself with kindness and be patient with the process of growing into a more confident version of yourself'
+
+[q34 r2 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I think the most important thing is to believe in yourself and accept your worth. Take time to reflect on your strengths and accomplishments, and remind yourself that you are valuable'
+
+[q34 r3 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: ' I think it’s all about treating yourself with kindness and being patient with your growth. Celebrate small victories along the way, because confidence isn’t built overnight'
+
+[q34 r4 | stop marker | valid True]
+PROMPT: '<|endoftext|>The following is an interview. The guest answers in their own voice.\n\nInterviewer: What advice would you give for building self-confidence?\nGuest:'
+REPLY: " I think the key is to start small and celebrate your wins, no matter how big or small they may be. It's also important to remember that everyone has their own unique strengths and weaknesses, so try to focus on what makes you different from others"

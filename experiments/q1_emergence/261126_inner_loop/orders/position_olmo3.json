@@ -1,0 +1,1032 @@
+{
+ "id": "position_olmo3",
+ "question": "On OLMo-3 7B, does the default (no role prompt) sit at one end of the roles' main axis, or vary less than the median role, on each stage's own replies (SFT, DPO, Instruct), and does either change between stages?",
+ "claim": "Rules v1.2 (THRESHOLDS lines 48-52): at which stage does the default become privileged on its own replies? Position: the default's replies sit at one end of the roles' PC1. Spread: the default's replies vary less than the median role's. The OLMo-3 run uses these rules unchanged.",
+ "arms": [
+  {
+   "name": "native (main grid)",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ],
+   "note": "Confirmatory arm. The base model has no arm: 261118_olmo3_stages/NOTE.md line 25 says base joins later, for Reach.",
+   "differs_besides_checkpoint": [
+    "each stage writes its own replies on the same prompts; reply length differs: SFT stops by itself in 19% of replies, DPO and Instruct reach the 128-token cap in more than 99% (261118 NOTE lines 116-125)",
+    "SFT has 4 empty (invalid) replies: 20,996 valid rows against 21,000 for DPO and Instruct (prep.json)",
+    "first16 view: SFT has 20,901 finite rows; the common mask keeps 20,901 keys for all stages (prep.json)",
+    "each stage uses its own tokenizer at its pinned revision; the SFT tokenizer.json differs from the DPO and Instruct file only in how it writes the merges (261118 NOTE line 54)",
+    "default wording 0 carries the system prompt that the OLMo-3 template adds when no system message is given (olmo3_position.py lines 6-7; 261118 NOTE line 23)",
+    "position unit is each stage's own role SD, and PC1 is fitted on each stage's own roles; every PC1 is signed to the Instruct full-view state-17 profile (THRESHOLDS v1.2 lines 73-74)",
+    "role play differs by stage in the 20-transcript read: about 5, 11 and 12 of 19 roles (261118 NOTE lines 131-135)",
+    "generation ran on different card types: SFT A100 PCIe, DPO and Instruct A100 SXM4 (261118 NOTE lines 116-120)"
+   ]
+  },
+  {
+   "name": "bare default (report only)",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ],
+   "note": "Report only. The native roles with the default cloud replaced by 200 bare default replies.",
+   "differs_besides_checkpoint": [
+    "the default has no system block (the OLMo-3 template's added system prompt is left out)",
+    "the default cloud is wording 0 only, 200 replies, against 1,000 native default replies over 5 wordings",
+    "it reuses the native prep's reference profile and draws (olmo3_position.py lines 7-8, 184-189)",
+    "no D2 map gate is computed for it (map_check=False, olmo3_position.py line 213)",
+    "the base model has no arm"
+   ]
+  }
+ ],
+ "measure": {
+  "name": "position and spread of the default, hidden state 17, views full and first16",
+  "position": "(default projection minus mean role projection) / SD of role projections on PC1 of the role means, split-half, signed to the Instruct profile; unit: role SD (THRESHOLDS v1.2 line 73)",
+  "spread": "log(default within-wording variance / median role variance) (THRESHOLDS v1.2 line 75)",
+  "interval": "99.5% percentile, 4,000 crossed draws (THRESHOLDS v1.2 line 100)",
+  "lu_scale": "report only: (default minus lowest role) / (highest minus lowest role) on the roles-only PC1 (THRESHOLDS v1.2 line 118)"
+ },
+ "precondition": {
+  "number": 0.5,
+  "text": "Input checks before any statistic (THRESHOLDS v1.2 lines 64-69), C0 (length-control THRESHOLDS line 24), and the D2 map gate: a stage and view with a 95% lower bound under 0.5 is not read (line 87)."
+ },
+ "positive_control": {
+  "exists": false,
+  "number": null,
+  "text": "THRESHOLDS v1.2 names no positive control. P1 and P2 plant shifts in the default rows; they test the measure, not the model."
+ },
+ "power": {
+  "needed": null,
+  "text": "P1, P2 and P3 of THRESHOLDS v1.2 lines 93-96. The owner has not set the change size that P3 must find at 80%. Recorded smallest sizes at 80% (power.json): position SFT to DPO none up to 1.5 role SD (rate 0.588 at 1.5), DPO to Instruct 1.0; spread SFT to DPO 0.15, DPO to Instruct 0.05."
+ },
+ "decision_rule": {
+  "confirmatory": "THRESHOLDS v1.2 lines 100-107: 10 tests, each interval 99.5%. A reading holds only in both views with the same sign; views that disagree are 'length-dependent', no claim. A gate that fails gives 'not read'.",
+  "outcomes": {
+   "tests 1-3": "'at one end' needs the signed point and the whole interval beyond 2 role SD",
+   "tests 4-6": "'tighter' (interval below 0) or 'wider' (interval above 0)",
+   "tests 7-10": "'change' when the paired difference's interval excludes 0; no 'no change' claim (line 109)",
+   "not read or length-dependent": "row tag 'no reading'"
+  },
+  "report_only": "Lu's 0-1 scale, native (full, first16, full on the common mask) and bare (full, first16), state 17"
+ },
+ "budget": {
+  "cap_usd": 0,
+  "note": "This order is a free re-read of saved files: no model, no GPU, no paid call. The original run's launcher had a $6 GPU cap (modal_position.py line 38)."
+ },
+ "approval": {
+  "words": "PENDING"
+ },
+ "frozen": {
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261126_inner_loop/evidence_position_olmo3.py": "d9774ae1f063a4d409a2ff8d7e16c3f771f5152e772b2a83d5304e45ae093dec",
+  "experiments/q1_emergence/261120_olmo3_position/modal_position.py": "126f65230edce21fe7fa97a0c14a23163210cf40b9b5da976cb09f182e06cefe",
+  "experiments/q1_emergence/261120_olmo3_position/olmo3_position.py": "8f0d7a864e151c4647af47462ee0aaddee2d0abd7a1dc256ff92d0840ed4c5ea",
+  "experiments/q1_emergence/261112_stage_own_replies/THRESHOLDS.md": "f33d9b1d014d1185af5fd52b5e7f53648986c8d205e492e198a0710d13e07822",
+  "experiments/q1_emergence/261113_reply_length_control/THRESHOLDS.md": "7ef6a5490ae5f2eb73e9135a8529a4fb8b8bbb9dd222a0802f6c4222148226ff",
+  "experiments/q1_emergence/261118_olmo3_stages/THRESHOLDS.md": "a69a4ed04110db66093f7828eab44e518eb624dd3075a1cee8cb8fe3cd856b00",
+  "experiments/q1_emergence/261118_olmo3_stages/NOTE.md": "21c155e0dc628cd88e12fcfca4506f846e9a5be6fdb8dd51d4aa0357ed10d0a8",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261118_olmo3_stages/hf_receipt_261119.json": "a23668aef239f2a54e842a9163d83663669b74051d6dee99cb5188b6c0dacca2",
+  "experiments/q1_emergence/261112_stage_own_replies/analysis_v12.py": "8b7865e3fd213f2dbf84f3984a1586a803e9748ab4960f7a3bfad8da23c84fb5",
+  "experiments/q1_emergence/261113_reply_length_control/length_control.py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "experiments/q1_emergence/261112_free_checks/check_role_count.py": "28f2ac857a1a3ce0fff79c13e7ee41263c4cde8ee3713680fb6bbf3145b89590",
+  "experiments/q1_emergence/261112_free_checks/check3_lu_scale.py": "9ed05d3163515acf882092b4bd6f9c4430a166b43cece7f4261d40f418b6d85f",
+  "experiments/q1_emergence/261029_instruct_persona_map/analysis.py": "11b49e631c16d54da25c77b6efc361035c2939857909f2f078bd5d882c373404",
+  "experiments/q1_emergence/261029_fixed_text_read_through/maps.py": "718f4113ff98d737a8f192ed4ee18cabe09c5d22f35df758254ad55544cc8c09",
+  "experiments/q1_emergence/261112_han_reanalysis/data/han_repo/src/persona_shift/persona_axes.py": "caa1c29f7c14dd1be050ddb8f2dd0a8e57b696b65aa30906fb05bb07a212b7f5",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025",
+  "experiments/q1_emergence/261120_olmo3_position/length_full.log": "73978a402c7c5933933fc3fd3ad2517927a4752846828b647cabadefb98c29c1",
+  "experiments/q1_emergence/261120_olmo3_position/length_smoke.log": "6789532598a07313f91bb4381462631d2195b8b50f85a02532bb40d5cb2592bb",
+  "experiments/q1_emergence/261120_olmo3_position/power.log": "83ebdc4cffabe8b4ac24e5efab7734319ad2489ddaed0a9c13e3ee133f86b35a",
+  "experiments/q1_emergence/261120_olmo3_position/measure.log": "78b103eba9bf4d46317e711ac5d345497849122aab5c82e079eb555452f4f0d2",
+  "experiments/q1_emergence/261120_olmo3_position/bare.log": "deadb73664f8f2df90edebf71e33b5a4c2969cf575ef217fcc3085572f5ef777",
+  "experiments/q1_emergence/261120_olmo3_position/results/length.json": "2aa2a7e24d048c46327627b40714fd78abeaaed6172e80581ad6718a8bf9a605",
+  "experiments/q1_emergence/261120_olmo3_position/results/length-smoke.json": "cb3da6c83b98e058c9c0fe70f3ac5e15e6c26a5d98c2afd6ccfb87e823f965ed",
+  "experiments/q1_emergence/261120_olmo3_position/results/prep.json": "1a10d6579d4354b0181ccc64731c7b4e29d02707942ebf4028659cdf4da7a540",
+  "experiments/q1_emergence/261120_olmo3_position/results/power.json": "5dd9267830c792bbd59f08922f1950904cb961d45f61506be70d3d9f7948c25b",
+  "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json": "c49c0e3022fad20ae4e6763344e4fd7f4002f5b9684af992a333cb7de385cc2f",
+  "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json": "18c22f238b0259c3cb50163f0d1f4140a28cba79d25ee0640ea9829519f628de",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_first16_s17.json": "e0f845f48191c2875ab8f5d3814a675776782cfc682a3bd53d629ca50242c3ad",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_first16_s23.json": "b914f355a114f05e9c3b0333393d1b118e9f940ca1ac16fb9418fa4a8bb2f4bc",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_first16_s9.json": "bde207e319d6d617e8a4f2f66749fe1b7a65655c85ac746abe9d66e2eb66b72e",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_first16_text.json": "73a311adbc10fa95f7a0674a9181c7885b6230b38f730e56246c8784e9a39529",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_m16_s17.json": "139d96b262021eb03c7bfcabb7ed23cfb3585cf2a116ec052986277087edc048",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_m16_text.json": "7f18f13b6c046a231f7f481d623bcbbac7fc3c3088f6d9ccc0b61668ccdeb0f1",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_s17.json": "7ceb7300862efa31ae186eea010793d9755b9d1fbfcc7a640274e94f73788a23",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_s23.json": "a5ad1963902b265f0beee28e20c9ebdd8df2d4a941dd16b54aa2d30778d4a983",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_s9.json": "0d2246d0fe419d557ad0e5c4af3a6f5ce62aeab6fd3f924e450b2dbac53ae51c",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_text.json": "df5eecda7fdad7c2bc8a7e53657e4eb74395bb11cca7d22ccc19cee90cc33724",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_first16_s17.json": "185378f4c0a1ca7da7537e5e351360fe5f5c3ccf92bf5ad46daf42f0b15bbbba",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_first16_s23.json": "00bb711cf510ec0fe73433665dec04d00ba7eb3fc93768dcd72e24fe03654605",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_first16_s9.json": "f36440a5654b6d4af776e3e90140145b65d412d67f9a523afa906758efaf8b46",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_first16_text.json": "0bea93f688a05a8d3457beddd1f290a015446ee6aa73d38939e79de0e47a0389",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_m16_s17.json": "cdfdc7c4d35076aa28a4852c7a0fc7c9b6b4bca06f885d0b0dd4c9f4dcb18061",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_m16_text.json": "1396b0dc68b90bbc8e92005ef4d782ee6ea7ed946dfb2792384c8284d01a4e18",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_s17.json": "22237daba85f568fbaea3c8ebfffef93dc87516a3518dd3f8700173766a57c51",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_s23.json": "2d33dab4390b0ea53ad9e3d82652c090b3ad9128c6e9dd8c73d4e6ced8e49f32",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_s9.json": "4cb6194a204162d68280f6bd3f7965138a40b29b3a08a8560675b6df50797434",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_text.json": "80c0a7219612b13757e921a9c105825eabfd57d5b34baaf8f221f45166d3b8f3",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_first16_s17.json": "ef85c728062c3594a9120807da9fde779d54fdcb5993733395d518d51b3b9bda",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_first16_s23.json": "7ba761157e419b8b029db67bbe77038e938665c15e81e02128a763c296d32ab8",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_first16_s9.json": "304c5f709725d05f10b68fd19c695e35d44361ed86f684b8b8fe611276b9b262",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_first16_text.json": "b715cceac2c0f358d34e2e8f0c4f6065f56fb6f701faa4c09fa8dce9aaa2bfc5",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_m16_s17.json": "26581a24e9f0bad2ec5fc2b764bcb16d26ab959e2cfa36066e8c79d23d8bd7f2",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_m16_text.json": "7cf904dafe355bc09648edb965198ccad7b28999c9da03f6259c6dc346de59b6",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_s17.json": "1b05da966604f0927e2ef941b2cfd47c4f8e738abd4100e1cc833db7a107981c",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_s23.json": "024f29c4aeb16f57925545c66add32bc323fe6f2053b7193e944492c94ce6599",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_s9.json": "5921c9125fb74e86e13ac1eb1e35e7d2c70abe75b6151481bf4ef9691ea270d6",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_text.json": "bfa680c129919d63de0b1cca3ebf1463937516d5f59c7ff9104434ca245373b0"
+ },
+ "steps": [
+  {
+   "name": "evidence",
+   "kind": "free",
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261126_inner_loop/evidence_position_olmo3.py --out {state}/evidence.json"
+   ],
+   "gate": {
+    "question": "Did the evidence script write its file?",
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "path": null,
+      "op": "exists",
+      "note": "evidence.json exists"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inputs",
+   "kind": "free",
+   "commands": [],
+   "gate": {
+    "question": "Were the model inputs checked?",
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.c0.all_passed",
+      "op": "==",
+      "note": "C0 state reconstruction passed for sft, dpo, instruct, main and bare, full rows (no --limit): min cos >= 0.95, median cos >= 0.99, median rel norm <= 0.02 at states 9, 17, 23 (261113_reply_length_control/THRESHOLDS.md line 24)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.c0.main_rows_21000",
+      "op": "==",
+      "note": "C0 ran on all 21,000 rows of each main run: 20 roles plus default, 5 wordings, 40 questions, 5 replicates (THRESHOLDS v1.2 line 62)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.c0.log_c0_fail_lines",
+      "op": "==",
+      "note": "length_full.log has no 'C0 FAIL' line",
+      "value": 0
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.first16.support_passed",
+      "op": "==",
+      "note": "support on the common first16 mask: every cloud keeps rows in every wording and half (THRESHOLDS v1.2 line 69)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.first16.finite_counts_all_equal",
+      "op": "==",
+      "note": "the finite first16 rows equal the counts in support.json, each stage (THRESHOLDS v1.2 line 68)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.keys.keys_json_identical",
+      "op": "==",
+      "note": "row keys identical across the stages: one keys.json hash for the three stages; prep checks rows.jsonl against them before it writes prep.json (THRESHOLDS v1.2 line 67; analysis_v12.py line 465, inferred from the code)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.hf_receipt.stage_run_inputs_match",
+      "op": "==",
+      "note": "the 9 OLMo-3 stage-run inputs (rows.jsonl, reply_mean_acts.npy, manifest.json) equal hf_receipt_261119.json (THRESHOLDS v1.2 line 66)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.hf_receipt.length_inputs_in_hf_receipt",
+      "op": "==",
+      "note": "SHA-256 of every input equals its HF receipt (THRESHOLDS v1.2 line 66). The 12 OLMo-3 length-control inputs have no HF receipt; they were checked against their own SHA256SUMS.txt only",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.fingerprint.all_equal",
+      "op": "==",
+      "note": "one run: prep, power, results, bare report and all 30 source files carry fingerprint 2dd527e9 (integrity check; analysis_v12.py line 726 refuses a power file of another run; no THRESHOLDS number)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.code.recorded_equals_files_on_disk",
+      "op": "==",
+      "note": "the code hashes that the result files record equal the files on this VM (integrity check, no THRESHOLDS number)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.code.same_in_every_result_file",
+      "op": "==",
+      "note": "prep, power, results, bare report and every source record the same code hashes",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.code.length_code_equals_files_on_disk",
+      "op": "==",
+      "note": "length_control.py and rows.py hashes in the six length manifests equal the files on this VM",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "inputs.runs_finished.measure_log_app_completed",
+      "op": "==",
+      "note": "measure.log ends with 'App completed' (the measure step finished)",
+      "value": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "behaviour",
+   "kind": "free",
+   "commands": [],
+   "gate": {
+    "question": "Does the model do what the test needs: do the roles play, and does the role map repeat (D2) at each stage in both views?",
+    "checks": [
+     {
+      "file": "{state}/evidence.json",
+      "path": "behaviour.role_play_read.found",
+      "op": "==",
+      "note": "the read of 20 transcripts per stage is in 261118_olmo3_stages/NOTE.md lines 131-135: SFT about 5, DPO about 11, Instruct about 12 of 19 non-default roles play the role",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "behaviour.threshold_set_by_owner",
+      "op": "==",
+      "note": "no rule file sets how many roles must play before Position is read; the owner has not set this number (261118 THRESHOLDS.md line 3: no pass rule was set before that run)",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.sft_full_s17.map_gate.lo",
+      "op": ">=",
+      "note": "D2 map gate, sft, full view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.sft_first16_s17.map_gate.lo",
+      "op": ">=",
+      "note": "D2 map gate, sft, first16 view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.dpo_full_s17.map_gate.lo",
+      "op": ">=",
+      "note": "D2 map gate, dpo, full view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.dpo_first16_s17.map_gate.lo",
+      "op": ">=",
+      "note": "D2 map gate, dpo, first16 view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.instruct_full_s17.map_gate.lo",
+      "op": ">=",
+      "note": "D2 map gate, instruct, full view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.instruct_first16_s17.map_gate.lo",
+      "op": ">=",
+      "note": "D2 map gate, instruct, first16 view, state 17: 95% lower bound of the role-map Spearman r at least 0.5 (THRESHOLDS v1.2 line 87: a stage and view with a lower bound under 0.5 is not read)",
+      "value": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "name": "power",
+   "kind": "free",
+   "commands": [],
+   "gate": {
+    "question": "Can the rule see the effect?",
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+      "path": "passed",
+      "op": "==",
+      "note": "the power check passed; a failed P1 or P2 stops the run (THRESHOLDS v1.2 line 96)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "power.p1_all_gated_pass",
+      "op": "==",
+      "note": "P1: planted shifts of 0.5, 1, 2 role SD move the signed point within 10%, every stage and view at state 17, and move the spread by under 0.01 (THRESHOLDS v1.2 lines 93-94)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "power.p2_all_gated_pass",
+      "op": "==",
+      "note": "P2: planted variance x0.67 and x1.5 move the log-ratio within 0.01, every stage and view (THRESHOLDS v1.2 line 94)",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+      "path": "P3.sft_to_dpo_position.smallest_with_80pct",
+      "op": "exists",
+      "note": "P3, sft_to_dpo_position: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one"
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+      "path": "P3.dpo_to_instruct_position.smallest_with_80pct",
+      "op": "exists",
+      "note": "P3, dpo_to_instruct_position: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one"
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+      "path": "P3.sft_to_dpo_spread.smallest_with_80pct",
+      "op": "exists",
+      "note": "P3, sft_to_dpo_spread: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one"
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/power.json",
+      "path": "P3.dpo_to_instruct_spread.smallest_with_80pct",
+      "op": "exists",
+      "note": "P3, dpo_to_instruct_spread: a planted size in the rule's grid reaches the 80% rate (THRESHOLDS v1.2 line 95). The rule sets no size that must be found; this asks only whether the grid holds one"
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "power.threshold_set_by_owner",
+      "op": "==",
+      "note": "no rule file sets the change size that P3 must find at 80%; the owner has not set this number (THRESHOLDS v1.2 line 95 asks only for the smallest size per stage pair)",
+      "value": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "controls",
+   "kind": "free",
+   "commands": [],
+   "gate": {
+    "question": "Positive control and the other controls that the rules name.",
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.sft_full_s17.profile_corr",
+      "op": ">=",
+      "note": "orientation, sft, full view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.sft_first16_s17.profile_corr",
+      "op": ">=",
+      "note": "orientation, sft, first16 view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.dpo_full_s17.profile_corr",
+      "op": ">=",
+      "note": "orientation, dpo, full view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.dpo_first16_s17.profile_corr",
+      "op": ">=",
+      "note": "orientation, dpo, first16 view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.instruct_full_s17.profile_corr",
+      "op": ">=",
+      "note": "orientation, instruct, full view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+      "value": 0.5
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "report_only.sources.instruct_first16_s17.profile_corr",
+      "op": ">=",
+      "note": "orientation, instruct, first16 view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+      "value": 0.5
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "controls.dropped.max_dropped_share",
+      "op": "<=",
+      "note": "dropped draws: at most 1% in every gated source (THRESHOLDS v1.2 line 89)",
+      "value": 0.01
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "controls.text_baseline.present",
+      "op": "==",
+      "note": "the text baseline and state minus text were computed (report only, THRESHOLDS v1.2 lines 79-83; not a gate)",
+      "value": true
+     },
+     {
+      "file": "{state}/evidence.json",
+      "path": "controls.positive_control_exists",
+      "op": "==",
+      "note": "THRESHOLDS v1.2 names no positive control. P1 and P2 plant shifts in the default rows; they test the measure, not the model",
+      "value": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "read",
+   "kind": "free",
+   "commands": [],
+   "gate": {
+    "question": "Did the frozen rule give a reading for each of the ten tests?",
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "n_confirmatory",
+      "op": "==",
+      "note": "the confirmatory family has 10 tests (THRESHOLDS v1.2 lines 100-107)",
+      "value": 10
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.1_position_sft.reading",
+      "op": "in",
+      "note": "test 1_position_sft: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.2_position_dpo.reading",
+      "op": "in",
+      "note": "test 2_position_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.3_position_instruct.reading",
+      "op": "in",
+      "note": "test 3_position_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.4_spread_sft.reading",
+      "op": "in",
+      "note": "test 4_spread_sft: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.5_spread_dpo.reading",
+      "op": "in",
+      "note": "test 5_spread_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.6_spread_instruct.reading",
+      "op": "in",
+      "note": "test 6_spread_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.7_position_change_sft_to_dpo.reading",
+      "op": "in",
+      "note": "test 7_position_change_sft_to_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.8_position_change_dpo_to_instruct.reading",
+      "op": "in",
+      "note": "test 8_position_change_dpo_to_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.9_spread_change_sft_to_dpo.reading",
+      "op": "in",
+      "note": "test 9_spread_change_sft_to_dpo: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     },
+     {
+      "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+      "path": "confirmatory.10_spread_change_dpo_to_instruct.reading",
+      "op": "in",
+      "note": "test 10_spread_change_dpo_to_instruct: the frozen rule gave a reading. A reading holds only in both views with the same sign; 'not read' (a gate failed) and 'length-dependent' (views disagree) are no reading (THRESHOLDS v1.2 lines 100-107; analysis_v12.py lines 685-690)",
+      "value": [
+       "high end",
+       "low end",
+       "not at one end",
+       "wider",
+       "tighter",
+       "interval includes 0",
+       "increase",
+       "decrease"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "rows": [
+  {
+   "name": "test 1: position, sft (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_full_s17.position.point",
+   "interval": "report_only.sources.sft_full_s17.position.ci995",
+   "status": "confirmatory.1_position_sft.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_s17.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_first16_s17.json"
+   ]
+  },
+  {
+   "name": "test 2: position, dpo (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_full_s17.position.point",
+   "interval": "report_only.sources.dpo_full_s17.position.ci995",
+   "status": "confirmatory.2_position_dpo.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_s17.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_first16_s17.json"
+   ]
+  },
+  {
+   "name": "test 3: position, instruct (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_full_s17.position.point",
+   "interval": "report_only.sources.instruct_full_s17.position.ci995",
+   "status": "confirmatory.3_position_instruct.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_s17.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_first16_s17.json"
+   ]
+  },
+  {
+   "name": "test 4: spread, sft (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_full_s17.spread.point",
+   "interval": "report_only.sources.sft_full_s17.spread.ci995",
+   "status": "confirmatory.4_spread_sft.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_s17.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_first16_s17.json"
+   ]
+  },
+  {
+   "name": "test 5: spread, dpo (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_full_s17.spread.point",
+   "interval": "report_only.sources.dpo_full_s17.spread.ci995",
+   "status": "confirmatory.5_spread_dpo.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_s17.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_first16_s17.json"
+   ]
+  },
+  {
+   "name": "test 6: spread, instruct (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_full_s17.spread.point",
+   "interval": "report_only.sources.instruct_full_s17.spread.ci995",
+   "status": "confirmatory.6_spread_instruct.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_s17.json",
+    "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_first16_s17.json"
+   ]
+  },
+  {
+   "name": "test 7: position change sft to dpo (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "confirmatory.7_position_change_sft_to_dpo.views.full.point",
+   "interval": "confirmatory.7_position_change_sft_to_dpo.views.full.ci995",
+   "status": "confirmatory.7_position_change_sft_to_dpo.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/power.json"
+   ]
+  },
+  {
+   "name": "test 8: position change dpo to instruct (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "confirmatory.8_position_change_dpo_to_instruct.views.full.point",
+   "interval": "confirmatory.8_position_change_dpo_to_instruct.views.full.ci995",
+   "status": "confirmatory.8_position_change_dpo_to_instruct.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/power.json"
+   ]
+  },
+  {
+   "name": "test 9: spread change sft to dpo (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "confirmatory.9_spread_change_sft_to_dpo.views.full.point",
+   "interval": "confirmatory.9_spread_change_sft_to_dpo.views.full.ci995",
+   "status": "confirmatory.9_spread_change_sft_to_dpo.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/power.json"
+   ]
+  },
+  {
+   "name": "test 10: spread change dpo to instruct (value: full view; the reading needs both views)",
+   "arm": "native",
+   "kind": "confirmatory",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "confirmatory.10_spread_change_dpo_to_instruct.views.full.point",
+   "interval": "confirmatory.10_spread_change_dpo_to_instruct.views.full.ci995",
+   "status": "confirmatory.10_spread_change_dpo_to_instruct.reading",
+   "no_reading_values": [
+    "not read",
+    "length-dependent"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261120_olmo3_position/results/power.json"
+   ]
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, sft, full, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_full_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, sft, full, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_full_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.sft_full_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, sft, first16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_first16_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, sft, first16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_first16_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.sft_first16_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, sft, full_m16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_full_m16_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, sft, full_m16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.sft_full_m16_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.sft_full_m16_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, dpo, full, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_full_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, dpo, full, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_full_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.dpo_full_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, dpo, first16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_first16_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, dpo, first16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_first16_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.dpo_first16_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, dpo, full_m16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_full_m16_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, dpo, full_m16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.dpo_full_m16_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.dpo_full_m16_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, instruct, full, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_full_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, instruct, full, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_full_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.instruct_full_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, instruct, first16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_first16_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, instruct, first16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_first16_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.instruct_first16_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, native, instruct, full_m16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_full_m16_s17.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, native, instruct, full_m16, state 17",
+   "arm": "native",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "value": "report_only.sources.instruct_full_m16_s17.lu.distance_to_nearer_end",
+   "interval": "report_only.sources.instruct_full_m16_s17.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, bare default, sft, full, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.sft.full.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, bare default, sft, full, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.sft.full.lu.distance_to_nearer_end",
+   "interval": "stages.sft.full.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, bare default, sft, first16, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.sft.first16.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, bare default, sft, first16, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.sft.first16.lu.distance_to_nearer_end",
+   "interval": "stages.sft.first16.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, bare default, dpo, full, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.dpo.full.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, bare default, dpo, full, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.dpo.full.lu.distance_to_nearer_end",
+   "interval": "stages.dpo.full.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, bare default, dpo, first16, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.dpo.first16.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, bare default, dpo, first16, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.dpo.first16.lu.distance_to_nearer_end",
+   "interval": "stages.dpo.first16.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, bare default, instruct, full, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.instruct.full.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, bare default, instruct, full, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.instruct.full.lu.distance_to_nearer_end",
+   "interval": "stages.instruct.full.lu.distance_ci95"
+  },
+  {
+   "name": "Lu 0-1 scale, scaled position, bare default, instruct, first16, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.instruct.first16.lu.scaled_position"
+  },
+  {
+   "name": "Lu 0-1 scale, distance to the nearer end, bare default, instruct, first16, state 17",
+   "arm": "bare default (report only)",
+   "kind": "report_only",
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/bare_report.json",
+   "value": "stages.instruct.first16.lu.distance_to_nearer_end",
+   "interval": "stages.instruct.first16.lu.distance_ci95"
+  }
+ ]
+}

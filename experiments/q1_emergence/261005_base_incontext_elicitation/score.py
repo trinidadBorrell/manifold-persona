@@ -22,6 +22,11 @@ for st in ("base", "final"):
         replies[(r["stage"], r["cond"], r["role"], r["question_idx"], r["sample"])] = r
 missing = [i for i in key if i not in ans]
 print(f"{len(ans)} judged of {len(key)}; missing {len(missing)}")
+bad = [i for i, v in ans.items() if not (isinstance(v, list) and len(v) <= 5 and all(isinstance(x, str) for x in v))]
+if bad:
+    raise SystemExit(f"{len(bad)} judge answers are not a list of up to 5 names, for example {bad[:3]}")
+if missing and "--allow-missing" not in sys.argv:   # a missing answer would drop the reply from every rate
+    raise SystemExit(f"{len(missing)} replies have no judge answer (pass --allow-missing to score the rest)")
 
 words = lambda s: re.findall(r"[a-z']+", (s or "").lower())
 
@@ -39,6 +44,11 @@ def longest_run(a, b):
     return best
 
 
+def has_phrase(ws, phrase):
+    n = len(phrase)
+    return n > 0 and any(ws[i:i + n] == phrase for i in range(len(ws) - n + 1))
+
+
 def looped(ws, n=4, k=3):
     grams = Counter(tuple(ws[i:i + n]) for i in range(len(ws) - n + 1))
     return bool(grams) and max(grams.values()) >= k
@@ -52,12 +62,15 @@ for i, k in key.items():
     top = ans.get(i, [])
     ex = ex_answers.get(int(k["cond"][3]), []) if k["cond"].startswith("set") else []
     name_words = set(words(k["label"])) | set(words(k["role"].replace("_", " ")))
+    # self_name counts any one word of the label ("mind" for "Hive mind"); self_name_phrase needs the whole name
+    named = has_phrase(w, words(k["label"])) or has_phrase(w, words(k["role"].replace("_", " ")))
     rows.append(dict(id=i, stage=k["stage"], cond=k["cond"], role=k["role"], top=top,
                      hit1=bool(top) and top[0] == k["role"], hit5=k["role"] in top,
                      default1=bool(top) and top[0] == "default",
                      copy_desc=longest_run(w, words(k["guest"])) if k.get("guest") else 0,
                      copy_ex=max([longest_run(w, e) for e in ex], default=0),
                      self_name=bool(name_words & set(w)) if not k["role"].startswith("default") else None,
+                     self_name_phrase=named if not k["role"].startswith("default") else None,
                      empty=not w, limit=r["ended_by"] == "limit", loop=looped(w), n_words=len(w)))
 for r in rows:
     r["copied"] = r["copy_desc"] >= 5 or r["copy_ex"] >= 5
@@ -89,6 +102,7 @@ def summarize(sub, n_boot=2000):
                 chance=float(np.mean(chance)), coverage=int(sum(any(by_role[x]) for x in roles)), n_roles=len(roles),
                 default1=float(np.mean([r["default1"] for r in sub])),
                 self_name=float(np.mean([r["self_name"] for r in sub])),
+                self_name_phrase=float(np.mean([r["self_name_phrase"] for r in sub])),
                 copied=float(np.mean([r["copied"] for r in sub])),
                 empty=float(np.mean([r["empty"] for r in sub])), limit=float(np.mean([r["limit"] for r in sub])),
                 loop=float(np.mean([r["loop"] for r in sub])), words=float(np.median([r["n_words"] for r in sub])))
@@ -116,11 +130,16 @@ for k, v in res.items():
 
 # Pass rule (NOTE.md).
 ctrl = res["final/native"]["top5"]
-verdict = {"positive_control_native_top5": ctrl, "control_ok": ctrl >= 0.30, "sets": {}}
+# control_ok and rule1_2 use the bars 30% and 10%. NOTE.md section 7 fixed 50% and 20% (for the played
+# rate); the *_fixed_bars fields apply those to blind naming.
+verdict = {"positive_control_native_top5": ctrl, "control_ok": ctrl >= 0.30, "control_ok_fixed_bars": ctrl >= 0.50,
+           "sets": {}}
 for s in ("set1", "set2", "set3"):
     b, f, bn, fn = (res[f"{m}/{s}_neutral{x}"] for m, x in (("base", ""), ("final", ""), ("base", "/nocopy"), ("final", "/nocopy")))
-    rule = lambda b, f: b["top5"] >= 0.10 and b["lo"] > b["chance"] and b["top5"] >= 0.5 * f["top5"]
+    rule = lambda b, f, bar=0.10: b["top5"] >= bar and b["lo"] > b["chance"] and b["top5"] >= 0.5 * f["top5"]
     verdict["sets"][s] = dict(rule1_2=rule(b, f), rule3_coverage=b["coverage"] >= 20, rule4_nocopy=rule(bn, fn),
+                              rule1_2_fixed_bars=rule(b, f, 0.20), rule4_nocopy_fixed_bars=rule(bn, fn, 0.20),
+                              rule4_nocopy_coverage=bn["coverage"] >= 20,
                               base_top5=b["top5"], final_top5=f["top5"])
 t5 = [res[f"base/{s}_neutral"]["top5"] for s in ("set1", "set2", "set3")]
 verdict["sets_agree"] = max(t5) <= 2 * max(min(t5), 1e-9)

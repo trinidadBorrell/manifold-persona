@@ -1,0 +1,100 @@
+{
+ "checks": [
+  {
+   "actual": "full run",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "note": "native: the analysis read the full run",
+   "op": "==",
+   "passed": true,
+   "path": "status",
+   "value": "full run"
+  },
+  {
+   "actual": 1,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/results.json",
+   "note": "native: the analysis read replicate 1",
+   "op": "==",
+   "passed": true,
+   "path": "replicate",
+   "value": 1
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/table.txt",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/table.txt",
+   "note": "native: the table was written",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": "not comparable",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/native/full/compare_first_run.json",
+   "note": "native: the comparison with the first run was written (any verdict passes this gate)",
+   "op": "in",
+   "passed": true,
+   "path": "verdict",
+   "value": [
+    "confirms",
+    "does not confirm",
+    "not comparable"
+   ]
+  },
+  {
+   "actual": "full run",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "note": "bare: the analysis read the full run",
+   "op": "==",
+   "passed": true,
+   "path": "status",
+   "value": "full run"
+  },
+  {
+   "actual": 1,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/results.json",
+   "note": "bare: the analysis read replicate 1",
+   "op": "==",
+   "passed": true,
+   "path": "replicate",
+   "value": 1
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/table.txt",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/table.txt",
+   "note": "bare: the table was written",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  },
+  {
+   "actual": "not comparable",
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/bare/full/compare_first_run.json",
+   "note": "bare: the comparison with the first run was written (any verdict passes this gate)",
+   "op": "in",
+   "passed": true,
+   "path": "verdict",
+   "value": [
+    "confirms",
+    "does not confirm",
+    "not comparable"
+   ]
+  }
+ ],
+ "order": "reference_point_olmo3_rep1",
+ "order_sha256": "2afaa651cec898beaa945c2f2c19e0e814e6b79ee9c6f8ac40f159832b296cfe",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the analysis write its files for both variants?",
+ "step": "read",
+ "time": "2026-11-27T00:35:43+0200"
+}

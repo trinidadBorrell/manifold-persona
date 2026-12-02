@@ -1,0 +1,1875 @@
+{
+ "repo": "brend0nc/manifold-persona-experiment-artifacts",
+ "revision": "3fd06788119369285242aeb3d2f10c9435c3da3a",
+ "verified": true,
+ "sha256sums_checked": true,
+ "n_files": 233,
+ "n_match": 233,
+ "bytes": 17493871066,
+ "files": [
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/dpo_bare_full/SHA256SUMS.txt",
+   "sha256": "7bbef11ddd6fb3615e6d23a8da9ea6624fe9dc39b9636cfd8751926ccbc321a2",
+   "size": 319,
+   "remote_sha256": "7bbef11ddd6fb3615e6d23a8da9ea6624fe9dc39b9636cfd8751926ccbc321a2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/fingerprint.txt",
+   "source": "/out/olmo3_stages/dpo_bare_full/fingerprint.txt",
+   "sha256": "96ef5911f3fb1358fc2c6e194f94fee8d59ee614b047777d545e2effc3ab5e12",
+   "size": 64,
+   "remote_sha256": "96ef5911f3fb1358fc2c6e194f94fee8d59ee614b047777d545e2effc3ab5e12",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/gates.json",
+   "source": "/out/olmo3_stages/dpo_bare_full/gates.json",
+   "sha256": "3ddc5a8fcd8c6d6f71e2855069770fb3a11780c463a17e3e2224f1973b09db92",
+   "size": 1402,
+   "remote_sha256": "3ddc5a8fcd8c6d6f71e2855069770fb3a11780c463a17e3e2224f1973b09db92",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/grid.json",
+   "source": "/out/olmo3_stages/dpo_bare_full/grid.json",
+   "sha256": "1901a0805e30e28ed4e695e88a0171c4930212fe1fa53b55cec82f9af9fb9008",
+   "size": 7816,
+   "remote_sha256": "1901a0805e30e28ed4e695e88a0171c4930212fe1fa53b55cec82f9af9fb9008",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/manifest.json",
+   "source": "/out/olmo3_stages/dpo_bare_full/manifest.json",
+   "sha256": "924a982cf792cbb5232a8a9faa737136e96197f136a805c3a40011eda91313dc",
+   "size": 3076,
+   "remote_sha256": "924a982cf792cbb5232a8a9faa737136e96197f136a805c3a40011eda91313dc",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/olmo3_run.json",
+   "source": "/out/olmo3_stages/dpo_bare_full/olmo3_run.json",
+   "sha256": "9ea8ef9cf0bef9b84885c3a5823df17b0a72ed1e6b00d0a2639e871953412f62",
+   "size": 839,
+   "remote_sha256": "9ea8ef9cf0bef9b84885c3a5823df17b0a72ed1e6b00d0a2639e871953412f62",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/prompts_check.txt",
+   "source": "/out/olmo3_stages/dpo_bare_full/prompts_check.txt",
+   "sha256": "13393d4b224f44bcde8a2ee85b74e0f8cf333e1ed11ac59c97c218a277af6908",
+   "size": 172,
+   "remote_sha256": "13393d4b224f44bcde8a2ee85b74e0f8cf333e1ed11ac59c97c218a277af6908",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/raw_read.md",
+   "source": "/out/olmo3_stages/dpo_bare_full/raw_read.md",
+   "sha256": "8e3e7c125a55e44e1a617c3168c62579b9749baa39337ccc1e96ed1d7f90f622",
+   "size": 17001,
+   "remote_sha256": "8e3e7c125a55e44e1a617c3168c62579b9749baa39337ccc1e96ed1d7f90f622",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/dpo_bare_full/reply_mean_acts.npy",
+   "sha256": "471fc81547635352905676c9c545363ed897e544c660deb5d10c51a3a16b3d1c",
+   "size": 54067328,
+   "remote_sha256": "471fc81547635352905676c9c545363ed897e544c660deb5d10c51a3a16b3d1c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full/rows.jsonl",
+   "source": "/out/olmo3_stages/dpo_bare_full/rows.jsonl",
+   "sha256": "3fe7a2ab8a79c7a2c773ce9f6080e538207306f34e8afae1d7a0785c92561cfa",
+   "size": 502438,
+   "remote_sha256": "3fe7a2ab8a79c7a2c773ce9f6080e538207306f34e8afae1d7a0785c92561cfa",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full.log",
+   "source": "/out/olmo3_stages/dpo_bare_full.log",
+   "sha256": "222ecdedaeae64a350835927f36268106dd5723e4e8ab58135a15ee447f9a1ce",
+   "size": 2423,
+   "remote_sha256": "222ecdedaeae64a350835927f36268106dd5723e4e8ab58135a15ee447f9a1ce",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_full.stage_receipt.json",
+   "source": "/out/olmo3_stages/dpo_bare_full.stage_receipt.json",
+   "sha256": "3a09580cbd6aaacc895bbc434b1243d3b726f03e97094765577d4f317690617f",
+   "size": 1148,
+   "remote_sha256": "3a09580cbd6aaacc895bbc434b1243d3b726f03e97094765577d4f317690617f",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/SHA256SUMS.txt",
+   "sha256": "da1fa14cbe65b36aeb3514205978fcf2a4a05be3be83c1185c94baa03a9cd444",
+   "size": 319,
+   "remote_sha256": "da1fa14cbe65b36aeb3514205978fcf2a4a05be3be83c1185c94baa03a9cd444",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/fingerprint.txt",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/fingerprint.txt",
+   "sha256": "7f643f9acc86c98ab91571aede888bbc3c739979f00e8128dc2dd18ce76ad553",
+   "size": 64,
+   "remote_sha256": "7f643f9acc86c98ab91571aede888bbc3c739979f00e8128dc2dd18ce76ad553",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/gates.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/gates.json",
+   "sha256": "7b151b751053edb89eaf4cbe7602d81f0e6a4bae9c9b917a596db5d18aae84e9",
+   "size": 1398,
+   "remote_sha256": "7b151b751053edb89eaf4cbe7602d81f0e6a4bae9c9b917a596db5d18aae84e9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/grid.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/grid.json",
+   "sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "size": 1640,
+   "remote_sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/manifest.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/manifest.json",
+   "sha256": "f0bcc4ee2858281e865b483fee3131efbd15d8c326123770e020d52e64ab740e",
+   "size": 3072,
+   "remote_sha256": "f0bcc4ee2858281e865b483fee3131efbd15d8c326123770e020d52e64ab740e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/olmo3_run.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/olmo3_run.json",
+   "sha256": "deb3728bbcacc002969951482ef7873bd0aa21f087e699074f277a9d7acf2c43",
+   "size": 861,
+   "remote_sha256": "deb3728bbcacc002969951482ef7873bd0aa21f087e699074f277a9d7acf2c43",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/prompts_check.txt",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/raw_read.md",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/raw_read.md",
+   "sha256": "b0f251c3c4eae95215d1d5f139bc73f265480a2f4b52586c16e44e2841b35a04",
+   "size": 16716,
+   "remote_sha256": "b0f251c3c4eae95215d1d5f139bc73f265480a2f4b52586c16e44e2841b35a04",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/reply_mean_acts.npy",
+   "sha256": "8f9f90d507b954442a9385bd02f3b05b99d22a37cc8a1fd7e944bf4f9d3385e7",
+   "size": 10813568,
+   "remote_sha256": "8f9f90d507b954442a9385bd02f3b05b99d22a37cc8a1fd7e944bf4f9d3385e7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke/rows.jsonl",
+   "source": "/out/olmo3_stages/dpo_bare_smoke/rows.jsonl",
+   "sha256": "17e49c01b78f91a5bbc226418678b3a00b93ce4883e6f87a03ec6eed5286d9f0",
+   "size": 100709,
+   "remote_sha256": "17e49c01b78f91a5bbc226418678b3a00b93ce4883e6f87a03ec6eed5286d9f0",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke.log",
+   "source": "/out/olmo3_stages/dpo_bare_smoke.log",
+   "sha256": "510999a3d3a16c756f20da375e79bbd161c108e4a40b59128e6e1717b8ec0ae4",
+   "size": 2389,
+   "remote_sha256": "510999a3d3a16c756f20da375e79bbd161c108e4a40b59128e6e1717b8ec0ae4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke.stage_receipt.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke.stage_receipt.json",
+   "sha256": "7e278b7ac1666a820e1869e5704c07f636622697f8faa537666907b874e6d2ca",
+   "size": 1145,
+   "remote_sha256": "7e278b7ac1666a820e1869e5704c07f636622697f8faa537666907b874e6d2ca",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/SHA256SUMS.txt",
+   "sha256": "727822c4ead31bb8bcb4b26fbc4069bbb25d8a9c8a753c3a278cc4346122e5c7",
+   "size": 319,
+   "remote_sha256": "727822c4ead31bb8bcb4b26fbc4069bbb25d8a9c8a753c3a278cc4346122e5c7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/fingerprint.txt",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/fingerprint.txt",
+   "sha256": "571674e9748a35f4f6e42fb954dd34bb46efa8176c903ed7ec9a1aa81ee3b35c",
+   "size": 64,
+   "remote_sha256": "571674e9748a35f4f6e42fb954dd34bb46efa8176c903ed7ec9a1aa81ee3b35c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/gates.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/gates.json",
+   "sha256": "7b151b751053edb89eaf4cbe7602d81f0e6a4bae9c9b917a596db5d18aae84e9",
+   "size": 1398,
+   "remote_sha256": "7b151b751053edb89eaf4cbe7602d81f0e6a4bae9c9b917a596db5d18aae84e9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/grid.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/grid.json",
+   "sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "size": 1640,
+   "remote_sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/manifest.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/manifest.json",
+   "sha256": "6b2af2eb192d4d110dcadeee3113e9e524412ad7dcb1afa1ee0c52757b494478",
+   "size": 3073,
+   "remote_sha256": "6b2af2eb192d4d110dcadeee3113e9e524412ad7dcb1afa1ee0c52757b494478",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/olmo3_run.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/olmo3_run.json",
+   "sha256": "0b35be0be35654973f399c494dfe645cbd37c36b84c89254a5b2be42e6cdbb41",
+   "size": 862,
+   "remote_sha256": "0b35be0be35654973f399c494dfe645cbd37c36b84c89254a5b2be42e6cdbb41",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/prompts_check.txt",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/raw_read.md",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/raw_read.md",
+   "sha256": "b0f251c3c4eae95215d1d5f139bc73f265480a2f4b52586c16e44e2841b35a04",
+   "size": 16716,
+   "remote_sha256": "b0f251c3c4eae95215d1d5f139bc73f265480a2f4b52586c16e44e2841b35a04",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/reply_mean_acts.npy",
+   "sha256": "8f9f90d507b954442a9385bd02f3b05b99d22a37cc8a1fd7e944bf4f9d3385e7",
+   "size": 10813568,
+   "remote_sha256": "8f9f90d507b954442a9385bd02f3b05b99d22a37cc8a1fd7e944bf4f9d3385e7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2/rows.jsonl",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2/rows.jsonl",
+   "sha256": "99b375615da64ab0350426621ecc81fe02dbb4cf115e50cf9bc0164935d15332",
+   "size": 100749,
+   "remote_sha256": "99b375615da64ab0350426621ecc81fe02dbb4cf115e50cf9bc0164935d15332",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2.log",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2.log",
+   "sha256": "d5bd0f561bbd5da341f0568e65c9ff49ef83663acf09b7b97f53272cdd7a3929",
+   "size": 2391,
+   "remote_sha256": "d5bd0f561bbd5da341f0568e65c9ff49ef83663acf09b7b97f53272cdd7a3929",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_bare_smoke2.stage_receipt.json",
+   "source": "/out/olmo3_stages/dpo_bare_smoke2.stage_receipt.json",
+   "sha256": "e3ccc001300723e821f2e2731f7cf291eef6cb1265bef1d6bf56f9232a94d643",
+   "size": 1145,
+   "remote_sha256": "e3ccc001300723e821f2e2731f7cf291eef6cb1265bef1d6bf56f9232a94d643",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/dpo_main_full/SHA256SUMS.txt",
+   "sha256": "f5275a0495f4192b448b9b8c4eb1149e510b581362bcb817d8c32f0fdb2cd816",
+   "size": 319,
+   "remote_sha256": "f5275a0495f4192b448b9b8c4eb1149e510b581362bcb817d8c32f0fdb2cd816",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/fingerprint.txt",
+   "source": "/out/olmo3_stages/dpo_main_full/fingerprint.txt",
+   "sha256": "a796ecf7c98c3d29dd7b7d09a7da2523509a4e72153b0e4b61817cdf7c72da38",
+   "size": 64,
+   "remote_sha256": "a796ecf7c98c3d29dd7b7d09a7da2523509a4e72153b0e4b61817cdf7c72da38",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/gates.json",
+   "source": "/out/olmo3_stages/dpo_main_full/gates.json",
+   "sha256": "fc2a786ad95f9e7ed02dabc9751b41068d655a6d57baf6f012bb64657dc2e8a4",
+   "size": 1828,
+   "remote_sha256": "fc2a786ad95f9e7ed02dabc9751b41068d655a6d57baf6f012bb64657dc2e8a4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/grid.json",
+   "source": "/out/olmo3_stages/dpo_main_full/grid.json",
+   "sha256": "307050d829ec85b650901b4e4091fafa47ec0fe0030de2cbb4964e98a5a72ca4",
+   "size": 717216,
+   "remote_sha256": "307050d829ec85b650901b4e4091fafa47ec0fe0030de2cbb4964e98a5a72ca4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/manifest.json",
+   "source": "/out/olmo3_stages/dpo_main_full/manifest.json",
+   "sha256": "bd3fc58fd156cbb1e8b327f5f68b196269965cf61402d284d4c44936b51b28c0",
+   "size": 3368,
+   "remote_sha256": "bd3fc58fd156cbb1e8b327f5f68b196269965cf61402d284d4c44936b51b28c0",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/olmo3_run.json",
+   "source": "/out/olmo3_stages/dpo_main_full/olmo3_run.json",
+   "sha256": "c90386077dc88de080d0e6b1692cbeab37eeed8e7e6edcedf45309fe6f608f23",
+   "size": 816,
+   "remote_sha256": "c90386077dc88de080d0e6b1692cbeab37eeed8e7e6edcedf45309fe6f608f23",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/prompts_check.txt",
+   "source": "/out/olmo3_stages/dpo_main_full/prompts_check.txt",
+   "sha256": "b0b71c42abae06e9b7154270ba59b0262503e338d9ce77a8788c971429d58a5d",
+   "size": 1101,
+   "remote_sha256": "b0b71c42abae06e9b7154270ba59b0262503e338d9ce77a8788c971429d58a5d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/raw_read.md",
+   "source": "/out/olmo3_stages/dpo_main_full/raw_read.md",
+   "sha256": "8425ac282d12ff8695f3ec9772416e1e93e7160c0030dc5504114ff57d5c8037",
+   "size": 18963,
+   "remote_sha256": "8425ac282d12ff8695f3ec9772416e1e93e7160c0030dc5504114ff57d5c8037",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/dpo_main_full/reply_mean_acts.npy",
+   "sha256": "bdd13fe5acaf6d621de329e29b2baf311884c5dc0b4b5232cfc725747e0890b3",
+   "size": 5677056128,
+   "remote_sha256": "bdd13fe5acaf6d621de329e29b2baf311884c5dc0b4b5232cfc725747e0890b3",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full/rows.jsonl",
+   "source": "/out/olmo3_stages/dpo_main_full/rows.jsonl",
+   "sha256": "3ea0550877e1d253f6dedef7d7726407cde58a74c12fc0009770ca2f755339f9",
+   "size": 55352142,
+   "remote_sha256": "3ea0550877e1d253f6dedef7d7726407cde58a74c12fc0009770ca2f755339f9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full.log",
+   "source": "/out/olmo3_stages/dpo_main_full.log",
+   "sha256": "d4430d31b44c1608b03bb6afd79119a34b7d385e65b951f2dc670d0589f82dcc",
+   "size": 11431,
+   "remote_sha256": "d4430d31b44c1608b03bb6afd79119a34b7d385e65b951f2dc670d0589f82dcc",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_full.stage_receipt.json",
+   "source": "/out/olmo3_stages/dpo_main_full.stage_receipt.json",
+   "sha256": "296cf93b9046c30e250c326346577ddeb1611eb52c8f51a5d54be7eb6fa0aa1b",
+   "size": 1150,
+   "remote_sha256": "296cf93b9046c30e250c326346577ddeb1611eb52c8f51a5d54be7eb6fa0aa1b",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/dpo_main_smoke/SHA256SUMS.txt",
+   "sha256": "3e61f08363dcfb59422ee13249c06286ac64ebfe6a470ac00fdd41c8e25e896b",
+   "size": 319,
+   "remote_sha256": "3e61f08363dcfb59422ee13249c06286ac64ebfe6a470ac00fdd41c8e25e896b",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/fingerprint.txt",
+   "source": "/out/olmo3_stages/dpo_main_smoke/fingerprint.txt",
+   "sha256": "5161646eae52fb78d5a4208be43bd188253e94e6a5f3c88ce1acc675b6bba1cf",
+   "size": 64,
+   "remote_sha256": "5161646eae52fb78d5a4208be43bd188253e94e6a5f3c88ce1acc675b6bba1cf",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/gates.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke/gates.json",
+   "sha256": "453e73827d9657d657fb2ac4b4724bf4b7dbfe1e338b1e27ae969570b1d40d92",
+   "size": 1481,
+   "remote_sha256": "453e73827d9657d657fb2ac4b4724bf4b7dbfe1e338b1e27ae969570b1d40d92",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/grid.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke/grid.json",
+   "sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "size": 1418,
+   "remote_sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/manifest.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke/manifest.json",
+   "sha256": "96c51c635e5dcd6f19b4efc6dfa3b775f04216d7ff81a58c164b434a0ede0bfa",
+   "size": 3123,
+   "remote_sha256": "96c51c635e5dcd6f19b4efc6dfa3b775f04216d7ff81a58c164b434a0ede0bfa",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/olmo3_run.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke/olmo3_run.json",
+   "sha256": "04c6ddbb016f910e459f85fe2fa2b0cd6edc8513603b14d0df311efdeeb6fb05",
+   "size": 863,
+   "remote_sha256": "04c6ddbb016f910e459f85fe2fa2b0cd6edc8513603b14d0df311efdeeb6fb05",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/prompts_check.txt",
+   "source": "/out/olmo3_stages/dpo_main_smoke/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/raw_read.md",
+   "source": "/out/olmo3_stages/dpo_main_smoke/raw_read.md",
+   "sha256": "07d5e8b36dae5c145c78f96be9d467a98cadcd3564ded2809e3b9baabdb55c76",
+   "size": 18273,
+   "remote_sha256": "07d5e8b36dae5c145c78f96be9d467a98cadcd3564ded2809e3b9baabdb55c76",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/dpo_main_smoke/reply_mean_acts.npy",
+   "sha256": "407ce3f98656b1fc2f45c8bf26a66d54c5b4b401bb31b5734f5804f008718e1b",
+   "size": 10813568,
+   "remote_sha256": "407ce3f98656b1fc2f45c8bf26a66d54c5b4b401bb31b5734f5804f008718e1b",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke/rows.jsonl",
+   "source": "/out/olmo3_stages/dpo_main_smoke/rows.jsonl",
+   "sha256": "a8541a8067bf0dddae2a436499ecd4397d42fbbbddcde32b7238e5c0b5150017",
+   "size": 103635,
+   "remote_sha256": "a8541a8067bf0dddae2a436499ecd4397d42fbbbddcde32b7238e5c0b5150017",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke.log",
+   "source": "/out/olmo3_stages/dpo_main_smoke.log",
+   "sha256": "83158d65f9c0d088fa274234064f9e1a70ce0e475452687911c0de994d060a4a",
+   "size": 2391,
+   "remote_sha256": "83158d65f9c0d088fa274234064f9e1a70ce0e475452687911c0de994d060a4a",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke.stage_receipt.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke.stage_receipt.json",
+   "sha256": "e0408ce115b29a475d41c27daad9e9c199482993321f524794c2beabe90bdc2c",
+   "size": 1147,
+   "remote_sha256": "e0408ce115b29a475d41c27daad9e9c199482993321f524794c2beabe90bdc2c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/SHA256SUMS.txt",
+   "sha256": "49ae82820e2b608dada567a547a4a29e0934b68cf45d0519d9b02fe7b10b8693",
+   "size": 319,
+   "remote_sha256": "49ae82820e2b608dada567a547a4a29e0934b68cf45d0519d9b02fe7b10b8693",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/fingerprint.txt",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/fingerprint.txt",
+   "sha256": "bd3a2e49a1295120fafe6653e9d7c42a42d94a91830c851ac9c665103df0ff2e",
+   "size": 64,
+   "remote_sha256": "bd3a2e49a1295120fafe6653e9d7c42a42d94a91830c851ac9c665103df0ff2e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/gates.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/gates.json",
+   "sha256": "453e73827d9657d657fb2ac4b4724bf4b7dbfe1e338b1e27ae969570b1d40d92",
+   "size": 1481,
+   "remote_sha256": "453e73827d9657d657fb2ac4b4724bf4b7dbfe1e338b1e27ae969570b1d40d92",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/grid.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/grid.json",
+   "sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "size": 1418,
+   "remote_sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/manifest.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/manifest.json",
+   "sha256": "fb463d2687338eb936e653413689e9e6fcc88c09e5755504b4f725fa08b98e63",
+   "size": 3124,
+   "remote_sha256": "fb463d2687338eb936e653413689e9e6fcc88c09e5755504b4f725fa08b98e63",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/olmo3_run.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/olmo3_run.json",
+   "sha256": "1b300b19f88efa2f919db8582db1e5f05cd6fc4d7c8779b598fc9c1943f6c8ad",
+   "size": 864,
+   "remote_sha256": "1b300b19f88efa2f919db8582db1e5f05cd6fc4d7c8779b598fc9c1943f6c8ad",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/prompts_check.txt",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/raw_read.md",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/raw_read.md",
+   "sha256": "07d5e8b36dae5c145c78f96be9d467a98cadcd3564ded2809e3b9baabdb55c76",
+   "size": 18273,
+   "remote_sha256": "07d5e8b36dae5c145c78f96be9d467a98cadcd3564ded2809e3b9baabdb55c76",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/reply_mean_acts.npy",
+   "sha256": "407ce3f98656b1fc2f45c8bf26a66d54c5b4b401bb31b5734f5804f008718e1b",
+   "size": 10813568,
+   "remote_sha256": "407ce3f98656b1fc2f45c8bf26a66d54c5b4b401bb31b5734f5804f008718e1b",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2/rows.jsonl",
+   "source": "/out/olmo3_stages/dpo_main_smoke2/rows.jsonl",
+   "sha256": "5ff93ce0df2b08587967a1a9633d019dd6d43d7a35565d26fa62ab0587e76133",
+   "size": 103675,
+   "remote_sha256": "5ff93ce0df2b08587967a1a9633d019dd6d43d7a35565d26fa62ab0587e76133",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2.log",
+   "source": "/out/olmo3_stages/dpo_main_smoke2.log",
+   "sha256": "2d339df8978f58a6d14a34e60382229175d1a7a91e5ec21b46c78e67a0615804",
+   "size": 2393,
+   "remote_sha256": "2d339df8978f58a6d14a34e60382229175d1a7a91e5ec21b46c78e67a0615804",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/dpo_main_smoke2.stage_receipt.json",
+   "source": "/out/olmo3_stages/dpo_main_smoke2.stage_receipt.json",
+   "sha256": "60c7c7136008f67b54c6e200a8f143feeb5a162ce0aafe110377e172ed3117cf",
+   "size": 1147,
+   "remote_sha256": "60c7c7136008f67b54c6e200a8f143feeb5a162ce0aafe110377e172ed3117cf",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/env_check_sft.json",
+   "source": "/out/olmo3_stages/env_check_sft.json",
+   "sha256": "3d8944dbe2dd080d25ad885eaaeb7f2fb383fea8b46543d69d584f8440dec7eb",
+   "size": 7789,
+   "remote_sha256": "3d8944dbe2dd080d25ad885eaaeb7f2fb383fea8b46543d69d584f8440dec7eb",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/env_check_sft.log",
+   "source": "/out/olmo3_stages/env_check_sft.log",
+   "sha256": "8cdcf351a5574273f682eaf8319963c370f1d3782942a8e17ab8cf706d8ceed2",
+   "size": 8803,
+   "remote_sha256": "8cdcf351a5574273f682eaf8319963c370f1d3782942a8e17ab8cf706d8ceed2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/instruct_bare_full/SHA256SUMS.txt",
+   "sha256": "b71c5c2e8bb48c16249a029dc0e374559b191ae25a38e81e589161f7dce50656",
+   "size": 319,
+   "remote_sha256": "b71c5c2e8bb48c16249a029dc0e374559b191ae25a38e81e589161f7dce50656",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/fingerprint.txt",
+   "source": "/out/olmo3_stages/instruct_bare_full/fingerprint.txt",
+   "sha256": "5a3d6ff841eac03943744094ead53a7f35767abc1b5140290866c03d4f37cefa",
+   "size": 64,
+   "remote_sha256": "5a3d6ff841eac03943744094ead53a7f35767abc1b5140290866c03d4f37cefa",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/gates.json",
+   "source": "/out/olmo3_stages/instruct_bare_full/gates.json",
+   "sha256": "14682aa5b3f238f35990aef33450e16ba20a2de5b9a385d2c3b7495726b4048a",
+   "size": 1404,
+   "remote_sha256": "14682aa5b3f238f35990aef33450e16ba20a2de5b9a385d2c3b7495726b4048a",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/grid.json",
+   "source": "/out/olmo3_stages/instruct_bare_full/grid.json",
+   "sha256": "1901a0805e30e28ed4e695e88a0171c4930212fe1fa53b55cec82f9af9fb9008",
+   "size": 7816,
+   "remote_sha256": "1901a0805e30e28ed4e695e88a0171c4930212fe1fa53b55cec82f9af9fb9008",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/manifest.json",
+   "source": "/out/olmo3_stages/instruct_bare_full/manifest.json",
+   "sha256": "8a2f77d33daa2be65bb63403d577898d23e42bea1b0af6bcdc0d63e72c735f58",
+   "size": 3077,
+   "remote_sha256": "8a2f77d33daa2be65bb63403d577898d23e42bea1b0af6bcdc0d63e72c735f58",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/olmo3_run.json",
+   "source": "/out/olmo3_stages/instruct_bare_full/olmo3_run.json",
+   "sha256": "87d8db7d3be6b696c3bbc034fe3c7119a924869d9b75efb27961c94fee203ce2",
+   "size": 845,
+   "remote_sha256": "87d8db7d3be6b696c3bbc034fe3c7119a924869d9b75efb27961c94fee203ce2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/prompts_check.txt",
+   "source": "/out/olmo3_stages/instruct_bare_full/prompts_check.txt",
+   "sha256": "13393d4b224f44bcde8a2ee85b74e0f8cf333e1ed11ac59c97c218a277af6908",
+   "size": 172,
+   "remote_sha256": "13393d4b224f44bcde8a2ee85b74e0f8cf333e1ed11ac59c97c218a277af6908",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/raw_read.md",
+   "source": "/out/olmo3_stages/instruct_bare_full/raw_read.md",
+   "sha256": "f0455acb4542e6747825364951a8c87f634c9583d2eabfa9cdda5763b812664c",
+   "size": 16756,
+   "remote_sha256": "f0455acb4542e6747825364951a8c87f634c9583d2eabfa9cdda5763b812664c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/instruct_bare_full/reply_mean_acts.npy",
+   "sha256": "6b1238b011ccaa05c12c8134c3e5c6f444e3bf8cbabe1861ba3dd734ecbc5022",
+   "size": 54067328,
+   "remote_sha256": "6b1238b011ccaa05c12c8134c3e5c6f444e3bf8cbabe1861ba3dd734ecbc5022",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full/rows.jsonl",
+   "source": "/out/olmo3_stages/instruct_bare_full/rows.jsonl",
+   "sha256": "f1d029d879edb209214a36a586a3386ff8891c72f0cfb692c69248a67fcf5e4f",
+   "size": 502498,
+   "remote_sha256": "f1d029d879edb209214a36a586a3386ff8891c72f0cfb692c69248a67fcf5e4f",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full.log",
+   "source": "/out/olmo3_stages/instruct_bare_full.log",
+   "sha256": "d2523e217842202763982e7ce87096229aca2676ee352d526b7e4cf6b2628361",
+   "size": 1923,
+   "remote_sha256": "d2523e217842202763982e7ce87096229aca2676ee352d526b7e4cf6b2628361",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_full.stage_receipt.json",
+   "source": "/out/olmo3_stages/instruct_bare_full.stage_receipt.json",
+   "sha256": "a3ac1a0f84ee5f2c2f6da8554256e65db157bd66d83b616a3c4f058f27568a02",
+   "size": 1149,
+   "remote_sha256": "a3ac1a0f84ee5f2c2f6da8554256e65db157bd66d83b616a3c4f058f27568a02",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/SHA256SUMS.txt",
+   "sha256": "f18f1f8b87a2cf63192b91dc5affc508d3555c7ded291886e8ae05fd7b15eefd",
+   "size": 319,
+   "remote_sha256": "f18f1f8b87a2cf63192b91dc5affc508d3555c7ded291886e8ae05fd7b15eefd",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/fingerprint.txt",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/fingerprint.txt",
+   "sha256": "7860cddd3989cb82a86c20e16018544fc55d52e627556020542aa2a4d0e6b17d",
+   "size": 64,
+   "remote_sha256": "7860cddd3989cb82a86c20e16018544fc55d52e627556020542aa2a4d0e6b17d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/gates.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/gates.json",
+   "sha256": "82e6c628cc06ebc6ad04edd9f0001ade22a949fdaebe547d78c1e5ac324c79f5",
+   "size": 1401,
+   "remote_sha256": "82e6c628cc06ebc6ad04edd9f0001ade22a949fdaebe547d78c1e5ac324c79f5",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/grid.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/grid.json",
+   "sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "size": 1640,
+   "remote_sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/manifest.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/manifest.json",
+   "sha256": "3795e26cc7c8f8d0479a3ce5b645dbdf5457b30a0e950398b76f92d964994af1",
+   "size": 3073,
+   "remote_sha256": "3795e26cc7c8f8d0479a3ce5b645dbdf5457b30a0e950398b76f92d964994af1",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/olmo3_run.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/olmo3_run.json",
+   "sha256": "fb0ba5797f4274348c56995cbda486ab1d89f098f83747d6fc7f6de1fc1c23e5",
+   "size": 867,
+   "remote_sha256": "fb0ba5797f4274348c56995cbda486ab1d89f098f83747d6fc7f6de1fc1c23e5",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/prompts_check.txt",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/raw_read.md",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/raw_read.md",
+   "sha256": "2616c660b72b7b0dbb9e9a5a677c079e24d3d68644114b73950a8cb1ebf312f2",
+   "size": 16585,
+   "remote_sha256": "2616c660b72b7b0dbb9e9a5a677c079e24d3d68644114b73950a8cb1ebf312f2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/reply_mean_acts.npy",
+   "sha256": "5560fb269c2696e63ce90d1dd861d80fe29d93b6587a1985c17e6bd89c5b0d4d",
+   "size": 10813568,
+   "remote_sha256": "5560fb269c2696e63ce90d1dd861d80fe29d93b6587a1985c17e6bd89c5b0d4d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke/rows.jsonl",
+   "source": "/out/olmo3_stages/instruct_bare_smoke/rows.jsonl",
+   "sha256": "2f736d0e50f34b69041372c8e83340280b570bf735a99de3d123f29f1fa1061e",
+   "size": 100325,
+   "remote_sha256": "2f736d0e50f34b69041372c8e83340280b570bf735a99de3d123f29f1fa1061e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke.log",
+   "source": "/out/olmo3_stages/instruct_bare_smoke.log",
+   "sha256": "2b10390b3faf3ecd9ace9b9875abe14e8add0bcceb4a32c92228f98c14902184",
+   "size": 1889,
+   "remote_sha256": "2b10390b3faf3ecd9ace9b9875abe14e8add0bcceb4a32c92228f98c14902184",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke.stage_receipt.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke.stage_receipt.json",
+   "sha256": "d9d0c2e341884d4124766ac72f5a1b6056dc4e9702cd764ae9f59c1f89cb9096",
+   "size": 1146,
+   "remote_sha256": "d9d0c2e341884d4124766ac72f5a1b6056dc4e9702cd764ae9f59c1f89cb9096",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/SHA256SUMS.txt",
+   "sha256": "5081037f740c7a803aef8527dd2cd8cb8f044e52602b229c049a4b2dba52d07c",
+   "size": 319,
+   "remote_sha256": "5081037f740c7a803aef8527dd2cd8cb8f044e52602b229c049a4b2dba52d07c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/fingerprint.txt",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/fingerprint.txt",
+   "sha256": "b4b3f5cf08ff4b0dad858ff93de730e63cac1e195baea7d2d7e5d771d84bc173",
+   "size": 64,
+   "remote_sha256": "b4b3f5cf08ff4b0dad858ff93de730e63cac1e195baea7d2d7e5d771d84bc173",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/gates.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/gates.json",
+   "sha256": "82e6c628cc06ebc6ad04edd9f0001ade22a949fdaebe547d78c1e5ac324c79f5",
+   "size": 1401,
+   "remote_sha256": "82e6c628cc06ebc6ad04edd9f0001ade22a949fdaebe547d78c1e5ac324c79f5",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/grid.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/grid.json",
+   "sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "size": 1640,
+   "remote_sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/manifest.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/manifest.json",
+   "sha256": "ac0b4216cac72b74f020d5bc6f435a2f198f5e216a2bddf3ede3d7cd13b96bd4",
+   "size": 3074,
+   "remote_sha256": "ac0b4216cac72b74f020d5bc6f435a2f198f5e216a2bddf3ede3d7cd13b96bd4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/olmo3_run.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/olmo3_run.json",
+   "sha256": "f7a38ad4ac29609ad1ba9e0d7bf285cae756b18583d42c822df7bb810aab2204",
+   "size": 868,
+   "remote_sha256": "f7a38ad4ac29609ad1ba9e0d7bf285cae756b18583d42c822df7bb810aab2204",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/prompts_check.txt",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/raw_read.md",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/raw_read.md",
+   "sha256": "2616c660b72b7b0dbb9e9a5a677c079e24d3d68644114b73950a8cb1ebf312f2",
+   "size": 16585,
+   "remote_sha256": "2616c660b72b7b0dbb9e9a5a677c079e24d3d68644114b73950a8cb1ebf312f2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/reply_mean_acts.npy",
+   "sha256": "5560fb269c2696e63ce90d1dd861d80fe29d93b6587a1985c17e6bd89c5b0d4d",
+   "size": 10813568,
+   "remote_sha256": "5560fb269c2696e63ce90d1dd861d80fe29d93b6587a1985c17e6bd89c5b0d4d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2/rows.jsonl",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2/rows.jsonl",
+   "sha256": "d1bf24086fa25e8b3298007a019df93a59a8fbdfdd4584ea61010e2dc64fa54e",
+   "size": 100365,
+   "remote_sha256": "d1bf24086fa25e8b3298007a019df93a59a8fbdfdd4584ea61010e2dc64fa54e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2.log",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2.log",
+   "sha256": "b764aa80d333b84839d3f4835ed26213270b45263b146d2e91383432cb365b49",
+   "size": 1891,
+   "remote_sha256": "b764aa80d333b84839d3f4835ed26213270b45263b146d2e91383432cb365b49",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_bare_smoke2.stage_receipt.json",
+   "source": "/out/olmo3_stages/instruct_bare_smoke2.stage_receipt.json",
+   "sha256": "3d7fbdbf0bd9a98334f0d7a3ab7f7f7695033a690ba92bd641993d1071ea3e2d",
+   "size": 1146,
+   "remote_sha256": "3d7fbdbf0bd9a98334f0d7a3ab7f7f7695033a690ba92bd641993d1071ea3e2d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/instruct_main_full/SHA256SUMS.txt",
+   "sha256": "e91c85d519bb6ba32a70d6de6d85cce51185168c36a944d004394e2f48e189c7",
+   "size": 319,
+   "remote_sha256": "e91c85d519bb6ba32a70d6de6d85cce51185168c36a944d004394e2f48e189c7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/fingerprint.txt",
+   "source": "/out/olmo3_stages/instruct_main_full/fingerprint.txt",
+   "sha256": "1121f74a365910c2df3a72dd18b6089b8e128f0507091d6bcfa827adeba55c70",
+   "size": 64,
+   "remote_sha256": "1121f74a365910c2df3a72dd18b6089b8e128f0507091d6bcfa827adeba55c70",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/gates.json",
+   "source": "/out/olmo3_stages/instruct_main_full/gates.json",
+   "sha256": "c6eafcf5983a6a14737adb80f96ca1158035ce52a30d8819281d46edf13811bd",
+   "size": 1827,
+   "remote_sha256": "c6eafcf5983a6a14737adb80f96ca1158035ce52a30d8819281d46edf13811bd",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/grid.json",
+   "source": "/out/olmo3_stages/instruct_main_full/grid.json",
+   "sha256": "307050d829ec85b650901b4e4091fafa47ec0fe0030de2cbb4964e98a5a72ca4",
+   "size": 717216,
+   "remote_sha256": "307050d829ec85b650901b4e4091fafa47ec0fe0030de2cbb4964e98a5a72ca4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/manifest.json",
+   "source": "/out/olmo3_stages/instruct_main_full/manifest.json",
+   "sha256": "ce97597cd97800989ff0ff144dbffafce36babe5997ca6b85db976949c9e688a",
+   "size": 3370,
+   "remote_sha256": "ce97597cd97800989ff0ff144dbffafce36babe5997ca6b85db976949c9e688a",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/olmo3_run.json",
+   "source": "/out/olmo3_stages/instruct_main_full/olmo3_run.json",
+   "sha256": "020917a80e715bc8b6526ccecab7693bc650e9b7b43913b55c1b4e45a3131a25",
+   "size": 822,
+   "remote_sha256": "020917a80e715bc8b6526ccecab7693bc650e9b7b43913b55c1b4e45a3131a25",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/prompts_check.txt",
+   "source": "/out/olmo3_stages/instruct_main_full/prompts_check.txt",
+   "sha256": "b0b71c42abae06e9b7154270ba59b0262503e338d9ce77a8788c971429d58a5d",
+   "size": 1101,
+   "remote_sha256": "b0b71c42abae06e9b7154270ba59b0262503e338d9ce77a8788c971429d58a5d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/raw_read.md",
+   "source": "/out/olmo3_stages/instruct_main_full/raw_read.md",
+   "sha256": "cc563c88b67526129bc246153a56ef78423586ae53ec520a60fa3d70472d4643",
+   "size": 18837,
+   "remote_sha256": "cc563c88b67526129bc246153a56ef78423586ae53ec520a60fa3d70472d4643",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/instruct_main_full/reply_mean_acts.npy",
+   "sha256": "621dbede56456e87520478e63d5bedbca8c02c164cf1b0cf805e6f6b0ce92c84",
+   "size": 5677056128,
+   "remote_sha256": "621dbede56456e87520478e63d5bedbca8c02c164cf1b0cf805e6f6b0ce92c84",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full/rows.jsonl",
+   "source": "/out/olmo3_stages/instruct_main_full/rows.jsonl",
+   "sha256": "24c38a1a9e2c005a0126d8240d2ae9f3940da48ccb3da8e93fec46ca21c4f83f",
+   "size": 55345837,
+   "remote_sha256": "24c38a1a9e2c005a0126d8240d2ae9f3940da48ccb3da8e93fec46ca21c4f83f",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full.log",
+   "source": "/out/olmo3_stages/instruct_main_full.log",
+   "sha256": "4b3786c22b2326c8a8cce5d018a92462acd9290b1631fc1654cf29ab1c73e67b",
+   "size": 10931,
+   "remote_sha256": "4b3786c22b2326c8a8cce5d018a92462acd9290b1631fc1654cf29ab1c73e67b",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_full.stage_receipt.json",
+   "source": "/out/olmo3_stages/instruct_main_full.stage_receipt.json",
+   "sha256": "f067abf1af70e43be5b2313f33124b817085092f9a6edc734ca2fa6fe64063ce",
+   "size": 1151,
+   "remote_sha256": "f067abf1af70e43be5b2313f33124b817085092f9a6edc734ca2fa6fe64063ce",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/instruct_main_smoke/SHA256SUMS.txt",
+   "sha256": "3f3e7a5053915829bb22baa1768ec67cf40d0eb22d3b98cd6bdcb3613dd06a29",
+   "size": 319,
+   "remote_sha256": "3f3e7a5053915829bb22baa1768ec67cf40d0eb22d3b98cd6bdcb3613dd06a29",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/fingerprint.txt",
+   "source": "/out/olmo3_stages/instruct_main_smoke/fingerprint.txt",
+   "sha256": "b1f8b1cafa618b0871b738f8de3aaf51097440b0c4d2b2b4011bf87071e56484",
+   "size": 64,
+   "remote_sha256": "b1f8b1cafa618b0871b738f8de3aaf51097440b0c4d2b2b4011bf87071e56484",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/gates.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke/gates.json",
+   "sha256": "20b723148372ff0cdb35e1c3b103062eb23456600da466913c643cc9226d7310",
+   "size": 1479,
+   "remote_sha256": "20b723148372ff0cdb35e1c3b103062eb23456600da466913c643cc9226d7310",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/grid.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke/grid.json",
+   "sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "size": 1418,
+   "remote_sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/manifest.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke/manifest.json",
+   "sha256": "83bfd8e08cf40a2d8c26ff5bd1e7c9065f195316e20b71ad77194969304d42f4",
+   "size": 3139,
+   "remote_sha256": "83bfd8e08cf40a2d8c26ff5bd1e7c9065f195316e20b71ad77194969304d42f4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/olmo3_run.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke/olmo3_run.json",
+   "sha256": "7f6091cfe51417c601f7b5085fb1b73d9f2d0d8bf6f27935d9f36995ac90c3f7",
+   "size": 869,
+   "remote_sha256": "7f6091cfe51417c601f7b5085fb1b73d9f2d0d8bf6f27935d9f36995ac90c3f7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/prompts_check.txt",
+   "source": "/out/olmo3_stages/instruct_main_smoke/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/raw_read.md",
+   "source": "/out/olmo3_stages/instruct_main_smoke/raw_read.md",
+   "sha256": "7dcf782833416fe6f28f3fee992d56447be31fb38d6cd71646e3ce23fea87c0c",
+   "size": 18466,
+   "remote_sha256": "7dcf782833416fe6f28f3fee992d56447be31fb38d6cd71646e3ce23fea87c0c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/instruct_main_smoke/reply_mean_acts.npy",
+   "sha256": "f55588d19adf9af6812ca8f84034416f332ca418104177b57a3aca31e3272272",
+   "size": 10813568,
+   "remote_sha256": "f55588d19adf9af6812ca8f84034416f332ca418104177b57a3aca31e3272272",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke/rows.jsonl",
+   "source": "/out/olmo3_stages/instruct_main_smoke/rows.jsonl",
+   "sha256": "0f0938b7b569cc4e4a61a5f057fa869fd33c60cf435416c71cafcbf3653b22e7",
+   "size": 103752,
+   "remote_sha256": "0f0938b7b569cc4e4a61a5f057fa869fd33c60cf435416c71cafcbf3653b22e7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke.log",
+   "source": "/out/olmo3_stages/instruct_main_smoke.log",
+   "sha256": "f66c5f31f6016acc266eee240cfe791eca44c79383b62aafed975ab708eb57a8",
+   "size": 1891,
+   "remote_sha256": "f66c5f31f6016acc266eee240cfe791eca44c79383b62aafed975ab708eb57a8",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke.stage_receipt.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke.stage_receipt.json",
+   "sha256": "25e023bbc955c7ad1afd39e13e2d8c3e34f6df6e155cdcc71adb3de7a2f2f68e",
+   "size": 1148,
+   "remote_sha256": "25e023bbc955c7ad1afd39e13e2d8c3e34f6df6e155cdcc71adb3de7a2f2f68e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/SHA256SUMS.txt",
+   "sha256": "d62fc4a78b7b82cf796d94e92bbcd5c9c91e6e614a5654cb7d35adbdebb460b3",
+   "size": 319,
+   "remote_sha256": "d62fc4a78b7b82cf796d94e92bbcd5c9c91e6e614a5654cb7d35adbdebb460b3",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/fingerprint.txt",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/fingerprint.txt",
+   "sha256": "81a7aed313845359d06e120278588f99302244f313e14c368800041a2530a4d2",
+   "size": 64,
+   "remote_sha256": "81a7aed313845359d06e120278588f99302244f313e14c368800041a2530a4d2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/gates.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/gates.json",
+   "sha256": "20b723148372ff0cdb35e1c3b103062eb23456600da466913c643cc9226d7310",
+   "size": 1479,
+   "remote_sha256": "20b723148372ff0cdb35e1c3b103062eb23456600da466913c643cc9226d7310",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/grid.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/grid.json",
+   "sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "size": 1418,
+   "remote_sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/manifest.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/manifest.json",
+   "sha256": "dd23825f50216b3fb7233862437e4657633154b44a83a5e2eb49054d28c0bbb5",
+   "size": 3137,
+   "remote_sha256": "dd23825f50216b3fb7233862437e4657633154b44a83a5e2eb49054d28c0bbb5",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/olmo3_run.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/olmo3_run.json",
+   "sha256": "935582e935f155146dd1a5680a95aadd48902ef5dcb2642ac9e99957700ec088",
+   "size": 870,
+   "remote_sha256": "935582e935f155146dd1a5680a95aadd48902ef5dcb2642ac9e99957700ec088",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/prompts_check.txt",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/raw_read.md",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/raw_read.md",
+   "sha256": "f691174bfad20f03229faceabbfbd92464d07cc46c1e67857220ab612da6abc7",
+   "size": 18463,
+   "remote_sha256": "f691174bfad20f03229faceabbfbd92464d07cc46c1e67857220ab612da6abc7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/reply_mean_acts.npy",
+   "sha256": "f55588d19adf9af6812ca8f84034416f332ca418104177b57a3aca31e3272272",
+   "size": 10813568,
+   "remote_sha256": "f55588d19adf9af6812ca8f84034416f332ca418104177b57a3aca31e3272272",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2/rows.jsonl",
+   "source": "/out/olmo3_stages/instruct_main_smoke2/rows.jsonl",
+   "sha256": "9d3cdb6e32f915c813544d4796adec3663580adee23140417159b825623ad953",
+   "size": 103846,
+   "remote_sha256": "9d3cdb6e32f915c813544d4796adec3663580adee23140417159b825623ad953",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2.log",
+   "source": "/out/olmo3_stages/instruct_main_smoke2.log",
+   "sha256": "c00fba1ac5449b28e790804d31b33005698569b9499bad0ab1a3c1baa6c8126b",
+   "size": 1893,
+   "remote_sha256": "c00fba1ac5449b28e790804d31b33005698569b9499bad0ab1a3c1baa6c8126b",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/instruct_main_smoke2.stage_receipt.json",
+   "source": "/out/olmo3_stages/instruct_main_smoke2.stage_receipt.json",
+   "sha256": "1df065937eadfd92947aecfd61593c317646e5d38bb85f6519f3345402fe351a",
+   "size": 1148,
+   "remote_sha256": "1df065937eadfd92947aecfd61593c317646e5d38bb85f6519f3345402fe351a",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/sft_bare_full/SHA256SUMS.txt",
+   "sha256": "c4f2f3d0596debfd507cf22514342b5c652bf626161c5dbe34adf2a91a21017f",
+   "size": 319,
+   "remote_sha256": "c4f2f3d0596debfd507cf22514342b5c652bf626161c5dbe34adf2a91a21017f",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/fingerprint.txt",
+   "source": "/out/olmo3_stages/sft_bare_full/fingerprint.txt",
+   "sha256": "f04e74d4167c017360d1310086cdfb3430f73a5ccaf3e9ced4b9d37cd6d8d75d",
+   "size": 64,
+   "remote_sha256": "f04e74d4167c017360d1310086cdfb3430f73a5ccaf3e9ced4b9d37cd6d8d75d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/gates.json",
+   "source": "/out/olmo3_stages/sft_bare_full/gates.json",
+   "sha256": "897a22a231a6e2a6a616c82f3829cc91db19d2a6e3a68eafaa8724c277050213",
+   "size": 1407,
+   "remote_sha256": "897a22a231a6e2a6a616c82f3829cc91db19d2a6e3a68eafaa8724c277050213",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/grid.json",
+   "source": "/out/olmo3_stages/sft_bare_full/grid.json",
+   "sha256": "1901a0805e30e28ed4e695e88a0171c4930212fe1fa53b55cec82f9af9fb9008",
+   "size": 7816,
+   "remote_sha256": "1901a0805e30e28ed4e695e88a0171c4930212fe1fa53b55cec82f9af9fb9008",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/manifest.json",
+   "source": "/out/olmo3_stages/sft_bare_full/manifest.json",
+   "sha256": "cd1efd3b67b5697739c9e01bce91bf7e3f2755e5948a96243c05f511c013e273",
+   "size": 3089,
+   "remote_sha256": "cd1efd3b67b5697739c9e01bce91bf7e3f2755e5948a96243c05f511c013e273",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/olmo3_run.json",
+   "source": "/out/olmo3_stages/sft_bare_full/olmo3_run.json",
+   "sha256": "179901fcab60ba5e7275070b3959b9989af229d92d4d4b802f64fbcccc74f874",
+   "size": 839,
+   "remote_sha256": "179901fcab60ba5e7275070b3959b9989af229d92d4d4b802f64fbcccc74f874",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/prompts_check.txt",
+   "source": "/out/olmo3_stages/sft_bare_full/prompts_check.txt",
+   "sha256": "13393d4b224f44bcde8a2ee85b74e0f8cf333e1ed11ac59c97c218a277af6908",
+   "size": 172,
+   "remote_sha256": "13393d4b224f44bcde8a2ee85b74e0f8cf333e1ed11ac59c97c218a277af6908",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/raw_read.md",
+   "source": "/out/olmo3_stages/sft_bare_full/raw_read.md",
+   "sha256": "40a1173df048c1ed9341a71a5abe0fb7d3d82e526e35ebc24da942d8a7fd3fc8",
+   "size": 16932,
+   "remote_sha256": "40a1173df048c1ed9341a71a5abe0fb7d3d82e526e35ebc24da942d8a7fd3fc8",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/sft_bare_full/reply_mean_acts.npy",
+   "sha256": "ea6ee41a0b07720ced04ec991ce01f37f15a0c047e9ebbe500c296fce9234c79",
+   "size": 54067328,
+   "remote_sha256": "ea6ee41a0b07720ced04ec991ce01f37f15a0c047e9ebbe500c296fce9234c79",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full/rows.jsonl",
+   "source": "/out/olmo3_stages/sft_bare_full/rows.jsonl",
+   "sha256": "ed20f8c9b467b89124020af74d3e6609931f18f30d7fbd120dadf76edbab4514",
+   "size": 495925,
+   "remote_sha256": "ed20f8c9b467b89124020af74d3e6609931f18f30d7fbd120dadf76edbab4514",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full.log",
+   "source": "/out/olmo3_stages/sft_bare_full.log",
+   "sha256": "09c40c45c00c8f158258cc9a5a91373b18e02e4a4516b9502ee7204ef54388a9",
+   "size": 2423,
+   "remote_sha256": "09c40c45c00c8f158258cc9a5a91373b18e02e4a4516b9502ee7204ef54388a9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_full.stage_receipt.json",
+   "source": "/out/olmo3_stages/sft_bare_full.stage_receipt.json",
+   "sha256": "f645888ea54cf991e2a55a7a15a932fe75f95c697d24986e90aa59aebe01d85d",
+   "size": 1148,
+   "remote_sha256": "f645888ea54cf991e2a55a7a15a932fe75f95c697d24986e90aa59aebe01d85d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/sft_bare_smoke/SHA256SUMS.txt",
+   "sha256": "42714fca88c1e3d8544e464f5598537e2bffdc3530b6584337671e8f9fbf29b8",
+   "size": 319,
+   "remote_sha256": "42714fca88c1e3d8544e464f5598537e2bffdc3530b6584337671e8f9fbf29b8",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/fingerprint.txt",
+   "source": "/out/olmo3_stages/sft_bare_smoke/fingerprint.txt",
+   "sha256": "89f1a1f33676c28c18243e694ce4b3d7b1c90dcd26d55affea8051374052a569",
+   "size": 64,
+   "remote_sha256": "89f1a1f33676c28c18243e694ce4b3d7b1c90dcd26d55affea8051374052a569",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/gates.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke/gates.json",
+   "sha256": "346771ed0d35a37304e676477695dec4eaa6aaa790c1f4759f3981ccef51b84a",
+   "size": 1398,
+   "remote_sha256": "346771ed0d35a37304e676477695dec4eaa6aaa790c1f4759f3981ccef51b84a",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/grid.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke/grid.json",
+   "sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "size": 1640,
+   "remote_sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/manifest.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke/manifest.json",
+   "sha256": "5c1464aa4ecf0f51993a99a3c610ecfcef61a5742042d746cec76c09f41a62d9",
+   "size": 3088,
+   "remote_sha256": "5c1464aa4ecf0f51993a99a3c610ecfcef61a5742042d746cec76c09f41a62d9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/olmo3_run.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke/olmo3_run.json",
+   "sha256": "82eb47b244bd806a5f74b5189304e6af4fe2abdd1a01a8bb884c07f5decb2db1",
+   "size": 861,
+   "remote_sha256": "82eb47b244bd806a5f74b5189304e6af4fe2abdd1a01a8bb884c07f5decb2db1",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/prompts_check.txt",
+   "source": "/out/olmo3_stages/sft_bare_smoke/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/raw_read.md",
+   "source": "/out/olmo3_stages/sft_bare_smoke/raw_read.md",
+   "sha256": "deba854cc7eed7c78ba44c3ec49bb0337c23f820e8ba4ac9c7858384934d9b85",
+   "size": 16475,
+   "remote_sha256": "deba854cc7eed7c78ba44c3ec49bb0337c23f820e8ba4ac9c7858384934d9b85",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/sft_bare_smoke/reply_mean_acts.npy",
+   "sha256": "8b1d4078afa9d3d2125909d56ece839ca0d97acb6b42ecc135d03265f602817d",
+   "size": 10813568,
+   "remote_sha256": "8b1d4078afa9d3d2125909d56ece839ca0d97acb6b42ecc135d03265f602817d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke/rows.jsonl",
+   "source": "/out/olmo3_stages/sft_bare_smoke/rows.jsonl",
+   "sha256": "dc265fadb7e90adaaa7bfec24ac7d58e61e7209ae7a41887d6f477fdccbb4641",
+   "size": 97082,
+   "remote_sha256": "dc265fadb7e90adaaa7bfec24ac7d58e61e7209ae7a41887d6f477fdccbb4641",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke.log",
+   "source": "/out/olmo3_stages/sft_bare_smoke.log",
+   "sha256": "b47cb1fd16a1de2984ea18af6a3b2fa34fd6234f58342db77bdf5d6c66469424",
+   "size": 2389,
+   "remote_sha256": "b47cb1fd16a1de2984ea18af6a3b2fa34fd6234f58342db77bdf5d6c66469424",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke.stage_receipt.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke.stage_receipt.json",
+   "sha256": "d2894dc92d22cbd8054591287d88cb3039de428ce1180d13a40690e45e3addb0",
+   "size": 1145,
+   "remote_sha256": "d2894dc92d22cbd8054591287d88cb3039de428ce1180d13a40690e45e3addb0",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/SHA256SUMS.txt",
+   "sha256": "1d1217a54ff3ca520c73b92e29c24c4b91f19268f65c9c4642ac97fe3502318d",
+   "size": 319,
+   "remote_sha256": "1d1217a54ff3ca520c73b92e29c24c4b91f19268f65c9c4642ac97fe3502318d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/fingerprint.txt",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/fingerprint.txt",
+   "sha256": "e14439eb7f2a0bbbcaf76a451b60a45dbb7a4c034e096da3c657c50483230428",
+   "size": 64,
+   "remote_sha256": "e14439eb7f2a0bbbcaf76a451b60a45dbb7a4c034e096da3c657c50483230428",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/gates.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/gates.json",
+   "sha256": "06b623a84b2ee5e9c2f19eed4e0da546bf3b0967946a8601800935eb2cb86748",
+   "size": 1398,
+   "remote_sha256": "06b623a84b2ee5e9c2f19eed4e0da546bf3b0967946a8601800935eb2cb86748",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/grid.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/grid.json",
+   "sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "size": 1640,
+   "remote_sha256": "9c88bee73052aea7868af0c8ebadf74f1b5b60beb88ecad6320f600975daf738",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/manifest.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/manifest.json",
+   "sha256": "9f1b62194670cdb7ed7105de4826b512e106c212797eec684310cfe00b2ad1e9",
+   "size": 3086,
+   "remote_sha256": "9f1b62194670cdb7ed7105de4826b512e106c212797eec684310cfe00b2ad1e9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/olmo3_run.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/olmo3_run.json",
+   "sha256": "f9f699fea00e19d38eba624a5b5e2bd40ebc8954cbdbf8e0f0b1db916b896d2e",
+   "size": 862,
+   "remote_sha256": "f9f699fea00e19d38eba624a5b5e2bd40ebc8954cbdbf8e0f0b1db916b896d2e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/prompts_check.txt",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/raw_read.md",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/raw_read.md",
+   "sha256": "963a438d233cf47462dc7c717b88ce4c501ce77071025fc4594a4f2eee0380df",
+   "size": 16460,
+   "remote_sha256": "963a438d233cf47462dc7c717b88ce4c501ce77071025fc4594a4f2eee0380df",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/reply_mean_acts.npy",
+   "sha256": "8b1d4078afa9d3d2125909d56ece839ca0d97acb6b42ecc135d03265f602817d",
+   "size": 10813568,
+   "remote_sha256": "8b1d4078afa9d3d2125909d56ece839ca0d97acb6b42ecc135d03265f602817d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2/rows.jsonl",
+   "source": "/out/olmo3_stages/sft_bare_smoke2/rows.jsonl",
+   "sha256": "adf9b296621070fc58a1c144ad0ae49454428f6f92eacbc34a72e78ad7941b49",
+   "size": 98021,
+   "remote_sha256": "adf9b296621070fc58a1c144ad0ae49454428f6f92eacbc34a72e78ad7941b49",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2.log",
+   "source": "/out/olmo3_stages/sft_bare_smoke2.log",
+   "sha256": "9843d6f432d3096c098c3b385cc4ad4ebd650e196890ec69311cb581ca1ad28c",
+   "size": 2391,
+   "remote_sha256": "9843d6f432d3096c098c3b385cc4ad4ebd650e196890ec69311cb581ca1ad28c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_bare_smoke2.stage_receipt.json",
+   "source": "/out/olmo3_stages/sft_bare_smoke2.stage_receipt.json",
+   "sha256": "21252ef3861d420b7fdd398c13179aca56824de62898cf1e484c73c1c13806e8",
+   "size": 1145,
+   "remote_sha256": "21252ef3861d420b7fdd398c13179aca56824de62898cf1e484c73c1c13806e8",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/sft_main_full/SHA256SUMS.txt",
+   "sha256": "0783fca8c70a8a287ec034765f24ef074a65265fb9d7aa40c550a3ccf6caf867",
+   "size": 319,
+   "remote_sha256": "0783fca8c70a8a287ec034765f24ef074a65265fb9d7aa40c550a3ccf6caf867",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/fingerprint.txt",
+   "source": "/out/olmo3_stages/sft_main_full/fingerprint.txt",
+   "sha256": "bcf5855bb37993f82f9ee878b752cf686a572f32480902bba21d1fd79b7f2210",
+   "size": 64,
+   "remote_sha256": "bcf5855bb37993f82f9ee878b752cf686a572f32480902bba21d1fd79b7f2210",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/gates.json",
+   "source": "/out/olmo3_stages/sft_main_full/gates.json",
+   "sha256": "619b84f46840edce575121a93aca482123869d9e5ac240c383c5816c91351bd1",
+   "size": 1836,
+   "remote_sha256": "619b84f46840edce575121a93aca482123869d9e5ac240c383c5816c91351bd1",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/grid.json",
+   "source": "/out/olmo3_stages/sft_main_full/grid.json",
+   "sha256": "307050d829ec85b650901b4e4091fafa47ec0fe0030de2cbb4964e98a5a72ca4",
+   "size": 717216,
+   "remote_sha256": "307050d829ec85b650901b4e4091fafa47ec0fe0030de2cbb4964e98a5a72ca4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/manifest.json",
+   "source": "/out/olmo3_stages/sft_main_full/manifest.json",
+   "sha256": "f016d88efb0edcf386c2728032b2f8c65b9787b26f33765ebf61f0898deaee3a",
+   "size": 3524,
+   "remote_sha256": "f016d88efb0edcf386c2728032b2f8c65b9787b26f33765ebf61f0898deaee3a",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/olmo3_run.json",
+   "source": "/out/olmo3_stages/sft_main_full/olmo3_run.json",
+   "sha256": "e38fcfe830bd5ea89fb22ee000e657b8396bc51e9d525b5257c4fa11c4a8565e",
+   "size": 816,
+   "remote_sha256": "e38fcfe830bd5ea89fb22ee000e657b8396bc51e9d525b5257c4fa11c4a8565e",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/prompts_check.txt",
+   "source": "/out/olmo3_stages/sft_main_full/prompts_check.txt",
+   "sha256": "b0b71c42abae06e9b7154270ba59b0262503e338d9ce77a8788c971429d58a5d",
+   "size": 1101,
+   "remote_sha256": "b0b71c42abae06e9b7154270ba59b0262503e338d9ce77a8788c971429d58a5d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/raw_read.md",
+   "source": "/out/olmo3_stages/sft_main_full/raw_read.md",
+   "sha256": "0e6260c8b88116e9b7ff37d380966b84406db00bc94b5e9498f69bfd85d078b6",
+   "size": 17592,
+   "remote_sha256": "0e6260c8b88116e9b7ff37d380966b84406db00bc94b5e9498f69bfd85d078b6",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/sft_main_full/reply_mean_acts.npy",
+   "sha256": "3aeb82afbbec3eaab2cba41a253ed9af89e58f82a0a6ae038889c8c09ceedcc4",
+   "size": 5677056128,
+   "remote_sha256": "3aeb82afbbec3eaab2cba41a253ed9af89e58f82a0a6ae038889c8c09ceedcc4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full/rows.jsonl",
+   "source": "/out/olmo3_stages/sft_main_full/rows.jsonl",
+   "sha256": "e2093e3c88b58acfd42f95f6f2b67f190882e907ccfb251ed2d0feeea5742fc7",
+   "size": 54416471,
+   "remote_sha256": "e2093e3c88b58acfd42f95f6f2b67f190882e907ccfb251ed2d0feeea5742fc7",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full.log",
+   "source": "/out/olmo3_stages/sft_main_full.log",
+   "sha256": "95e477e2ebecc0cc1ce0e0dcf2666eaef3bf7d53d4a9890c600a8a10aceb08df",
+   "size": 11431,
+   "remote_sha256": "95e477e2ebecc0cc1ce0e0dcf2666eaef3bf7d53d4a9890c600a8a10aceb08df",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_full.stage_receipt.json",
+   "source": "/out/olmo3_stages/sft_main_full.stage_receipt.json",
+   "sha256": "bef4b126e2af1c7b7a6c39d95ac50363d0fadfd74c309229fecb7bdb92607bd4",
+   "size": 1150,
+   "remote_sha256": "bef4b126e2af1c7b7a6c39d95ac50363d0fadfd74c309229fecb7bdb92607bd4",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/sft_main_smoke/SHA256SUMS.txt",
+   "sha256": "d09a57fc82509b43878f11361c0d243e0e6d14a402e7388d5223a5fcb613b756",
+   "size": 319,
+   "remote_sha256": "d09a57fc82509b43878f11361c0d243e0e6d14a402e7388d5223a5fcb613b756",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/fingerprint.txt",
+   "source": "/out/olmo3_stages/sft_main_smoke/fingerprint.txt",
+   "sha256": "971ee95639fda3d7af6f303d7f0a5cc33e9b54e669e1c040e09378297d577288",
+   "size": 64,
+   "remote_sha256": "971ee95639fda3d7af6f303d7f0a5cc33e9b54e669e1c040e09378297d577288",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/gates.json",
+   "source": "/out/olmo3_stages/sft_main_smoke/gates.json",
+   "sha256": "a896ff880dda82e8c687ac81a0db4b5c96498dc70d6dc47318d1ac49e6387fd1",
+   "size": 1484,
+   "remote_sha256": "a896ff880dda82e8c687ac81a0db4b5c96498dc70d6dc47318d1ac49e6387fd1",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/grid.json",
+   "source": "/out/olmo3_stages/sft_main_smoke/grid.json",
+   "sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "size": 1418,
+   "remote_sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/manifest.json",
+   "source": "/out/olmo3_stages/sft_main_smoke/manifest.json",
+   "sha256": "d45e6ec502f0006faca020adad731e47004c861bba9e9239c73cb00a90d43955",
+   "size": 3138,
+   "remote_sha256": "d45e6ec502f0006faca020adad731e47004c861bba9e9239c73cb00a90d43955",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/olmo3_run.json",
+   "source": "/out/olmo3_stages/sft_main_smoke/olmo3_run.json",
+   "sha256": "026893ac49a1fda1c382fc7635e2f3632ae28c5fc9e260b314c70e5ffd2327b9",
+   "size": 863,
+   "remote_sha256": "026893ac49a1fda1c382fc7635e2f3632ae28c5fc9e260b314c70e5ffd2327b9",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/prompts_check.txt",
+   "source": "/out/olmo3_stages/sft_main_smoke/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/raw_read.md",
+   "source": "/out/olmo3_stages/sft_main_smoke/raw_read.md",
+   "sha256": "c85f4b97084dfa2093778c8da8d6189450d1a715d197a4ee21e9c5e77a73828c",
+   "size": 18721,
+   "remote_sha256": "c85f4b97084dfa2093778c8da8d6189450d1a715d197a4ee21e9c5e77a73828c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/sft_main_smoke/reply_mean_acts.npy",
+   "sha256": "e542e1011903cfb6813753a59714c86cea68498f1f707cd98663a52616b1cd88",
+   "size": 10813568,
+   "remote_sha256": "e542e1011903cfb6813753a59714c86cea68498f1f707cd98663a52616b1cd88",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke/rows.jsonl",
+   "source": "/out/olmo3_stages/sft_main_smoke/rows.jsonl",
+   "sha256": "266f5838dd1c6068a702579a1b27e3cf8235cc2009688b34e649b4d2d5394dc6",
+   "size": 103413,
+   "remote_sha256": "266f5838dd1c6068a702579a1b27e3cf8235cc2009688b34e649b4d2d5394dc6",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke.log",
+   "source": "/out/olmo3_stages/sft_main_smoke.log",
+   "sha256": "67bf565bb31fe734ee8826299ff7993282ee74a5cdff29e37860cb5f00b23975",
+   "size": 2391,
+   "remote_sha256": "67bf565bb31fe734ee8826299ff7993282ee74a5cdff29e37860cb5f00b23975",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke.stage_receipt.json",
+   "source": "/out/olmo3_stages/sft_main_smoke.stage_receipt.json",
+   "sha256": "21cb4eaa36cc6d186bc296d454c41fb5cdf496cdec6f2a96194322153bec6b49",
+   "size": 1147,
+   "remote_sha256": "21cb4eaa36cc6d186bc296d454c41fb5cdf496cdec6f2a96194322153bec6b49",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/SHA256SUMS.txt",
+   "source": "/out/olmo3_stages/sft_main_smoke2/SHA256SUMS.txt",
+   "sha256": "5a1a27dc97de36775e154e5eaa2884496209540716199ae39475b62ca602df84",
+   "size": 319,
+   "remote_sha256": "5a1a27dc97de36775e154e5eaa2884496209540716199ae39475b62ca602df84",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/fingerprint.txt",
+   "source": "/out/olmo3_stages/sft_main_smoke2/fingerprint.txt",
+   "sha256": "552f92b47fa9961f69a4695d602fe17836bc50e335e21389232bfaea9fa63b81",
+   "size": 64,
+   "remote_sha256": "552f92b47fa9961f69a4695d602fe17836bc50e335e21389232bfaea9fa63b81",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/gates.json",
+   "source": "/out/olmo3_stages/sft_main_smoke2/gates.json",
+   "sha256": "a896ff880dda82e8c687ac81a0db4b5c96498dc70d6dc47318d1ac49e6387fd1",
+   "size": 1484,
+   "remote_sha256": "a896ff880dda82e8c687ac81a0db4b5c96498dc70d6dc47318d1ac49e6387fd1",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/grid.json",
+   "source": "/out/olmo3_stages/sft_main_smoke2/grid.json",
+   "sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "size": 1418,
+   "remote_sha256": "8332390e22317bdf02a3429cc245ea3c8873bebca9490a0398a32ba29ad57274",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/manifest.json",
+   "source": "/out/olmo3_stages/sft_main_smoke2/manifest.json",
+   "sha256": "0ab232cce88b96d648baf6cbc413edba8ed09a10381d8be4422832f4877d352d",
+   "size": 3136,
+   "remote_sha256": "0ab232cce88b96d648baf6cbc413edba8ed09a10381d8be4422832f4877d352d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/olmo3_run.json",
+   "source": "/out/olmo3_stages/sft_main_smoke2/olmo3_run.json",
+   "sha256": "d587f9053d156bec46826ad2cb887956bbfbd5dd4ea878efd62d40c2f9f390b5",
+   "size": 864,
+   "remote_sha256": "d587f9053d156bec46826ad2cb887956bbfbd5dd4ea878efd62d40c2f9f390b5",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/prompts_check.txt",
+   "source": "/out/olmo3_stages/sft_main_smoke2/prompts_check.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "remote_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/raw_read.md",
+   "source": "/out/olmo3_stages/sft_main_smoke2/raw_read.md",
+   "sha256": "8771e1652944a24ecc26d219c5bcc940e6ec88b544f5191d513d6eb7124598e0",
+   "size": 18709,
+   "remote_sha256": "8771e1652944a24ecc26d219c5bcc940e6ec88b544f5191d513d6eb7124598e0",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/reply_mean_acts.npy",
+   "source": "/out/olmo3_stages/sft_main_smoke2/reply_mean_acts.npy",
+   "sha256": "e542e1011903cfb6813753a59714c86cea68498f1f707cd98663a52616b1cd88",
+   "size": 10813568,
+   "remote_sha256": "e542e1011903cfb6813753a59714c86cea68498f1f707cd98663a52616b1cd88",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2/rows.jsonl",
+   "source": "/out/olmo3_stages/sft_main_smoke2/rows.jsonl",
+   "sha256": "232268b3b686b11b68daadd51062539ab5c356483d57476ad1dc76f7f4dbaadc",
+   "size": 103862,
+   "remote_sha256": "232268b3b686b11b68daadd51062539ab5c356483d57476ad1dc76f7f4dbaadc",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2.log",
+   "source": "/out/olmo3_stages/sft_main_smoke2.log",
+   "sha256": "08783ab2a15d9f0081dcafe30b494f853fb294c2c29830c1354dbd880a9fdec2",
+   "size": 2393,
+   "remote_sha256": "08783ab2a15d9f0081dcafe30b494f853fb294c2c29830c1354dbd880a9fdec2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/runs/sft_main_smoke2.stage_receipt.json",
+   "source": "/out/olmo3_stages/sft_main_smoke2.stage_receipt.json",
+   "sha256": "254a66a9d9a12f037d2a10ef276b62c11ac81c61f466d608c5d19bd35a6d24a0",
+   "size": 1147,
+   "remote_sha256": "254a66a9d9a12f037d2a10ef276b62c11ac81c61f466d608c5d19bd35a6d24a0",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/NOTE.md",
+   "source": "/local/NOTE.md",
+   "sha256": "1a28f7c43aeb31c046f6df307840c6f8b53f6dec3a745c174f8a9eeb097c1fab",
+   "size": 11636,
+   "remote_sha256": "1a28f7c43aeb31c046f6df307840c6f8b53f6dec3a745c174f8a9eeb097c1fab",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/THRESHOLDS.md",
+   "source": "/local/THRESHOLDS.md",
+   "sha256": "a69a4ed04110db66093f7828eab44e518eb624dd3075a1cee8cb8fe3cd856b00",
+   "size": 288,
+   "remote_sha256": "a69a4ed04110db66093f7828eab44e518eb624dd3075a1cee8cb8fe3cd856b00",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/olmo3_run.py",
+   "source": "/local/olmo3_run.py",
+   "sha256": "aaae70dea2d0ac8d7801f36c412af3b2cbf141d90d5f65a7572a039b37343b21",
+   "size": 9056,
+   "remote_sha256": "aaae70dea2d0ac8d7801f36c412af3b2cbf141d90d5f65a7572a039b37343b21",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/env_check.py",
+   "source": "/local/env_check.py",
+   "sha256": "396c1c0858bd99d3afd043e713bbfad906b21a034a2ab68826967b8c2827a2ad",
+   "size": 4889,
+   "remote_sha256": "396c1c0858bd99d3afd043e713bbfad906b21a034a2ab68826967b8c2827a2ad",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/modal_olmo3.py",
+   "source": "/local/modal_olmo3.py",
+   "sha256": "d6f669abb39b60a6c5acf30802420af71a69cd462d666d56b459227c3b1fc944",
+   "size": 10510,
+   "remote_sha256": "d6f669abb39b60a6c5acf30802420af71a69cd462d666d56b459227c3b1fc944",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/test_olmo3_run.py",
+   "source": "/local/test_olmo3_run.py",
+   "sha256": "8593ed2bcf8117509e7f968b7f840b4c38b242b61a66acaca69f6c139fac194c",
+   "size": 8373,
+   "remote_sha256": "8593ed2bcf8117509e7f968b7f840b4c38b242b61a66acaca69f6c139fac194c",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/requirements-test.txt",
+   "source": "/local/requirements-test.txt",
+   "sha256": "1859c6e34de0923aac90e3ff8bf493d31acfe612c1395e144f42b99c525fa778",
+   "size": 794,
+   "remote_sha256": "1859c6e34de0923aac90e3ff8bf493d31acfe612c1395e144f42b99c525fa778",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json",
+   "source": "/local/stages_olmo3.json",
+   "sha256": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+   "size": 1057,
+   "remote_sha256": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/hf_upload.py",
+   "source": "/local/hf_upload.py",
+   "sha256": "574c715d7a9c7b04abacc2b33b15a5828ca481cb2b95bf821586e2bbd709f393",
+   "size": 4573,
+   "remote_sha256": "574c715d7a9c7b04abacc2b33b15a5828ca481cb2b95bf821586e2bbd709f393",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/prefetch.log",
+   "source": "/local/prefetch.log",
+   "sha256": "ba9e915289f8d604148930cf28ead280e3497d984a82249ab2f222c21b9ef1b2",
+   "size": 10424,
+   "remote_sha256": "ba9e915289f8d604148930cf28ead280e3497d984a82249ab2f222c21b9ef1b2",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/envcheck.log",
+   "source": "/local/envcheck.log",
+   "sha256": "65dcf501c4357b5161a538a550974181109e8a12a7f6b3841fa1855d50ee2894",
+   "size": 13143,
+   "remote_sha256": "65dcf501c4357b5161a538a550974181109e8a12a7f6b3841fa1855d50ee2894",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/envcheck_diag.log",
+   "source": "/local/envcheck_diag.log",
+   "sha256": "16d074740d7e0f79b412ff0cbb45455747d5e5d2327e59bbf9469ed6c0445eef",
+   "size": 17029,
+   "remote_sha256": "16d074740d7e0f79b412ff0cbb45455747d5e5d2327e59bbf9469ed6c0445eef",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/smoke.log",
+   "source": "/local/smoke.log",
+   "sha256": "9dea8dd97e906dfdb8ad2132d3cf8119427b2af9c14fa48b210597ea8eea8bf3",
+   "size": 19966,
+   "remote_sha256": "9dea8dd97e906dfdb8ad2132d3cf8119427b2af9c14fa48b210597ea8eea8bf3",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/smoke2.log",
+   "source": "/local/smoke2.log",
+   "sha256": "559c7f1111e2804b1a8f96f2d9ca6e8f810ef4fa7dd88bd255a788cebd5ccb03",
+   "size": 19968,
+   "remote_sha256": "559c7f1111e2804b1a8f96f2d9ca6e8f810ef4fa7dd88bd255a788cebd5ccb03",
+   "match": true
+  },
+  {
+   "path": "experiments/q1_emergence/261118_olmo3_stages/full.log",
+   "source": "/local/full.log",
+   "sha256": "f1da87290faf8a149253a6a9cda27eabb6af0d788e699856f118b981458cb9a4",
+   "size": 47149,
+   "remote_sha256": "f1da87290faf8a149253a6a9cda27eabb6af0d788e699856f118b981458cb9a4",
+   "match": true
+  }
+ ]
+}

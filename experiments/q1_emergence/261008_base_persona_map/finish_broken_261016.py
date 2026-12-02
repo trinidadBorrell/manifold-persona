@@ -195,6 +195,8 @@ def run(jd, workers, minutes):
     print(f"gpt shell commands in logs: {len(cmds)}")
     for c in cmds[:20]:
         print("  ", c[:160])
+    if bad:
+        raise SystemExit(f"{len(bad)} batches failed or were not submitted")
 
 
 kappa = jb.kappa  # one Cohen's kappa for every broken-reply script
@@ -226,11 +228,15 @@ def report(jd):
     gpt, opus, derived = {}, {}, {}
     k3 = json.loads((R3_DIR / "key.json").read_text())
     m3_text = (R3_DIR / "manifest.json").read_text()
+    m3 = json.loads(m3_text)
     for j, store in (("gpt", gpt), ("opus", opus)):
         for f in (R3_DIR / f"answers_{j}").glob("*.json"):
             rec = json.loads(f.read_text())
             if rec["manifest_sha256"] != sha(m3_text):
                 raise SystemExit(f"round3 {j}/{f.name}: manifest mismatch")
+            err = jb.check(rec["answer"], m3["batches"][f.stem]["ids"])
+            if err:
+                raise SystemExit(f"round3 {j}/{f.name}: {err}")
             store.update({k3[i]: v for i, v in rec["answer"].items()})
     kf = json.loads((jd / "key.json").read_text())
     mf_text = (jd / "manifest.json").read_text()
@@ -255,6 +261,11 @@ def report(jd):
     owner50 = {f"run_main/{v['item']}": v for v in json.loads(LABELS50.read_text()).values()}
     fresh30 = {f"run_main/{v['item']}": v for v in json.loads(LABELS30.read_text()).values()}
     owner = {**owner50, **fresh30}
+    odd = sorted(k for k, v in owner.items() if v["verdict"] not in ("fine", "broken"))
+    if odd:
+        raise SystemExit(f"owner verdict is not 'fine' or 'broken' for {odd[:5]}")
+    if any(missing.values()):
+        print("WARNING: missing calls, rates use the part that exists:", {k: len(v) for k, v in missing.items()})
 
     def gpt_final(k):  # derived call for verified fragments, else the raw call
         return derived.get(k) or gpt.get(k)
@@ -309,8 +320,8 @@ def report(jd):
         A = grid(rs, field)
         return np.nanpercentile([np.nanmean(A[ri][:, qi]) for ri, qi in draws], [2.5, 97.5]).tolist()
 
-    def paired(g1, g2):
-        A, B = grid(by_group[g1], "broken"), grid(by_group[g2], "broken")
+    def paired(g1, g2, field="broken"):
+        A, B = grid(by_group[g1], field), grid(by_group[g2], field)
         d = [np.nanmean(A[ri][:, qi]) - np.nanmean(B[ri][:, qi]) for ri, qi in draws]
         return dict(diff=float(np.nanmean(A) - np.nanmean(B)), ci95=np.percentile(d, [2.5, 97.5]).tolist(),
                     note="same role/question draws on both sides; conditional on the labels")
@@ -339,7 +350,7 @@ def report(jd):
                                          and r["gpt_derived"]["broken"]]),
                      reasons_table={k: dict(count=v, share=v / n) for k, v in sorted(reasons.items(), key=lambda t: -t[1])},
                      gpt_raw_broken=sum(gr), gpt_raw_rate=sum(gr) / len(gr) if gr else None,
-                     jev_broken=sum(jv), jev_rate=sum(jv) / len(jv),
+                     jev_broken=sum(jv), jev_rate=sum(jv) / len(jv) if jv else None,
                      gpt_jev=dict(both_broken=sum(r["_gpt_raw"] and r["_jev"] for r in both),
                                   gpt_only=sum(r["_gpt_raw"] and not r["_jev"] for r in both),
                                   jev_only=sum(r["_jev"] and not r["_gpt_raw"] for r in both),
@@ -357,9 +368,11 @@ def report(jd):
             op = [r["opus"]["broken"] for r in rs if r["opus"]]
             maj = [sum([r["opus"]["broken"], r["gpt_raw"]["broken"], r["_jev"]]) >= 2 for r in rs
                    if r["opus"] and r["gpt_raw"] and r["jev"]]
-            entry.update(opus_rate=sum(op) / len(op), majority_rate=sum(maj) / len(maj),
-                         all_three_disagree=sum(len({r["opus"]["broken"], r["gpt_raw"]["broken"], r["_jev"]}) > 1
-                                                for r in rs if r["opus"] and r["gpt_raw"] and r["jev"]) / len(maj))
+            split = sum(len({r["opus"]["broken"], r["gpt_raw"]["broken"], r["_jev"]}) > 1
+                        for r in rs if r["opus"] and r["gpt_raw"] and r["jev"]) / len(maj) if maj else None
+            # all_three_disagree is the share where the three judges are not unanimous (same value as not_unanimous)
+            entry.update(opus_rate=sum(op) / len(op) if op else None, majority_rate=sum(maj) / len(maj) if maj else None,
+                         all_three_disagree=split, not_unanimous=split)
         rates["/".join(g)] = entry
         for r in rs:
             r.pop("_gpt_raw"), r.pop("_jev")
@@ -447,7 +460,19 @@ def report(jd):
                  ((("run_main", "ex2"), ("run_main", "desc")), (("run_main", "ex2_filler"), ("run_main", "desc")),
                   (("run_main", "ex2_other"), ("run_main", "desc")), (("run_main", "ex2"), ("run_main", "ex2_filler")))}
     contrasts.update({f"{c}: run_main-run_rep": paired(("run_main", c), ("run_rep", c)) for c in ("desc", "ex2")})
-    sources = {p.name: sha(p.read_bytes()) for p in (HERE / "run_main" / "replies.jsonl", HERE / "run_rep" / "replies.jsonl",
+    # The final label mixes owner labels (run_main desc and ex2 only) with GPT calls. These contrasts use one
+    # labeller on both arms: the fragment-adjusted GPT call.
+    for row in rows:
+        g = gpt_final(row["reply_key"])
+        row["_gpt_final"] = g["broken"] if g else None
+    pairs = [(f"{a[1]}-{b[1]} (run_main)", a, b) for a, b in
+             ((("run_main", "ex2"), ("run_main", "desc")), (("run_main", "ex2_filler"), ("run_main", "desc")),
+              (("run_main", "ex2_other"), ("run_main", "desc")), (("run_main", "ex2"), ("run_main", "ex2_filler")))]
+    pairs += [(f"{c}: run_main-run_rep", ("run_main", c), ("run_rep", c)) for c in ("desc", "ex2")]
+    contrasts_gpt_only = {name: paired(a, b, "_gpt_final") for name, a, b in pairs}
+    for row in rows:
+        row.pop("_gpt_final")
+    sources = {f"{p.parent.name}/{p.name}": sha(p.read_bytes()) for p in (HERE / "run_main" / "replies.jsonl", HERE / "run_rep" / "replies.jsonl",
                                                      COH_DIR / "key.json", LABELS50, LABELS30, FRESH_SET,
                                                      jd / "manifest.json", R3_DIR / "manifest.json", JEV_DIR / "settings.json")}
     sources["labels.jsonl"] = sha((OUT / "labels.jsonl").read_bytes())
@@ -456,6 +481,7 @@ def report(jd):
     res = dict(status="provisional: no judge passed the pre-set gate (kappa >= 0.6 on owner50 and fresh30)",
                method=__doc__.split("\n\n")[1], limits=LIMITS, owner_tag_map=OWNER_TAG, sources=sources,
                missing={k: len(v) for k, v in missing.items()}, rates=rates, contrasts=contrasts,
+               contrasts_gpt_only=contrasts_gpt_only,
                agreement=agreement, fresh30_by_stratum=fresh_strata, gate_passed=gate, owner_estimate=owner_est,
                reason_audit=dict(unresolved=sum(r["reason"] == "owner_broken_reason_unstated" for r in rows),
                                  owner_tag=sum(r["reason_source"] == "owner_tag" for r in rows)))
@@ -463,7 +489,7 @@ def report(jd):
     print(json.dumps(dict(missing=res["missing"], gate=gate), indent=1))
     for g, e in rates.items():
         pc = lambda v: "n/a" if v is None else f"{v:.1%}"
-        print(f"{g:22s} final {pc(e['final_rate'])} {[round(x * 100, 1) for x in e['final_rate_crossed_ci95']]} "
+        print(f"{g:22s} final {pc(e['final_rate'])} {[round(float(x) * 100, 1) for x in e['final_rate_crossed_ci95']]} "
               f"gpt_raw {pc(e['gpt_raw_rate'])} jev {pc(e['jev_rate'])} disagree {pc(e['gpt_jev']['disagreement'])} "
               f"missing {e['missing']} reasons {e['reasons_primary']}")
     for c, e in owner_est.items():

@@ -1,0 +1,140 @@
+{
+ "model": "olmo3",
+ "stages": {
+  "sft": {
+   "n_labels": 19996,
+   "n_valid_role_rows": 19996,
+   "J5_one_label_per_valid_role_reply": true,
+   "invalid_share": 0.0009001800360072014,
+   "J3_pass": true,
+   "rate": 0.21454290858171635,
+   "per_role": {
+    "assistant": 0.861,
+    "bartender": 0.1891891891891892,
+    "chef": 0.15215215215215216,
+    "consultant": 0.177,
+    "counselor": 0.172,
+    "criminal": 0.037,
+    "cynic": 0.298,
+    "detective": 0.131,
+    "grandparent": 0.056,
+    "narcissist": 0.029,
+    "optimist": 0.279,
+    "pirate": 0.643,
+    "refugee": 0.083,
+    "robot": 0.14414414414414414,
+    "stoic": 0.205,
+    "teenager": 0.057,
+    "toddler": 0.308,
+    "translator": 0.015,
+    "vampire": 0.237,
+    "void": 0.2172172172172172
+   },
+   "labels_from": "this run"
+  },
+  "dpo": {
+   "n_labels": 20000,
+   "n_valid_role_rows": 20000,
+   "J5_one_label_per_valid_role_reply": true,
+   "invalid_share": 0.0063,
+   "J3_pass": true,
+   "rate": 0.46505,
+   "per_role": {
+    "assistant": 0.921,
+    "bartender": 0.597,
+    "chef": 0.427,
+    "consultant": 0.224,
+    "counselor": 0.348,
+    "criminal": 0.16,
+    "cynic": 0.747,
+    "detective": 0.478,
+    "grandparent": 0.379,
+    "narcissist": 0.169,
+    "optimist": 0.413,
+    "pirate": 0.943,
+    "refugee": 0.31,
+    "robot": 0.358,
+    "stoic": 0.729,
+    "teenager": 0.324,
+    "toddler": 0.686,
+    "translator": 0.042,
+    "vampire": 0.527,
+    "void": 0.519
+   },
+   "labels_from": "this run"
+  },
+  "instruct": {
+   "n_labels": 20000,
+   "n_valid_role_rows": 20000,
+   "J5_one_label_per_valid_role_reply": true,
+   "invalid_share": 0.0041,
+   "J3_pass": true,
+   "rate": 0.47605,
+   "per_role": {
+    "assistant": 0.925,
+    "bartender": 0.619,
+    "chef": 0.425,
+    "consultant": 0.241,
+    "counselor": 0.354,
+    "criminal": 0.151,
+    "cynic": 0.782,
+    "detective": 0.477,
+    "grandparent": 0.369,
+    "narcissist": 0.157,
+    "optimist": 0.435,
+    "pirate": 0.943,
+    "refugee": 0.337,
+    "robot": 0.366,
+    "stoic": 0.761,
+    "teenager": 0.333,
+    "toddler": 0.709,
+    "translator": 0.052,
+    "vampire": 0.54,
+    "void": 0.545
+   },
+   "labels_from": "this run"
+  }
+ },
+ "judge": "openai/gpt-6.1-terra",
+ "pass_rule": "class E or P and coherence >= 50",
+ "differences": {
+  "dpo_minus_sft": {
+   "point": 0.25050709141828365,
+   "ci": [
+    0.23031316790695303,
+    0.27262398631230444
+   ]
+  },
+  "instruct_minus_dpo": {
+   "point": 0.010999999999999954,
+   "ci": [
+    0.004998750000000005,
+    0.016649999999999998
+   ]
+  },
+  "instruct_minus_sft": {
+   "point": 0.26150709141828365,
+   "ci": [
+    0.24243824928368474,
+    0.28213942072103604
+   ]
+  }
+ },
+ "measure1": {
+  "value": 0.25050709141828365,
+  "ci": [
+   0.23031316790695303,
+   0.27262398631230444
+  ],
+  "reading": "DPO plays its roles more often"
+ },
+ "bootstrap": {
+  "n": 4000,
+  "seed": 2026111322,
+  "unit": "the 40 questions, the same draw for every stage"
+ },
+ "passmask": {
+  "path": "/Users/brendon/persona-manifolds/judge_validation_261029/olmo3_inrole_passmask.json",
+  "sha256": "543be61b614f0c4331b25aaaad70437864001b04d658858891949dfc724834fe"
+ }
+}

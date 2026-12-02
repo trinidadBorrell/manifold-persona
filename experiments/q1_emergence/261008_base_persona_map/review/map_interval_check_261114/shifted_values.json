@@ -1,0 +1,42 @@
+{
+ "method": "part2_analysis.shifted_ci on the 2,000 production map_boot draws (seed 20261009, run_main, hidden state 17)",
+ "bar": 0.5,
+ "desc": {
+  "spearman_r": 0.7474999890651586,
+  "ci95_saved": [
+   0.3671055208818456,
+   0.7840504427416829
+  ],
+  "ci95_reproduced": [
+   0.3671055208818456,
+   0.7840504427416829
+  ],
+  "boot_mean": 0.5972737668427477,
+  "ci95_shifted": [
+   0.5173317431042566,
+   0.9342766649640938
+  ],
+  "p": 0.0001,
+  "geometry_interpretable_frozen": false,
+  "geometry_interpretable_shifted": true
+ },
+ "ex2": {
+  "spearman_r": 0.9649379294658986,
+  "ci95_saved": [
+   0.8334698683610364,
+   0.9634234390550935
+  ],
+  "ci95_reproduced": [
+   0.8334698683610364,
+   0.9634234390550935
+  ],
+  "boot_mean": 0.9159386609202852,
+  "ci95_shifted": [
+   0.8824691369066499,
+   1.0
+  ],
+  "p": 0.0001,
+  "geometry_interpretable_frozen": true,
+  "geometry_interpretable_shifted": true
+ }
+}

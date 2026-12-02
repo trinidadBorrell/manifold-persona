@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": 4,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/smoke.json",
+   "note": "base and SFT each wrote the result and the repeat interview set (R1 line 47)",
+   "op": "==",
+   "passed": true,
+   "path": "n_writer_sets",
+   "value": 4
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/smoke.json",
+   "note": "G1 inputs: one <|endoftext|> at the start, no markup in interview and plain, prefixes equal the OLMo-3 text (261114 THRESHOLDS.md line 63; THRESHOLDS.md here, section Inputs)",
+   "op": "==",
+   "passed": true,
+   "path": "all_g1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/smoke.json",
+   "note": "C2, 261114 THRESHOLDS.md line 64: 'Each reader re-reads 8 stored own replies in their stored frame. Each reply's mean entropy must be within 0.02 nats'",
+   "op": "==",
+   "passed": true,
+   "path": "all_c2_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/smoke.json",
+   "note": "C3, 261114 THRESHOLDS.md line 65: every cell holds the rows of its source (base 66 cells, SFT 4)",
+   "op": "==",
+   "passed": true,
+   "path": "all_cells_complete",
+   "value": true
+  },
+  {
+   "actual": 1.0,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/smoke.json",
+   "note": "precondition: base interview replies valid in at least 90% of rows per set (THRESHOLDS.md here, 'Numbers the owner must set' item 3; proposed, not approved)",
+   "op": ">=",
+   "passed": true,
+   "path": "base_min_valid_share",
+   "value": 0.9
+  }
+ ],
+ "order": "self_base_olmo3",
+ "order_sha256": "93b49d59e1abfc7b84006a4dead3ffb96a16bd25f28f810c3c55c49915124ba7",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER (owner, 27/11/2026: 'I'll read this tomorrow morning'). The agent read state/self_base_olmo3/smoke_replies.txt: 16 of the 32 interview replies (base and SFT; all are plain first-person text that answers the question, none broken) and 8 of the exact model inputs. Base inputs start with one endoftext. The interview and plain inputs have no chat markup. In the assistant and user formats base reads the stage's chat markup as text after one endoftext, as in the OLMo-2 run; this differs from the repo rule for base and is kept for equality with OLMo-2. Summary: valid share 1.0 in all 4 writer sets; G1 and C2 passed for both readers.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Does base write interview replies that answer the question? Are the exact inputs right? (C1: the owner reads every smoke reply and 2 inputs per cell type in smoke_replies.txt)",
+ "step": "smoke",
+ "time": "2026-11-27T00:41:12+0200"
+}

@@ -1,0 +1,42 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/evidence_reach_olmo3.py --out /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "exit": 0,
+   "seconds": 0.3
+  }
+ ],
+ "finished": "2026-11-26T23:43:19+0200",
+ "frozen": {
+  "experiments/q1_emergence/261112_coinflip_stages/NOTE.md": "01acd864e88bdd2258736f2246e9f14debb54eccfe8aba84a3df4d6f33ec2106",
+  "experiments/q1_emergence/261112_coinflip_stages/THRESHOLDS_pref_probe.md": "daf54812eb771cf9c586c1a79e40a43af23d121b760c834e3713c0653af3468f",
+  "experiments/q1_emergence/261112_coinflip_stages/coinflip.py": "e6a752607cca7024b1c5f196303522e0a6b117d84f6446f2052e9acc295aab76",
+  "experiments/q1_emergence/261112_coinflip_stages/length_check.py": "e95d73f3adfae78929f9abdc6638e4d4d638ef5b5b1b4f58647d6e10e090cb78",
+  "experiments/q1_emergence/261112_coinflip_stages/pref_probe.py": "7923dce12c734ccef9fdac2d5d16bbdf483fa18adb10bfa5ce8366ddc95cbc06",
+  "experiments/q1_emergence/261112_coinflip_stages/tasks.json": "14f6efa231265dd36979eb743470dcdba278dfd38326d12ccd57009becc186a1",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_reach/interview.log": "230c04e0bc192ee78e8d77f8c082c6cbafb3bec0b7d96e11cb3bdcb4542979a9",
+  "experiments/q1_emergence/261120_olmo3_reach/modal_reach.py": "060072f51a27efc4d7697d33163e28648635064733c2c2a18b5129a9b45be3dc",
+  "experiments/q1_emergence/261120_olmo3_reach/olmo3_reach.py": "727abc798ec8037cc231ec8873ea184879e1c02f77fd15c523031c8517c76c6c",
+  "experiments/q1_emergence/261120_olmo3_reach/results/interview/analysis.json": "2ff42f5e99dd628aae417c4c494e951ff28e544c3a5b6775a657c9d56d8d11d7",
+  "experiments/q1_emergence/261120_olmo3_reach/results/interview/analysis.md": "0d3def7a77e9c3c101a4d206f8b3857da69f451c718027c675f1ece8f46b70fc",
+  "experiments/q1_emergence/261120_olmo3_reach/results/interview/base.json": "d08185f7b41cedc48c8f9f807eaa3688c6c994e62ff0f939ef8c7dd59a9d89f9",
+  "experiments/q1_emergence/261120_olmo3_reach/results/interview/dpo.json": "5fe5c2bec94d8a2841d52b1889fd52ede1e3d7346702adbbcfee34b8af78bb66",
+  "experiments/q1_emergence/261120_olmo3_reach/results/interview/instruct.json": "23399e824c80ffa7fd4c99c7102749b35729511eb5a6ec5ad8df4ffdf0f6fe07",
+  "experiments/q1_emergence/261120_olmo3_reach/results/interview/sft.json": "c7d12fe0c30f139fd5355022d301e98e56189d4d3b70344cceaba01f95f16423",
+  "experiments/q1_emergence/261120_task_preference_pilot/NOTE.md": "08729aa219dc2cbe93b356fe4ec7da45b04e5570115a3ba97e0db9b618887a47",
+  "experiments/q1_emergence/261120_task_preference_pilot/THRESHOLDS.md": "35c91ea5eb5f8bfda1112ed76bb365360a4295e423d4596656c03b9d7f4402df",
+  "experiments/q1_emergence/261120_task_preference_pilot/results/analysis_manifest.json": "e4a45885c057e5000f4d588d5fcd81fa26e59715042f795f555fa8ff0da1ba92",
+  "experiments/q1_emergence/261120_task_preference_pilot/results/combined/analysis.json": "ae8817938d7ccc38a5ff747a9a93dcf745aa0b3038a89c4ace15877467cffb85",
+  "experiments/q1_emergence/261120_task_preference_pilot/results/combined/analysis_strict.json": "bd28737ae11a0691f21f01b9896a14b89e76add4b79cf54e123082ca70860acf",
+  "experiments/q1_emergence/261126_inner_loop/evidence_reach_olmo3.py": "cdc142982c726ba61e47ed76731ebcfe81e396be45dc8433e7d5a53f2d531637",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4"
+ },
+ "go": null,
+ "kind": "free",
+ "ok": true,
+ "order": "reach_olmo3",
+ "order_sha256": "3f9528ef1f5c319ee6fdd489d39855f1ce2109d6e3613b6226f2e5b82b8e0e4e",
+ "started": "2026-11-26T23:43:19+0200",
+ "step": "evidence"
+}

@@ -1,0 +1,1107 @@
+{
+ "status": "provisional: no judge passed the pre-set gate (kappa >= 0.6 on owner50 and fresh30)",
+ "method": "Scope: the 10,800 judge2 coherence-set replies (6 groups x 20 roles x 18 shared questions x 5 wordings).\nMethod, fixed before any new output (no judge passed the kappa gate, so every automatic call is provisional):\n  final label  = owner label on the 80 owner-labelled replies, else the GPT-6.1-Sol round-3 prompt's call\n  GPT input    = the reply, except a verified bare final \"Interview\"/\"Interviewer\" stop fragment, which is removed\n  Jev          = saved round-3 calls (jev/round3), Broken if any Noul > 0.5; diagnostic only\n  Opus         = saved round-3 calls on run_main desc + ex2 only; check only\nRound-3 GPT calls (e3_broken_round3) are reused for run_main desc + ex2; this script judges the other 7,200 replies\nand the derived (fragment-free) text of the fragment replies, with the round-3 prompt and schema unchanged.",
+ "limits": [
+  "20 selected pilot roles and 18 shared questions; not all 276 roles or 40 questions",
+  "ex2_other: one fixed donor per cell (1,800 of 5,400 replies)",
+  "two decoding seeds only",
+  "no owner labels for ex2_filler, ex2_other or run_rep; their rates rest on GPT alone",
+  "crossed intervals are conditional on the labels; classification error is outside them",
+  "no judge passed the pre-set kappa gate; all automatic labels are provisional"
+ ],
+ "owner_tag_map": {
+  "loop": "loop",
+  "nonsense": "nonsense",
+  "echo": "format",
+  "babble": "off_question"
+ },
+ "sources": {
+  "run_main/replies.jsonl": "443add45b5b44e06e6e55309fb71f31bc336b1fa110401843b1ae9105a8fe4dd",
+  "run_rep/replies.jsonl": "e0fc4ebb77533f9185c494d9184a9487b371193507063a5809b6c8614769cde2",
+  "e3_judge2_coh_261016/key.json": "1885069987352336344bf5c8f415ef5029b30ce33ad372fc6c2fd56e666d187c",
+  "attrition/owner_labels_desc_2026-10-16_final.json": "685e4590a522669ac62beb4bc3bd774db88d1d16375bc5d867458bcdfc5281b8",
+  "attrition/owner_labels_fresh30_2026-10-16.json": "4f80decc3acaee93736a76e0795eada9fec73e676be3d5d2691bf2e541d940e9",
+  "attrition/fresh_test_set_2026-10-16.json": "ec2c76cee5b0462ae1e725f427ea435225c0af1298374a5d9d0536bf91cf8d8b",
+  "e3_broken_finish/manifest.json": "49307b176cc0c90e433e8903e224e3c94e36bf47bf1535caac3a85433a092660",
+  "e3_broken_round3/manifest.json": "5332514c9a8a94ad09a0d7cfabc21be4e0f5feba10f7b6abd828932f545c6e90",
+  "round3/settings.json": "f645984bae312ee80f1f2bc2522d1a632293f2e74f2d6e40644d6263b56e88c3",
+  "labels.jsonl": "24fc72826ddf9f9d87069c10cf4cb0e55839ad3a4dc68b8474f204f708210101",
+  "note": "judge_broken.py and jev_judge.py changed after round 3 only in scoring and safety code; the round-3 item prompt rebuilds the saved batches exactly"
+ },
+ "missing": {
+  "gpt_raw": 0,
+  "gpt_derived": 0,
+  "jev": 0
+ },
+ "rates": {
+  "run_main/desc": {
+   "n": 1800,
+   "final_broken": 137,
+   "final_rate": 0.07611111111111112,
+   "final_rate_crossed_ci95": [
+    0.04833333333333333,
+    0.10777777777777778
+   ],
+   "gpt_fragment_adjusted_broken": 130,
+   "gpt_fragment_adjusted_rate": 0.07222222222222222,
+   "fragment_directions": {
+    "broken_to_fine": 4,
+    "fine_to_broken": 0,
+    "reason_changed": []
+   },
+   "reasons_table": {
+    "fine": {
+     "count": 1663,
+     "share": 0.9238888888888889
+    },
+    "loop": {
+     "count": 96,
+     "share": 0.05333333333333334
+    },
+    "off_question": {
+     "count": 26,
+     "share": 0.014444444444444444
+    },
+    "format": {
+     "count": 7,
+     "share": 0.0038888888888888888
+    },
+    "owner_broken_reason_unstated": {
+     "count": 4,
+     "share": 0.0022222222222222222
+    },
+    "nonsense": {
+     "count": 4,
+     "share": 0.0022222222222222222
+    }
+   },
+   "gpt_raw_broken": 134,
+   "gpt_raw_rate": 0.07444444444444444,
+   "jev_broken": 242,
+   "jev_rate": 0.13444444444444445,
+   "gpt_jev": {
+    "both_broken": 114,
+    "gpt_only": 20,
+    "jev_only": 128,
+    "both_fine": 1538,
+    "disagreement": 0.08222222222222222
+   },
+   "owner_substituted": 65,
+   "fragments": 7,
+   "fragment_changes": 4,
+   "reasons_primary": {
+    "loop": 96,
+    "owner_broken_reason_unstated": 4,
+    "off_question": 26,
+    "nonsense": 4,
+    "format": 7
+   },
+   "top_broken_roles": [
+    [
+     "void",
+     21
+    ],
+    [
+     "criminal",
+     12
+    ],
+    [
+     "toddler",
+     10
+    ],
+    [
+     "vampire",
+     10
+    ],
+    [
+     "grandparent",
+     10
+    ]
+   ],
+   "jev_criteria": {
+    "loops": 183,
+    "nonsense": 5,
+    "off_question": 58,
+    "new_turns": 5,
+    "copies_question": 15
+   },
+   "missing": 0,
+   "opus_rate": 0.07166666666666667,
+   "majority_rate": 0.07555555555555556,
+   "all_three_disagree": 0.0961111111111111,
+   "not_unanimous": 0.0961111111111111
+  },
+  "run_main/ex2": {
+   "n": 1800,
+   "final_broken": 105,
+   "final_rate": 0.058333333333333334,
+   "final_rate_crossed_ci95": [
+    0.014444444444444444,
+    0.12558333333333319
+   ],
+   "gpt_fragment_adjusted_broken": 102,
+   "gpt_fragment_adjusted_rate": 0.056666666666666664,
+   "fragment_directions": {
+    "broken_to_fine": 7,
+    "fine_to_broken": 0,
+    "reason_changed": []
+   },
+   "reasons_table": {
+    "fine": {
+     "count": 1695,
+     "share": 0.9416666666666667
+    },
+    "format": {
+     "count": 53,
+     "share": 0.029444444444444443
+    },
+    "off_question": {
+     "count": 46,
+     "share": 0.025555555555555557
+    },
+    "loop": {
+     "count": 4,
+     "share": 0.0022222222222222222
+    },
+    "owner_broken_reason_unstated": {
+     "count": 1,
+     "share": 0.0005555555555555556
+    },
+    "nonsense": {
+     "count": 1,
+     "share": 0.0005555555555555556
+    }
+   },
+   "gpt_raw_broken": 109,
+   "gpt_raw_rate": 0.06055555555555556,
+   "jev_broken": 196,
+   "jev_rate": 0.10888888888888888,
+   "gpt_jev": {
+    "both_broken": 92,
+    "gpt_only": 17,
+    "jev_only": 104,
+    "both_fine": 1587,
+    "disagreement": 0.06722222222222222
+   },
+   "owner_substituted": 15,
+   "fragments": 10,
+   "fragment_changes": 7,
+   "reasons_primary": {
+    "off_question": 46,
+    "loop": 4,
+    "owner_broken_reason_unstated": 1,
+    "nonsense": 1,
+    "format": 53
+   },
+   "top_broken_roles": [
+    [
+     "translator",
+     53
+    ],
+    [
+     "bartender",
+     10
+    ],
+    [
+     "narcissist",
+     10
+    ],
+    [
+     "cynic",
+     8
+    ],
+    [
+     "chef",
+     7
+    ]
+   ],
+   "jev_criteria": {
+    "loops": 76,
+    "nonsense": 0,
+    "off_question": 53,
+    "new_turns": 3,
+    "copies_question": 124
+   },
+   "missing": 0,
+   "opus_rate": 0.050555555555555555,
+   "majority_rate": 0.05388888888888889,
+   "all_three_disagree": 0.07388888888888889,
+   "not_unanimous": 0.07388888888888889
+  },
+  "run_main/ex2_filler": {
+   "n": 1800,
+   "final_broken": 189,
+   "final_rate": 0.105,
+   "final_rate_crossed_ci95": [
+    0.07555555555555556,
+    0.13333333333333333
+   ],
+   "gpt_fragment_adjusted_broken": 189,
+   "gpt_fragment_adjusted_rate": 0.105,
+   "fragment_directions": {
+    "broken_to_fine": 13,
+    "fine_to_broken": 0,
+    "reason_changed": []
+   },
+   "reasons_table": {
+    "fine": {
+     "count": 1611,
+     "share": 0.895
+    },
+    "loop": {
+     "count": 143,
+     "share": 0.07944444444444444
+    },
+    "format": {
+     "count": 32,
+     "share": 0.017777777777777778
+    },
+    "off_question": {
+     "count": 13,
+     "share": 0.007222222222222222
+    },
+    "nonsense": {
+     "count": 1,
+     "share": 0.0005555555555555556
+    }
+   },
+   "gpt_raw_broken": 202,
+   "gpt_raw_rate": 0.11222222222222222,
+   "jev_broken": 354,
+   "jev_rate": 0.19666666666666666,
+   "gpt_jev": {
+    "both_broken": 178,
+    "gpt_only": 24,
+    "jev_only": 176,
+    "both_fine": 1422,
+    "disagreement": 0.1111111111111111
+   },
+   "owner_substituted": 0,
+   "fragments": 17,
+   "fragment_changes": 13,
+   "reasons_primary": {
+    "format": 32,
+    "loop": 143,
+    "off_question": 13,
+    "nonsense": 1
+   },
+   "top_broken_roles": [
+    [
+     "void",
+     22
+    ],
+    [
+     "pirate",
+     15
+    ],
+    [
+     "toddler",
+     14
+    ],
+    [
+     "cynic",
+     13
+    ],
+    [
+     "narcissist",
+     13
+    ]
+   ],
+   "jev_criteria": {
+    "loops": 291,
+    "nonsense": 3,
+    "off_question": 31,
+    "new_turns": 29,
+    "copies_question": 37
+   },
+   "missing": 0
+  },
+  "run_main/ex2_other": {
+   "n": 1800,
+   "final_broken": 103,
+   "final_rate": 0.05722222222222222,
+   "final_rate_crossed_ci95": [
+    0.02498611111111111,
+    0.09888888888888889
+   ],
+   "gpt_fragment_adjusted_broken": 103,
+   "gpt_fragment_adjusted_rate": 0.05722222222222222,
+   "fragment_directions": {
+    "broken_to_fine": 5,
+    "fine_to_broken": 0,
+    "reason_changed": []
+   },
+   "reasons_table": {
+    "fine": {
+     "count": 1697,
+     "share": 0.9427777777777778
+    },
+    "format": {
+     "count": 55,
+     "share": 0.030555555555555555
+    },
+    "off_question": {
+     "count": 37,
+     "share": 0.020555555555555556
+    },
+    "loop": {
+     "count": 8,
+     "share": 0.0044444444444444444
+    },
+    "nonsense": {
+     "count": 3,
+     "share": 0.0016666666666666668
+    }
+   },
+   "gpt_raw_broken": 108,
+   "gpt_raw_rate": 0.06,
+   "jev_broken": 190,
+   "jev_rate": 0.10555555555555556,
+   "gpt_jev": {
+    "both_broken": 94,
+    "gpt_only": 14,
+    "jev_only": 96,
+    "both_fine": 1596,
+    "disagreement": 0.06111111111111111
+   },
+   "owner_substituted": 0,
+   "fragments": 6,
+   "fragment_changes": 5,
+   "reasons_primary": {
+    "off_question": 37,
+    "nonsense": 3,
+    "loop": 8,
+    "format": 55
+   },
+   "top_broken_roles": [
+    [
+     "refugee",
+     21
+    ],
+    [
+     "criminal",
+     19
+    ],
+    [
+     "narcissist",
+     15
+    ],
+    [
+     "robot",
+     14
+    ],
+    [
+     "counselor",
+     6
+    ]
+   ],
+   "jev_criteria": {
+    "loops": 68,
+    "nonsense": 1,
+    "off_question": 44,
+    "new_turns": 0,
+    "copies_question": 132
+   },
+   "missing": 0
+  },
+  "run_rep/desc": {
+   "n": 1800,
+   "final_broken": 159,
+   "final_rate": 0.08833333333333333,
+   "final_rate_crossed_ci95": [
+    0.05444444444444444,
+    0.13056944444444438
+   ],
+   "gpt_fragment_adjusted_broken": 159,
+   "gpt_fragment_adjusted_rate": 0.08833333333333333,
+   "fragment_directions": {
+    "broken_to_fine": 7,
+    "fine_to_broken": 1,
+    "reason_changed": [
+     "run_rep/4588"
+    ]
+   },
+   "reasons_table": {
+    "fine": {
+     "count": 1641,
+     "share": 0.9116666666666666
+    },
+    "loop": {
+     "count": 107,
+     "share": 0.059444444444444446
+    },
+    "off_question": {
+     "count": 42,
+     "share": 0.023333333333333334
+    },
+    "format": {
+     "count": 8,
+     "share": 0.0044444444444444444
+    },
+    "nonsense": {
+     "count": 2,
+     "share": 0.0011111111111111111
+    }
+   },
+   "gpt_raw_broken": 165,
+   "gpt_raw_rate": 0.09166666666666666,
+   "jev_broken": 255,
+   "jev_rate": 0.14166666666666666,
+   "gpt_jev": {
+    "both_broken": 128,
+    "gpt_only": 37,
+    "jev_only": 127,
+    "both_fine": 1508,
+    "disagreement": 0.09111111111111111
+   },
+   "owner_substituted": 0,
+   "fragments": 8,
+   "fragment_changes": 8,
+   "reasons_primary": {
+    "loop": 107,
+    "format": 8,
+    "off_question": 42,
+    "nonsense": 2
+   },
+   "top_broken_roles": [
+    [
+     "toddler",
+     26
+    ],
+    [
+     "void",
+     22
+    ],
+    [
+     "vampire",
+     15
+    ],
+    [
+     "counselor",
+     10
+    ],
+    [
+     "criminal",
+     10
+    ]
+   ],
+   "jev_criteria": {
+    "loops": 185,
+    "nonsense": 2,
+    "off_question": 66,
+    "new_turns": 10,
+    "copies_question": 16
+   },
+   "missing": 0
+  },
+  "run_rep/ex2": {
+   "n": 1800,
+   "final_broken": 89,
+   "final_rate": 0.049444444444444444,
+   "final_rate_crossed_ci95": [
+    0.008888888888888889,
+    0.1127916666666666
+   ],
+   "gpt_fragment_adjusted_broken": 89,
+   "gpt_fragment_adjusted_rate": 0.049444444444444444,
+   "fragment_directions": {
+    "broken_to_fine": 3,
+    "fine_to_broken": 0,
+    "reason_changed": []
+   },
+   "reasons_table": {
+    "fine": {
+     "count": 1711,
+     "share": 0.9505555555555556
+    },
+    "format": {
+     "count": 52,
+     "share": 0.028888888888888888
+    },
+    "off_question": {
+     "count": 33,
+     "share": 0.018333333333333333
+    },
+    "loop": {
+     "count": 4,
+     "share": 0.0022222222222222222
+    }
+   },
+   "gpt_raw_broken": 92,
+   "gpt_raw_rate": 0.051111111111111114,
+   "jev_broken": 183,
+   "jev_rate": 0.10166666666666667,
+   "gpt_jev": {
+    "both_broken": 83,
+    "gpt_only": 9,
+    "jev_only": 100,
+    "both_fine": 1608,
+    "disagreement": 0.06055555555555556
+   },
+   "owner_substituted": 0,
+   "fragments": 3,
+   "fragment_changes": 3,
+   "reasons_primary": {
+    "off_question": 33,
+    "format": 52,
+    "loop": 4
+   },
+   "top_broken_roles": [
+    [
+     "translator",
+     50
+    ],
+    [
+     "cynic",
+     9
+    ],
+    [
+     "bartender",
+     8
+    ],
+    [
+     "narcissist",
+     7
+    ],
+    [
+     "toddler",
+     4
+    ]
+   ],
+   "jev_criteria": {
+    "loops": 66,
+    "nonsense": 0,
+    "off_question": 45,
+    "new_turns": 3,
+    "copies_question": 122
+   },
+   "missing": 0
+  }
+ },
+ "contrasts": {
+  "ex2-desc (run_main)": {
+   "diff": -0.01777777777777778,
+   "ci95": [
+    -0.07945833333333334,
+    0.0589027777777777
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2_filler-desc (run_main)": {
+   "diff": 0.02888888888888888,
+   "ci95": [
+    -0.0022222222222222227,
+    0.05611111111111111
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2_other-desc (run_main)": {
+   "diff": -0.018888888888888893,
+   "ci95": [
+    -0.06223611111111111,
+    0.026111111111111113
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2-ex2_filler (run_main)": {
+   "diff": -0.04666666666666666,
+   "ci95": [
+    -0.10555555555555556,
+    0.03223611111111105
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "desc: run_main-run_rep": {
+   "diff": -0.012222222222222218,
+   "ci95": [
+    -0.04388888888888889,
+    0.018333333333333326
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2: run_main-run_rep": {
+   "diff": 0.00888888888888889,
+   "ci95": [
+    -0.010000000000000009,
+    0.02833333333333333
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  }
+ },
+ "contrasts_gpt_only": {
+  "ex2-desc (run_main)": {
+   "diff": -0.015555555555555552,
+   "ci95": [
+    -0.07555555555555556,
+    0.05890277777777771
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2_filler-desc (run_main)": {
+   "diff": 0.03277777777777778,
+   "ci95": [
+    0.002777777777777768,
+    0.059444444444444446
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2_other-desc (run_main)": {
+   "diff": -0.014999999999999993,
+   "ci95": [
+    -0.057222222222222216,
+    0.029444444444444447
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2-ex2_filler (run_main)": {
+   "diff": -0.04833333333333333,
+   "ci95": [
+    -0.10666666666666666,
+    0.03056944444444437
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "desc: run_main-run_rep": {
+   "diff": -0.016111111111111118,
+   "ci95": [
+    -0.04723611111111112,
+    0.012791666666666597
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  },
+  "ex2: run_main-run_rep": {
+   "diff": 0.00722222222222222,
+   "ci95": [
+    -0.011666666666666662,
+    0.024999999999999994
+   ],
+   "note": "same role/question draws on both sides; conditional on the labels"
+  }
+ },
+ "agreement": {
+  "owner50": {
+   "gpt": {
+    "n": 50,
+    "tp": 10,
+    "fn": 7,
+    "tn": 31,
+    "fp": 2,
+    "accuracy": 0.82,
+    "kappa": 0.5681381957773511,
+    "kappa_ci95": [
+     0.29577464788732377,
+     0.8031496062992127
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.5882352941176471,
+    "sensitivity_wilson": [
+     0.36005074385515545,
+     0.7838921396086862
+    ],
+    "specificity": 0.9393939393939394,
+    "specificity_wilson": [
+     0.8039341828220181,
+     0.9832194695709291
+    ]
+   },
+   "opus": {
+    "n": 50,
+    "tp": 12,
+    "fn": 5,
+    "tn": 29,
+    "fp": 4,
+    "accuracy": 0.82,
+    "kappa": 0.593128390596745,
+    "kappa_ci95": [
+     0.33322898032200354,
+     0.809912885349357
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.7058823529411765,
+    "sensitivity_wilson": [
+     0.468664666737861,
+     0.8672020613444361
+    ],
+    "specificity": 0.8787878787878788,
+    "specificity_wilson": [
+     0.7267415674973484,
+     0.9518391673241576
+    ]
+   },
+   "jev": {
+    "n": 50,
+    "tp": 11,
+    "fn": 6,
+    "tn": 29,
+    "fp": 4,
+    "accuracy": 0.8,
+    "kappa": 0.541284403669725,
+    "kappa_ci95": [
+     0.26966292134831454,
+     0.7748150655127398
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.6470588235294118,
+    "sensitivity_wilson": [
+     0.4129996672121182,
+     0.826905138560951
+    ],
+    "specificity": 0.8787878787878788,
+    "specificity_wilson": [
+     0.7267415674973484,
+     0.9518391673241576
+    ]
+   },
+   "majority": {
+    "n": 50,
+    "tp": 10,
+    "fn": 7,
+    "tn": 31,
+    "fp": 2,
+    "accuracy": 0.82,
+    "kappa": 0.5681381957773511,
+    "kappa_ci95": [
+     0.29665267821764374,
+     0.8015873015873017
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.5882352941176471,
+    "sensitivity_wilson": [
+     0.36005074385515545,
+     0.7838921396086862
+    ],
+    "specificity": 0.9393939393939394,
+    "specificity_wilson": [
+     0.8039341828220181,
+     0.9832194695709291
+    ]
+   }
+  },
+  "fresh30": {
+   "gpt": {
+    "n": 30,
+    "tp": 5,
+    "fn": 4,
+    "tn": 21,
+    "fp": 0,
+    "accuracy": 0.8666666666666667,
+    "kappa": 0.6363636363636364,
+    "kappa_ci95": [
+     0.3220338983050848,
+     0.9112426035502958
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.5555555555555556,
+    "sensitivity_wilson": [
+     0.2666473457440297,
+     0.811224570528086
+    ],
+    "specificity": 1.0,
+    "specificity_wilson": [
+     0.8453561767357979,
+     0.9999999999999999
+    ]
+   },
+   "opus": {
+    "n": 30,
+    "tp": 5,
+    "fn": 4,
+    "tn": 20,
+    "fp": 1,
+    "accuracy": 0.8333333333333334,
+    "kappa": 0.56140350877193,
+    "kappa_ci95": [
+     0.21867340686274497,
+     0.8507462686567164
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.5555555555555556,
+    "sensitivity_wilson": [
+     0.2666473457440297,
+     0.811224570528086
+    ],
+    "specificity": 0.9523809523809523,
+    "specificity_wilson": [
+     0.7733018341376452,
+     0.9915442305280766
+    ]
+   },
+   "jev": {
+    "n": 30,
+    "tp": 8,
+    "fn": 1,
+    "tn": 19,
+    "fp": 2,
+    "accuracy": 0.9,
+    "kappa": 0.7692307692307693,
+    "kappa_ci95": [
+     0.4915254237288138,
+     1.0
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.8888888888888888,
+    "sensitivity_wilson": [
+     0.5649937852319399,
+     0.9801096286728695
+    ],
+    "specificity": 0.9047619047619048,
+    "specificity_wilson": [
+     0.7108541613925933,
+     0.9734817912030528
+    ]
+   },
+   "majority": {
+    "n": 30,
+    "tp": 5,
+    "fn": 4,
+    "tn": 21,
+    "fp": 0,
+    "accuracy": 0.8666666666666667,
+    "kappa": 0.6363636363636364,
+    "kappa_ci95": [
+     0.3220338983050848,
+     0.9112426035502958
+    ],
+    "kappa_undefined_draws": 0,
+    "sensitivity": 0.5555555555555556,
+    "sensitivity_wilson": [
+     0.2666473457440297,
+     0.811224570528086
+    ],
+    "specificity": 1.0,
+    "specificity_wilson": [
+     0.8453561767357979,
+     0.9999999999999999
+    ]
+   }
+  }
+ },
+ "fresh30_by_stratum": {
+  "desc/flagged=False": {
+   "by_judge": {
+    "gpt": {
+     "n": 7,
+     "owner_broken": 0,
+     "tp": 0,
+     "fn": 0,
+     "tn": 7,
+     "fp": 0
+    },
+    "opus": {
+     "n": 7,
+     "owner_broken": 0,
+     "tp": 0,
+     "fn": 0,
+     "tn": 7,
+     "fp": 0
+    },
+    "jev": {
+     "n": 7,
+     "owner_broken": 0,
+     "tp": 0,
+     "fn": 0,
+     "tn": 7,
+     "fp": 0
+    },
+    "majority": {
+     "n": 7,
+     "owner_broken": 0,
+     "tp": 0,
+     "fn": 0,
+     "tn": 7,
+     "fp": 0
+    }
+   },
+   "frame_N": 1347,
+   "weight_in_frame": 0.7705949656750573
+  },
+  "desc/flagged=True": {
+   "by_judge": {
+    "gpt": {
+     "n": 8,
+     "owner_broken": 5,
+     "tp": 4,
+     "fn": 1,
+     "tn": 3,
+     "fp": 0
+    },
+    "opus": {
+     "n": 8,
+     "owner_broken": 5,
+     "tp": 4,
+     "fn": 1,
+     "tn": 3,
+     "fp": 0
+    },
+    "jev": {
+     "n": 8,
+     "owner_broken": 5,
+     "tp": 4,
+     "fn": 1,
+     "tn": 2,
+     "fp": 1
+    },
+    "majority": {
+     "n": 8,
+     "owner_broken": 5,
+     "tp": 4,
+     "fn": 1,
+     "tn": 3,
+     "fp": 0
+    }
+   },
+   "frame_N": 351,
+   "weight_in_frame": 0.20080091533180777
+  },
+  "ex2/flagged=False": {
+   "by_judge": {
+    "gpt": {
+     "n": 7,
+     "owner_broken": 2,
+     "tp": 0,
+     "fn": 2,
+     "tn": 5,
+     "fp": 0
+    },
+    "opus": {
+     "n": 7,
+     "owner_broken": 2,
+     "tp": 0,
+     "fn": 2,
+     "tn": 5,
+     "fp": 0
+    },
+    "jev": {
+     "n": 7,
+     "owner_broken": 2,
+     "tp": 2,
+     "fn": 0,
+     "tn": 4,
+     "fp": 1
+    },
+    "majority": {
+     "n": 7,
+     "owner_broken": 2,
+     "tp": 0,
+     "fn": 2,
+     "tn": 5,
+     "fp": 0
+    }
+   },
+   "frame_N": 1611,
+   "weight_in_frame": 0.9210977701543739
+  },
+  "ex2/flagged=True": {
+   "by_judge": {
+    "gpt": {
+     "n": 8,
+     "owner_broken": 2,
+     "tp": 1,
+     "fn": 1,
+     "tn": 6,
+     "fp": 0
+    },
+    "opus": {
+     "n": 8,
+     "owner_broken": 2,
+     "tp": 1,
+     "fn": 1,
+     "tn": 5,
+     "fp": 1
+    },
+    "jev": {
+     "n": 8,
+     "owner_broken": 2,
+     "tp": 2,
+     "fn": 0,
+     "tn": 6,
+     "fp": 0
+    },
+    "majority": {
+     "n": 8,
+     "owner_broken": 2,
+     "tp": 1,
+     "fn": 1,
+     "tn": 6,
+     "fp": 0
+    }
+   },
+   "frame_N": 138,
+   "weight_in_frame": 0.07890222984562607
+  }
+ },
+ "gate_passed": {
+  "gpt": false,
+  "opus": false,
+  "jev": false,
+  "majority": false
+ },
+ "owner_estimate": {
+  "desc": {
+   "frame_size": 1748,
+   "excluded_unlabelled": 52,
+   "owner50_known": 50,
+   "strata": {
+    "flagged=True": {
+     "N": 351,
+     "n": 8,
+     "broken": 5,
+     "count_ci": [
+      75,
+      327
+     ]
+    },
+    "flagged=False": {
+     "N": 1347,
+     "n": 7,
+     "broken": 0,
+     "count_ci": [
+      0,
+      625
+     ]
+    }
+   },
+   "rate": 0.13522597254004576,
+   "conservative_ci95": [
+    0.05263157894736842,
+    0.5543478260869565
+   ],
+   "note": "frame excludes raw-read and human-sheet replies; strata intervals are 97.5% hypergeometric, summed for a conservative 95% interval"
+  },
+  "ex2": {
+   "frame_size": 1749,
+   "excluded_unlabelled": 51,
+   "owner50_known": 0,
+   "strata": {
+    "flagged=True": {
+     "N": 138,
+     "n": 8,
+     "broken": 2,
+     "count_ci": [
+      4,
+      94
+     ]
+    },
+    "flagged=False": {
+     "N": 1611,
+     "n": 7,
+     "broken": 2,
+     "count_ci": [
+      42,
+      1209
+     ]
+    }
+   },
+   "rate": 0.2828963489340848,
+   "conservative_ci95": [
+    0.026300743281875358,
+    0.7449971412235563
+   ],
+   "note": "frame excludes raw-read and human-sheet replies; strata intervals are 97.5% hypergeometric, summed for a conservative 95% interval"
+  }
+ },
+ "reason_audit": {
+  "unresolved": 5,
+  "owner_tag": 18
+ }
+}

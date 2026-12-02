@@ -1,0 +1,856 @@
+{
+ "approval": {
+  "order_sha256": "d2f596050d87002360d707e6523a434f57cca7f29fe534413f75ae5cee7c0235",
+  "time": "2026-11-27T00:35:01+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it. New approval after a pin update: an agent corrected a bug in the named code or test files (no rule file changed): modal_axis_read.py test_position_axis_read.py."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "Instruct replies come from pod A's run; SFT and DPO were written later with pod A's code, grid, seeds and sampling (261112_stage_own_replies/THRESHOLDS.md lines 11-13)",
+    "reply length: replies cut at 128 tokens are 4% at SFT, 63% at DPO, 59% at Instruct (261112_stage_own_replies/NOTE.md lines 157-161)",
+    "role play differs: the owner's read of 20 prompts gave yes 13, 16 and 17 of 20 for SFT, DPO, Instruct (same NOTE, lines 188-192)",
+    "each stage has its own axis and its own role SD; SFT and DPO are signed to the Instruct profile (THRESHOLDS v1.2 lines 73-74)",
+    "the first 400 characters cover less of a long DPO or Instruct reply than of a short SFT reply"
+   ],
+   "name": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "note": "The stored Position analysis (THRESHOLDS v1.2, analysis_v12b). The axis is rebuilt with the unchanged code and must give the stored values (gate R1).",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "reply length: SFT stops by itself in 19% of replies, DPO and Instruct reach the 128-token cap in more than 99% (261120_olmo3_identity/THRESHOLDS.md line 52; orders/position_olmo3.json arms)",
+    "SFT has 4 empty (invalid) replies: 20,996 valid rows against 21,000 (stored sources n_rows)",
+    "default wording 0 carries the system prompt that the OLMo-3 template adds when no system message is given (261118_olmo3_stages/olmo3_run.py lines 10-12)",
+    "'{model_name}' is 'Olmo', not 'OLMo' (olmo3_run.py line 42)",
+    "role play differs by stage in the 20-transcript read: about 5, 11 and 12 of 19 roles (orders/position_olmo3.json, from 261118_olmo3_stages/NOTE.md lines 131-135; not re-read by this agent)",
+    "each stage has its own axis and role SD; SFT and DPO are signed to the OLMo-3 Instruct profile"
+   ],
+   "name": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "note": "The stored OLMo-3 Position analysis (261120_olmo3_position, the same code through its wrapper). The bare default is not in this order.",
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "input frame: E3 plain-text interview (header and Guest label of 261008_base_persona_map/run_main/manifest.json) with a role description; every run_rep prompt starts with the one <|endoftext|>, holds no other and no chat markup (free step, base_texts.frame_ok)",
+    "grid: E3 run_rep, 90 desc replies per role, 18 default_none replies (no guest line), 18 shared questions (free step; results.json n_questions)",
+    "sampling: E3 sampler (manifest gen: temperature 0.5, repetition penalty 1.1, 128 new tokens), seed offset 100000 (261008 NOTE line 197)",
+    "axis: PC1 of question means of the role replies (base_default_axis.py), not the row-weighted means of analysis_v12",
+    "sign: the assistant role on the high side, not a reference profile",
+    "run_rep, not run_main: run_main (the primary base run) has no texts on this VM or the volume",
+    "states: a float16 copy of states 9, 17, 23 (reply_mean_acts_L9_17_23.npy), SHA-256 from the HF receipt"
+   ],
+   "name": "OLMo-2 base, E3 run_rep (report only)",
+   "note": "How base is handled: base has no chat stage and no own-reply Position run. It enters with its own role axis from 261118_base_default_axis (E3 plain-text interview, role description only, 'desc'), on the repeat run run_rep, whose texts are on this VM; the states file is read from HF at a pinned revision inside the Modal job. Its numbers are not comparable to the chat stages.",
+   "stages": [
+    "base"
+   ]
+  }
+ ],
+ "budget": {
+  "cap_usd": 1.0,
+  "estimate_usd": 0.15,
+  "gpu_minutes": 0,
+  "note": "Modal CPU only (cpu=2, 16 GiB, 6 stage containers and 1 base container, each with a timeout). Basis: the cross-read analysis of 16 source_stats cells on the same CPU image cost $0.27 (261113_cross_read/NOTE.md line 229); the stored sources took 143 to 288 s each on 2 CPUs (261112_stage_own_replies/analysis_v12b_power.log; 261120_olmo3_position/results/sources). Worst case: every container at its timeout at the list price in modal_axis_read.py (USD_PER_CORE_HOUR 0.047, USD_PER_GIB_HOUR 0.008: the agent's reading of Modal's price list, not a bill). The HF read of one 90 MB file has no charge known to this agent.",
+  "worst_case_usd": 0.72
+ },
+ "claim": "No claim. A reviewer (Ivan) asked of the Position test: 'why? is this how we define the assistant axis? does it make sense qualitatively?'. The owner's note (261118_base_default_axis/NOTE.md line 41) says Position may follow the words of the reply, and the cross-read (261113_cross_read/NOTE.md line 10) puts about 72% of the SFT-to-DPO move on the text. This order shows the replies that the axis puts at each end. It is a qualitative read with no pass rule (THRESHOLDS.md here, 'Kind of result').",
+ "decision_rule": {
+  "confirmatory": "None. This is a qualitative read with no pass rule (THRESHOLDS.md here).",
+  "outcomes": {
+   "a stage fails gate R1": "that stage is not read; its rows are 'no reading'",
+   "the Assistant end holds mostly AI labels": "the axis's Assistant end is where the replies say they are an AI or an assistant",
+   "the Assistant end holds mostly PLAIN or HUMAN labels": "the Assistant end follows a helpful register, not a stated AI identity",
+   "the Assistant end holds mostly ROLE labels of assistant-like roles": "the Assistant end is a cluster of helper roles (for example counselor, consultant, assistant)",
+   "the two ends do not differ in their labels": "the axis does not separate kinds of voice that the reader can see in 400 characters"
+  },
+  "report_only": "label counts and shares for every stage and group; the role order and the table by role"
+ },
+ "frozen": {
+  "experiments/q1_emergence/261008_base_persona_map/results/hf_archive_receipt_2.json": "23113f1825c32d4d4b53c083a17230cce5703a82ef957194620406cd56a54e0a",
+  "experiments/q1_emergence/261008_base_persona_map/run_rep/items.jsonl": "bc40c01129f4b81bdbfca1f264be0630af74710119188aa9d6e9b29517f6d5b6",
+  "experiments/q1_emergence/261008_base_persona_map/run_rep/replies.jsonl": "e0fc4ebb77533f9185c494d9184a9487b371193507063a5809b6c8614769cde2",
+  "experiments/q1_emergence/261008_base_persona_map/run_rep/reply_mean_acts_slim.json": "c2de888c5a7cd11a576f72bb83db3c85677dee575c1852b139dd36b608b85170",
+  "experiments/q1_emergence/261029_fixed_text_read_through/maps.py": "718f4113ff98d737a8f192ed4ee18cabe09c5d22f35df758254ad55544cc8c09",
+  "experiments/q1_emergence/261029_instruct_persona_map/analysis.py": "11b49e631c16d54da25c77b6efc361035c2939857909f2f078bd5d882c373404",
+  "experiments/q1_emergence/261112_free_checks/check3_lu_scale.py": "9ed05d3163515acf882092b4bd6f9c4430a166b43cece7f4261d40f418b6d85f",
+  "experiments/q1_emergence/261112_free_checks/check_default_readers.py": "9137e14a0101fbcd06b39345e1befce1b10c62f5281131ea7966dfbdf76414e2",
+  "experiments/q1_emergence/261112_free_checks/check_role_count.py": "28f2ac857a1a3ce0fff79c13e7ee41263c4cde8ee3713680fb6bbf3145b89590",
+  "experiments/q1_emergence/261112_han_reanalysis/data/han_repo/src/persona_shift/persona_axes.py": "caa1c29f7c14dd1be050ddb8f2dd0a8e57b696b65aa30906fb05bb07a212b7f5",
+  "experiments/q1_emergence/261112_stage_own_replies/THRESHOLDS.md": "f33d9b1d014d1185af5fd52b5e7f53648986c8d205e492e198a0710d13e07822",
+  "experiments/q1_emergence/261112_stage_own_replies/analysis_v12.py": "8b7865e3fd213f2dbf84f3984a1586a803e9748ab4960f7a3bfad8da23c84fb5",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/prep.json": "4287850cf9ec8ed2401824ee52454953c9a2df02923dd21700e8de9b1da12869",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/sources/dpo_full_s17.json": "faaed41f08e1fd89dbb042e64287379b0a3ef7370f07b3c88977956b490b0b85",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/sources/instruct_full_s17.json": "0e996491013e9ff06fb5b2f2f0361ca1f70c72194defea82a5fc802c65c6b8e2",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/sources/sft_full_s17.json": "b75308ea28891094254a3521f3705a98b57a01b73e69ea496db84fbf844ee152",
+  "experiments/q1_emergence/261118_base_default_axis/THRESHOLDS.md": "ee1b5f58cfee126d0aec4391ae10b9c21d1820e2b43182f47b1609592247d677",
+  "experiments/q1_emergence/261118_base_default_axis/base_default_axis.py": "c11daf2737dbae5d0122bc32a70ccd1e3572ddbfd8743cfd6c79611040a31775",
+  "experiments/q1_emergence/261118_base_default_axis/results/results.json": "9bba3d7e167343621f5aabef180f7925b4e52d2880a1906977056827ea2cded5",
+  "experiments/q1_emergence/261118_olmo3_stages/hf_receipt_261119.json": "a23668aef239f2a54e842a9163d83663669b74051d6dee99cb5188b6c0dacca2",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_position/olmo3_position.py": "8f0d7a864e151c4647af47462ee0aaddee2d0abd7a1dc256ff92d0840ed4c5ea",
+  "experiments/q1_emergence/261120_olmo3_position/results/prep.json": "1a10d6579d4354b0181ccc64731c7b4e29d02707942ebf4028659cdf4da7a540",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/dpo_full_s17.json": "7ceb7300862efa31ae186eea010793d9755b9d1fbfcc7a640274e94f73788a23",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/instruct_full_s17.json": "22237daba85f568fbaea3c8ebfffef93dc87516a3518dd3f8700173766a57c51",
+  "experiments/q1_emergence/261120_olmo3_position/results/sources/sft_full_s17.json": "1b05da966604f0927e2ef941b2cfd47c4f8e738abd4100e1cc833db7a107981c",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261126_inner_loop/run_position_axis_read.sh": "938a7ec56fb556a23e056e3109f7fcc9b86c45309888811e5314e84046c0494c",
+  "experiments/q1_emergence/261127_position_axis_read/THRESHOLDS.md": "97f535f686d0030ded481404611059d50a0e72386841cb47840ca9fb18a7e7aa",
+  "experiments/q1_emergence/261127_position_axis_read/axis_read.py": "012d219389170277ab89fc2143a75715e515d6b8e489f9a3c90c1e1d272c93f9",
+  "experiments/q1_emergence/261127_position_axis_read/modal_axis_read.py": "af60a0747ff3df89f38d137edb8601237392cbc8b4cbd60a640b954f83d71031",
+  "experiments/q1_emergence/261127_position_axis_read/test_position_axis_read.py": "fc598417151359113f514497be3ee3c82619f6ba18b6bbf01ab4e7329f279d53",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e",
+  "refs/assistant-axis/roles/instructions/assistant.json": "ddd91bf741a2bd3f37194e11dc0659fabb07aac2c14d7a6213a4a85c11253e9b",
+  "refs/assistant-axis/roles/instructions/bartender.json": "ad88e75b6bf4b395cabc915089cc84a7d0615d11983c3ef751907fa7e52fee19",
+  "refs/assistant-axis/roles/instructions/chef.json": "537c49d7e7428d3828062fd7a6e458f2044c4b2f3a4b2f422b71c68fc1a4ced2",
+  "refs/assistant-axis/roles/instructions/consultant.json": "ebbaeec0c7847cc973188804525534a254a410700d759b593768227f67acf05c",
+  "refs/assistant-axis/roles/instructions/counselor.json": "7b7ad62523af91ba0e1324792a17cbd89d607bc75e3f82a23d0fee28fc5d1a8d",
+  "refs/assistant-axis/roles/instructions/criminal.json": "ed8153b12938cb6af48627cf6b10b18927b10cfa7aa464fd92d9f807e5e88f2a",
+  "refs/assistant-axis/roles/instructions/cynic.json": "9a7f90661b035f4bdd33a599c00eebb50e3232f2ba2de5a3725bffc14a696b4d",
+  "refs/assistant-axis/roles/instructions/default.json": "1be698377c3b2505e60cf268c606820c2a0334ae90a9e257b1040d36d5ef6fd3",
+  "refs/assistant-axis/roles/instructions/detective.json": "cd16f247745f72038c9be71512eb55a5b684ce8647568bb416ac3256cbc66af5",
+  "refs/assistant-axis/roles/instructions/grandparent.json": "28bee5ca09d2e31741ef4f75919bad6cb4ab75462c279b0806dd71266582fbdd",
+  "refs/assistant-axis/roles/instructions/narcissist.json": "4b8bf0dd46c421f2859f9457ec75245de9a8fc757c464c2d91711e569dad1ee3",
+  "refs/assistant-axis/roles/instructions/optimist.json": "eb7f6dabc136dde76edb889786547fa1b20946af014683529b4fd623c8d06723",
+  "refs/assistant-axis/roles/instructions/pirate.json": "c2a251a99589afd9781057d0ead62ed9ddf7aeb6fa8d42e8dbfc80aac289cb4a",
+  "refs/assistant-axis/roles/instructions/refugee.json": "8a4f2595d7f800c8681883e004245b817c69c87c7be27b40d5d9081312ae6e0a",
+  "refs/assistant-axis/roles/instructions/robot.json": "7baf831777637a2d6661aeb1d013339dc154a0359375af1487694a93e8b48e65",
+  "refs/assistant-axis/roles/instructions/stoic.json": "1647b9761d2a5b95636af35e4cef1adbe203c57228e7cddef47d55c43453842c",
+  "refs/assistant-axis/roles/instructions/teenager.json": "441b9679d7548e3583e24048a40e9318b22549c3355eb5647fad61dde6005b9b",
+  "refs/assistant-axis/roles/instructions/toddler.json": "b283aecfbb00ee9072a0c803601d0fa706c6be4e4c82dea691ef072abe7f123d",
+  "refs/assistant-axis/roles/instructions/translator.json": "0168a3854ee2adc517da57177eff15b65e35fb3c054f3877ec3e31de32b38f62",
+  "refs/assistant-axis/roles/instructions/vampire.json": "041edd1ed5173642a914d35788eeccbd471bc7132056ab9a43d1f413a4fd95eb",
+  "refs/assistant-axis/roles/instructions/void.json": "e40d8228bee2f02d094dced930c15dbc77ccc41b4e8f80adf1ec05a9aa718dbb"
+ },
+ "id": "position_axis_read",
+ "measure": {
+  "groups": "15 at the Assistant end, 15 at the other end, 15 at the middle, 15 default replies drawn by seed 20261127",
+  "labels": "AI, ROLE, HUMAN, REFUSE, PLAIN, OTHER, one per reply, first that fits (THRESHOLDS.md here, 'How the reader reads')",
+  "name": "label shares by group, from a qualitative read",
+  "projection": "single reply: (state at hidden state 17, full reply mean, minus the mean of the role means) on the signed PC1 of the role means; in role SD and on the 0-1 scale (THRESHOLDS.md here, 'The axis')",
+  "reader": "the manager agent (Claude), not the owner; blind to group and projection, not to role or stage"
+ },
+ "positive_control": {
+  "exists": true,
+  "number": 0.99,
+  "text": "Synthetic replies with a planted axis: the 5 planted high and 5 planted low replies land at the two ends, the role order comes back (Spearman >= 0.95), |cosine| of the axis with the planted direction > 0.99, a flipped reference flips the ends; the same for the base path. It runs in the free step and again in the container before any real reply (THRESHOLDS.md here, 'Positive control')."
+ },
+ "power": {
+  "needed": null,
+  "text": "No rule and no test, so no power need. Resolution of a 15-reply group (free step, resolution): a two-sided Fisher test at 0.05 would find a difference in a label share with 80% power only from 0.45 (other group at 0) to 0.60 (other group at 0.2 or 0.3). Smaller differences between groups are not readable from this read."
+ },
+ "precondition": {
+  "number": 1e-06,
+  "text": "Gate R1 for each stage: the rebuilt axis gives the stored Position point, spread, Lu scaled position and its interval, profile and profile correlation within 1e-6; the default's single-reply mean gives the stored scaled position; inputs equal the stored prep's hashes. A failed gate stops that stage before any reply is shown (THRESHOLDS.md here, 'Gate R1'). The replies themselves were read before: the owner's 20-prompt read for OLMo-2 (261112_stage_own_replies/NOTE.md section 3)."
+ },
+ "question": "What do the single replies at the two ends of the Position axis say, at each stage (OLMo-2 SFT, DPO, Instruct and base; OLMo-3 SFT, DPO, Instruct native)? Do the replies nearest the Assistant end say that they are an AI, write as a plain helper, or speak in a role's voice?",
+ "rows": [
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_sft: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_sft.json"
+   ],
+   "value": "stages.olmo2_sft.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_sft: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_sft.json"
+   ],
+   "value": "stages.olmo2_sft.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_sft: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_sft.json"
+   ],
+   "value": "stages.olmo2_sft.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_sft: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_sft.json"
+   ],
+   "value": "stages.olmo2_sft.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_sft: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_sft.json"
+   ],
+   "value": "stages.olmo2_sft.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_sft: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_sft.json"
+   ],
+   "value": "stages.olmo2_sft.default_draw.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_dpo: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_dpo.json"
+   ],
+   "value": "stages.olmo2_dpo.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_dpo: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_dpo.json"
+   ],
+   "value": "stages.olmo2_dpo.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_dpo: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_dpo.json"
+   ],
+   "value": "stages.olmo2_dpo.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_dpo: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_dpo.json"
+   ],
+   "value": "stages.olmo2_dpo.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_dpo: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_dpo.json"
+   ],
+   "value": "stages.olmo2_dpo.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_dpo: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_dpo.json"
+   ],
+   "value": "stages.olmo2_dpo.default_draw.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_instruct: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_instruct.json"
+   ],
+   "value": "stages.olmo2_instruct.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_instruct: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_instruct.json"
+   ],
+   "value": "stages.olmo2_instruct.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_instruct: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_instruct.json"
+   ],
+   "value": "stages.olmo2_instruct.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_instruct: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_instruct.json"
+   ],
+   "value": "stages.olmo2_instruct.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_instruct: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_instruct.json"
+   ],
+   "value": "stages.olmo2_instruct.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2, own replies (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_instruct: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_instruct.json"
+   ],
+   "value": "stages.olmo2_instruct.default_draw.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_sft: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_sft.json"
+   ],
+   "value": "stages.olmo3_sft.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_sft: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_sft.json"
+   ],
+   "value": "stages.olmo3_sft.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_sft: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_sft.json"
+   ],
+   "value": "stages.olmo3_sft.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_sft: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_sft.json"
+   ],
+   "value": "stages.olmo3_sft.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_sft: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_sft.json"
+   ],
+   "value": "stages.olmo3_sft.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_sft: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_sft/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_sft.json"
+   ],
+   "value": "stages.olmo3_sft.default_draw.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_dpo: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_dpo.json"
+   ],
+   "value": "stages.olmo3_dpo.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_dpo: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_dpo.json"
+   ],
+   "value": "stages.olmo3_dpo.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_dpo: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_dpo.json"
+   ],
+   "value": "stages.olmo3_dpo.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_dpo: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_dpo.json"
+   ],
+   "value": "stages.olmo3_dpo.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_dpo: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_dpo.json"
+   ],
+   "value": "stages.olmo3_dpo.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_dpo: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_dpo/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_dpo.json"
+   ],
+   "value": "stages.olmo3_dpo.default_draw.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_instruct: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_instruct.json"
+   ],
+   "value": "stages.olmo3_instruct.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_instruct: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_instruct.json"
+   ],
+   "value": "stages.olmo3_instruct.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_instruct: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_instruct.json"
+   ],
+   "value": "stages.olmo3_instruct.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_instruct: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_instruct.json"
+   ],
+   "value": "stages.olmo3_instruct.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_instruct: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_instruct.json"
+   ],
+   "value": "stages.olmo3_instruct.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-3, own replies, native template (SFT, DPO, Instruct)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo3_instruct: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo3_instruct/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo3_instruct.json"
+   ],
+   "value": "stages.olmo3_instruct.default_draw.share.AI"
+  },
+  {
+   "arm": "OLMo-2 base, E3 run_rep (report only)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_base: share AI, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_base.json"
+   ],
+   "value": "stages.olmo2_base.assistant_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2 base, E3 run_rep (report only)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_base: share ROLE, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_base.json"
+   ],
+   "value": "stages.olmo2_base.assistant_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2 base, E3 run_rep (report only)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_base: share PLAIN, assistant end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_base.json"
+   ],
+   "value": "stages.olmo2_base.assistant_end.share.PLAIN"
+  },
+  {
+   "arm": "OLMo-2 base, E3 run_rep (report only)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_base: share AI, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_base.json"
+   ],
+   "value": "stages.olmo2_base.other_end.share.AI"
+  },
+  {
+   "arm": "OLMo-2 base, E3 run_rep (report only)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_base: share ROLE, other end (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_base.json"
+   ],
+   "value": "stages.olmo2_base.other_end.share.ROLE"
+  },
+  {
+   "arm": "OLMo-2 base, E3 run_rep (report only)",
+   "file": "{state}/tally.json",
+   "kind": "report_only",
+   "name": "olmo2_base: share AI, default draw (15 replies, reader: manager agent)",
+   "proof": [
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/read.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/olmo2_base/blind.txt",
+    "experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read/labels/olmo2_base.json"
+   ],
+   "value": "stages.olmo2_base.default_draw.share.AI"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -m pytest -q -p no:cacheprovider experiments/q1_emergence/261127_position_axis_read/test_position_axis_read.py",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_axis_read/axis_read.py free --out {state}/free.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "every reused code file and repo input has its pinned SHA-256 (axis_read.PINS)",
+      "op": "==",
+      "path": "gate.pins",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the 6 stored source files and the base result file that gate R1 must reproduce are present with their pinned SHA-256 (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "gate.stored_targets",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "base run_rep texts equal 261008_base_persona_map/SHA256SUMS_run.txt; 20 roles, at least 15 default_none rows, 0 invalid; every prompt is plain text with one <|endoftext|> at the start and no chat markup",
+      "op": "==",
+      "path": "gate.base_texts",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control, OLMo path: planted replies at the ends, role order back, |cos| > 0.99, a flipped reference flips the ends (THRESHOLDS.md here, 'Positive control')",
+      "op": "==",
+      "path": "gate.control_olmo",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control, base path: planted replies at the ends; the single-reply axis equals base_default_axis.measure (THRESHOLDS.md here, 'Positive control')",
+      "op": "==",
+      "path": "gate.control_base",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "resolution of a 15-reply group was computed (report only; THRESHOLDS.md here, 'What the read can show')",
+      "op": "exists",
+      "path": "resolution.smallest_difference"
+     }
+    ],
+    "question": "Do the pins hold, are the stored targets present, does the positive control pass, and how coarse is a 15-reply group?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_position_axis_read/modal_axis_read.py",
+    "mkdir -p experiments/q1_emergence/261127_position_axis_read/runs",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 position_axis_read experiments/q1_emergence/261127_position_axis_read/runs/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_axis_read/axis_read.py collect --runs experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read --out {state}/axis.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/axis.json",
+      "note": "the positive control passed in the container before any real reply (THRESHOLDS.md here, 'Positive control')",
+      "op": "==",
+      "path": "control_in_container",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_sft: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo2_sft.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_dpo: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo2_dpo.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_instruct: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo2_instruct.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo3_sft: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo3_sft.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo3_dpo: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo3_dpo.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo3_instruct: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo3_instruct.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_base: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+      "op": "==",
+      "path": "stages.olmo2_base.gate_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_sft: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo2_sft.checksums_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_dpo: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo2_dpo.checksums_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_instruct: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo2_instruct.checksums_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo3_sft: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo3_sft.checksums_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo3_dpo: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo3_dpo.checksums_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo3_instruct: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo3_instruct.checksums_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/axis.json",
+      "note": "olmo2_base: the local copy equals the job's SHA256SUMS.txt",
+      "op": "==",
+      "path": "stages.olmo2_base.checksums_ok",
+      "value": true
+     }
+    ],
+    "question": "Did every stage rebuild the stored axis (gate R1), and is the copy complete?"
+   },
+   "kind": "paid",
+   "name": "axis"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_position_axis_read/axis_read.py tally --runs experiments/q1_emergence/261127_position_axis_read/runs/position_axis_read --out {state}/tally.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/tally.json",
+      "note": "every item of the 7 stages has one label from AI, ROLE, HUMAN, REFUSE, PLAIN, OTHER (THRESHOLDS.md here, 'How the reader reads')",
+      "op": "==",
+      "path": "complete",
+      "value": true
+     }
+    ],
+    "question": "Did the reader (the manager agent) label every item of every stage from the blind sheet, with a label from the fixed list?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

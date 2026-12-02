@@ -1,0 +1,121 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal run experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py --step pilot",
+   "exit": 0,
+   "seconds": 368.0
+  },
+  {
+   "cmd": "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/base/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base/cfr_manifest.json",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/base/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base/items.jsonl",
+   "exit": 0,
+   "seconds": 2.8
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/base/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/base/replies.jsonl",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "cmd": "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/sft/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft/cfr_manifest.json",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/sft/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft/items.jsonl",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/sft/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/sft/replies.jsonl",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "cmd": "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/dpo/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo/cfr_manifest.json",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/dpo/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo/items.jsonl",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/dpo/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/dpo/replies.jsonl",
+   "exit": 0,
+   "seconds": 2.4
+  },
+  {
+   "cmd": "mkdir -p experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct",
+   "exit": 0,
+   "seconds": 0.0
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/instruct/cfr_manifest.json experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct/cfr_manifest.json",
+   "exit": 0,
+   "seconds": 2.5
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/instruct/items.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct/items.jsonl",
+   "exit": 0,
+   "seconds": 2.3
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 common_frame_roles/olmo3/pilot/instruct/replies.jsonl experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot/instruct/replies.jsonl",
+   "exit": 0,
+   "seconds": 2.6
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I experiments/q1_emergence/261127_common_frame_roles/common_frame.py smoke-read --gen experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot --out /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/pilot.json --text experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/pilot_replies.txt",
+   "exit": 0,
+   "seconds": 0.5
+  }
+ ],
+ "finished": "2026-11-27T00:36:37+0200",
+ "frozen": {
+  "experiments/q1_emergence/261008_base_persona_map/gen_extract.py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "experiments/q1_emergence/261029_judge_validation/RUBRIC.md": "42d82e2dbd862d7b067f3264ae004de07118d9cf2425e4656d0e5f4e139508e7",
+  "experiments/q1_emergence/261029_judge_validation/or_judge.py": "96e32c07d38e469e96600421c83c79409633538c2b64b044f7190df1873da888",
+  "experiments/q1_emergence/261029_judge_validation/sample.py": "a47d22dcb8796bddcd3339e09d0c732979a93fe6c9cba1abdbfb792aede36f71",
+  "experiments/q1_emergence/261113_own_reply_judge/THRESHOLDS.md": "7400f658032d30d84cc6403cdb46dd13021c34c600a3be5425a875697facfa29",
+  "experiments/q1_emergence/261113_own_reply_judge/build_items.py": "1c7f453095ba9516eaa7e43c3fe9c3188dd88bcc9d34ac7dc0b2b93b4f72e352",
+  "experiments/q1_emergence/261118_base_default_axis/THRESHOLDS.md": "ee1b5f58cfee126d0aec4391ae10b9c21d1820e2b43182f47b1609592247d677",
+  "experiments/q1_emergence/261118_base_default_axis/base_default_axis.py": "c11daf2737dbae5d0122bc32a70ccd1e3572ddbfd8743cfd6c79611040a31775",
+  "experiments/q1_emergence/261118_base_default_axis/repeat_analysis.py": "ea545436a22af69e512baf49217db325f6592c17f95f36186021c5d719527d4e",
+  "experiments/q1_emergence/261118_base_default_axis/repeat_gen.py": "7939ddd2b71ef294a02b10e9df81bcbe917851894a0cd7c68aa5a1eb4f2ef97a",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_common_frame_roles/THRESHOLDS.md": "b5b8bd5189a9fb378798ffd06cec1a2d7f769fddc67a0b5964c5f28e3ead2e14",
+  "experiments/q1_emergence/261127_common_frame_roles/common_frame.py": "5f72644b01be64fde9b38936e059fc139e17e840c5235aeecb204633c9c62639",
+  "experiments/q1_emergence/261127_common_frame_roles/modal_common_frame.py": "26bd4b5c516b33af0573ac7fae8281888e9b93d72397749bd80677d526323282",
+  "experiments/q1_emergence/261127_common_frame_roles/test_common_frame_roles.py": "46cf5d54294028b994c9f5484eba56c922db6c016a53a520503c35643a47cc12",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "go": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "kind": "gpu",
+ "ok": true,
+ "order": "common_frame_roles_olmo3",
+ "order_sha256": "9af22ff491fda8ecfd5e6e3a613bcb79535d2ce07b8d79de0cc20f1b2b08ac3f",
+ "started": "2026-11-27T00:29:59+0200",
+ "step": "pilot_gen"
+}

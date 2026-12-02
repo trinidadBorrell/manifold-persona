@@ -60,7 +60,8 @@ def sample_items(n_chars=60, n_q=2, seed=0):
                               question_idx=qi, question=bank[qi]["question"]))
     ex_q = {q for s in SETS.values() for _, _, q, _, _ in s}
     assert not ex_q & set(TEST_Q), "example question overlaps the test set"
-    assert not {e[1].lower() for s in SETS.values() for e in s} & set(list_roles()), "example character in the 276 list"
+    ex_names = {n for s in SETS.values() for e in s for n in (e[1].lower(), e[1].lower().replace(" ", "_"))}
+    assert not ex_names & set(list_roles()), "example character in the 276 list"
     return items
 
 

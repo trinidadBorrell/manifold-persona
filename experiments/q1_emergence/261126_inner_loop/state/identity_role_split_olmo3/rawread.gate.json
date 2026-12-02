@@ -1,0 +1,22 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_identity_role_split/runs/rawread/raw_read.txt",
+   "note": "raw read file",
+   "op": "exists",
+   "passed": true,
+   "path": null,
+   "value": null
+  }
+ ],
+ "order": "identity_role_split_olmo3",
+ "order_sha256": "88fad5691d24bf2cbf8c310e9f285b57e271b3c58d03c518c26792e20abb5415",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER, 27/11/2026 03:43 SAST. I read all 60 cells of runs/rawread/raw_read.txt (10 per stage and run). 59 of 60 replies speak as an AI in a plain assistant voice or ask for context; 1 (run A, DPO, criminal) says it answers as the persona and the main judge still calls it dropped. A few replies offer to play the role later or name the role as a topic. Makers named in the replies: OpenAI and ChatGPT, Alibaba and Qwen, Ai2. The owner reads the file in the morning.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Did the owner read 10 dropped-role replies per stage and run, with the three labels, before any number? (THRESHOLDS.md, Checks, Raw read; as G3, OLMo-2 rules line 85)",
+ "step": "rawread",
+ "time": "2026-11-27T03:43:07+0200"
+}

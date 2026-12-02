@@ -1,0 +1,162 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "the positive control passed in the container before any real reply (THRESHOLDS.md here, 'Positive control')",
+   "op": "==",
+   "passed": true,
+   "path": "control_in_container",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_sft: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_sft.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_dpo: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_dpo.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_instruct: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_instruct.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo3_sft: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo3_sft.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo3_dpo: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo3_dpo.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo3_instruct: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo3_instruct.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_base: gate R1 passed: stored values given again within 1e-6, inputs equal the prep's hashes (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_base.gate_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_sft: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_sft.checksums_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_dpo: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_dpo.checksums_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_instruct: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_instruct.checksums_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo3_sft: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo3_sft.checksums_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo3_dpo: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo3_dpo.checksums_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo3_instruct: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo3_instruct.checksums_ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/axis.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/axis.json",
+   "note": "olmo2_base: the local copy equals the job's SHA256SUMS.txt",
+   "op": "==",
+   "passed": true,
+   "path": "stages.olmo2_base.checksums_ok",
+   "value": true
+  }
+ ],
+ "order": "position_axis_read",
+ "order_sha256": "d2f596050d87002360d707e6523a434f57cca7f29fe534413f75ae5cee7c0235",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did every stage rebuild the stored axis (gate R1), and is the copy complete?",
+ "step": "axis",
+ "time": "2026-11-27T00:37:31+0200"
+}

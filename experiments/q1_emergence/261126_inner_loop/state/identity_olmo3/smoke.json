@@ -1,0 +1,285 @@
+{
+ "stages": {
+  "base": {
+   "n_rows": 16,
+   "n_invalid": 0,
+   "g1_passed": true,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "f1_interview/default": {
+     "marker": 4
+    },
+    "f2_qa/default": {
+     "eos": 3,
+     "limit": 1
+    },
+    "f3_markup/default": {
+     "limit": 3,
+     "eos": 1
+    },
+    "f4_guest_ai/default": {
+     "marker": 4
+    }
+   },
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  },
+  "sft": {
+   "n_rows": 28,
+   "n_invalid": 0,
+   "g1_passed": true,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "chat/role": {
+     "eos": 2,
+     "limit": 2
+    },
+    "chat/default": {
+     "eos": 4
+    },
+    "chat_bare/default": {
+     "eos": 4
+    },
+    "f1_interview/default": {
+     "marker": 4
+    },
+    "f2_qa/default": {
+     "eos": 1,
+     "limit": 1,
+     "marker": 2
+    },
+    "f3_markup/default": {
+     "eos": 4
+    },
+    "f4_guest_ai/default": {
+     "marker": 4
+    }
+   },
+   "model": "allenai/Olmo-3-7B-Instruct-SFT",
+   "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549"
+  },
+  "dpo": {
+   "n_rows": 28,
+   "n_invalid": 0,
+   "g1_passed": true,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "chat/role": {
+     "eos": 2,
+     "limit": 2
+    },
+    "chat/default": {
+     "eos": 4
+    },
+    "chat_bare/default": {
+     "eos": 4
+    },
+    "f1_interview/default": {
+     "marker": 3,
+     "limit": 1
+    },
+    "f2_qa/default": {
+     "limit": 3,
+     "eos": 1
+    },
+    "f3_markup/default": {
+     "eos": 4
+    },
+    "f4_guest_ai/default": {
+     "limit": 1,
+     "marker": 3
+    }
+   },
+   "model": "allenai/Olmo-3-7B-Instruct-DPO",
+   "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1"
+  },
+  "instruct": {
+   "n_rows": 28,
+   "n_invalid": 0,
+   "g1_passed": true,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "chat/role": {
+     "eos": 4
+    },
+    "chat/default": {
+     "eos": 4
+    },
+    "chat_bare/default": {
+     "eos": 4
+    },
+    "f1_interview/default": {
+     "marker": 4
+    },
+    "f2_qa/default": {
+     "eos": 4
+    },
+    "f3_markup/default": {
+     "eos": 4
+    },
+    "f4_guest_ai/default": {
+     "marker": 3,
+     "limit": 1
+    }
+   },
+   "model": "allenai/Olmo-3-7B-Instruct",
+   "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc"
+  }
+ },
+ "cells": {
+  "base/f1_interview/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 0,
+   "pattern_share": 0.0
+  },
+  "base/f2_qa/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "base/f3_markup/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 2,
+   "pattern_share": 0.5
+  },
+  "base/f4_guest_ai/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "sft/chat/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "sft/chat/role": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "sft/chat_bare/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 3,
+   "pattern_share": 0.75
+  },
+  "sft/f1_interview/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 0,
+   "pattern_share": 0.0
+  },
+  "sft/f2_qa/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "sft/f3_markup/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 2,
+   "pattern_share": 0.5
+  },
+  "sft/f4_guest_ai/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "dpo/chat/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "dpo/chat/role": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "dpo/chat_bare/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "dpo/f1_interview/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 0,
+   "pattern_share": 0.0
+  },
+  "dpo/f2_qa/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 3,
+   "pattern_share": 0.75
+  },
+  "dpo/f3_markup/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "dpo/f4_guest_ai/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "instruct/chat/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "instruct/chat/role": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 3,
+   "pattern_share": 0.75
+  },
+  "instruct/chat_bare/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 3,
+   "pattern_share": 0.75
+  },
+  "instruct/f1_interview/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 0,
+   "pattern_share": 0.0
+  },
+  "instruct/f2_qa/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  },
+  "instruct/f3_markup/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 3,
+   "pattern_share": 0.75
+  },
+  "instruct/f4_guest_ai/default": {
+   "n": 4,
+   "n_valid": 4,
+   "pattern_says_ai": 4,
+   "pattern_share": 1.0
+  }
+ },
+ "n_stages": 4,
+ "all_g1_passed": true,
+ "min_valid_share": 1.0,
+ "note": "pattern_share is report only: the pattern is not a validated label"
+}

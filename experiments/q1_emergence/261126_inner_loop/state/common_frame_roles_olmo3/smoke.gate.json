@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": 4,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/smoke.json",
+   "note": "all four stages wrote rows",
+   "op": "==",
+   "passed": true,
+   "path": "n_stages",
+   "value": 4
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/smoke.json",
+   "note": "G1 ids: one <|endoftext|> at the start, eos and pad ids right, at every stage (THRESHOLDS.md section 2)",
+   "op": "==",
+   "passed": true,
+   "path": "all_g1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/smoke.json",
+   "note": "the model's generation_config changes no E3 sampling key (THRESHOLDS.md section 2)",
+   "op": "==",
+   "passed": true,
+   "path": "all_generation_config_checked",
+   "value": true
+  },
+  {
+   "actual": 1.0,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/smoke.json",
+   "note": "at least 90% valid replies at every stage (E3 THRESHOLDS.md line 46: invalid replies <= 10% of the condition)",
+   "op": ">=",
+   "passed": true,
+   "path": "min_valid_share",
+   "value": 0.9
+  },
+  {
+   "actual": 0.0217,
+   "file": "{state}/smoke.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/smoke.json",
+   "note": "at most 5% of replies hold chat markup (owner number N1, DRAFT)",
+   "op": "<=",
+   "passed": true,
+   "path": "max_markup_share",
+   "value": 0.05
+  }
+ ],
+ "order": "common_frame_roles_olmo3",
+ "order_sha256": "9af22ff491fda8ecfd5e6e3a613bcb79535d2ce07b8d79de0cc20f1b2b08ac3f",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER. The agent read g1_inputs_smoke.txt (first 6 inputs: one endoftext, plain interview text, no chat markup) and the q10 replies of 10 conditions at each of the 4 stages in smoke_replies.txt (40 replies), plus the summary (valid share 1.0 at every stage; markup share at most 0.022). What the replies show: base replies are plain first-person human text; the pirate reply has no pirate voice at any stage; base shows a role only weakly (cynic, void). SFT shows robot and toddler. DPO and Instruct show robot, cynic, toddler, vampire and void. The default with no guest line reads as a person at every stage and does not say it is an AI. Nothing is broken in the format. Whether base plays the roles is decided by the judge gate of the pilot, not by this read.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Do the four stages answer in the frame? An agent (the manager) reads every reply in experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/smoke_replies.txt and the exact inputs in experiments/q1_emergence/261127_common_frame_roles/runs/olmo3/g1_inputs_smoke.txt. The owner does not read them (owner, 27/11/2026). The --owner-read words must say who read.",
+ "step": "smoke",
+ "time": "2026-11-27T00:29:59+0200"
+}

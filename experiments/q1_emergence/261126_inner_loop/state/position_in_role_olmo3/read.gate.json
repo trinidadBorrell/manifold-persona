@@ -1,0 +1,50 @@
+{
+ "checks": [
+  {
+   "actual": "the move stays on in-role replies",
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/full/results.json",
+   "note": "measure 2 reading under rules v1.0 lines 65-69",
+   "op": "in",
+   "passed": true,
+   "path": "measure2.reading",
+   "value": [
+    "the move stays on in-role replies",
+    "the move needs the difference in role play",
+    "not resolved"
+   ]
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/full/inputs.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/full/inputs.json",
+   "note": "at least 10 kept roles (rules v1.0 line 61)",
+   "op": "==",
+   "passed": true,
+   "path": "enough_roles",
+   "value": true
+  },
+  {
+   "actual": "DPO plays its roles more often",
+   "file": "{state}/rates.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/rates.json",
+   "note": "measure 1 reading under rules v1.0 lines 49-53",
+   "op": "in",
+   "passed": true,
+   "path": "measure1.reading",
+   "value": [
+    "DPO plays its roles more often",
+    "DPO plays its roles less often",
+    "no difference seen"
+   ]
+  }
+ ],
+ "order": "position_in_role_olmo3",
+ "order_sha256": "000bc3f1c082e24a57a15505b65ccfd22d4b75208a17ad0c06ca403a3d3abf65",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the frozen rule give a reading?",
+ "step": "read",
+ "time": "2026-11-28T01:07:21+0200"
+}

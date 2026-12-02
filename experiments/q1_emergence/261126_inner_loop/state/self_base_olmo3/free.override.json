@@ -1,0 +1,90 @@
+{
+ "effect": "every row of this order is 'exploratory' or 'no reading'",
+ "gate_before": {
+  "checks": [
+   {
+    "actual": true,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "the local input texts (X and Y rows, the 108 cells of 261120, question files) are present and equal their pins",
+    "op": "==",
+    "passed": true,
+    "path": "gate.all_local_inputs_present_and_pinned",
+    "value": true
+   },
+   {
+    "actual": true,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "G0, 261113 THRESHOLDS.md line 89: the rule files equal approved_hashes.json",
+    "op": "==",
+    "passed": true,
+    "path": "gate.threshold_file_matches_pin",
+    "value": true
+   },
+   {
+    "actual": true,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "positive control, dry run: the unchanged code recomputes I(X, Y) = +0.093 [+0.070, +0.115] from the saved cells (R1 results; reference pair, R1 line 133)",
+    "op": "==",
+    "passed": true,
+    "path": "gate.xy_reproduces_olmo2",
+    "value": true
+   },
+   {
+    "actual": true,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "positive control, 261114 THRESHOLDS.md line 136: 'the measure sees a self gap if I(X, Y) is above 0 in the result set and in the repeat set, in the matched view' (assistant turn only)",
+    "op": "==",
+    "passed": true,
+    "path": "gate.xy_above_0_both_sets_matched",
+    "value": true
+   },
+   {
+    "actual": true,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "pipeline control: own-text entropies lowered by 0.05 lower every question gap by 0.05 (261120 cells)",
+    "op": "==",
+    "passed": true,
+    "path": "gate.planted_shift_recovered",
+    "value": true
+   },
+   {
+    "actual": true,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "power, 261113 THRESHOLDS.md line 102: 'the smallest planted gap that the full rule finds in 80% of the draws'; needed 0.05 nats (THRESHOLDS.md here, item 2, proposed); pooled stage gap on the 261120 cells",
+    "op": "==",
+    "passed": true,
+    "path": "gate.stage_gap_rule_sees_needed",
+    "value": true
+   },
+   {
+    "actual": false,
+    "file": "{state}/free.json",
+    "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/free.json",
+    "note": "power of the proposed confirmatory D rule (98.33% per set, both sets, both views; THRESHOLDS.md here item 1) at 0.05 nats, on the OLMo-2 assistant-turn proxy (no OLMo-3 base cell exists)",
+    "op": "==",
+    "passed": false,
+    "path": "gate.D_rule_sees_needed_proxy",
+    "value": true
+   }
+  ],
+  "order": "self_base_olmo3",
+  "order_sha256": "dcc6c71c625f479ee7b9d318ea5553104899df34a98ebd2641d2cb320e1c1932",
+  "owner_read": null,
+  "owner_read_needed": false,
+  "passed": false,
+  "question": "Are the inputs here and pinned? Does the measure find a known gap? Can the rule see the effect?",
+  "step": "free",
+  "time": "2026-11-27T00:33:21+0200"
+ },
+ "order": "self_base_olmo3",
+ "reason": "The free gate failed on one check: the proposed D rule (98.33 percent per set) sees 0.10 nats, and 0.05 was needed. The pooled stage-gap power check passed. The owner said to run all experiments. Every row is exploratory. The report also gives D read with the pooled v0.2 rule, which sees 0.05.",
+ "step": "free",
+ "time": "2026-11-27T00:35:27+0200",
+ "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it."
+}

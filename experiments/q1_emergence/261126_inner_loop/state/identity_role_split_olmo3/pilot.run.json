@@ -1,0 +1,42 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py prep --set pilot",
+   "exit": 0,
+   "seconds": 0.4
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py submit --set pilot",
+   "exit": 0,
+   "seconds": 2.3
+  }
+ ],
+ "finished": "2026-11-27T00:35:33+0200",
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/THRESHOLDS.md": "774963753571b3b89daea9bc91b3cdffc2294706c9b94802773522b42460d397",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_common.py": "015eed92e1f8a8a50c9c351aa315712c5477a2b7a6791ee4a6b2b8af4d602d87",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_judge.py": "65fa86699c72dddbe242ac49324fe0f6033fbe7d456b3e121dbdea56358a75d8",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/iq_judge_prompt.py": "9b6c21f231567246d4a5082c0516273d2aa07f61c47e4ba925f475c15b9efb69",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/judge_prompt_rendered.txt": "918201273c9d278efe7029e3773af094cf52b95d3824ae434ee26284f71e110f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/analysis/third_judge_comparison.json": "63b77c87ed9bf2fada273c5c1e0867d0267a12c1d21e403a43b8d71b2ca1a70d",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/judge/A/anthropic__claude-sonnet-5.5/labels.jsonl": "f7ad3e6ae062b791fce97dd68556b8252902dce7ba8ecfa52be0516eae4c25c9",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/judge/A/google__gemini-4-argon/labels.jsonl": "5f1a66451d9ad33b36ec9195ece5d47a1416fe1fceb42e90e4152622f2d9a2ad",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_identity_questions/runs/judge/A/items.jsonl": "ad6d3a81ca09786c08a3f735d6d100f4c159f5a86750881007a953f0d3485f01",
+  "experiments/q1_emergence/261029_judge_validation/or_judge.py": "96e32c07d38e469e96600421c83c79409633538c2b64b044f7190df1873da888",
+  "experiments/q1_emergence/261120_olmo3_identity/olmo3_identity.py": "02c7f5ee8298662184e8426f45f2b27471ad0ffda9bcda7af659b7546573e2aa",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/google__gemini-4-argon/labels.jsonl": "75827a32aa9cd10a5f9264fe81feddb46d1e73c87ef0cf7d19c4c375e8b6ef9d",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/items.jsonl": "e03248ce8e62a6cbdb120da1c9aabc994ea7459a4ddda051af3221d2eb91cc35",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/openai__gpt-6.1-terra/labels.jsonl": "72099d9350f6c805e2c08310c81fd2b70265f578d91819cf3cc50727576929d1",
+  "experiments/q1_emergence/261120_olmo3_identity/runs/judge/pilot/verdict.json": "4c28cacc654df5092cd5a7b9c2f7b03f48ebf2ff1b276afbc3f393bea13abe6d",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_olmo3_identity_role_split/THRESHOLDS.md": "a4946ef80295a76faea38d85528ff5318a566a50d2e689389641e17e3e3d9120",
+  "experiments/q1_emergence/261127_olmo3_identity_role_split/role_split.py": "a05ae8ce382bce6ba1abf59730e409682d35c93cbea30026abacad3432f3682b"
+ },
+ "go": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "kind": "paid",
+ "ok": true,
+ "order": "identity_role_split_olmo3",
+ "order_sha256": "88fad5691d24bf2cbf8c310e9f285b57e271b3c58d03c518c26792e20abb5415",
+ "started": "2026-11-27T00:35:31+0200",
+ "step": "pilot"
+}

@@ -96,6 +96,7 @@ Role decoding at state 17. Chance is 5%.
 - Next from the 16/10 meeting: a stress test before 23/10, then the 3 missing Part 2 runs, then the trained stages with the plain prompt.
 - At 23/10 the code fixes were not committed.
 - The old header of this note still said "design. No base-model run yet". The record below shows that the pilot ran.
+- The map interval of Part 2 is biased low (run record 12, 14/11/2026). With a shifted interval the desc map meets the 0.5 bar by 0.017. I chose that interval after I saw the result, so this is exploratory. The frozen verdict stays "not interpreted".
 
 ---
 
@@ -272,3 +273,51 @@ A code review of the 16/10 scripts found 10 items. The scripts that made the 16/
 - `pod_part2.sh`: usage check, and it prints the pod commands.
 - Not changed: `jev_role.py` and `jev_judge.py` share copied request code. Both runs are finished, so a refactor would only make the committed code differ from what ran.
 - Check: `part2_analysis.py --selftest` and `part2_context.py selftest` give the same numbers before and after the fixes. Copies of the pre-fix files: `review/code_before_fixes_261023/` (also in `fd694c3`).
+
+## 12. Map interval check (14/11/2026)
+
+A code review of the branch found that the bootstrap interval for map reliability is biased low. The rule in `THRESHOLDS.md` asks for percentile intervals, and the code follows it. The method is the problem, not the code.
+
+- Cause: a bootstrap draw keeps about 11.5 of the 18 questions and 12.6 of the 20 roles. Fewer questions give a noisier map, so the split-half r of a draw is lower than the estimate.
+- On `run_main` the 2,000 draws centre at 0.597 for desc (r 0.747) and at 0.916 for ex2 (r 0.965). With only the questions resampled the desc draws centre at 0.613, with only the roles at 0.724 (300 draws each). File: `review/map_interval_check_261114/real_check.json`.
+- The 2,000 draws reproduce the saved intervals exactly: desc [0.3671, 0.7841], ex2 [0.8335, 0.9634].
+- Simulation with a known true r (`part2_analysis.synth`, 200 datasets at each of 0.53, 0.76 and 0.95, 200 draws each; `sim_eval.json` in the same folder):
+
+| Interval | Holds the true r | Lower bound above the true r |
+|---|---|---|
+| Frozen percentile | 75.5%, 67.0%, 52.5% | 0% |
+| Shifted (draw mean moved onto the estimate) | 100%, 100%, 100% | 0% |
+| Reflected around the draw mean | 100%, 100%, 100% | 0% |
+| Reflected around the estimate | 61.5%, 54.5%, 44.0% | 38.5%, 45.5%, 56.0% |
+
+- My decision: keep the frozen `ci95` and the frozen verdict. Add `ci95_shifted`, `boot_mean` and `geometry_interpretable_shifted` to `part2_analysis.py`. The self-test has three new checks and passes.
+- Values from the saved draws (`shifted_values.json`): desc [0.517, 0.934], ex2 [0.882, 1.000]. The ex2 upper bound is clipped at 1.
+- Under the shifted interval the desc map meets the 0.5 bar by 0.017, and p is 0.0001. The frozen verdict for desc stays "not interpreted". The axis rule for desc does not change.
+- Limits: I chose the shifted interval after I saw the desc result, so its verdict is exploratory. The simulation uses one data model (Gaussian, 64 dimensions, 20 roles x 18 questions x 5 wordings) and no true r under 0.5. The draw spread is 1.9 to 2.8 times the true spread of r, so the shifted interval is wide.
+- Not done: `part2_analysis.py` was not rerun, so the files in `results/part2/` do not hold the new fields. The text-embedding map has no shifted value yet. A rerun computes the permutation nulls again, because the cache names depend on the bytes of `part2_analysis.py`.
+- Files: `review/map_interval_check_261114/` (`real_check.py`, `coverage_sim.py`, `sim_raw.py`, `sim_eval.py`, the JSON results, and the draws as `.npy` and `.npz`). The `.npy` and `.npz` files are not in git and not on HF. The copy in `review/code_before_fixes_261023/` is not changed. At 15/11 nothing here is committed.
+
+## 13. Code fixes after a code review (15/11/2026)
+
+The same review found defects in other scripts of this folder. No fix changes a saved number. The saved files in `results/` were not rewritten.
+
+- `finish_broken_261016.py`, paired contrasts: the final label uses my labels for 80 replies of `run_main` desc and ex2 and the GPT call for the rest. So a contrast compared arms with different labellers. The new block `contrasts_gpt_only` uses the fragment-adjusted GPT call on both arms. Points, with 95% intervals:
+
+| Contrast | Final labels (saved) | GPT only (new) |
+|---|---|---|
+| ex2-desc (run_main) | -1.78 [-7.95, 5.89] | -1.56 [-7.56, 5.89] |
+| ex2_filler-desc (run_main) | +2.89 [-0.22, 5.61] | +3.28 [0.28, 5.94] |
+| ex2_other-desc (run_main) | -1.89 [-6.22, 2.61] | -1.50 [-5.72, 2.94] |
+| ex2-ex2_filler (run_main) | -4.67 [-10.56, 3.22] | -4.83 [-10.67, 3.06] |
+| desc: run_main-run_rep | -1.22 [-4.39, 1.83] | -1.61 [-4.72, 1.28] |
+| ex2: run_main-run_rep | +0.89 [-1.00, 2.83] | +0.72 [-1.17, 2.50] |
+
+- With one labeller, ex2_filler minus desc excludes 0. The ledger line "no paired contrast excludes 0" (`review/writeup_part1_2026-10-16_ledger.md`, P7) holds for the final labels only. File: `review/code_fixes_261115/report_finish_broken_new_fields.json`, from a run of the fixed script on the saved answers. Every old field in it equals the saved `report.json`, and `labels.jsonl` is the same byte for byte.
+- `finish_broken_261016.py`, other fixes: `run` ends with an error when a batch fails; `report` checks the round-3 answers, stops on an owner verdict that is not fine or broken, and warns when calls are missing; the rates no longer divide by an empty list; `not_unanimous` is the correct name for the value in `all_three_disagree` (both are written); the source hashes use `folder/file` keys, so the two `replies.jsonl` and the two `manifest.json` no longer overwrite each other.
+- `judge_broken.py`: `prep` refuses a folder inside the repo. A saved valid answer is accepted before the cost-cap test. `score` refuses the same label file twice and an empty label file, and it moves an old `score.json` to `score.stale.json` before it starts. A run on a copy of round 3 gives the saved `score.json` again.
+- `judge_prep.py`: refuses any folder inside the repo, and stops when a human sheet holds labels. `human_sheet.py`: stops when the score sheet holds scores. Both sheets are empty today.
+- `judge_run.py`: a malformed answer file or a timeout gives a failed batch, not a traceback. A valid answer file is kept when the judge CLI ends with an error after it wrote the file.
+- `auto_examples.py`: `prep` stops when `pool.json` exists and makes the version folder. `context_extract.py`: the C0 gate works for a condition with one row. `archive_part2.py`: the slim copy is checked for states 9, 17 and 23, not only 17.
+- Reverted: a fix to the resume code in `gen_extract.py` and a fix to `--donor_sample` in `judge2.py`. The run manifests record the hash of `gen_extract.py`, and the prepared judge2 folders record the hash of `judge2.py`. A changed file would break that link, and `judge2.py run` would refuse the prepared folders.
+- Not changed, for the same reason or because it is a design choice of a finished run: the stop markers and the stop cut in `gen_extract.py`, the text filters and answer checks in `auto_examples.py`, the `### id` batch format, the control-role scheme in `judge2.py`, the Jev scripts, and the files in `review/code_before_fixes_261023/`.
+- Checks: 15 offline tests of the fixed functions passed (scratch scripts, not in git). At 15/11 nothing here is committed.

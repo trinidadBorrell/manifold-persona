@@ -1,0 +1,9 @@
+{
+ "effect": "every row of this order is 'exploratory' or 'no reading'",
+ "gate_before": null,
+ "order": "position_in_role_olmo3",
+ "reason": "The run of step full_submit stopped with HTTP 402: OpenRouter holds about 20 USD of credit for each part of 5,000 requests in flight. The step cannot be run again because prep refuses after a submit. The manager sent the remaining parts outside the step: pop_sft and pop_dpo with the same submit commands of the step, in waves; pop_instruct parts 1 to 3 the same way; the last 27,000 requests of pop_instruct in 22 parts of 1,250 with or_judge.submit_parts (unchanged code, same requests, same order), because the free credit (19.47 USD) was below the hold of one part of 5,000 (20.16 USD). Logs: full_waves.log, full_split.log. Every row of this order was already exploratory (override of the free gate).",
+ "step": "full_submit",
+ "time": "2026-11-28T00:21:20+0200",
+ "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it."
+}

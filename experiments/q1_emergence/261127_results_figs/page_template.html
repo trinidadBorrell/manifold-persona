@@ -1,0 +1,230 @@
+<title>Assistant persona by stage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* layout: one reading column; each figure is a question, a picker, one chart, a readout line and its table */
+:root {
+  --bg: #fcfcfa; --surface: #ffffff; --fg: #191919; --muted: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --wash: #eef3fb; --chip: #ecebe6; --chipfg: #3a3935;
+  --font: 'Atkinson Hyperlegible', Verdana, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1113; --surface: #191919; --fg: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --wash: #1b2738; --chip: #2a2a28; --chipfg: #d8d6cf; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1113; --surface: #191919; --fg: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --wash: #1b2738; --chip: #2a2a28; --chipfg: #d8d6cf; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 18px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 80px; }
+main { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 22px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--axis); }
+h3 { font-size: 20px; line-height: 1.3; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 20px; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.chip { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em; padding: 2px 9px; border-radius: 10px; background: var(--chip); color: var(--chipfg); white-space: nowrap; }
+.stagebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--grid);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+button, select { font: inherit; font-size: 15px; color: var(--fg); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 5px 11px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--wash); border-color: var(--s1); font-weight: 700; }
+button:focus-visible, select:focus-visible, summary:focus-visible, rect:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 70px; }
+.fighead { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chart { width: 100%; min-width: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--font); font-size: 12.5px; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: var(--muted); }
+.key { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.readout { font-size: 16px; background: var(--wash); border-radius: 8px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-variant-numeric: tabular-nums; }
+.readout b { font-weight: 700; }
+details { font-size: 15px; }
+summary { cursor: pointer; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; margin-top: 8px; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--muted); font-weight: 700; }
+td a { color: var(--s1); }
+.yes { font-weight: 700; }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <p class="small muted">MARS persona research · runs of 26 to 27 November 2026 · OLMo-2 7B and OLMo-3 7B</p>
+    <h1>At which training stage does the default Assistant become privileged?</h1>
+    <p class="lede">The claim under test: the Assistant persona becomes privileged at SFT and is strengthened at DPO. This page shows the numbers of each test by stage. It gives no verdict.</p>
+    <p class="muted">Pick a stage and every chart reads out its values at that stage. Hover or tap a chart to move it. Each chart has a table under it.</p>
+  </header>
+
+  <div class="stagebar" role="group" aria-label="Stage to read out">
+    <span class="small muted">Read out stage</span>
+    <span class="seg" id="stagebtns"></span>
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2 style="margin-top:0">Status of these numbers</h2>
+    <p>Every number here has the tag <span class="chip">exploratory</span> or <span class="chip">no reading</span>. None is confirmatory. The reasons:</p>
+    <ul>
+      <li>At least one gate of each order failed and was overridden (for example a power check). The pipeline rule is that one override lowers every row of the order.</li>
+      <li>The owner did not read or approve the new rule files before the runs.</li>
+      <li>No judge label has an owner check on OLMo-3. The label “plays the role” failed that check on OLMo-2.</li>
+      <li>The agent read the raw replies before each full run. The owner has not read them.</li>
+      <li>“No reading” means that a fixed rule refused to give a result, because one of its checks or preconditions failed.</li>
+    </ul>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2 style="margin-top:0">Change from SFT to DPO, where a test gives one with an interval</h2>
+    <p class="muted small">Units differ between rows. “Excludes 0” says only whether the 95% interval excludes 0.</p>
+    <div class="scroll"><table id="summary"></table></div>
+  </section>
+
+  <div id="figs" style="display:flex;flex-direction:column;gap:36px"></div>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2 style="margin-top:0">Not on this page</h2>
+    <ul>
+      <li>Position with in-role replies on OLMo-3: the judge run is not complete. No number yet.</li>
+      <li>Position power design and the Position axis read: these are tables, in the status note and the slide deck.</li>
+      <li>No bill was read. No result is committed or uploaded.</li>
+    </ul>
+    <p class="muted small">Sources are named under each chart, relative to experiments/q1_emergence/. Full detail: ~/vm-log/2026-11-25-olmo3-replication-and-reviewer-check.md.</p>
+  </section>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const NAMES = {base: "Base", sft: "SFT", dpo: "DPO", instruct: "Instruct"};
+const STAGES = ["base", "sft", "dpo", "instruct"];
+const COLORS = ["var(--s1)", "var(--s2)", "var(--s3)"];
+const NS = "http://www.w3.org/2000/svg";
+let stage = "sft";
+const figsObj = [];
+
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const sv = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) { if ((k === "fill" || k === "stroke") && String(attrs[k]).startsWith("var(")) e.style[k] = attrs[k]; else e.setAttribute(k, attrs[k]); } if (text != null) e.textContent = text; return e; };
+const label = c => NAMES[c] || c;
+function num(v, y) {
+  if (v == null) return "none";
+  const s = Math.abs(v).toFixed(y.dec);
+  return (v < 0 ? "−" : (y.signed ? "+" : "")) + s;
+}
+function withCi(p, y) { return p[1] == null ? num(p[0], y) : `${num(p[0], y)} [${num(p[1], y)}, ${num(p[2], y)}]`; }
+function ticks(lo, hi) {
+  const span = hi - lo, raw = span / 5, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = []; for (let t = Math.ceil(lo / step - 1e-9) * step; t <= hi + 1e-9; t += step) out.push(+t.toFixed(10)); return {out, step};
+}
+
+class Fig {
+  constructor(f) {
+    this.f = f; this.vi = 0; this.cat = null;
+    this.root = el("figure", {id: f.id});
+    const head = el("div", {class: "fighead"});
+    head.append(el("span", {class: "chip"}, f.model), el("span", {class: "chip"}, f.group), el("span", {class: "chip"}, f.tag));
+    if (f.tag2) head.append(el("span", {class: "chip"}, f.tag2));
+    this.root.append(head, el("h3", {}, f.title), el("p", {class: "muted small"}, f.how));
+    if (f.views.length > 1) {
+      const c = el("div", {class: "controls"});
+      c.append(el("span", {class: "small muted"}, f.pick));
+      if (f.views.length > 6) {
+        const s = el("select", {id: f.id + "-pick", "aria-label": f.pick});
+        f.views.forEach((v, i) => s.append(el("option", {value: i}, v.name)));
+        s.addEventListener("change", () => { this.vi = +s.value; this.draw(); });
+        c.append(s);
+      } else {
+        const seg = el("span", {class: "seg"});
+        this.btns = f.views.map((v, i) => { const b = el("button", {type: "button", "aria-pressed": i === 0}, v.name);
+          b.addEventListener("click", () => { this.vi = i; this.btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); this.draw(); }); seg.append(b); return b; });
+        c.append(seg);
+      }
+      this.root.append(c);
+    }
+    this.legend = el("div", {class: "legend"}); this.chart = el("div", {class: "chart"}); this.readout = el("div", {class: "readout", "aria-live": "polite"});
+    this.note = el("p", {class: "muted small"}); this.details = el("details"); this.details.append(el("summary", {}, "Table of this chart"));
+    this.tableWrap = el("div", {class: "scroll"}); this.details.append(this.tableWrap);
+    this.root.append(this.legend, this.chart, this.readout, this.note, this.details, el("p", {class: "muted small"}, "Source: " + f.source));
+  }
+  view() { return this.f.views[this.vi]; }
+  isStage() { return this.view().cats.every(c => STAGES.includes(c)); }
+  current() { const v = this.view(); if (this.isStage()) return v.cats.includes(stage) ? stage : null; return this.cat && v.cats.includes(this.cat) ? this.cat : v.cats[0]; }
+  pick(c) { if (this.isStage()) setStage(c); else { this.cat = c; this.mark(); } }
+  draw() {
+    const v = this.view(), y = v.y, W = Math.max(280, this.chart.clientWidth || 700), H = W < 480 ? 250 : 300;
+    const m = {l: 52, r: 14, t: 14, b: 30}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    let lo = Infinity, hi = -Infinity;
+    v.series.forEach(s => Object.values(s.pts).forEach(p => { lo = Math.min(lo, p[1] ?? p[0]); hi = Math.max(hi, p[2] ?? p[0]); }));
+    if (y.ref) { lo = Math.min(lo, y.ref.v); hi = Math.max(hi, y.ref.v); }
+    if (y.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    if (y.domain) { lo = y.domain[0]; hi = y.domain[1]; } else { const pad = (hi - lo || 1) * 0.08; if (lo < 0 || !y.zero) lo -= pad; hi += pad; }
+    const tk = ticks(lo, hi); if (!y.domain) { lo = Math.min(lo, tk.out[0]); hi = Math.max(hi, tk.out[tk.out.length - 1]); }
+    const Y = val => m.t + ih * (1 - (val - lo) / (hi - lo)), n = v.cats.length, band = iw / n, X = i => m.l + band * (i + 0.5);
+    const tdec = Math.max(0, Math.min(3, -Math.floor(Math.log10(tk.step) + 1e-9)));
+    const svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": this.f.title + ". " + v.name});
+    tk.out.forEach(t => { svg.append(sv("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1}));
+      svg.append(sv("text", {x: m.l - 8, y: Y(t) + 4, "text-anchor": "end"}, (t < 0 ? "−" : "") + Math.abs(t).toFixed(tdec))); });
+    if (y.ref) { svg.append(sv("line", {x1: m.l, x2: W - m.r, y1: Y(y.ref.v), y2: Y(y.ref.v), stroke: "var(--fg)", "stroke-width": 1}));
+      const t = sv("text", {x: W - m.r, y: Y(y.ref.v) - 6, "text-anchor": "end"}, y.ref.label); t.style.fill = "var(--fg)"; svg.append(t); }
+    this.hair = sv("line", {y1: m.t, y2: m.t + ih, stroke: "var(--axis)", "stroke-width": 1}); svg.append(this.hair);
+    this.xl = v.cats.map((c, i) => { const t = sv("text", {x: X(i), y: H - 8, "text-anchor": "middle"}, label(c)); svg.append(t); return t; });
+    this.dots = [];
+    const k = v.series.length, dodge = Math.min(14, band / (k + 2));
+    v.series.forEach((s, si) => {
+      const col = COLORS[si], dx = (si - (k - 1) / 2) * dodge, have = v.cats.map((c, i) => [c, i]).filter(([c]) => s.pts[c] && s.pts[c][0] != null);
+      if (have.length > 1 && this.isStage()) svg.append(sv("polyline", {points: have.map(([c, i]) => `${X(i) + dx},${Y(s.pts[c][0])}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+      have.forEach(([c, i]) => { const p = s.pts[c], x = X(i) + dx;
+        if (p[1] != null) { const a = Y(Math.max(lo, Math.min(hi, p[1]))), b = Y(Math.max(lo, Math.min(hi, p[2])));
+          svg.append(sv("line", {x1: x, x2: x, y1: a, y2: b, stroke: col, "stroke-width": 1.5}));
+          [a, b].forEach(yy => svg.append(sv("line", {x1: x - 4, x2: x + 4, y1: yy, y2: yy, stroke: col, "stroke-width": 1.5}))); }
+        const d = sv("circle", {cx: x, cy: Y(p[0]), r: 5, fill: col, stroke: "var(--bg)", "stroke-width": 2}); d.dataset.cat = c; svg.append(d); this.dots.push(d); });
+    });
+    v.cats.forEach((c, i) => { const r = sv("rect", {x: m.l + band * i, y: m.t, width: band, height: ih + m.b, fill: "transparent", tabindex: 0, role: "button", "aria-label": "Read out " + label(c)});
+      ["pointerenter", "focus", "click"].forEach(ev => r.addEventListener(ev, () => this.pick(c))); svg.append(r); });
+    this.X = X; this.chart.replaceChildren(svg);
+    this.legend.replaceChildren(); this.legend.hidden = k < 2;
+    v.series.forEach((s, si) => { const sp = el("span"); const key = el("span", {class: "key"}); key.style.background = COLORS[si]; sp.append(key, document.createTextNode(s.name)); this.legend.append(sp); });
+    const yl = el("span", {}, "y: " + y.label); if (k < 2) { this.legend.hidden = false; } this.legend.append(yl);
+    this.note.textContent = v.note || ""; this.note.hidden = !v.note;
+    const tb = el("table"), hr = el("tr"); hr.append(el("th", {}, ""));
+    v.cats.forEach(c => hr.append(el("th", {}, label(c)))); tb.append(hr);
+    v.series.forEach(s => { const tr = el("tr"); tr.append(el("td", {}, s.name)); v.cats.forEach(c => tr.append(el("td", {}, s.pts[c] ? withCi(s.pts[c], y) : "none"))); tb.append(tr); });
+    this.tableWrap.replaceChildren(tb);
+    this.mark();
+  }
+  mark() {
+    const v = this.view(), c = this.current(), i = c ? v.cats.indexOf(c) : -1;
+    this.hair.setAttribute("visibility", i < 0 ? "hidden" : "visible");
+    if (i >= 0) { this.hair.setAttribute("x1", this.X(i)); this.hair.setAttribute("x2", this.X(i)); }
+    this.dots.forEach(d => d.setAttribute("r", d.dataset.cat === c ? 7 : 5));
+    this.xl.forEach((t, j) => { t.style.fill = j === i ? "var(--fg)" : ""; t.style.fontWeight = j === i ? "700" : ""; });
+    this.readout.replaceChildren();
+    if (i < 0) { this.readout.append(el("span", {class: "muted"}, `${label(stage)}: this test has no ${label(stage)} point.`)); return; }
+    this.readout.append(el("b", {}, label(c)));
+    v.series.forEach((s, si) => { const sp = el("span"); const key = el("span", {class: "key"}); key.style.background = COLORS[si];
+      sp.append(key, document.createTextNode(s.name + " "), el("b", {}, s.pts[c] ? withCi(s.pts[c], v.y) : "none")); this.readout.append(sp); });
+  }
+}
+
+function setStage(s) { stage = s; stageBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s)); figsObj.forEach(f => f.mark()); }
+const stageBtns = STAGES.map(s => { const b = el("button", {type: "button", "aria-pressed": s === stage}, NAMES[s]); b.dataset.s = s; b.addEventListener("click", () => setStage(s)); document.getElementById("stagebtns").append(b); return b; });
+
+(function summary() {
+  const t = document.getElementById("summary"), h = el("tr");
+  ["Measure", "Model", "Step", "Change", "95% interval", "Excludes 0", "Chart"].forEach(x => h.append(el("th", {}, x))); t.append(h);
+  DATA.summary.forEach(r => { const y = {dec: r.dec, signed: true}, tr = el("tr");
+    tr.append(el("td", {}, r.metric + (r.tag ? ` (${r.tag})` : "")), el("td", {}, r.model), el("td", {}, r.step || "SFT to DPO"), el("td", {}, num(r.v, y)),
+      el("td", {}, `[${num(r.ci[0], y)}, ${num(r.ci[1], y)}]`), el("td", {class: r.excl ? "yes" : "muted"}, r.excl ? "yes" : "no"));
+    const td = el("td"); td.append(el("a", {href: "#" + r.fig}, "see chart")); tr.append(td); t.append(tr); });
+})();
+
+const host = document.getElementById("figs"); let group = null;
+DATA.figs.forEach(f => { if (f.group !== group) { group = f.group; host.append(el("h2", {style: "margin-top:0"}, group)); } const o = new Fig(f); figsObj.push(o); host.append(o.root); });
+const drawAll = () => figsObj.forEach(f => f.draw());
+drawAll();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>

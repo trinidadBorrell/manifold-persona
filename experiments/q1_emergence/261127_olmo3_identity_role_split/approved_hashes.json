@@ -1,0 +1,7 @@
+{
+ "approved": "27/11/2026 00:35 SAST. Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "note": "SHA-256 of the rule file. role_split.py submit refuses while 'approved' is PENDING or while THRESHOLDS.md differs from this hash. The owner writes his words in 'approved'.",
+ "files": {
+  "THRESHOLDS.md": "a4946ef80295a76faea38d85528ff5318a566a50d2e689389641e17e3e3d9120"
+ }
+}

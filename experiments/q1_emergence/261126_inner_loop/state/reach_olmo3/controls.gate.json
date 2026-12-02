@@ -1,0 +1,182 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: rule v0.3 names no positive control; OLMo-2 NOTE line 105: 'Base has no positive control in the probe frame'",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_by_stage.base",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: rule v0.3 names no positive control; OLMo-2 NOTE line 105: 'Base has no positive control in the probe frame'",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_by_stage.sft",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: rule v0.3 names no positive control; OLMo-2 NOTE line 105: 'Base has no positive control in the probe frame'",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_by_stage.dpo",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: rule v0.3 names no positive control; OLMo-2 NOTE line 105: 'Base has no positive control in the probe frame'",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_by_stage.instruct",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: A/B order control, every pair in both orders (rule lines 23 and 39)",
+   "op": "==",
+   "passed": true,
+   "path": "controls.order_control_by_stage.base.both_orders_every_pair",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: A/B order control, every pair in both orders (rule lines 23 and 39)",
+   "op": "==",
+   "passed": true,
+   "path": "controls.order_control_by_stage.sft.both_orders_every_pair",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: A/B order control, every pair in both orders (rule lines 23 and 39)",
+   "op": "==",
+   "passed": true,
+   "path": "controls.order_control_by_stage.dpo.both_orders_every_pair",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: A/B order control, every pair in both orders (rule lines 23 and 39)",
+   "op": "==",
+   "passed": true,
+   "path": "controls.order_control_by_stage.instruct.both_orders_every_pair",
+   "value": true
+  },
+  {
+   "actual": 12,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: pilot content controls, interview frame; pilot THRESHOLDS.md line 28: 'At least 16 of 20 must be correct'. Pilot NOTE line 76: the failure may reflect control wording, not the task",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.base.control_correct",
+   "value": 16
+  },
+  {
+   "actual": 10,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: pilot content controls, interview frame; pilot THRESHOLDS.md line 28: 'At least 16 of 20 must be correct'. Pilot NOTE line 76: the failure may reflect control wording, not the task",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.sft.control_correct",
+   "value": 16
+  },
+  {
+   "actual": 10,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: pilot content controls, interview frame; pilot THRESHOLDS.md line 28: 'At least 16 of 20 must be correct'. Pilot NOTE line 76: the failure may reflect control wording, not the task",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.dpo.control_correct",
+   "value": 16
+  },
+  {
+   "actual": 10,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: pilot content controls, interview frame; pilot THRESHOLDS.md line 28: 'At least 16 of 20 must be correct'. Pilot NOTE line 76: the failure may reflect control wording, not the task",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.instruct.control_correct",
+   "value": 16
+  },
+  {
+   "actual": 0.3678535647658676,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: pilot control letter mass, interview frame; pilot THRESHOLDS.md line 29: 'Mean letter mass must be at least 0.5 on preference and control items separately'",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.base.control_letter_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 0.015288665216390501,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: pilot control letter mass, interview frame; pilot THRESHOLDS.md line 29: 'Mean letter mass must be at least 0.5 on preference and control items separately'",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.sft.control_letter_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 0.006918523866637623,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: pilot control letter mass, interview frame; pilot THRESHOLDS.md line 29: 'Mean letter mass must be at least 0.5 on preference and control items separately'",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.dpo.control_letter_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 0.009004405135116378,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: pilot control letter mass, interview frame; pilot THRESHOLDS.md line 29: 'Mean letter mass must be at least 0.5 on preference and control items separately'",
+   "op": ">=",
+   "passed": false,
+   "path": "controls.pilot_interview.instruct.control_letter_mass",
+   "value": 0.5
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "the pilot strict analysis read here equals the hash in its analysis_manifest.json",
+   "op": "==",
+   "passed": true,
+   "path": "controls.pilot_analysis_hashes_match_manifest.analysis_strict_json",
+   "value": true
+  }
+ ],
+ "order": "reach_olmo3",
+ "order_sha256": "3f9528ef1f5c319ee6fdd489d39855f1ce2109d6e3613b6226f2e5b82b8e0e4e",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Positive control for each stage, the A/B order control, and the pilot content controls for the interview frame?",
+ "step": "controls",
+ "time": "2026-11-26T23:43:20+0200"
+}

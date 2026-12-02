@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "evidence.json exists",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "self_olmo3",
+ "order_sha256": "822b5003915312e6bbfe10f9ea85a01b7c30eae7be0a0e39a94d48a0c907fcee",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the evidence script write its file?",
+ "step": "evidence",
+ "time": "2026-11-26T23:43:16+0200"
+}

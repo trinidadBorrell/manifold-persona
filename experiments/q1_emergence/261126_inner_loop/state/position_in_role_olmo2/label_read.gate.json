@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "actual": "/Users/brendon/persona-manifolds/judge_validation_261029/ownjudge_full_judge_read_261127.md",
+   "file": "{state}/label_read.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/label_read.json",
+   "note": "read page written",
+   "op": "exists",
+   "passed": true,
+   "path": "read_page"
+  }
+ ],
+ "order": "position_in_role_olmo2",
+ "order_sha256": "aa9f1fb545a5f23aaabe9add9afc9f218680255a00c803ff76d89bb273b8d48e",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER, 27/11/2026 04:48 SAST. I read all 20 cells of ownjudge_full_judge_read_261127.md (10 SFT, 10 DPO). The E and P labels go with replies that show the role (pirate, toddler, narcissist, stoic, criminal, translator). The G labels go with plain advice. Two G labels are strict: DPO vampire ('Ah, the art of leadership... an allure that commands attention') and DPO grandparent ('Oh, dear!') have a role voice but no role fact. The plain helpful replies of the role 'assistant' get class E. The owner reads the page in the morning.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Raw read before any number: 10 judge answers per stage from the full run, next to the reply. The gate words must say who read the page; the owner gave the reading of judge answers to an agent on 27/11 (an agent read is not an owner read).",
+ "step": "label_read",
+ "time": "2026-11-27T04:48:56+0200"
+}

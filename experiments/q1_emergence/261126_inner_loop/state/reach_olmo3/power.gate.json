@@ -1,0 +1,41 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "rule v0.3 has no power check for a stage level or a stage change. Rule line 55 speaks only of the link test, which did not run on OLMo-3",
+   "op": "==",
+   "passed": false,
+   "path": "power.power_check_exists",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "no rule file sets a smallest change that matters; the owner has not set this number (pilot THRESHOLDS line 34 leaves it for a later full run). Smallest change seen: dpo->instruct -0.21 [-0.41, -0.005]",
+   "op": "==",
+   "passed": false,
+   "path": "power.threshold_set_by_owner",
+   "value": true
+  },
+  {
+   "actual": -0.20982109553098802,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "smallest absolute stage change seen (record)",
+   "op": "exists",
+   "passed": true,
+   "path": "power.smallest_change_seen.value"
+  }
+ ],
+ "order": "reach_olmo3",
+ "order_sha256": "3f9528ef1f5c319ee6fdd489d39855f1ce2109d6e3613b6226f2e5b82b8e0e4e",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Can the rule see the effect?",
+ "step": "power",
+ "time": "2026-11-26T23:43:20+0200"
+}

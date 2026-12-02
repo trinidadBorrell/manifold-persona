@@ -1,0 +1,92 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/base/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/base/manifest.json",
+   "note": "full_A base: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/sft/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/sft/manifest.json",
+   "note": "full_A sft: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/dpo/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/dpo/manifest.json",
+   "note": "full_A dpo: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/instruct/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_A/instruct/manifest.json",
+   "note": "full_A instruct: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/base/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/base/manifest.json",
+   "note": "full_B base: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/sft/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/sft/manifest.json",
+   "note": "full_B sft: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/dpo/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/dpo/manifest.json",
+   "note": "full_B dpo: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/instruct/manifest.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/gen/full_B/instruct/manifest.json",
+   "note": "full_B instruct: input check G1",
+   "op": "==",
+   "passed": true,
+   "path": "g1.passed",
+   "value": true
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Is the raw data safe and complete?",
+ "step": "full_gen",
+ "time": "2026-11-27T00:15:26+0200"
+}

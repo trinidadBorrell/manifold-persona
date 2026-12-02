@@ -38,9 +38,10 @@ from scipy.spatial.distance import pdist as _scipy_pdist
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from manifold_persona.extract import DEFAULT_SINK_FACTOR
 from manifold_persona.prompts_roles import build_role_records, render_prompts, list_roles
 
-SINK_FACTOR = 5.0   # a position is "massive" if |h| > SINK_FACTOR * median|h|
+SINK_FACTOR = DEFAULT_SINK_FACTOR   # a position is "massive" if |h| > SINK_FACTOR * median|h|
 
 
 def rule(title: str) -> None:
@@ -189,8 +190,9 @@ def q4_what_prompt_avg_measures(model, tokenizer, texts, layer, labels) -> None:
                   f"ratio = {between / within if within else float('nan'):>7.3f}")
 
 
-def q5_sink_is_one_over_T(model, tokenizer, texts, layer) -> None:
-    """Regression test: PC1 of the raw mean is 1/seq_len; the fix must remove it."""
+def q5_sink_is_one_over_T(model, tokenizer, texts, layer) -> bool:
+    """PC1 of the raw mean is 1/seq_len; the sink-excluded mean must not be. Uses the extractor's
+    sink factor with the same keep rule. Returns False if the sink-excluded view still shows it."""
     rule(f"Q5  is PC1 of prompt_avg just 1/sequence_length?  (hidden_states[{layer}])")
     sinks, raw, clean, T = [], [], [], []
     for t in texts:
@@ -211,6 +213,7 @@ def q5_sink_is_one_over_T(model, tokenizer, texts, layer) -> None:
     if dev == 0.0:
         print("  -> exactly constant, as causal attention requires: position 0 sees only itself.")
 
+    ok = True
     for nm, X in (("prompt_avg  (raw)", np.stack(raw)), ("prompt_avg  (sink-excluded)", np.stack(clean))):
         Xc = X - X.mean(0)
         u, s, vt = np.linalg.svd(Xc, full_matrices=False)
@@ -219,7 +222,14 @@ def q5_sink_is_one_over_T(model, tokenizer, texts, layer) -> None:
         print(f"\n{nm}")
         print(f"  PC1 explains {s[0] ** 2 / (s ** 2).sum() * 100:5.1f}% of variance")
         print(f"  |r(PC1, 1/T)| = {r:.4f}   dominant channel = {int(np.abs(vt[0]).argmax())}")
+        if not np.isfinite(r):
+            print("  -> UNDEFINED: all records have the same token count, so this check cannot run.")
+            ok = False
+            continue
         print(f"  -> {'ARTIFACT: PC1 is sequence length.' if r > 0.9 else 'OK: PC1 is not sequence length.'}")
+        if "excluded" in nm and r > 0.9:
+            ok = False
+    return ok
 
 
 def main() -> None:
@@ -245,7 +255,8 @@ def main() -> None:
     print(f"model has {L} blocks, hidden={model.config.hidden_size}; probing hidden_states[{layer}]")
 
     roles = list_roles()[: args.n_roles]
-    records = build_role_records(n_questions=args.n_questions, seed=args.seed, roles=roles)
+    records = build_role_records(n_questions=args.n_questions, seed=args.seed, roles=roles,
+                                 model_display=args.model.split("/")[-1])
     records = render_prompts(records, tokenizer)
     texts = [r.text for r in records]
     labels = [r.role for r in records]
@@ -257,9 +268,11 @@ def main() -> None:
     q2_layer_norm_profile(model, enc)
     q3_massive_activations(model, tokenizer, enc, layer)
     q4_what_prompt_avg_measures(model, tokenizer, texts, layer, labels)
-    q5_sink_is_one_over_T(model, tokenizer, texts, layer)
+    q5_ok = q5_sink_is_one_over_T(model, tokenizer, texts, layer)
 
     rule("done")
+    if not q5_ok:
+        raise SystemExit("Q5 failed: the sink-excluded mean still tracks sequence length, or the check could not run")
 
 
 if __name__ == "__main__":

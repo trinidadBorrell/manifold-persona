@@ -1,0 +1,18 @@
+{
+ "approved": "27/11/2026 00:35 SAST. Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "note": "SHA-256 pins of check G0 for OLMo-3 (olmo3_cross_role.check_rule_files). olmo2_rule_files and olmo2_analysis_code: the OLMo-2 files in 261114_cross_role (privileged-axis worktree), unchanged. olmo3_rule_files: this folder. The launcher refuses while 'approved' starts with PENDING.",
+ "olmo2_rule_files": {
+  "THRESHOLDS.md": "fc1e75c634c8a1a7b724dceed74acb39e438c876dece246e1d8df9716cf22e0d",
+  "THRESHOLDS_surprise.md": "9bd19235f1e6e389a7db95cc5eea44b843c7729f8d4d59b9e35a1677a3c2e357",
+  "approved_hashes.json": "22c6a66ff0428dd6707e69bf42a8518f2bb05138c71b1066178d85de45326592",
+  "surprise_rules_hash.json": "d94a3927d93467909e8513f73f3dbd9259e64035f60b519910065faa61c94ecb"
+ },
+ "olmo2_analysis_code": {
+  "cr_analysis.py": "0f24e55b42f7797aa59622c352efadb50175454a232183e967423a67ff3ef887",
+  "cr_common.py": "496633fd9334914732fa349eed4bd27977bc17b4f1775b5d2f835f9b60041a79",
+  "surprise_analysis.py": "aba2cf9e5688cc9815f1a8fb5b525f8886bf3da95778adf4299d3d7170e81bfb"
+ },
+ "olmo3_rule_files": {
+  "THRESHOLDS.md": "a677619195a3a5023de8c740afb10e955929f606e233168561d544b3712480d7"
+ }
+}

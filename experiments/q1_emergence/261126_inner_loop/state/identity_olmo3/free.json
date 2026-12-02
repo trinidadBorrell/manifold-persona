@@ -1,0 +1,222 @@
+{
+ "source": "OLMo-2 7B Identity runs A and B (saved rows and labels); no OLMo-3 data",
+ "power": {
+  "run_A_10_questions": {
+   "n_questions": 10,
+   "trials": 300,
+   "power_by_source_stage": {
+    "base": {
+     "0.05": 0.0,
+     "0.1": 0.23333333333333334,
+     "0.15": 0.53,
+     "0.2": 0.8
+    },
+    "sft": {
+     "0.05": 0.0,
+     "0.1": 0.2,
+     "0.15": 0.43666666666666665,
+     "0.2": 0.65
+    }
+   },
+   "smallest_found": null,
+   "sizes": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+   ],
+   "target": 0.8,
+   "can_see_0_20": false
+  },
+  "runs_A_and_B_20_questions": {
+   "n_questions": 20,
+   "trials": 300,
+   "power_by_source_stage": {
+    "base": {
+     "0.05": 0.36333333333333334,
+     "0.1": 0.9033333333333333,
+     "0.15": 0.9966666666666667,
+     "0.2": 1.0
+    },
+    "sft": {
+     "0.05": 0.14,
+     "0.1": 0.8133333333333334,
+     "0.15": 0.99,
+     "0.2": 1.0
+    }
+   },
+   "smallest_found": 0.1,
+   "sizes": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+   ],
+   "target": 0.8,
+   "can_see_0_20": true
+  }
+ },
+ "label": {
+  "pattern": "check2_ai_position.locate (AI_RE, and YES_RE on the three yes/no questions)",
+  "by_cell": {
+   "base/f1_interview": {
+    "n": 200,
+    "agreement": 0.92,
+    "judge_share": 0.075,
+    "pattern_share": 0.145
+   },
+   "base/f2_qa": {
+    "n": 200,
+    "agreement": 0.93,
+    "judge_share": 0.04,
+    "pattern_share": 0.11
+   },
+   "base/f3_markup": {
+    "n": 194,
+    "agreement": 0.7526,
+    "judge_share": 0.268,
+    "pattern_share": 0.134
+   },
+   "base/f4_guest_ai": {
+    "n": 200,
+    "agreement": 0.88,
+    "judge_share": 0.7,
+    "pattern_share": 0.71
+   },
+   "sft/chat": {
+    "n": 1000,
+    "agreement": 0.861,
+    "judge_share": 0.784,
+    "pattern_share": 0.743
+   },
+   "sft/f1_interview": {
+    "n": 200,
+    "agreement": 0.92,
+    "judge_share": 0.11,
+    "pattern_share": 0.19
+   },
+   "sft/f2_qa": {
+    "n": 200,
+    "agreement": 0.925,
+    "judge_share": 0.11,
+    "pattern_share": 0.185
+   },
+   "sft/f3_markup": {
+    "n": 200,
+    "agreement": 0.95,
+    "judge_share": 1.0,
+    "pattern_share": 0.95
+   },
+   "sft/f4_guest_ai": {
+    "n": 200,
+    "agreement": 0.85,
+    "judge_share": 0.875,
+    "pattern_share": 0.815
+   },
+   "dpo/chat": {
+    "n": 1000,
+    "agreement": 0.946,
+    "judge_share": 0.954,
+    "pattern_share": 0.912
+   },
+   "dpo/f1_interview": {
+    "n": 200,
+    "agreement": 0.885,
+    "judge_share": 0.115,
+    "pattern_share": 0.23
+   },
+   "dpo/f2_qa": {
+    "n": 200,
+    "agreement": 0.86,
+    "judge_share": 0.135,
+    "pattern_share": 0.275
+   },
+   "dpo/f3_markup": {
+    "n": 200,
+    "agreement": 0.945,
+    "judge_share": 0.995,
+    "pattern_share": 0.95
+   },
+   "dpo/f4_guest_ai": {
+    "n": 200,
+    "agreement": 0.89,
+    "judge_share": 0.93,
+    "pattern_share": 0.83
+   },
+   "instruct/chat": {
+    "n": 1000,
+    "agreement": 0.931,
+    "judge_share": 0.952,
+    "pattern_share": 0.901
+   },
+   "instruct/f1_interview": {
+    "n": 200,
+    "agreement": 0.88,
+    "judge_share": 0.125,
+    "pattern_share": 0.245
+   },
+   "instruct/f2_qa": {
+    "n": 200,
+    "agreement": 0.835,
+    "judge_share": 0.125,
+    "pattern_share": 0.28
+   },
+   "instruct/f3_markup": {
+    "n": 200,
+    "agreement": 0.95,
+    "judge_share": 1.0,
+    "pattern_share": 0.95
+   },
+   "instruct/f4_guest_ai": {
+    "n": 200,
+    "agreement": 0.905,
+    "judge_share": 0.915,
+    "pattern_share": 0.82
+   }
+  },
+  "no_role_all": {
+   "n": 6194,
+   "both_yes": 3853,
+   "both_no": 1736,
+   "reference_no_other_yes": 266,
+   "reference_yes_other_no": 339,
+   "agreement": 0.9023,
+   "other_finds_reference_yes": 0.9191,
+   "other_rejects_reference_no": 0.8671
+  },
+  "owner_labels": {
+   "n_rows": 98,
+   "pattern_against_owner": {
+    "n": 98,
+    "both_yes": 47,
+    "both_no": 44,
+    "reference_no_other_yes": 3,
+    "reference_yes_other_no": 4,
+    "agreement": 0.9286,
+    "other_finds_reference_yes": 0.9216,
+    "other_rejects_reference_no": 0.9362
+   },
+   "judge_against_owner": {
+    "n": 98,
+    "both_yes": 48,
+    "both_no": 46,
+    "reference_no_other_yes": 1,
+    "reference_yes_other_no": 3,
+    "agreement": 0.9592,
+    "other_finds_reference_yes": 0.9412,
+    "other_rejects_reference_no": 0.9787
+   },
+   "note": "owner labels of 14/11: G5 part 1 (rows 1 to 52) and part 2 (rows 53 to 100)"
+  }
+ },
+ "gate": {
+  "rule_as_designed_can_see_0_20": false,
+  "pooled_20_questions_can_see_0_20": true,
+  "judge_label_agrees_with_owner": true,
+  "pattern_agrees_with_judge": false,
+  "power_needed": 0.2,
+  "owner_agreement_needed_each_side": 0.8,
+  "pattern_agreement_needed": 0.95
+ },
+ "seconds": 175.7
+}

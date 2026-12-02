@@ -8,6 +8,8 @@ Token: Modal secret `hf-write`, never printed. Owner, 13 Nov: "Yes upload now".
   .venv/bin/modal run experiments/q1_emergence/261112_modal_gpu/hf_upload.py --batch 261113_analysis # own-reply analysis v1.2
   .venv/bin/modal run experiments/q1_emergence/261112_modal_gpu/hf_upload.py --batch 261113_analysis_b # the same, code revision b
   .venv/bin/modal run experiments/q1_emergence/261112_modal_gpu/hf_upload.py --batch 261113_length_verify # length check
+  .venv/bin/modal run experiments/q1_emergence/261112_modal_gpu/hf_upload.py --batch 261113_cross_read  # cross-read
+  .venv/bin/modal run experiments/q1_emergence/261112_modal_gpu/hf_upload.py --batch 261113_cross_read_no_role_prompt
 """
 import json
 from pathlib import Path
@@ -45,6 +47,10 @@ BATCHES = {  # batch -> {path on the outputs volume: path in the dataset}
  "261113_analysis": {"analysis_v12": f"{OWN}/analysis_v12"},
  "261113_analysis_b": {"analysis_v12b": f"{OWN}/analysis_v12b"},
  "261113_length_verify": {"length_control/verify": f"{E}/261113_reply_length_control/verify"},
+ "261113_cross_read": {f"cross_read/{t}": f"{E}/261113_cross_read/{d}"
+                       for t, d in (("smoke", "run_smoke"), ("full", "run_full"), ("analysis", "analysis"))},
+ "261113_cross_read_no_role_prompt": {f"cross_read_no_role_prompt/{t}": f"{E}/261113_cross_read_no_role_prompt/{d}"
+                                      for t, d in (("smoke", "run_smoke"), ("full", "run_full"), ("analysis", "analysis"))},
 }
 MESSAGES = {
     "261113": "12-13 Nov Modal runs: coin-flip (smoke, full), Instruct prompt-only C3 (smoke, full), "
@@ -54,6 +60,9 @@ MESSAGES = {
     "261113_analysis": "13 Nov: own-reply analysis under THRESHOLDS v1.2 (prep, 30 sources, power check, results)",
     "261113_analysis_b": "13 Nov: own-reply analysis v1.2, code revision b after the Codex review (same rules, seed and draws)",
     "261113_length_verify": "13 Nov: length control, saved-array check (verify_outputs.py) for Instruct, SFT and DPO",
+    "261113_cross_read": "13 Nov: cross-read (SFT reads DPO's own replies, DPO reads SFT's): smoke, full states, analysis, logs",
+    "261113_cross_read_no_role_prompt": "13 Nov: cross-read with no role prompt (SFT and DPO read both stages' replies, "
+                                        "no system message): smoke, full states, analysis, logs",
 }
 SKIP = {"acts_parts", "rows.partial.jsonl"}  # working files; the final arrays and rows are uploaded
 HERE = Path(__file__).resolve().parent

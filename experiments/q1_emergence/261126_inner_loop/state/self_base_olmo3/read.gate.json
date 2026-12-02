@@ -1,0 +1,22 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "note": "261114 THRESHOLDS.md line 67: 'A failed check gives no reading.' The analysis writes refused = true and no number when a check fails",
+   "op": "==",
+   "passed": true,
+   "path": "refused",
+   "value": false
+  }
+ ],
+ "order": "self_base_olmo3",
+ "order_sha256": "93b49d59e1abfc7b84006a4dead3ffb96a16bd25f28f810c3c55c49915124ba7",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the analysis accept its checks (G0, G1, C2, C3, precondition, the 261120 digest)?",
+ "step": "read",
+ "time": "2026-11-27T00:49:08+0200"
+}

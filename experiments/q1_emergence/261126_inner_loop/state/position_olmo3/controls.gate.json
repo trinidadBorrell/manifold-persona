@@ -1,0 +1,102 @@
+{
+ "checks": [
+  {
+   "actual": 0.9189055957611926,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "orientation, sft, full view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.sft_full_s17.profile_corr",
+   "value": 0.5
+  },
+  {
+   "actual": 0.7953231017258687,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "orientation, sft, first16 view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.sft_first16_s17.profile_corr",
+   "value": 0.5
+  },
+  {
+   "actual": 0.9981142534642615,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "orientation, dpo, full view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.dpo_full_s17.profile_corr",
+   "value": 0.5
+  },
+  {
+   "actual": 0.915832718774635,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "orientation, dpo, first16 view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.dpo_first16_s17.profile_corr",
+   "value": 0.5
+  },
+  {
+   "actual": 1.0,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "orientation, instruct, full view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.instruct_full_s17.profile_corr",
+   "value": 0.5
+  },
+  {
+   "actual": 0.9216223627561054,
+   "file": "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_position/results/results_v12.json",
+   "note": "orientation, instruct, first16 view: profile correlation with Instruct at least 0.5 (THRESHOLDS v1.2 line 88)",
+   "op": ">=",
+   "passed": true,
+   "path": "report_only.sources.instruct_first16_s17.profile_corr",
+   "value": 0.5
+  },
+  {
+   "actual": 0.0,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "dropped draws: at most 1% in every gated source (THRESHOLDS v1.2 line 89)",
+   "op": "<=",
+   "passed": true,
+   "path": "controls.dropped.max_dropped_share",
+   "value": 0.01
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "the text baseline and state minus text were computed (report only, THRESHOLDS v1.2 lines 79-83; not a gate)",
+   "op": "==",
+   "passed": true,
+   "path": "controls.text_baseline.present",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "THRESHOLDS v1.2 names no positive control. P1 and P2 plant shifts in the default rows; they test the measure, not the model",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_exists",
+   "value": true
+  }
+ ],
+ "order": "position_olmo3",
+ "order_sha256": "739f9ab3a9742aad7c3497baa09c2b4315c12509d160ae35fdd22e389e7ce887",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Positive control and the other controls that the rules name.",
+ "step": "controls",
+ "time": "2026-11-26T23:43:35+0200"
+}

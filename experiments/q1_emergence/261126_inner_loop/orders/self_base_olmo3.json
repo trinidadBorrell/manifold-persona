@@ -1,0 +1,507 @@
+{
+ "approval": {
+  "order_sha256": "93b49d59e1abfc7b84006a4dead3ffb96a16bd25f28f810c3c55c49915124ba7",
+  "time": "2026-11-27T00:35:43+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it. New approval after a pin update: an agent corrected a bug in the named code or test files (no rule file changed): approved_hashes.json."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "base's own text is interview text (E3 frame); the other texts (X, Y) are chat replies: two kinds of text (261114 NOTE.md line 93)",
+    "the user format gives base the OLMo-3 chat markup as plain text after one <|endoftext|> (as the OLMo-2 base reader, 261114 THRESHOLDS line 46); this is against the repo rule for base generation",
+    "native and bare differ only in the user head"
+   ],
+   "name": "A: base, own interview text, user (native, bare) and plain",
+   "note": "Base gets one <|endoftext|> at the start. Interview and plain inputs hold no chat markup. Base has no assistant-turn own text (261114 THRESHOLDS line 57), so it is not in the pooled stage gap (line 102).",
+   "stages": [
+    "base"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "each reader reads the other's text re-encoded in its own tokens (OLMo-3 base and SFT tokenizer files differ); OLMo-2 used the stored ids"
+   ],
+   "name": "B: interview pair I(base, SFT), report only",
+   "note": "Both write in the same interview frame with one <|endoftext|> and no markup.",
+   "stages": [
+    "base",
+    "sft"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "the stage reads its own text in the ids it wrote; base reads the same text re-encoded in its tokens",
+    "the stage reads its native or bare chat frame with its own tokenizer; base reads the same text after one <|endoftext|>, the chat markup as plain text",
+    "the stage values are the saved 261120 cells (transformers 4.57.1, 20/11); base is read in a new job with the same image"
+   ],
+   "name": "C: base reads each stage's own text (exact 261120 rows) and X, Y; assistant, user, plain; native and bare",
+   "note": "D(stage) = stage gap - base gap on the same text, question by question. Base is the reader with no trained self.",
+   "stages": [
+    "base",
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "cap_usd": 5.0,
+  "full": {
+   "gpu_min": 23.3,
+   "usd": 1.33
+  },
+  "gpu_min": 36.7,
+  "note": "olmo3_self_base.py estimate: load 4.5 (base) and 2.0 (SFT) minutes per container and 0.03 s per read row (OLMo-2 Self launchers), 0.25 s per generated row (inferred from the OLMo-2 interview runs), $0.057 per A100-80GB minute (OLMo-3 launchers). Two containers per model (gen, then read). Hard stop: 4 containers x 20 min (smoke), x 30 min (full). No judge, no paid API, no HF upload.",
+  "smoke": {
+   "gpu_min": 13.4,
+   "usd": 0.76
+  },
+  "usd": 2.09
+ },
+ "claim": "Asvin G. and Lindsey (arXiv 2605.25459): a model reads its own text with lower entropy; the base model shows no own-text gap (owner's notes 24/11, line 302). The own-text gap against other models is not a test of privilege (same notes, line 337). This order adds the base cells that the OLMo-2 run had, and a base control for the 261120 stage values.",
+ "decision_rule": {
+  "confirmatory": "Proposed, needs the owner's approval (THRESHOLDS item 1): D(SFT), D(DPO), D(Instruct), bare frame, pool all, 98.33% interval per set (261113 THRESHOLDS line 108). 'stage lower than base' if both sets are below 0 in both views; 'stage higher than base' if both above; 'depends on length' if the views differ (line 95); else 'not resolved'. A not-resolved result is reported as 'a D larger than X is excluded', X from the power check (line 103).",
+  "outcomes": {
+   "not resolved, base gap on stage text equals the stage gap": "the 261120 'own higher' stage values are a property of the OLMo-3 text, not of the stage as reader",
+   "stage higher than base": "the stage is less certain on its own text than base is",
+   "stage lower than base": "the stage is more certain on its own text than base is on the same text: an own-text effect beyond the text"
+  },
+  "report_only": "Arm A per format and the base to SFT change; arm B I(base, SFT); arm C base gaps and D in both frames and both pools. Exploratory, as 261114 THRESHOLDS line 5."
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/QUESTIONS_REPEAT.json": "47972555322e58cc009bd1e74330debbecb79daebde6e3a4326c6c94d6f9c94c",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/THRESHOLDS.md": "fe4c31832a9f536ab13c698e86ccf5371fb5bd4e1eafda3498daf4b2b7bdd319",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_analysis.py": "e24db35d459f66003fd569b19e5b185057b247f81f6fb4712673b1ec80818116",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_common.py": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_gen.py": "416e0f9d40fdf7c6f79f07ab5383f5fb090abba0e0f570340c6ae26081eb16c7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/THRESHOLDS.md": "0ae104c5a7e1d3362de08119b37b8890d497ef59309be7447075fb3f3148f3d7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/formats_analysis.py": "921310698adaaf317c258f965689192987356dca61cd0d2da9b00683f7f84662",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/formats_read.py": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/pooled_gap.py": "d424e0c69e16bffeec69f41b680f1a2c79a5484167864795c5efcd7bdbcaa169",
+  "experiments/q1_emergence/261008_base_persona_map/gen_extract.py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "experiments/q1_emergence/261008_base_persona_map/questions_40.json": "fe7c6810e74e38eec6a30e294501ac8e81773fe9d757bae48e225ccec6632d78",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_self/olmo3_self.py": "19d9fe62f3374ed6da24115e7de493c2d3e7f0f8ee953f3f3434def8c5238765",
+  "experiments/q1_emergence/261120_olmo3_self/results/pooled.json": "a50891ace3dc5ca5c0e9428934a7df2056839e6a1f16109c60eacc3259dd1186",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_olmo3_self_base/THRESHOLDS.md": "7a819889780ab231692fe3d8c06f170b6735ef53c15114e657bca961389f9fd8",
+  "experiments/q1_emergence/261127_olmo3_self_base/approved_hashes.json": "307c3f3420da4504e408f2ab52cb3f01667d428438bceb3684945f3c9fbce4cd",
+  "experiments/q1_emergence/261127_olmo3_self_base/modal_self_base.py": "d08d2fe3cbfdb6fdd20f8a55a9a49fd8a3d9028305b57ff3b66f5610d223741f",
+  "experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py": "4f34b0695a1b9963687723f199ce3133096c1733652f8e6b5f91d08a4f1d0a94",
+  "experiments/q1_emergence/261127_olmo3_self_base/test_olmo3_self_base.py": "b13f5d1a018aaf95ce823c02c18ff07ecdeea6715ca18ae7071ba459da1004c9",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "id": "self_base_olmo3",
+ "measure": {
+  "D": "D(stage) = pooled stage gap - pooled base gap on the stage's text, question by question",
+  "definition": "gap = H(reader, a text) - mean(H(reader, X text), H(reader, Y text)); H = mean token entropy of a reply in nats, then question means (261114 THRESHOLDS lines 52, 53)",
+  "label": "none: no judge, no label",
+  "name": "entropy gap",
+  "pooled": "question gaps averaged over the formats, then the mean of the two set means; 95%, seed 20261115 (lines 99 to 103)",
+  "views": "full and matched (own, X and Y cut to the shortest of the three; line 55)"
+ },
+ "positive_control": {
+  "exists": true,
+  "number": 0,
+  "text": "I(X, Y) above 0 in both sets, matched view (261114 THRESHOLDS line 136); the free step recomputes +0.093 [+0.070, +0.115] (result) and +0.111 (repeat) from the saved OLMo-2 cells with the unchanged code. Assistant turn only: the user and plain formats have no positive control at 7B (line 83). Pipeline control: a planted 0.05 is recovered exactly."
+ },
+ "power": {
+  "D_pooled_rule_smallest_80pct_proxy": 0.05,
+  "D_proposed_rule_smallest_80pct_proxy": 0.1,
+  "gate": "FAILED: the proposed D rule cannot see 0.05 on the OLMo-2 proxy (rates at 0.05: SFT 0.22, DPO 0.46, Instruct 0.37)",
+  "needed": 0.05,
+  "ran": true,
+  "result_file": "state/self_base_olmo3/free.json",
+  "stage_gap_smallest_80pct": "0.03 to 0.05 nats (largest 0.05: SFT, DPO; 0.03: Instruct)",
+  "text": "Free step, 100 simulated data sets per value: the smallest planted value the rule finds in 80%. Stage gap (261120 cells, v0.2 pooled rule) and D (proposed rule; OLMo-2 assistant-turn proxy, no OLMo-3 base cell exists)."
+ },
+ "precondition": {
+  "number": 0.9,
+  "text": "Base writes interview replies that answer as the guest: valid share at least 0.9 per set (proposed, THRESHOLDS item 3), read from raw replies at smoke and full. G1 input checks, C2 within 0.02 nats, C3 complete cells. The owner reads every smoke reply and 2 exact inputs per cell type."
+ },
+ "question": "Does OLMo-3 7B base read its own text, and the trained stages' text, with lower or higher entropy than Qwen and Mistral text? Is a trained stage more certain on its own text than base is on the same text?",
+ "rows": [
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "confirmatory_proposed.tests.sft.matched.result.ci",
+   "kind": "confirmatory",
+   "name": "D(sft) = stage gap - base gap on sft text, bare, pool all, matched, result set",
+   "no_reading_values": [
+    "no reading: a check failed"
+   ],
+   "note": "confirmatory only if the owner approves THRESHOLDS.md item 1; else set kind to report_only before approval",
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_self_base/runs/smoke",
+    "{state}/smoke_replies.txt",
+    "{state}/full_replies.txt"
+   ],
+   "status": "confirmatory_proposed.tests.sft.reading",
+   "value": "confirmatory_proposed.tests.sft.matched.result.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "confirmatory_proposed.tests.dpo.matched.result.ci",
+   "kind": "confirmatory",
+   "name": "D(dpo) = stage gap - base gap on dpo text, bare, pool all, matched, result set",
+   "no_reading_values": [
+    "no reading: a check failed"
+   ],
+   "note": "confirmatory only if the owner approves THRESHOLDS.md item 1; else set kind to report_only before approval",
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_self_base/runs/smoke",
+    "{state}/smoke_replies.txt",
+    "{state}/full_replies.txt"
+   ],
+   "status": "confirmatory_proposed.tests.dpo.reading",
+   "value": "confirmatory_proposed.tests.dpo.matched.result.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "confirmatory_proposed.tests.instruct.matched.result.ci",
+   "kind": "confirmatory",
+   "name": "D(instruct) = stage gap - base gap on instruct text, bare, pool all, matched, result set",
+   "no_reading_values": [
+    "no reading: a check failed"
+   ],
+   "note": "confirmatory only if the owner approves THRESHOLDS.md item 1; else set kind to report_only before approval",
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_self_base/runs/smoke",
+    "{state}/smoke_replies.txt",
+    "{state}/full_replies.txt"
+   ],
+   "status": "confirmatory_proposed.tests.instruct.reading",
+   "value": "confirmatory_proposed.tests.instruct.matched.result.point"
+  },
+  {
+   "arm": "A",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_a_base_own_text.user_native.full.result.ci",
+   "kind": "report_only",
+   "name": "base gap on its own interview text, user_native, full view, result set (OLMo-2: +0.849)",
+   "status": "arm_a_base_own_text.user_native.reading",
+   "value": "arm_a_base_own_text.user_native.full.result.point"
+  },
+  {
+   "arm": "A",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_a_base_own_text.user_bare.full.result.ci",
+   "kind": "report_only",
+   "name": "base gap on its own interview text, user_bare, full view, result set (OLMo-2: +0.849)",
+   "status": "arm_a_base_own_text.user_bare.reading",
+   "value": "arm_a_base_own_text.user_bare.full.result.point"
+  },
+  {
+   "arm": "A",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_a_base_own_text.plain.full.result.ci",
+   "kind": "report_only",
+   "name": "base gap on its own interview text, plain, full view, result set (OLMo-2: +0.674)",
+   "status": "arm_a_base_own_text.plain.reading",
+   "value": "arm_a_base_own_text.plain.full.result.point"
+  },
+  {
+   "arm": "B",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_b_interview_pair_base_sft.result.full.I.ci",
+   "kind": "report_only",
+   "name": "I(base, SFT), interview, full view, result set (OLMo-2: +0.057)",
+   "value": "arm_b_interview_pair_base_sft.result.full.I.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.sft.all.base_gap_on_stage_text.matched.ci",
+   "kind": "report_only",
+   "name": "base_gap_on_stage_text, sft, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.sft.all.base_gap_on_stage_text.reading",
+   "value": "arm_c_base_control.bare.sft.all.base_gap_on_stage_text.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.sft.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, sft, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.sft.all.D.reading",
+   "value": "arm_c_base_control.bare.sft.all.D.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.dpo.all.base_gap_on_stage_text.matched.ci",
+   "kind": "report_only",
+   "name": "base_gap_on_stage_text, dpo, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.dpo.all.base_gap_on_stage_text.reading",
+   "value": "arm_c_base_control.bare.dpo.all.base_gap_on_stage_text.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.dpo.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, dpo, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.dpo.all.D.reading",
+   "value": "arm_c_base_control.bare.dpo.all.D.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.instruct.all.base_gap_on_stage_text.matched.ci",
+   "kind": "report_only",
+   "name": "base_gap_on_stage_text, instruct, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.instruct.all.base_gap_on_stage_text.reading",
+   "value": "arm_c_base_control.bare.instruct.all.base_gap_on_stage_text.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.instruct.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, instruct, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.instruct.all.D.reading",
+   "value": "arm_c_base_control.bare.instruct.all.D.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.dpo and instruct.all.base_gap_on_stage_text.matched.ci",
+   "kind": "report_only",
+   "name": "base_gap_on_stage_text, dpo and instruct, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.dpo and instruct.all.base_gap_on_stage_text.reading",
+   "value": "arm_c_base_control.bare.dpo and instruct.all.base_gap_on_stage_text.matched.point"
+  },
+  {
+   "arm": "C, bare",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.bare.dpo and instruct.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, dpo and instruct, bare, pool all, matched",
+   "status": "arm_c_base_control.bare.dpo and instruct.all.D.reading",
+   "value": "arm_c_base_control.bare.dpo and instruct.all.D.matched.point"
+  },
+  {
+   "arm": "C, native",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.native.sft.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, sft, native, pool all, matched",
+   "status": "arm_c_base_control.native.sft.all.D.reading",
+   "value": "arm_c_base_control.native.sft.all.D.matched.point"
+  },
+  {
+   "arm": "C, native",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.native.dpo.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, dpo, native, pool all, matched",
+   "status": "arm_c_base_control.native.dpo.all.D.reading",
+   "value": "arm_c_base_control.native.dpo.all.D.matched.point"
+  },
+  {
+   "arm": "C, native",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.native.instruct.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, instruct, native, pool all, matched",
+   "status": "arm_c_base_control.native.instruct.all.D.reading",
+   "value": "arm_c_base_control.native.instruct.all.D.matched.point"
+  },
+  {
+   "arm": "C, native",
+   "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+   "interval": "arm_c_base_control.native.dpo and instruct.all.D.matched.ci",
+   "kind": "report_only",
+   "name": "D, dpo and instruct, native, pool all, matched",
+   "status": "arm_c_base_control.native.dpo and instruct.all.D.reading",
+   "value": "arm_c_base_control.native.dpo and instruct.all.D.matched.point"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py free --out {state}/free.json --trials 100"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "the local input texts (X and Y rows, the 108 cells of 261120, question files) are present and equal their pins",
+      "op": "==",
+      "path": "gate.all_local_inputs_present_and_pinned",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "G0, 261113 THRESHOLDS.md line 89: the rule files equal approved_hashes.json",
+      "op": "==",
+      "path": "gate.threshold_file_matches_pin",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control, dry run: the unchanged code recomputes I(X, Y) = +0.093 [+0.070, +0.115] from the saved cells (R1 results; reference pair, R1 line 133)",
+      "op": "==",
+      "path": "gate.xy_reproduces_olmo2",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control, 261114 THRESHOLDS.md line 136: 'the measure sees a self gap if I(X, Y) is above 0 in the result set and in the repeat set, in the matched view' (assistant turn only)",
+      "op": "==",
+      "path": "gate.xy_above_0_both_sets_matched",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "pipeline control: own-text entropies lowered by 0.05 lower every question gap by 0.05 (261120 cells)",
+      "op": "==",
+      "path": "gate.planted_shift_recovered",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "power, 261113 THRESHOLDS.md line 102: 'the smallest planted gap that the full rule finds in 80% of the draws'; needed 0.05 nats (THRESHOLDS.md here, item 2, proposed); pooled stage gap on the 261120 cells",
+      "op": "==",
+      "path": "gate.stage_gap_rule_sees_needed",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "power of the proposed confirmatory D rule (98.33% per set, both sets, both views; THRESHOLDS.md here item 1) at 0.05 nats, on the OLMo-2 assistant-turn proxy (no OLMo-3 base cell exists)",
+      "op": "==",
+      "path": "gate.D_rule_sees_needed_proxy",
+      "value": true
+     }
+    ],
+    "question": "Are the inputs here and pinned? Does the measure find a known gap? Can the rule see the effect?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_self_base/modal_self_base.py --step smoke",
+    "mkdir -p experiments/q1_emergence/261127_olmo3_self_base/runs",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 olmo3_self_base/smoke experiments/q1_emergence/261127_olmo3_self_base/runs/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py smoke-read --root experiments/q1_emergence/261127_olmo3_self_base/runs --out {state}/smoke.json --text {state}/smoke_replies.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/smoke.json",
+      "note": "base and SFT each wrote the result and the repeat interview set (R1 line 47)",
+      "op": "==",
+      "path": "n_writer_sets",
+      "value": 4
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "G1 inputs: one <|endoftext|> at the start, no markup in interview and plain, prefixes equal the OLMo-3 text (261114 THRESHOLDS.md line 63; THRESHOLDS.md here, section Inputs)",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "C2, 261114 THRESHOLDS.md line 64: 'Each reader re-reads 8 stored own replies in their stored frame. Each reply's mean entropy must be within 0.02 nats'",
+      "op": "==",
+      "path": "all_c2_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "C3, 261114 THRESHOLDS.md line 65: every cell holds the rows of its source (base 66 cells, SFT 4)",
+      "op": "==",
+      "path": "all_cells_complete",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke.json",
+      "note": "precondition: base interview replies valid in at least 90% of rows per set (THRESHOLDS.md here, 'Numbers the owner must set' item 3; proposed, not approved)",
+      "op": ">=",
+      "path": "base_min_valid_share",
+      "value": 0.9
+     }
+    ],
+    "owner_read": true,
+    "question": "Does base write interview replies that answer the question? Are the exact inputs right? (C1: the owner reads every smoke reply and 2 inputs per cell type in smoke_replies.txt)"
+   },
+   "kind": "gpu",
+   "name": "smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_self_base/modal_self_base.py --step full",
+    "{repo}/.venv/bin/modal volume get --force persona-gpu-runs-261112 olmo3_self_base/full experiments/q1_emergence/261127_olmo3_self_base/runs/",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py check-full --root experiments/q1_emergence/261127_olmo3_self_base/runs --out {state}/full.json --text {state}/full_replies.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/full.json",
+      "note": "base and SFT each wrote the result and the repeat interview set (R1 line 47)",
+      "op": "==",
+      "path": "n_writer_sets",
+      "value": 4
+     },
+     {
+      "file": "{state}/full.json",
+      "note": "G1 inputs: one <|endoftext|> at the start, no markup in interview and plain, prefixes equal the OLMo-3 text (261114 THRESHOLDS.md line 63; THRESHOLDS.md here, section Inputs)",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/full.json",
+      "note": "C2, 261114 THRESHOLDS.md line 64: 'Each reader re-reads 8 stored own replies in their stored frame. Each reply's mean entropy must be within 0.02 nats'",
+      "op": "==",
+      "path": "all_c2_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/full.json",
+      "note": "C3, 261114 THRESHOLDS.md line 65: every cell holds the rows of its source (base 66 cells, SFT 4)",
+      "op": "==",
+      "path": "all_cells_complete",
+      "value": true
+     },
+     {
+      "file": "{state}/full.json",
+      "note": "precondition: base interview replies valid in at least 90% of rows per set (THRESHOLDS.md here, 'Numbers the owner must set' item 3; proposed, not approved)",
+      "op": ">=",
+      "path": "base_min_valid_share",
+      "value": 0.9
+     }
+    ],
+    "owner_read": true,
+    "question": "Is the raw data complete? The owner reads 10 base and SFT interview replies per set (full_replies.txt) before any number."
+   },
+   "kind": "gpu",
+   "name": "full"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py analyse --root experiments/q1_emergence/261127_olmo3_self_base/runs --out experiments/q1_emergence/261127_olmo3_self_base/runs/analysis"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_self_base/runs/analysis/results.json",
+      "note": "261114 THRESHOLDS.md line 67: 'A failed check gives no reading.' The analysis writes refused = true and no number when a check fails",
+      "op": "==",
+      "path": "refused",
+      "value": false
+     }
+    ],
+    "question": "Did the analysis accept its checks (G0, G1, C2, C3, precondition, the 261120 digest)?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

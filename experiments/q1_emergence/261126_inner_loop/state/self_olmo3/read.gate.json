@@ -1,0 +1,42 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "261120_olmo3_self holds no THRESHOLDS.md and no NOTE.md (folder listing)",
+   "op": "==",
+   "passed": false,
+   "path": "read.frozen_rule_for_this_run_exists",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "261114 THRESHOLDS.md line 5: 'Exploratory: no reading here is confirmatory.' Line 105: the pooled readings are exploratory. No frozen rule defines a confirmatory test for this run",
+   "op": "==",
+   "passed": false,
+   "path": "read.confirmatory_test_defined",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "pooled.json gives a v0.2 reading for every pooled 'all' matched value",
+   "op": "==",
+   "passed": true,
+   "path": "read.all_pooled_all_matched_have_reading",
+   "value": true
+  }
+ ],
+ "order": "self_olmo3",
+ "order_sha256": "822b5003915312e6bbfe10f9ea85a01b7c30eae7be0a0e39a94d48a0c907fcee",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Did a frozen rule give a reading?",
+ "step": "read",
+ "time": "2026-11-26T23:43:17+0200"
+}

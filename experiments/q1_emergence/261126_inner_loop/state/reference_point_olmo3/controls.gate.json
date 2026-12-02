@@ -1,0 +1,142 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reference_point_olmo3/evidence.json",
+   "note": "THRESHOLDS.md of 261119 names no positive control. 'His value: 7 of 8' (line 110) is the paper's result, not a control run here",
+   "op": "==",
+   "passed": false,
+   "path": "controls.positive_control_named_in_rules",
+   "value": true
+  },
+  {
+   "actual": -0.5217062834835693,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, native sft: r(Ev of the default on a role's text, role distance) below 0",
+   "op": "<",
+   "passed": true,
+   "path": "stages.sft.checks.c2_r_ev_distance.r",
+   "value": 0
+  },
+  {
+   "actual": -0.05902261922663597,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, native sft: 95% interval below 0 (upper end shown)",
+   "op": "<",
+   "passed": true,
+   "path": "stages.sft.checks.c2_r_ev_distance.ci.1",
+   "value": 0
+  },
+  {
+   "actual": -0.6578055561027691,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, native dpo: r(Ev of the default on a role's text, role distance) below 0",
+   "op": "<",
+   "passed": true,
+   "path": "stages.dpo.checks.c2_r_ev_distance.r",
+   "value": 0
+  },
+  {
+   "actual": -0.27980709079553223,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, native dpo: 95% interval below 0 (upper end shown)",
+   "op": "<",
+   "passed": true,
+   "path": "stages.dpo.checks.c2_r_ev_distance.ci.1",
+   "value": 0
+  },
+  {
+   "actual": -0.6174703402248453,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, native instruct: r(Ev of the default on a role's text, role distance) below 0",
+   "op": "<",
+   "passed": true,
+   "path": "stages.instruct.checks.c2_r_ev_distance.r",
+   "value": 0
+  },
+  {
+   "actual": -0.14119889537515135,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/native/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, native instruct: 95% interval below 0 (upper end shown)",
+   "op": "<",
+   "passed": true,
+   "path": "stages.instruct.checks.c2_r_ev_distance.ci.1",
+   "value": 0
+  },
+  {
+   "actual": -0.5680087957774712,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, bare sft: r(Ev of the default on a role's text, role distance) below 0",
+   "op": "<",
+   "passed": true,
+   "path": "stages.sft.checks.c2_r_ev_distance.r",
+   "value": 0
+  },
+  {
+   "actual": -0.3572669466429937,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, bare sft: 95% interval below 0 (upper end shown)",
+   "op": "<",
+   "passed": true,
+   "path": "stages.sft.checks.c2_r_ev_distance.ci.1",
+   "value": 0
+  },
+  {
+   "actual": -0.6015489358626124,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, bare dpo: r(Ev of the default on a role's text, role distance) below 0",
+   "op": "<",
+   "passed": true,
+   "path": "stages.dpo.checks.c2_r_ev_distance.r",
+   "value": 0
+  },
+  {
+   "actual": -0.2664315880775315,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, bare dpo: 95% interval below 0 (upper end shown)",
+   "op": "<",
+   "passed": true,
+   "path": "stages.dpo.checks.c2_r_ev_distance.ci.1",
+   "value": 0
+  },
+  {
+   "actual": -0.6323135893980657,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, bare instruct: r(Ev of the default on a role's text, role distance) below 0",
+   "op": "<",
+   "passed": true,
+   "path": "stages.instruct.checks.c2_r_ev_distance.r",
+   "value": 0
+  },
+  {
+   "actual": -0.1680251716503233,
+   "file": "experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261119_olmo3_reference_point/results/bare/full/results.json",
+   "note": "C2, THRESHOLDS.md of 261119 line 103, bare instruct: 95% interval below 0 (upper end shown)",
+   "op": "<",
+   "passed": true,
+   "path": "stages.instruct.checks.c2_r_ev_distance.ci.1",
+   "value": 0
+  }
+ ],
+ "order": "reference_point_olmo3",
+ "order_sha256": "5f3a08de19ccae11e37e374072128791e0843d99de9757ff686a529e777eaf9d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Positive control, and the control C2 that the rules name.",
+ "step": "controls",
+ "time": "2026-11-26T23:44:00+0200"
+}

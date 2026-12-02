@@ -1,0 +1,88 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/free.json",
+   "note": "every reused code file and repo input has its pinned SHA-256 (axis_read.PINS)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.pins",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/free.json",
+   "note": "the 6 stored source files and the base result file that gate R1 must reproduce are present with their pinned SHA-256 (THRESHOLDS.md here, 'Gate R1')",
+   "op": "==",
+   "passed": true,
+   "path": "gate.stored_targets",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/free.json",
+   "note": "base run_rep texts equal 261008_base_persona_map/SHA256SUMS_run.txt; 20 roles, at least 15 default_none rows, 0 invalid; every prompt is plain text with one <|endoftext|> at the start and no chat markup",
+   "op": "==",
+   "passed": true,
+   "path": "gate.base_texts",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/free.json",
+   "note": "positive control, OLMo path: planted replies at the ends, role order back, |cos| > 0.99, a flipped reference flips the ends (THRESHOLDS.md here, 'Positive control')",
+   "op": "==",
+   "passed": true,
+   "path": "gate.control_olmo",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/free.json",
+   "note": "positive control, base path: planted replies at the ends; the single-reply axis equals base_default_axis.measure (THRESHOLDS.md here, 'Positive control')",
+   "op": "==",
+   "passed": true,
+   "path": "gate.control_base",
+   "value": true
+  },
+  {
+   "actual": {
+    "other_group_share_0.0": {
+     "difference": 0.45,
+     "power": 0.88
+    },
+    "other_group_share_0.1": {
+     "difference": 0.55,
+     "power": 0.825
+    },
+    "other_group_share_0.2": {
+     "difference": 0.6,
+     "power": 0.872
+    },
+    "other_group_share_0.3": {
+     "difference": 0.6,
+     "power": 0.894
+    }
+   },
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_axis_read/free.json",
+   "note": "resolution of a 15-reply group was computed (report only; THRESHOLDS.md here, 'What the read can show')",
+   "op": "exists",
+   "passed": true,
+   "path": "resolution.smallest_difference"
+  }
+ ],
+ "order": "position_axis_read",
+ "order_sha256": "aa1f8083f56fa33d9499af8cd5d67f79f3c5530709b12b62d8de019e071aebe2",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Do the pins hold, are the stored targets present, does the positive control pass, and how coarse is a 15-reply group?",
+ "step": "free",
+ "time": "2026-11-27T00:26:39+0200"
+}

@@ -1,5 +1,50 @@
 # Research plan — draft for owner review
 
+## Judge on the SFT and DPO own replies — 13 Nov 2026
+
+Owner request (13/11): "Ok we can run the judge", then "Full, both stages". Mode: **extended** (judge calls cost about $34; the judge code and the own-reply analysis code are reused). Rules: v1.0, approved by the owner on 13/11 ("Approve rules"). The item builder, the checker and 5 CPU tests are written. Steps 0 and 1 ran on the owner's go ("Yes, run it"), for $0.18. The full run is not approved.
+
+| Item | Current design |
+|---|---|
+| Question | Does DPO play its roles more often than SFT? Does the SFT-to-DPO move of the default stay on the replies that play their role? |
+| Cheapest useful test | First, Terra labels the 38 SFT and DPO role replies that the owner labelled on 13/11 (about $0.05), with a wrong-role control. Then the full run. |
+| Expected result | A higher role-play rate at DPO. No firm guess for the position on in-role replies. |
+| Result (steps 0 and 1) | The judge's yes is right on 6 of 7 SFT replies (0.857) and 11 of 13 DPO replies (0.846). Rule J1 needs 0.85 for the filter, so DPO misses it by one reply. The judge keeps 6 of the owner's 12 SFT yes replies and 11 of his 15 DPO yes replies, so it is stricter at SFT. Wrong-role items passed: 1 of 100 (SFT), 2 of 100 (DPO). No invalid answer. |
+| Next milestone | The owner's decision on rule J1 at DPO, and his read of 10 judge answers per stage (step 2). |
+| Owner decisions | J1 at DPO: more labels first, the rate only, or stop. Then the go for the full run (about $34, cap $40). |
+
+Rules: `experiments/q1_emergence/261113_own_reply_judge/THRESHOLDS.md`.
+
+## Cross-read with no role prompt — 13 Nov 2026
+
+Owner request (13/11): "lets run the read with no role prompt". Mode: **de-risk**. The owner approved the rules, the chat frame with no system message and a $4 cap ("Yes, run it"). The run and the analysis are done.
+
+| Item | Current design |
+|---|---|
+| Question | The cross-read gave a reader effect of 0.019 [0.016, 0.023] with a role prompt in every input. Does it stay when no input holds a role prompt? |
+| Cheapest useful test | The same four cells, with one change: no system message. The input is the question in the chat frame, then the stored reply tokens. |
+| Expected result | The reader effect is smaller. |
+| Result | "Part of the reader effect needs the role prompt" (hidden state 17, full replies, exploratory). With no role prompt the reader effect is 0.007 [0.004, 0.009]; with it, 0.019 [0.016, 0.023]; the difference is 0.012 [0.010, 0.017]. The writer effect does not change (0.058 [0.037, 0.084]). At state 23 the reader effect does not shrink. All checks passed. Cost $2.44. |
+| Next milestone | The owner's decision on how the two cross-read results go into the draft. A test with more roles is the main missing check for the position claim. |
+| Owner decisions | How the two cross-read results go into the draft. No human or Codex review has happened. The HF copy is done (revision `638841a58e3dbd06415f0bcb07a4c2e9a30e1f9d`, 85 files verified). |
+
+Run note: `experiments/q1_emergence/261113_cross_read_no_role_prompt/NOTE.md`.
+
+## Cross-read checkpoint — 13 Nov 2026
+
+Owner request (13/11): "lets run this cross-read test". Mode: **de-risk**. The owner approved the rules and a $3 cap ("Yes, run it"). The run and the analysis are done.
+
+| Item | Current state |
+|---|---|
+| Question | On own replies the default is 0.110 from the Assistant end at SFT and 0.041 at DPO. Does that difference follow the writer (the text) or the reader (the model)? |
+| Test | SFT read DPO's 21,000 replies and DPO read SFT's. Forward passes only, on the stored token ids. Two new cells; the other two are stored. |
+| Expected result | "Follows the writer", because all four pod C readers agree on Instruct's text. |
+| Result | "Both" (hidden state 17, full replies, exploratory). Writer effect 0.051 [0.030, 0.073], about 72%. Reader effect 0.019 [0.016, 0.023], about 28%. All four checks passed. Cost $1.33 with the HF upload. |
+| Next milestone | Done in the section above: the read with no role prompt. |
+| Owner decisions | Whether the reader effect goes into the draft. No human or Codex review has happened. The HF copy is done (revision `25d1c211552f5df5c7c76c458433179e813101ff`, 71 files verified). |
+
+Run note: `experiments/q1_emergence/261113_cross_read/NOTE.md`.
+
 ## B completed full analysis — 5 Nov 2026, 12:00 SAST
 
 B's full Modal analysis completed at 12:00:32 SAST with exit code 0. Remote full verification passed. An independent local copy passed 60 file hashes, 23 artifact seals and 54 dependency checks. All four 9,999-draw null files and 200 observed CPU/batched prediction comparisons are checked.

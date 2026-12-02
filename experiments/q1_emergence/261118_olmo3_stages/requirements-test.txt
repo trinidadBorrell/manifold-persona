@@ -1,0 +1,15 @@
+# CPU test env for test_olmo3_run.py and ../../../tests/test_rows.py with OLMo-3 (transformers 4.57.1, as the Modal image).
+# The project .venv keeps transformers 4.46.3 for the OLMo-2 code, so this is a separate env:
+#   uv venv --python 3.12 <dir> && uv pip install --python <dir>/bin/python -r requirements-test.txt
+#   <dir>/bin/python -m pytest -q experiments/q1_emergence/261118_olmo3_stages/test_olmo3_run.py   (from the repo root)
+#   PYTHONPATH=src <dir>/bin/python -m pytest -q tests/test_rows.py
+# numpy stays below 2 here: on an Intel Mac the newest torch wheel is 2.2.2, which cannot pass arrays to numpy 2.
+# The Modal image (Linux, torch 2.13) uses numpy 2.5.2.
+transformers==4.57.1
+tokenizers==0.22.1
+huggingface_hub==0.36.2
+numpy==1.26.4
+safetensors==0.8.0
+torch
+jinja2
+pytest

@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/rates.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/rates.json",
+   "note": "J3 sft: at most 5% invalid answers after one retry (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.J3_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/rates.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/rates.json",
+   "note": "J5 sft: every valid role reply has one label (rules v1.0 line 42)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.sft.J5_one_label_per_valid_role_reply",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/rates.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/rates.json",
+   "note": "J3 dpo: at most 5% invalid answers after one retry (rules v1.0 line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.J3_pass",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/rates.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo2/rates.json",
+   "note": "J5 dpo: every valid role reply has one label (rules v1.0 line 42)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.dpo.J5_one_label_per_valid_role_reply",
+   "value": true
+  }
+ ],
+ "order": "position_in_role_olmo2",
+ "order_sha256": "aa9f1fb545a5f23aaabe9add9afc9f218680255a00c803ff76d89bb273b8d48e",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "J3 and J5 per judged stage (rules v1.0 lines 40, 42)",
+ "step": "rates",
+ "time": "2026-11-27T04:49:18+0200"
+}

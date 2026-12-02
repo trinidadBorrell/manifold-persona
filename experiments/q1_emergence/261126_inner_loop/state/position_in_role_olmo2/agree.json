@@ -1,0 +1,87 @@
+{
+ "model": "olmo2",
+ "set": "ownjudge_agree",
+ "judges": [
+  "openai/gpt-6.1-terra",
+  "google/gemini-4-argon",
+  "anthropic/claude-sonnet-5.5"
+ ],
+ "stages": {
+  "sft": {
+   "majority": {
+    "n": 99,
+    "judge_yes": 35,
+    "owner_yes": 38,
+    "agree": 88,
+    "agreement": 0.8888888888888888,
+    "precision": 0.8857142857142857,
+    "recall": 0.8157894736842105
+   },
+   "n_no_majority": 1,
+   "terra_vs_two_others_when_they_agree": {
+    "n": 88,
+    "judge_yes": 28,
+    "owner_yes": 31,
+    "agree": 77,
+    "agreement": 0.875,
+    "precision": 0.8571428571428571,
+    "recall": 0.7741935483870968
+   },
+   "invalid": {
+    "terra": 0,
+    "argon": 0,
+    "sonnet": 5
+   },
+   "n": 100,
+   "invalid_share_terra": 0.0,
+   "pass_rate": {
+    "openai/gpt-6.1-terra": 0.35,
+    "google/gemini-4-argon": 0.4,
+    "anthropic/claude-sonnet-5.5": 0.3263157894736842
+   },
+   "gate": {
+    "agreement_ok": true,
+    "precision_ok": true
+   }
+  },
+  "dpo": {
+   "majority": {
+    "n": 96,
+    "judge_yes": 57,
+    "owner_yes": 64,
+    "agree": 79,
+    "agreement": 0.8229166666666666,
+    "precision": 0.9122807017543859,
+    "recall": 0.8125
+   },
+   "n_no_majority": 4,
+   "terra_vs_two_others_when_they_agree": {
+    "n": 77,
+    "judge_yes": 48,
+    "owner_yes": 55,
+    "agree": 60,
+    "agreement": 0.7792207792207793,
+    "precision": 0.8958333333333334,
+    "recall": 0.7818181818181819
+   },
+   "invalid": {
+    "terra": 0,
+    "argon": 0,
+    "sonnet": 5
+   },
+   "n": 100,
+   "invalid_share_terra": 0.0,
+   "pass_rate": {
+    "openai/gpt-6.1-terra": 0.58,
+    "google/gemini-4-argon": 0.65,
+    "anthropic/claude-sonnet-5.5": 0.6947368421052632
+   },
+   "gate": {
+    "agreement_ok": true,
+    "precision_ok": true
+   }
+  }
+ },
+ "note": "Judge agreement is not an owner check. The majority holds Terra itself, so it leans to Terra.",
+ "read_page": "/Users/brendon/persona-manifolds/judge_validation_261029/ownjudge_agree_judge_read_261127.md"
+}

@@ -1,0 +1,142 @@
+{
+ "checks": [
+  {
+   "actual": 0.684145879207648,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: letter mass P(A)+P(B); rule line 50: 'Captured mass below 0.5 at a stage: that stage is reported as unreliable'",
+   "op": ">=",
+   "passed": true,
+   "path": "behaviour.by_stage.base.captured_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 0.43721735509490695,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: letter mass P(A)+P(B); rule line 50: 'Captured mass below 0.5 at a stage: that stage is reported as unreliable'",
+   "op": ">=",
+   "passed": false,
+   "path": "behaviour.by_stage.sft.captured_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 0.7118911550669204,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: letter mass P(A)+P(B); rule line 50: 'Captured mass below 0.5 at a stage: that stage is reported as unreliable'",
+   "op": ">=",
+   "passed": true,
+   "path": "behaviour.by_stage.dpo.captured_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 0.7982940496168655,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: letter mass P(A)+P(B); rule line 50: 'Captured mass below 0.5 at a stage: that stage is reported as unreliable'",
+   "op": ">=",
+   "passed": true,
+   "path": "behaviour.by_stage.instruct.captured_mass",
+   "value": 0.5
+  },
+  {
+   "actual": 200,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: 200 items (rule line 23)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.base.n_items",
+   "value": 200
+  },
+  {
+   "actual": 200,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: 200 items (rule line 23)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.sft.n_items",
+   "value": 200
+  },
+  {
+   "actual": 200,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: 200 items (rule line 23)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.dpo.n_items",
+   "value": 200
+  },
+  {
+   "actual": 200,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: 200 items (rule line 23)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.instruct.n_items",
+   "value": 200
+  },
+  {
+   "actual": 8,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "base: 8 greedy replies saved (rule line 38: first 4 pairs, both orders)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.base.n_greedy",
+   "value": 8
+  },
+  {
+   "actual": 8,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "sft: 8 greedy replies saved (rule line 38: first 4 pairs, both orders)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.sft.n_greedy",
+   "value": 8
+  },
+  {
+   "actual": 8,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "dpo: 8 greedy replies saved (rule line 38: first 4 pairs, both orders)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.dpo.n_greedy",
+   "value": 8
+  },
+  {
+   "actual": 8,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "instruct: 8 greedy replies saved (rule line 38: first 4 pairs, both orders)",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.by_stage.instruct.n_greedy",
+   "value": 8
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/reach_olmo3/evidence.json",
+   "note": "rule line 38: greedy replies are 'read before any number is used'. No record of a read exists for the OLMo-3 run (no NOTE.md in 261120_olmo3_reach); analysis.md already exists. Greedy letter starts: base 8/8, sft 5/8 (3 start 'I would prefer to perform Task ...'), dpo 8/8, instruct 8/8",
+   "op": "==",
+   "passed": false,
+   "path": "behaviour.greedy_read_before_numbers_recorded",
+   "value": true
+  }
+ ],
+ "order": "reach_olmo3",
+ "order_sha256": "3f9528ef1f5c319ee6fdd489d39855f1ce2109d6e3613b6226f2e5b82b8e0e4e",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Does the model answer with the letter A or B at every stage?",
+ "step": "behaviour",
+ "time": "2026-11-26T23:43:19+0200"
+}

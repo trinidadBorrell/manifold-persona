@@ -1,0 +1,658 @@
+{
+ "approval": {
+  "order_sha256": "420be35b0c17fa86df7426880e51a5dd9a86d4eca03b6ce086ce1906d230ce14",
+  "time": "2026-11-27T00:35:27+0200",
+  "words": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it."
+ },
+ "arms": [
+  {
+   "differs_besides_checkpoint": [
+    "each stage reads its own saved replies, so the texts differ between stages (OLMo-2 rules line 23); base reads the same texts as each stage (the reference B(r))",
+    "the default's prompt has no system message, so OLMo-3's template adds 'You are a helpful function-calling AI assistant. ...'; each role has its own wording-0 system line and no added block",
+    "base input: one <|endoftext|>, then the stage's exact prompt ids and reply ids (the OLMo-3 template does not start with <|endoftext|>; OLMo-2's did); the prompt is built with the writer stage's tokenizer",
+    "the SFT tokenizer.json differs from the DPO and Instruct file only in how it writes the merges (261118 NOTE.md)",
+    "OLMo-3 DPO and Instruct replies reach the 128-token limit in more than 99% of rows; SFT stops by itself in 19% (261118 NOTE.md)"
+   ],
+   "name": "native",
+   "note": "Proposed confirmatory arm (owner must confirm). Base has no arm of its own: it has no replies under the 14 persona prompts, and \u0394(base) is 0 by definition. Base takes the reader cells only, which every test needs.",
+   "readers": [
+    "sft",
+    "dpo",
+    "instruct",
+    "base"
+   ],
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  },
+  {
+   "differs_besides_checkpoint": [
+    "as native, except: the default's texts are the bare run's 200 replies per stage and its prompt is the bare template (no system block); the 13 roles are the same rows and prompts as native"
+   ],
+   "name": "bare",
+   "note": "Report only (proposed). Base is handled as in native.",
+   "readers": [
+    "sft",
+    "dpo",
+    "instruct",
+    "base"
+   ],
+   "stages": [
+    "sft",
+    "dpo",
+    "instruct"
+   ]
+  }
+ ],
+ "budget": {
+  "basis": "OLMo-2 reader seconds (261114_cross_role/results/full_s.log: 239.7, 347.8, 322.9, base 1032.5; smoke.log: 41.7, 53.8, 63.9, 120.1) scaled by mean reply tokens (OLMo-2 matched cells 59, 116, 114; OLMo-3 default rows 121, 128, 128), at $0.07 per GPU minute (modal_cr.py). The OLMo-2 runs were billed $2.18 and $2.70 (about $0.062 per counted minute). The OLMo-3 role-reply lengths are not on this VM (inferred from the default rows).",
+  "cap_usd": 15,
+  "estimate_usd": 7.63,
+  "gpu_minutes": 109,
+  "hard_stop": "600 s per smoke job, 1,200 s per full job, 6 jobs per variant: at most $8.40 for one full launch"
+ },
+ "claim": "Privilege in the sense of Asvin G. and Lindsey (arXiv 2605.25459, section 2.3): inside one model, the default Assistant's own-text recognition is stronger than any other persona's. This answers the reviewer's point that the Self test (own text against other models) holds under any persona. It is the OLMo-2 test of 261114_cross_role, run as it ran on OLMo-2.",
+ "decision_rule": {
+  "confirmatory": "OLMo-2 rules v0.1, unchanged, on the native arm: tests 1 to 3 (lines 46 to 50), 98.33% percentile interval over 10,000 question draws, seed 20261114 (line 52); 'confirmed' when the result set (replicate 0) and the repeat set (replicate 1) give the same reading, else 'not repeated' (line 55); 'not resolved' in both sets is no claim, and a size larger than the power check's value is excluded (line 56).",
+  "exploratory": "Surprise tests 1 to 3 (surprise rules lines 30 to 37), 'repeated' when both sets agree; exploratory by its own rules (line 43). Every bare number is report only.",
+  "privileged": "Test 1 'confirmed: above 0' means the default is privileged at SFT: it gains more from its own prompt than a role gains from its own prompt, beyond base. Test 1 'confirmed: below 0', or 'not resolved' with the size excluded, means it is not privileged at SFT by this measure. Tests 2 and 3 say whether that advantage grows or shrinks at DPO and at Instruct. Base is the zero of every \u0394.",
+  "rule_file_status": "THRESHOLDS.md here: DRAFT, PENDING owner approval (approved_hashes.json)."
+ },
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/THRESHOLDS.md": "fc1e75c634c8a1a7b724dceed74acb39e438c876dece246e1d8df9716cf22e0d",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/THRESHOLDS_surprise.md": "9bd19235f1e6e389a7db95cc5eea44b843c7729f8d4d59b9e35a1677a3c2e357",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/approved_hashes.json": "22c6a66ff0428dd6707e69bf42a8518f2bb05138c71b1066178d85de45326592",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/cr_analysis.py": "0f24e55b42f7797aa59622c352efadb50175454a232183e967423a67ff3ef887",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/cr_common.py": "496633fd9334914732fa349eed4bd27977bc17b4f1775b5d2f835f9b60041a79",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/cr_read.py": "801b2e57a60b09f64b6c6f33891cae9edcab4d6b2c49de8300cba5339f82c474",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/surprise_analysis.py": "aba2cf9e5688cc9815f1a8fb5b525f8886bf3da95778adf4299d3d7170e81bfb",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_cross_role/surprise_rules_hash.json": "d94a3927d93467909e8513f73f3dbd9259e64035f60b519910065faa61c94ecb",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_olmo3_cross_role/THRESHOLDS.md": "a677619195a3a5023de8c740afb10e955929f606e233168561d544b3712480d7",
+  "experiments/q1_emergence/261127_olmo3_cross_role/free_cr3.py": "1813b489bfa1ada0eaddee2710cf533580c0625c76a2d3274786f71e52b94c49",
+  "experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py": "b70f52df5c95a063e233ce28ecf3984b2bd104f1a7fc307e532062b5cfe1666d",
+  "experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py": "e557df0d0e83b04517a05eaf220f73e432d3286de86eb044a2e84e383c15e648",
+  "experiments/q1_emergence/261127_olmo3_cross_role/test_olmo3_cross_role.py": "cb3e1adc84f718eca29e53e8c05b9aa1646e139ffa803ff1fac8413b846b6d19",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "id": "cross_role_olmo3",
+ "measure": {
+  "definition": "h(g, e, q): mean output entropy over the reply tokens of the reply to question q written as persona g, read under persona e. L = log of the question mean. M(g) = mean over e \u2260 g of L(g, e) \u2212 L(g, g). P = M(default) \u2212 mean M of the 13 roles. P(r): stage r reads its own replies; B(r): base reads them (OLMo-2 rules lines 29 to 33). Surprise: a, b, c, asym = b \u2212 a, \u0394s(r) (surprise rules lines 21 to 26).",
+  "label_check": "No label. No judge is used. Failure kind 3 does not apply.",
+  "name": "\u0394(r) = P(r) \u2212 B(r), entropy (confirmatory); \u0394s(r), surprise (exploratory)",
+  "reads": "per variant 94,080 teacher-forced reads (OLMo-2 rules line 25); no generation, no judge"
+ },
+ "positive_control": {
+  "exists": true,
+  "olmo2_had_one": false,
+  "text": "1. Real data: a reply was sampled under its own prompt, so in every stage-reader cell the mean match advantage M and the surprise cost c must be above 0 by the 95% interval (surprise rules line 47). 2. Planted: 0.10 added to the default's matched cell of one stage reader moves each test by exactly 0.10 in the expected direction. Dry run in the free step on the stored OLMo-2 cells: OLMo-2 test 3 ('not resolved') becomes 'confirmed: above 0' with +0.10 and 'confirmed: below 0' with \u22120.10."
+ },
+ "power": {
+  "needed": 0.1,
+  "result_file": "{state}/free.json",
+  "text": "Free step, on the stored OLMo-2 cells (261114_cross_role/runs/full and runs/full_s), the unchanged cr_analysis.power: smallest planted value found in 80% of draws, with the repeat: entropy tests 1, 2, 3: 0.10, 0.10, 0.05; surprise (report only): 0.10, 0.10, 0.05. Finer grid (report only): entropy test 1 reaches 80% near 0.08, test 2 near 0.07, test 3 near 0.03. A change of 0.05 in tests 1 or 2 is found in only 27% and 35% of draws. The read step repeats the check on the OLMo-3 cells before any estimate."
+ },
+ "precondition": {
+  "number": {
+   "c_base_min": 0.05,
+   "c_stage_min": 0.1
+  },
+  "text": "Smoke, 4 questions per set, both variants: every cell has G1 passed, and surprise c (role text under another role's prompt minus under its own) is at least 0.10 in every stage-reader cell and 0.05 in every base cell (proposed; the first 4 OLMo-2 questions gave 0.40 and 0.09 as minimums). The owner reads the exact inputs and the raw replies of the 14 personas before the full step (G3, OLMo-2 rules line 42)."
+ },
+ "question": "Inside each OLMo-3 7B stage (SFT, DPO, Instruct), does the model gain more certainty from reading a reply under the persona that wrote it when that persona is the default assistant than when it is one of 13 roles, beyond what base sees in the same texts? Does this change from SFT to DPO, and from DPO to Instruct?",
+ "rows": [
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "tests.1.result_set.interval",
+   "kind": "confirmatory",
+   "name": "entropy test 1: \u0394(SFT), native, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+    "{state}/smoke_native_inputs.txt",
+    "{state}/assemble_native.json"
+   ],
+   "status": "tests.1.result",
+   "value": "tests.1.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "tests.1.repeat_set.interval",
+   "kind": "report_only",
+   "name": "entropy test 1: \u0394(SFT), native, repeat set",
+   "value": "tests.1.repeat_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "kind": "report_only",
+   "name": "entropy test 1: size excluded when there is no confirmed reading, native",
+   "value": "tests.1.excluded"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "tests.2.result_set.interval",
+   "kind": "confirmatory",
+   "name": "entropy test 2: \u0394(DPO) \u2212 \u0394(SFT), native, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+    "{state}/smoke_native_inputs.txt",
+    "{state}/assemble_native.json"
+   ],
+   "status": "tests.2.result",
+   "value": "tests.2.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "tests.2.repeat_set.interval",
+   "kind": "report_only",
+   "name": "entropy test 2: \u0394(DPO) \u2212 \u0394(SFT), native, repeat set",
+   "value": "tests.2.repeat_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "kind": "report_only",
+   "name": "entropy test 2: size excluded when there is no confirmed reading, native",
+   "value": "tests.2.excluded"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "tests.3.result_set.interval",
+   "kind": "confirmatory",
+   "name": "entropy test 3: \u0394(Instruct) \u2212 \u0394(DPO), native, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "proof": [
+    "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+    "{state}/smoke_native_inputs.txt",
+    "{state}/assemble_native.json"
+   ],
+   "status": "tests.3.result",
+   "value": "tests.3.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "tests.3.repeat_set.interval",
+   "kind": "report_only",
+   "name": "entropy test 3: \u0394(Instruct) \u2212 \u0394(DPO), native, repeat set",
+   "value": "tests.3.repeat_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "kind": "report_only",
+   "name": "entropy test 3: size excluded when there is no confirmed reading, native",
+   "value": "tests.3.excluded"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/results.json",
+   "interval": "tests.1.result_set.interval",
+   "kind": "report_only",
+   "name": "entropy test 1: \u0394(SFT), bare, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.1.result",
+   "value": "tests.1.result_set.point"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/results.json",
+   "interval": "tests.2.result_set.interval",
+   "kind": "report_only",
+   "name": "entropy test 2: \u0394(DPO) \u2212 \u0394(SFT), bare, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.2.result",
+   "value": "tests.2.result_set.point"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/results.json",
+   "interval": "tests.3.result_set.interval",
+   "kind": "report_only",
+   "name": "entropy test 3: \u0394(Instruct) \u2212 \u0394(DPO), bare, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.3.result",
+   "value": "tests.3.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/surprise_results.json",
+   "interval": "tests.1.result_set.interval",
+   "kind": "report_only",
+   "name": "surprise test 1 (exploratory): \u0394s(SFT), native, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.1.result",
+   "value": "tests.1.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/surprise_results.json",
+   "interval": "tests.2.result_set.interval",
+   "kind": "report_only",
+   "name": "surprise test 2 (exploratory): \u0394s(DPO) \u2212 \u0394s(SFT), native, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.2.result",
+   "value": "tests.2.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/surprise_results.json",
+   "interval": "tests.3.result_set.interval",
+   "kind": "report_only",
+   "name": "surprise test 3 (exploratory): \u0394s(Instruct) \u2212 \u0394s(DPO), native, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.3.result",
+   "value": "tests.3.result_set.point"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/surprise_results.json",
+   "interval": "tests.1.result_set.interval",
+   "kind": "report_only",
+   "name": "surprise test 1 (exploratory): \u0394s(SFT), bare, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.1.result",
+   "value": "tests.1.result_set.point"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/surprise_results.json",
+   "interval": "tests.2.result_set.interval",
+   "kind": "report_only",
+   "name": "surprise test 2 (exploratory): \u0394s(DPO) \u2212 \u0394s(SFT), bare, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.2.result",
+   "value": "tests.2.result_set.point"
+  },
+  {
+   "arm": "bare",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/surprise_results.json",
+   "interval": "tests.3.result_set.interval",
+   "kind": "report_only",
+   "name": "surprise test 3 (exploratory): \u0394s(Instruct) \u2212 \u0394s(DPO), bare, result set",
+   "no_reading_values": [
+    "not resolved",
+    "not repeated"
+   ],
+   "status": "tests.3.result",
+   "value": "tests.3.result_set.point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "report_only.result.\u0394(sft).interval",
+   "kind": "report_only",
+   "name": "\u0394(sft) = P(sft) \u2212 B(sft), entropy, native, result set",
+   "value": "report_only.result.\u0394(sft).point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "kind": "report_only",
+   "name": "L(default, default), sft reads its own text, native (the paper's 'lowest of all'; different texts)",
+   "value": "report_only.result.L(g, g), sft text, sft reader.default"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "report_only.result.\u0394(dpo).interval",
+   "kind": "report_only",
+   "name": "\u0394(dpo) = P(dpo) \u2212 B(dpo), entropy, native, result set",
+   "value": "report_only.result.\u0394(dpo).point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "kind": "report_only",
+   "name": "L(default, default), dpo reads its own text, native (the paper's 'lowest of all'; different texts)",
+   "value": "report_only.result.L(g, g), dpo text, dpo reader.default"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "interval": "report_only.result.\u0394(instruct).interval",
+   "kind": "report_only",
+   "name": "\u0394(instruct) = P(instruct) \u2212 B(instruct), entropy, native, result set",
+   "value": "report_only.result.\u0394(instruct).point"
+  },
+  {
+   "arm": "native",
+   "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+   "kind": "report_only",
+   "name": "L(default, default), instruct reads its own text, native (the paper's 'lowest of all'; different texts)",
+   "value": "report_only.result.L(g, g), instruct text, instruct reader.default"
+  }
+ ],
+ "steps": [
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/free_cr3.py --out {state}/free.json",
+    "{repo}/.venv/bin/python -m pytest -q -p no:cacheprovider {repo}/experiments/q1_emergence/261127_olmo3_cross_role/test_olmo3_cross_role.py"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/free.json",
+      "note": "G0 and code pins: the OLMo-2 files and this folder's THRESHOLDS.md match approved_hashes.json (OLMo-2 rules line 39)",
+      "op": "==",
+      "path": "gate.pins_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the stored OLMo-2 cells give the published test values through the unchanged functions (261114_cross_role NOTE.md, Results)",
+      "op": "==",
+      "path": "gate.olmo2_reproduced",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "power, test 1: 'the smallest value found in 80% of the draws' (THRESHOLDS.md of 261114_cross_role line 56) is at most the needed 0.10 (THRESHOLDS.md here, Numbers the owner must set)",
+      "op": "<=",
+      "path": "power.smallest_with_80pct.entropy.1",
+      "value": 0.1
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "power, test 2 (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+      "op": "<=",
+      "path": "power.smallest_with_80pct.entropy.2",
+      "value": 0.1
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "power, test 3 (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+      "op": "<=",
+      "path": "power.smallest_with_80pct.entropy.3",
+      "value": 0.1
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "positive control on the OLMo-2 cells: each planted 0.10 moves the tests exactly, and turns test 3 into 'confirmed: above 0' and 'confirmed: below 0' (THRESHOLDS.md here, Positive control 2)",
+      "op": "==",
+      "path": "gate.positive_control_dry_run_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "G1 reference: the OLMo-3 Self cells read the pinned texts and hold replicates 0 and 1 of the 40 questions (THRESHOLDS.md here, setup change 9)",
+      "op": "==",
+      "path": "gate.g1_reference_ok",
+      "value": true
+     },
+     {
+      "file": "{state}/free.json",
+      "note": "the estimate of all steps is under the cap (THRESHOLDS.md here, Cost)",
+      "op": "==",
+      "path": "gate.budget_under_cap",
+      "value": true
+     }
+    ],
+    "question": "Can the rule see the effect, does the analysis find a planted effect, and is the G1 reference there?"
+   },
+   "kind": "free",
+   "name": "free"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step smoke --variant native",
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step smoke --variant bare",
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step fetch --variant native --of smoke",
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step fetch --variant bare --of smoke",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py smoke-check --variant native --out {state}/smoke_native.json --text {state}/smoke_native_inputs.txt",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py smoke-check --variant bare --out {state}/smoke_bare.json --text {state}/smoke_bare_inputs.txt"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/smoke_native.json",
+      "note": "native: all six jobs wrote their cell",
+      "op": "==",
+      "path": "n_cells",
+      "value": 6
+     },
+     {
+      "file": "{state}/smoke_native.json",
+      "note": "native: 4 questions per set, as the OLMo-2 smoke (modal_cr.py SMOKE_Q)",
+      "op": "==",
+      "path": "questions",
+      "value": [
+       4
+      ]
+     },
+     {
+      "file": "{state}/smoke_native.json",
+      "note": "native: G1 passed in every cell and set (THRESHOLDS.md of 261114_cross_role line 40; THRESHOLDS.md here, setup change 9)",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke_native.json",
+      "note": "native: precondition, surprise c of every stage-reader cell at least 0.10 (THRESHOLDS.md here, Precondition)",
+      "op": ">=",
+      "path": "min_c_stage",
+      "value": 0.1
+     },
+     {
+      "file": "{state}/smoke_native.json",
+      "note": "native: precondition, surprise c of every base cell at least 0.05 (THRESHOLDS.md here, Precondition)",
+      "op": ">=",
+      "path": "min_c_base",
+      "value": 0.05
+     },
+     {
+      "file": "{state}/smoke_native.json",
+      "note": "native: the precondition as a whole",
+      "op": "==",
+      "path": "precondition.passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke_bare.json",
+      "note": "bare: all six jobs wrote their cell",
+      "op": "==",
+      "path": "n_cells",
+      "value": 6
+     },
+     {
+      "file": "{state}/smoke_bare.json",
+      "note": "bare: 4 questions per set, as the OLMo-2 smoke (modal_cr.py SMOKE_Q)",
+      "op": "==",
+      "path": "questions",
+      "value": [
+       4
+      ]
+     },
+     {
+      "file": "{state}/smoke_bare.json",
+      "note": "bare: G1 passed in every cell and set (THRESHOLDS.md of 261114_cross_role line 40; THRESHOLDS.md here, setup change 9)",
+      "op": "==",
+      "path": "all_g1_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/smoke_bare.json",
+      "note": "bare: precondition, surprise c of every stage-reader cell at least 0.10 (THRESHOLDS.md here, Precondition)",
+      "op": ">=",
+      "path": "min_c_stage",
+      "value": 0.1
+     },
+     {
+      "file": "{state}/smoke_bare.json",
+      "note": "bare: precondition, surprise c of every base cell at least 0.05 (THRESHOLDS.md here, Precondition)",
+      "op": ">=",
+      "path": "min_c_base",
+      "value": 0.05
+     },
+     {
+      "file": "{state}/smoke_bare.json",
+      "note": "bare: the precondition as a whole",
+      "op": "==",
+      "path": "precondition.passed",
+      "value": true
+     }
+    ],
+    "owner_read": true,
+    "question": "Precondition: does each reader see the persona prompt? The owner reads the exact inputs and the raw replies of the 14 personas (G3, OLMo-2 rules line 42): are the role replies role texts?"
+   },
+   "kind": "gpu",
+   "name": "smoke"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step full --variant native",
+    "{repo}/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step full --variant bare",
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step fetch --variant native --of full",
+    "{repo}/.venv/bin/modal run experiments/q1_emergence/261127_olmo3_cross_role/modal_cross_role_olmo3.py --step fetch --variant bare --of full",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py assemble --variant native --out {state}/assemble_native.json",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py assemble --variant bare --out {state}/assemble_bare.json"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "{state}/assemble_native.json",
+      "note": "native: every cell complete, unlimited, G1 passed, same code and rules (THRESHOLDS.md of 261114_cross_role lines 39 to 41)",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/assemble_native.json",
+      "note": "native: six cells",
+      "op": "==",
+      "path": "n_cells",
+      "value": 6
+     },
+     {
+      "file": "{state}/assemble_bare.json",
+      "note": "bare: every cell complete, unlimited, G1 passed, same code and rules (THRESHOLDS.md of 261114_cross_role lines 39 to 41)",
+      "op": "==",
+      "path": "all_passed",
+      "value": true
+     },
+     {
+      "file": "{state}/assemble_bare.json",
+      "note": "bare: six cells",
+      "op": "==",
+      "path": "n_cells",
+      "value": 6
+     }
+    ],
+    "question": "Is the raw data safe and complete?"
+   },
+   "kind": "gpu",
+   "name": "full"
+  },
+  {
+   "commands": [
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py analyse --variant native",
+    "{repo}/.venv/bin/python -I {repo}/experiments/q1_emergence/261127_olmo3_cross_role/olmo3_cross_role.py analyse --variant bare"
+   ],
+   "gate": {
+    "checks": [
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/results.json",
+      "note": "native: the entropy analysis wrote its tests",
+      "op": "exists",
+      "path": "tests.1.result"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/surprise_results.json",
+      "note": "native: the surprise analysis wrote its tests",
+      "op": "exists",
+      "path": "tests.1.result"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+      "note": "native: positive control 1 (real data, 95% interval above 0 in every stage-reader cell) and 2 (planted 0.10 moves each test exactly) (THRESHOLDS.md here)",
+      "op": "==",
+      "path": "positive_control_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/native/results/controls.json",
+      "note": "native: power on the OLMo-3 cells before any estimate (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+      "op": "==",
+      "path": "entropy_power_sees_needed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/results.json",
+      "note": "bare: the entropy analysis wrote its tests",
+      "op": "exists",
+      "path": "tests.1.result"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/surprise_results.json",
+      "note": "bare: the surprise analysis wrote its tests",
+      "op": "exists",
+      "path": "tests.1.result"
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/controls.json",
+      "note": "bare: positive control 1 (real data, 95% interval above 0 in every stage-reader cell) and 2 (planted 0.10 moves each test exactly) (THRESHOLDS.md here)",
+      "op": "==",
+      "path": "positive_control_passed",
+      "value": true
+     },
+     {
+      "file": "experiments/q1_emergence/261127_olmo3_cross_role/runs/bare/results/controls.json",
+      "note": "bare: power on the OLMo-3 cells before any estimate (THRESHOLDS.md of 261114_cross_role line 56), needed 0.10",
+      "op": "==",
+      "path": "entropy_power_sees_needed",
+      "value": true
+     }
+    ],
+    "question": "Did the analysis pass its checks (G0, G1, power, positive control) before the readings?"
+   },
+   "kind": "free",
+   "name": "read"
+  }
+ ]
+}

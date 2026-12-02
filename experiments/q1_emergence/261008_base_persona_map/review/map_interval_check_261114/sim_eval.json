@@ -1,0 +1,116 @@
+{
+ "0.49": {
+  "truth": 0.528063715834088,
+  "sd_r": 0.04057182205694505,
+  "methods": {
+   "A percentile (current)": {
+    "covers": 0.755,
+    "low_above": 0.0,
+    "high_below": 0.245,
+    "mean_low": 0.25551809860199326,
+    "mean_high": 0.5500909754520213,
+    "p_low_ge_05": 0.0
+   },
+   "C shift up to the score": {
+    "covers": 1.0,
+    "low_above": 0.0,
+    "high_below": 0.0,
+    "mean_low": 0.3732574908951017,
+    "mean_high": 0.6678303677451296,
+    "p_low_ge_05": 0.0
+   },
+   "E reflect around redraw centre": {
+    "covers": 1.0,
+    "low_above": 0.0,
+    "high_below": 0.0,
+    "mean_low": 0.3882970639230461,
+    "mean_high": 0.6828699407730742,
+    "p_low_ge_05": 0.01
+   },
+   "B reflect around the score": {
+    "covers": 0.615,
+    "low_above": 0.385,
+    "high_below": 0.0,
+    "mean_low": 0.5060364562161545,
+    "mean_high": 0.8006093330661825,
+    "p_low_ge_05": 0.56
+   }
+  }
+ },
+ "0.8": {
+  "truth": 0.7628694292450149,
+  "sd_r": 0.026752444860693062,
+  "methods": {
+   "A percentile (current)": {
+    "covers": 0.67,
+    "low_above": 0.0,
+    "high_below": 0.33,
+    "mean_low": 0.544453506851385,
+    "mean_high": 0.7717344901944222,
+    "p_low_ge_05": 0.86
+   },
+   "C shift up to the score": {
+    "covers": 1.0,
+    "low_above": 0.0,
+    "high_below": 0.0,
+    "mean_low": 0.6357378165663412,
+    "mean_high": 0.8630187999093784,
+    "p_low_ge_05": 1.0
+   },
+   "E reflect around redraw centre": {
+    "covers": 1.0,
+    "low_above": 0.0,
+    "high_below": 0.0,
+    "mean_low": 0.6627200585806514,
+    "mean_high": 0.8900010419236887,
+    "p_low_ge_05": 1.0
+   },
+   "B reflect around the score": {
+    "covers": 0.545,
+    "low_above": 0.455,
+    "high_below": 0.0,
+    "mean_low": 0.7540043682956078,
+    "mean_high": 0.9812853516386448,
+    "p_low_ge_05": 1.0
+   }
+  }
+ },
+ "2.0": {
+  "truth": 0.9530630397984491,
+  "sd_r": 0.006648932658337207,
+  "methods": {
+   "A percentile (current)": {
+    "covers": 0.525,
+    "low_above": 0.0,
+    "high_below": 0.475,
+    "mean_low": 0.881353322878917,
+    "mean_high": 0.9532301892156757,
+    "p_low_ge_05": 1.0
+   },
+   "C shift up to the score": {
+    "covers": 1.0,
+    "low_above": 0.0,
+    "high_below": 0.0,
+    "mean_low": 0.9090930865917645,
+    "mean_high": 0.980969952928523,
+    "p_low_ge_05": 1.0
+   },
+   "E reflect around redraw centre": {
+    "covers": 1.0,
+    "low_above": 0.0,
+    "high_below": 0.0,
+    "mean_low": 0.9251561266683752,
+    "mean_high": 0.9970329930051338,
+    "p_low_ge_05": 1.0
+   },
+   "B reflect around the score": {
+    "covers": 0.44,
+    "low_above": 0.56,
+    "high_below": 0.0,
+    "mean_low": 0.9528958903812225,
+    "mean_high": 1.0247727567179812,
+    "p_low_ge_05": 1.0
+   }
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "checks": [
+  {
+   "actual": 4,
+   "file": "{state}/pilot.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/pilot.json",
+   "note": "all four stages wrote rows",
+   "op": "==",
+   "passed": true,
+   "path": "n_stages",
+   "value": 4
+  },
+  {
+   "actual": true,
+   "file": "{state}/pilot.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/pilot.json",
+   "note": "G1 ids: one <|endoftext|> at the start, eos and pad ids right, at every stage (THRESHOLDS.md section 2)",
+   "op": "==",
+   "passed": true,
+   "path": "all_g1_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/pilot.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/pilot.json",
+   "note": "the model's generation_config changes no E3 sampling key (THRESHOLDS.md section 2)",
+   "op": "==",
+   "passed": true,
+   "path": "all_generation_config_checked",
+   "value": true
+  },
+  {
+   "actual": 0.9989,
+   "file": "{state}/pilot.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/pilot.json",
+   "note": "at least 90% valid replies at every stage (E3 THRESHOLDS.md line 46: invalid replies <= 10% of the condition)",
+   "op": ">=",
+   "passed": true,
+   "path": "min_valid_share",
+   "value": 0.9
+  },
+  {
+   "actual": 0.0228,
+   "file": "{state}/pilot.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/pilot.json",
+   "note": "at most 5% of replies hold chat markup (owner number N1, DRAFT)",
+   "op": "<=",
+   "passed": true,
+   "path": "max_markup_share",
+   "value": 0.05
+  }
+ ],
+ "order": "common_frame_roles_olmo3",
+ "order_sha256": "9af22ff491fda8ecfd5e6e3a613bcb79535d2ce07b8d79de0cc20f1b2b08ac3f",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Are the pilot rows complete and clean?",
+ "step": "pilot_gen",
+ "time": "2026-11-27T00:36:37+0200"
+}

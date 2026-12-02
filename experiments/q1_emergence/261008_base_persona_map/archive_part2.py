@@ -34,8 +34,10 @@ def slim(runs):
             out = ctx / f"ctx_{f}_L9_17_23.npy"
             a = np.load(src, mmap_mode="r")
             np.save(out, np.ascontiguousarray(a[:, LAYERS, :]))
-            if not np.array_equal(np.load(out, mmap_mode="r")[:, 1], a[:, 17]):
-                raise SystemExit(f"{out} does not hold state 17 of {src}")
+            slim_copy = np.load(out, mmap_mode="r")
+            for j, L in enumerate(LAYERS):
+                if not np.array_equal(slim_copy[:, j], a[:, L]):
+                    raise SystemExit(f"{out} does not hold state {L} of {src}")
             meta["files"][out.name] = dict(sha256=sha256(out), source=src.name, source_sha256=man["files"][src.name])
             print(out, flush=True)
         json.dump(meta, open(ctx / "slim.json", "w"), indent=1)

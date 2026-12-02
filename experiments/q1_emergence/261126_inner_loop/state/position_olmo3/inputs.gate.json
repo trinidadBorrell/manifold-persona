@@ -1,0 +1,142 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "C0 state reconstruction passed for sft, dpo, instruct, main and bare, full rows (no --limit): min cos >= 0.95, median cos >= 0.99, median rel norm <= 0.02 at states 9, 17, 23 (261113_reply_length_control/THRESHOLDS.md line 24)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.c0.all_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "C0 ran on all 21,000 rows of each main run: 20 roles plus default, 5 wordings, 40 questions, 5 replicates (THRESHOLDS v1.2 line 62)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.c0.main_rows_21000",
+   "value": true
+  },
+  {
+   "actual": 0,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "length_full.log has no 'C0 FAIL' line",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.c0.log_c0_fail_lines",
+   "value": 0
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "support on the common first16 mask: every cloud keeps rows in every wording and half (THRESHOLDS v1.2 line 69)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.first16.support_passed",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "the finite first16 rows equal the counts in support.json, each stage (THRESHOLDS v1.2 line 68)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.first16.finite_counts_all_equal",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "row keys identical across the stages: one keys.json hash for the three stages; prep checks rows.jsonl against them before it writes prep.json (THRESHOLDS v1.2 line 67; analysis_v12.py line 465, inferred from the code)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.keys.keys_json_identical",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "the 9 OLMo-3 stage-run inputs (rows.jsonl, reply_mean_acts.npy, manifest.json) equal hf_receipt_261119.json (THRESHOLDS v1.2 line 66)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.hf_receipt.stage_run_inputs_match",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "SHA-256 of every input equals its HF receipt (THRESHOLDS v1.2 line 66). The 12 OLMo-3 length-control inputs have no HF receipt; they were checked against their own SHA256SUMS.txt only",
+   "op": "==",
+   "passed": false,
+   "path": "inputs.hf_receipt.length_inputs_in_hf_receipt",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "one run: prep, power, results, bare report and all 30 source files carry fingerprint 2dd527e9 (integrity check; analysis_v12.py line 726 refuses a power file of another run; no THRESHOLDS number)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.fingerprint.all_equal",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "the code hashes that the result files record equal the files on this VM (integrity check, no THRESHOLDS number)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.code.recorded_equals_files_on_disk",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "prep, power, results, bare report and every source record the same code hashes",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.code.same_in_every_result_file",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "length_control.py and rows.py hashes in the six length manifests equal the files on this VM",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.code.length_code_equals_files_on_disk",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3/evidence.json",
+   "note": "measure.log ends with 'App completed' (the measure step finished)",
+   "op": "==",
+   "passed": true,
+   "path": "inputs.runs_finished.measure_log_app_completed",
+   "value": true
+  }
+ ],
+ "order": "position_olmo3",
+ "order_sha256": "739f9ab3a9742aad7c3497baa09c2b4315c12509d160ae35fdd22e389e7ce887",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Were the model inputs checked?",
+ "step": "inputs",
+ "time": "2026-11-26T23:43:34+0200"
+}

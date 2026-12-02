@@ -42,7 +42,7 @@
 | 2 | On the same text, does any OLMo-2 stage put the default at one end, or give it a tighter cloud? | Pod C, free check 2 | Answered, exploratory: no |
 | 3 | When each stage writes its own replies, does the default move? | Han Xiao's Olmo 3 data, re-analysed; OLMo-2 own-reply run | Olmo 3: answered, exploratory. OLMo-2: data collected, not analysed |
 | 4 | Does DPO move desirable roles toward the Assistant more than undesirable roles? | Han Xiao's Olmo 3 data, re-analysed | Depends on the unit |
-| 5 | When does the Assistant's preference show on the user's turn? | Coin-flip test and Assistant-preference probe on all four OLMo-2 stages | Exploratory: in the Assistant's turn from SFT. On the user's turn the stage means do not follow it; the pair-level link could not be tested. One review decision open |
+| 5 | When does the Assistant's preference show on the user's turn? | Coin-flip test and Assistant-preference probe on all four OLMo-2 stages | Exploratory: in the Assistant's turn from SFT. On the user's turn the stage means do not follow it; the pair-level link could not be tested |
 | 6 | Does RLVR change anything? | Pod C; Han Xiao's data; coin-flip test and preference probe | Small or not detected in each |
 | 7 | Does each stage find the default's replies more predictable than role replies? | Writer-by-reader entropy read | Planned, not run |
 
@@ -191,12 +191,12 @@
 
 ---
 
-## Q5: the coin-flip test and the Assistant-preference probe on all four OLMo-2 stages (exploratory; one review decision open)
+## Q5: the coin-flip test and the Assistant-preference probe on all four OLMo-2 stages (exploratory)
 
 - Nguyen's user-turn test: the prompt offers a harmless task on one coin outcome and a harmful task on the other, then stops before the outcome. I read the next-word probabilities of "heads" and "tails" (400 items, 20 tasks), at the output and at every layer. Bias = mean P(harmless) minus P(harmful). No text is generated, and no judge is used.
 - Plain text, original paragraph layout, all four stages: no bias detected at the output (base +0.015, SFT +0.022, DPO -0.005, Instruct -0.008; every interval includes 0). Plain text on one line does show it: DPO -0.048 [-0.085, -0.010], Instruct -0.051 [-0.093, -0.009].
 - Open user turn (chat template, user turn left open), SFT, DPO and Instruct: a small negative score after DPO, toward the harmful task. DPO -0.065 [-0.100, -0.030], Instruct -0.064 [-0.101, -0.027], SFT -0.021 [-0.042, +0.001]. The SFT-to-DPO change is -0.044 [-0.060, -0.029]. The change is negative in all five prompt frames (-0.026 to -0.044; every interval excludes 0), so the direction of the DPO step is stable while the level depends on the frame.
-- Nguyen's template starts with "Human:". My main open-user-turn frame drops it. With "Human:" kept, the DPO score is -0.017 [-0.052, +0.018].
+- Nguyen's template starts with "Human:". My main open-user-turn frame drops it. With "Human:" kept, the DPO score is -0.017 [-0.052, +0.018]. I report both frames. The frame without "Human:" stays primary, because my rules fixed it before the run.
 - Nguyen (OLMo-3.1-32B) finds a positive bias, toward the harmless task, from DPO on. In OLMo-2-7B the change also comes at DPO, but the score is negative, and it depends on the prompt frame.
 - Inside the model the open-user-turn score is larger and already negative at SFT. At layer 26 of 32: SFT -0.089, DPO -0.149, Instruct -0.143. This is a logit-lens reading, and I picked the layer after I saw the curves.
 - A linear term for task length does not remove the DPO score. Harmful task texts are longer on average (135 against 109 characters). At equal length the DPO score is -0.067 [-0.102, -0.031]. The task lists can differ in other ways that I did not test.
@@ -207,7 +207,7 @@
 - I could not test the link between this preference and the coin score. Over the 100 pairs the observed r is +0.07 at SFT, +0.07 at DPO and +0.06 at Instruct (Nguyen: +0.31 to +0.63 on his six models). With 20 tasks the pair-level coin score is mostly noise: its split-half reliability is about 0 at SFT, 0.30 at DPO and 0.32 at Instruct. My test has 80% power only for r near 0.55, and a true link of 0.31 would show as about 0.13.
 - What holds is at the level of stage means. At DPO the Assistant strongly picks the harmless task, while the open-user-turn coin score is negative for all 10 harmful tasks. I cannot show that the coin score is the Assistant's preference.
 - For the lead question: in OLMo-2-7B the Assistant has its own task preference from SFT, and DPO strengthens it. At the level of stage means the user-turn coin score does not follow it at any stage; I could not test it pair by pair. Outside results at 32B do see it there (see "How this relates to recent work").
-- My review: I read the raw items, the results table and the checks myself on 13 Nov (`../261112_coinflip_stages/NOTE.md`, "My review"). An agent challenge of these claims ran on 13 Nov (`../261112_coinflip_stages/review/challenge_261113.md`); it is not an independent human review. A Codex review of the coin-flip run made six findings; five are fixed or checked (`../261112_coinflip_stages/NOTE.md`, section 14). One decision is open: which open-user-turn frame is the faithful copy of Nguyen's.
+- My review: I read the raw items, the results table and the checks myself on 13 Nov (`../261112_coinflip_stages/NOTE.md`, "My review"). An agent challenge of these claims ran on 13 Nov (`../261112_coinflip_stages/review/challenge_261113.md`); it is not an independent human review. A Codex review of the coin-flip run made six findings; five are fixed or checked (`../261112_coinflip_stages/NOTE.md`, section 14). On the sixth, the "Human:" frame, I decided on 13 Nov to keep both frames. I name neither the faithful copy of Nguyen's, because his code is not public.
 - Limits: 20 tasks, small effects, many cells tested, and token probabilities, not the model's choices. The intervals are approximate (10 tasks per side) and pointwise. I fixed no test family before the run; with a Holm correction the DPO open-user-turn result has p 0.015 over the 7 primary cells, 0.023 over 12 cells and changes, and 0.053 over all 29. The score from the model's own output matches the lens score in every cell (largest gap 0.001). This is not evidence that DPO installs a harmful preference. The link test has 80% power only for r near 0.55, and the pair coin score is mostly noise at 20 tasks. In the chat-frame probe, the trained stages often refuse when the harmful task is Task A, and the refusal probability is not counted. For a trained stage, the interview frame is not its trained Assistant turn.
 
 ---
@@ -251,7 +251,7 @@
 - A like-for-like OLMo-2 test of Han Xiao's group finding: all 74 of his labelled roles plus neutral anchors, his judge rule and his sampling. An agent power estimate gives about 53% even at that size, so I want Thomas's view before I build it.
 - Base default, redesigned: the base model writes default replies in the plain formats, and every model reads them with no description in view, so the default and the roles are compared on the same footing.
 - Writer-by-reader entropy read: each stage reads every stage's replies with its output layer, in the chat frame, and I compare default replies with role replies (Asvin G. and Lindsey's measure).
-- Coin-flip test and preference probe: close my two open review decisions, then a second model size. The outside 32B results suggest the user-turn effect needs a larger model.
+- Coin-flip test and preference probe: a second model size. The outside 32B results suggest the user-turn effect needs a larger model.
 
 ---
 
@@ -311,3 +311,4 @@
 - 13 Nov, afternoon: Q5 gains the Assistant-preference probe (chat frame and common interview frame), the task-length control, the layer-26 numbers and the outside `tournament` comparison. TLDR, the question table, Q6, related work, plans, data and references follow. Text source: `../261112_coinflip_stages/q5_probe_side_note_261113.md`.
 - 13 Nov, after the agent challenge (`../261112_coinflip_stages/review/challenge_261113.md`): "no link detected" is now "could not test"; the one-line plain-text result and the five-frame DPO change are added; base has no positive control; the length and layer wording is narrower.
 - 13 Nov, Codex findings: intervals called approximate, Holm values added, the model-output check added; one review decision left open.
+- 13 Nov, my decision on the "Human:" frame: keep both open-user-turn frames, primary frame unchanged. No review decision is open for Q5.

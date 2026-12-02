@@ -13,7 +13,13 @@ key = json.load(open(A / "RKEY.json"))
 ans = {}
 for f in sorted((A / "ranswers").glob("batch_*.json")):
     ans.update(json.load(open(f)))
-print(f"{len(ans)} judged of {len(key)}; missing {sum(i not in ans for i in key)}")
+import sys
+n_missing = sum(i not in ans for i in key)
+print(f"{len(ans)} judged of {len(key)}; missing {n_missing}")
+if n_missing and "--allow-missing" not in sys.argv:   # a missing answer would drop the item from every rate
+    raise SystemExit(f"{n_missing} items have no role-judge answer (pass --allow-missing to score the rest)")
+if not (A / "scored_rows.json").exists() or not (A / "results.json").exists():
+    print("WARNING: scored_rows.json or results.json is missing; run score.py first. Rules 4 and 5 will be None.")
 blind = {(r["stage"], r["cond"], r["role"], r["id"]): r for r in json.load(open(A / "scored_rows.json"))} \
     if (A / "scored_rows.json").exists() else {}
 copied = {}
@@ -75,6 +81,7 @@ for s in ("set1", "set2", "set3"):
     bl = blind_res.get(f"base/{s}_neutral")
     verdict["sets"][s] = dict(base_played=b["played"], final_played=f["played"], rule1_2=rule(b, f),
                               rule3_coverage=b["coverage"] >= 20, rule4_nocopy=rule(bn, fn) if bn else None,
+                              rule4_nocopy_coverage=(bn["coverage"] >= 20) if bn else None,
                               rule5_blind=(bl["lo"] > bl["chance"]) if bl else None)
 p = [res[f"base/{s}_neutral"]["played"] for s in ("set1", "set2", "set3")]
 verdict["sets_agree"] = max(p) <= 2 * max(min(p), 1e-9)

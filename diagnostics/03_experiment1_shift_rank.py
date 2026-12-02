@@ -2,10 +2,12 @@
 
 See docs/notes/about-the-definition-of-a-persona.md §6, §7 and "Experiment 1".
 
-For each question q, run it WITH and WITHOUT the persona system prompt and take
-the residual-stream difference at the SHARED question-token positions:
+For each question q, run it with the persona system prompt and with a control
+system prompt of the same token length (tiled "helpful assistant" filler), and
+take the residual-stream difference at the shared positions after the system
+block (question tokens and the generation-prompt tokens that follow them):
 
-    dh_l(q, t)  =  h_l^sys(q, t)  -  h_l^no-sys(q, t)
+    dh_l(q, t)  =  h_l^persona(q, t)  -  h_l^control(q, t)
 
 Positions align because the user turn is byte-identical in both runs, so content
 largely cancels and what is left is the persona's effect. Stack over (q, t) and
@@ -117,6 +119,8 @@ def shift_matrix(model, tokenizer, system, questions, layer, ctrl_offset=0):
         ha = model(ia[None, :], output_hidden_states=True).hidden_states[layer][0, -n:]
         hb = model(ib[None, :], output_hidden_states=True).hidden_states[layer][0, -n:]
         rows.append((ha - hb).float().numpy())
+    if len(rows) < len(questions):
+        print(f"  ({len(questions) - len(rows)} of {len(questions)} questions dropped: no token match or under 2 rows)")
     return np.concatenate(rows, 0) if rows else np.empty((0, model.config.hidden_size))
 
 
@@ -136,12 +140,16 @@ def null_matrix(model, tokenizer, n_sys_tokens, questions, layer):
         ia, ib = ids.clone(), ids.clone()
         ia[start:start + len(probe)] = neutral_of_length(tokenizer, len(probe), 0)
         ib[start:start + len(probe)] = neutral_of_length(tokenizer, len(probe), 3)
-        n = len(a) - (start + len(probe))
+        # same row set as shift_matrix: drop the template tokens before the question
+        end = start + len(probe)
+        n = len(a) - end - _boundary_len(tokenizer, NEUTRAL, end)
         if n < 2:
             continue
         ha = model(ia[None, :], output_hidden_states=True).hidden_states[layer][0, -n:]
         hb = model(ib[None, :], output_hidden_states=True).hidden_states[layer][0, -n:]
         rows.append((ha - hb).float().numpy())
+    if len(rows) < len(questions):
+        print(f"  (null: {len(questions) - len(rows)} of {len(questions)} questions dropped)")
     return np.concatenate(rows, 0) if rows else np.empty((0, model.config.hidden_size))
 
 
@@ -177,10 +185,15 @@ def main():
     args = ap.parse_args()
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32)
+    except TypeError:  # transformers before 4.56 uses torch_dtype=
+        model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=torch.float32)
     model.eval()
     L = model.config.num_hidden_layers
     layer = args.layer if args.layer is not None else L // 2
+    if not 1 <= layer <= L:   # hidden_states[0] is the embedding output; the shift is zero there
+        raise SystemExit(f"--layer must be a hidden_states index from 1 to {L}, got {layer}")
 
     qs = [x["question"] for x in load_questions()]
     rng = np.random.default_rng(args.seed)
@@ -196,9 +209,11 @@ def main():
         instr = _json.load(open(ROLE_INSTRUCTIONS_DIR / f"{role}.json"))["instruction"]
         system = instr[min(args.instruction_idx, len(instr) - 1)].get("pos") or None
         if system is None:
+            print(f"{role:<16}  dropped: no instruction text")
             continue
         r = analyse(shift_matrix(model, tokenizer, system, questions, layer))
         if r is None:
+            print(f"{role:<16}  dropped: under 3 rows")
             continue
         results[role] = r
         print(f"{role:<16}{r['n_rows']:>6}{r['sv1_share']:>9.3f}{r['sv1_3_share']:>9.3f}"
@@ -216,7 +231,7 @@ def main():
                for k in ("sv1_share", "sv1_3_share", "participation_ratio",
                          "gain_cv", "mean_abs_cos_to_v1")}
         print("-" * 66)
-        print(f"{'MEAN':<16}{'':>6}{agg['sv1_share']:>9.3f}{agg['sv1_3_share']:>9.3f}"
+        print(f"{'MEAN (' + str(len(results)) + ' of ' + str(len(roles)) + ')':<16}{'':>6}{agg['sv1_share']:>9.3f}{agg['sv1_3_share']:>9.3f}"
               f"{agg['participation_ratio']:>8.2f}{agg['gain_cv']:>9.3f}"
               f"{agg['mean_abs_cos_to_v1']:>9.3f}")
         print(f"\nSV1     = share of variance in the top singular direction "
@@ -244,7 +259,10 @@ def main():
         print(f"\n=> {verdict}")
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         json.dump({"_meta": {"model": args.model, "layer": layer,
-                             "n_questions": len(questions)},
+                             "n_questions": len(questions), "seed": args.seed,
+                             "instruction_idx": args.instruction_idx, "roles": roles,
+                             "roles_scored": sorted(results), "questions": questions,
+                             "control_offset": 0, "null_offsets": [0, 3]},
                    "aggregate": agg, "null": null, "per_role": results},
                   open(args.out, "w"), indent=2)
         print(f"wrote {args.out}")

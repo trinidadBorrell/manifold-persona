@@ -1,0 +1,31 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/analysis/results.json",
+   "note": "the analysis did not refuse the run",
+   "op": "==",
+   "passed": true,
+   "path": "refused",
+   "value": false
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261120_olmo3_identity/runs/analysis/default_native_bare.json",
+   "note": "native and bare default numbers",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the analysis accept its checks (G0 to G8)?",
+ "step": "read",
+ "time": "2026-11-27T00:34:39+0200"
+}

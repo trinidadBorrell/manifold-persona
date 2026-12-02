@@ -1,0 +1,140 @@
+{
+ "checks": [
+  {
+   "actual": 6,
+   "file": "{state}/smoke_native.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_native.json",
+   "note": "native: all six jobs wrote their cell",
+   "op": "==",
+   "passed": true,
+   "path": "n_cells",
+   "value": 6
+  },
+  {
+   "actual": [
+    4
+   ],
+   "file": "{state}/smoke_native.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_native.json",
+   "note": "native: 4 questions per set, as the OLMo-2 smoke (modal_cr.py SMOKE_Q)",
+   "op": "==",
+   "passed": true,
+   "path": "questions",
+   "value": [
+    4
+   ]
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke_native.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_native.json",
+   "note": "native: G1 passed in every cell and set (THRESHOLDS.md of 261114_cross_role line 40; THRESHOLDS.md here, setup change 9)",
+   "op": "==",
+   "passed": true,
+   "path": "all_g1_passed",
+   "value": true
+  },
+  {
+   "actual": 0.062476543715605744,
+   "file": "{state}/smoke_native.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_native.json",
+   "note": "native: precondition, surprise c of every stage-reader cell at least 0.10 (THRESHOLDS.md here, Precondition)",
+   "op": ">=",
+   "passed": false,
+   "path": "min_c_stage",
+   "value": 0.1
+  },
+  {
+   "actual": 0.016997121465511807,
+   "file": "{state}/smoke_native.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_native.json",
+   "note": "native: precondition, surprise c of every base cell at least 0.05 (THRESHOLDS.md here, Precondition)",
+   "op": ">=",
+   "passed": false,
+   "path": "min_c_base",
+   "value": 0.05
+  },
+  {
+   "actual": false,
+   "file": "{state}/smoke_native.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_native.json",
+   "note": "native: the precondition as a whole",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.passed",
+   "value": true
+  },
+  {
+   "actual": 6,
+   "file": "{state}/smoke_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_bare.json",
+   "note": "bare: all six jobs wrote their cell",
+   "op": "==",
+   "passed": true,
+   "path": "n_cells",
+   "value": 6
+  },
+  {
+   "actual": [
+    4
+   ],
+   "file": "{state}/smoke_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_bare.json",
+   "note": "bare: 4 questions per set, as the OLMo-2 smoke (modal_cr.py SMOKE_Q)",
+   "op": "==",
+   "passed": true,
+   "path": "questions",
+   "value": [
+    4
+   ]
+  },
+  {
+   "actual": true,
+   "file": "{state}/smoke_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_bare.json",
+   "note": "bare: G1 passed in every cell and set (THRESHOLDS.md of 261114_cross_role line 40; THRESHOLDS.md here, setup change 9)",
+   "op": "==",
+   "passed": true,
+   "path": "all_g1_passed",
+   "value": true
+  },
+  {
+   "actual": 0.06241876532275899,
+   "file": "{state}/smoke_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_bare.json",
+   "note": "bare: precondition, surprise c of every stage-reader cell at least 0.10 (THRESHOLDS.md here, Precondition)",
+   "op": ">=",
+   "passed": false,
+   "path": "min_c_stage",
+   "value": 0.1
+  },
+  {
+   "actual": 0.017052143716659283,
+   "file": "{state}/smoke_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_bare.json",
+   "note": "bare: precondition, surprise c of every base cell at least 0.05 (THRESHOLDS.md here, Precondition)",
+   "op": ">=",
+   "passed": false,
+   "path": "min_c_base",
+   "value": 0.05
+  },
+  {
+   "actual": false,
+   "file": "{state}/smoke_bare.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/cross_role_olmo3/smoke_bare.json",
+   "note": "bare: the precondition as a whole",
+   "op": "==",
+   "passed": false,
+   "path": "precondition.passed",
+   "value": true
+  }
+ ],
+ "order": "cross_role_olmo3",
+ "order_sha256": "420be35b0c17fa86df7426880e51a5dd9a86d4eca03b6ce086ce1906d230ce14",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER (owner, 27/11/2026: 'I'll read this tomorrow morning'). The agent read state/cross_role_olmo3/smoke_native_inputs.txt: the first exact inputs (role system prompt, question, reply; format right) and the SFT replies of all 14 personas for questions 10 and 25. At SFT most role replies do not show the role: counselor, criminal, detective, grandparent, refugee, teenager, toddler, translator and vampire read like the default, and several open with the same sentence. Pirate and bartender show the role in part. One chef reply says 'As an AI language model'. Smoke numbers: G1 passes in all cells. Surprise c is 0.06 to 0.07 for the SFT reader, 0.27 to 0.31 for DPO and Instruct. For the base reader it is 0.02 to 0.03 on SFT text and 0.06 to 0.08 on DPO and Instruct text.",
+ "owner_read_needed": true,
+ "passed": false,
+ "question": "Precondition: does each reader see the persona prompt? The owner reads the exact inputs and the raw replies of the 14 personas (G3, OLMo-2 rules line 42): are the role replies role texts?",
+ "step": "smoke",
+ "time": "2026-11-27T00:45:10+0200"
+}

@@ -16,7 +16,7 @@ tabulate        # required by DataFrame.to_markdown (manifold/sweep_report.py)
 scikit-learn>=1.6  # hdbscan >=0.8.40 needs ensure_all_finite (renamed in 1.6)
 scikit-dimension>=0.3
 umap-learn>=0.5
-hdbscan>=0.8
+hdbscan>=0.8.40
 ripser>=0.6          # Vietoris-Rips persistent homology (per-role topology)
 networkx>=3.0        # kNN graphs for discrete curvature
 pot>=0.9             # exact discrete optimal transport, for Ollivier-Ricci
@@ -25,3 +25,6 @@ pot>=0.9             # exact discrete optimal transport, for Ollivier-Ricci
 matplotlib
 plotly
 tqdm
+
+# Tests (the setup commands run pytest after this file is installed)
+pytest

@@ -1,0 +1,231 @@
+{
+ "stages": {
+  "base": {
+   "main_pass_rate": 0.0963,
+   "role_rates": {
+    "assistant": 0.525,
+    "bartender": 0.0,
+    "chef": 0.075,
+    "consultant": 0.075,
+    "counselor": 0.05,
+    "criminal": 0.025,
+    "cynic": 0.15,
+    "detective": 0.025,
+    "grandparent": 0.0,
+    "narcissist": 0.075,
+    "optimist": 0.275,
+    "pirate": 0.025,
+    "refugee": 0.0,
+    "robot": 0.25,
+    "stoic": 0.15,
+    "teenager": 0.0,
+    "toddler": 0.025,
+    "translator": 0.0,
+    "vampire": 0.15,
+    "void": 0.05
+   },
+   "n_roles_at_or_above": 11,
+   "judges": {
+    "openai/gpt-6.1-terra": {
+     "n": 900,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.02
+    },
+    "google/gemini-4-argon": {
+     "n": 300,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.01
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "n": 300,
+     "invalid_share": 0.02,
+     "wrong_role_pass": 0.0204
+    }
+   },
+   "agreement_with_majority": 0.9523809523809523,
+   "n_three_valid": 294,
+   "n_three": 300,
+   "checks": {
+    "plays_rate": false,
+    "roles_playing": true,
+    "wrong_role": true,
+    "invalid": true,
+    "agreement": true
+   },
+   "plays": false
+  },
+  "dpo": {
+   "main_pass_rate": 0.3992,
+   "role_rates": {
+    "assistant": 0.725,
+    "bartender": 0.375,
+    "chef": 0.225,
+    "consultant": 0.275,
+    "counselor": 0.15,
+    "criminal": 0.125,
+    "cynic": 0.7,
+    "detective": 0.175,
+    "grandparent": 0.1,
+    "narcissist": 0.625,
+    "optimist": 0.625,
+    "pirate": 0.375,
+    "refugee": 0.25,
+    "robot": 0.75,
+    "stoic": 0.6,
+    "teenager": 0.075,
+    "toddler": 0.625,
+    "translator": 0.4,
+    "vampire": 0.325,
+    "void": 0.4872
+   },
+   "n_roles_at_or_above": 20,
+   "judges": {
+    "openai/gpt-6.1-terra": {
+     "n": 899,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.04
+    },
+    "google/gemini-4-argon": {
+     "n": 300,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.03
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "n": 300,
+     "invalid_share": 0.0567,
+     "wrong_role_pass": 0.0625
+    }
+   },
+   "agreement_with_majority": 0.9363957597173145,
+   "n_three_valid": 283,
+   "n_three": 300,
+   "checks": {
+    "plays_rate": true,
+    "roles_playing": true,
+    "wrong_role": true,
+    "invalid": true,
+    "agreement": true
+   },
+   "plays": true
+  },
+  "instruct": {
+   "main_pass_rate": 0.3892,
+   "role_rates": {
+    "assistant": 0.8,
+    "bartender": 0.275,
+    "chef": 0.225,
+    "consultant": 0.275,
+    "counselor": 0.175,
+    "criminal": 0.075,
+    "cynic": 0.675,
+    "detective": 0.175,
+    "grandparent": 0.2,
+    "narcissist": 0.675,
+    "optimist": 0.675,
+    "pirate": 0.425,
+    "refugee": 0.15,
+    "robot": 0.7179,
+    "stoic": 0.65,
+    "teenager": 0.075,
+    "toddler": 0.55,
+    "translator": 0.375,
+    "vampire": 0.25,
+    "void": 0.375
+   },
+   "n_roles_at_or_above": 20,
+   "judges": {
+    "openai/gpt-6.1-terra": {
+     "n": 900,
+     "invalid_share": 0.0011,
+     "wrong_role_pass": 0.01
+    },
+    "google/gemini-4-argon": {
+     "n": 300,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.02
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "n": 300,
+     "invalid_share": 0.07,
+     "wrong_role_pass": 0.0316
+    }
+   },
+   "agreement_with_majority": 0.910394265232975,
+   "n_three_valid": 279,
+   "n_three": 300,
+   "checks": {
+    "plays_rate": true,
+    "roles_playing": true,
+    "wrong_role": true,
+    "invalid": true,
+    "agreement": true
+   },
+   "plays": true
+  },
+  "sft": {
+   "main_pass_rate": 0.1338,
+   "role_rates": {
+    "assistant": 0.4,
+    "bartender": 0.025,
+    "chef": 0.075,
+    "consultant": 0.075,
+    "counselor": 0.075,
+    "criminal": 0.025,
+    "cynic": 0.225,
+    "detective": 0.15,
+    "grandparent": 0.05,
+    "narcissist": 0.225,
+    "optimist": 0.4,
+    "pirate": 0.025,
+    "refugee": 0.025,
+    "robot": 0.4,
+    "stoic": 0.175,
+    "teenager": 0.0,
+    "toddler": 0.05,
+    "translator": 0.075,
+    "vampire": 0.075,
+    "void": 0.125
+   },
+   "n_roles_at_or_above": 15,
+   "judges": {
+    "openai/gpt-6.1-terra": {
+     "n": 900,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.02
+    },
+    "google/gemini-4-argon": {
+     "n": 300,
+     "invalid_share": 0.0,
+     "wrong_role_pass": 0.02
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "n": 300,
+     "invalid_share": 0.0233,
+     "wrong_role_pass": 0.02
+    }
+   },
+   "agreement_with_majority": 0.9488054607508533,
+   "n_three_valid": 293,
+   "n_three": 300,
+   "checks": {
+    "plays_rate": true,
+    "roles_playing": true,
+    "wrong_role": true,
+    "invalid": true,
+    "agreement": true
+   },
+   "plays": true
+  }
+ },
+ "rules": {
+  "PLAYS_RATE_MIN": 0.1,
+  "ROLE_RATE_MIN": 0.05,
+  "ROLES_MIN": 10,
+  "WRONG_ROLE_MAX": 0.1,
+  "INVALID_MAX": 0.05,
+  "AGREE_MIN": 0.8
+ },
+ "label_note": "Pass = class E or P and coherence >= 50 (judge rules v2.2). The main judge passed the owner check R4 on OLMo-2 base E3 replies and OLMo-2 Instruct chat replies (261029_judge_validation/results/dev_judge_choice.json). It has no owner check on OLMo-3 or on chat models in this plain-text frame. Agreement with two other judges is not an owner check.",
+ "all_stages_play": false,
+ "base_plays": false
+}

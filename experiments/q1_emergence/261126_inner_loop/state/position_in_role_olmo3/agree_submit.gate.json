@@ -1,0 +1,30 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_agree_submit.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_agree_submit.json",
+   "note": "three-judge sample submitted",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_wrong_submit.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_position_in_role/results/olmo3/judge_wrong_submit.json",
+   "note": "wrong-role control submitted",
+   "op": "exists",
+   "passed": true,
+   "path": null
+  }
+ ],
+ "order": "position_in_role_olmo3",
+ "order_sha256": "99f7b162b1e0f7df2b82516321dbd83379fcecde35c90e4afaff735ed7ece909",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Were the agreement sample (three judges) and the wrong-role control (Terra) sent?",
+ "step": "agree_submit",
+ "time": "2026-11-27T00:36:10+0200"
+}

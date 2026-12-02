@@ -1,0 +1,281 @@
+{
+ "variant": "native",
+ "cells": {
+  "sft_text__sft_reader": {
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/sft_text__sft_reader",
+     "rows_compared": 4,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "surprise": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "max": 0.0,
+     "mean": 0.0,
+     "n_tokens": 416
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/sft_text__sft_reader",
+     "rows_compared": 4,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "surprise": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "max": 0.0,
+     "mean": 0.0,
+     "n_tokens": 385
+    }
+   },
+   "limit": 4,
+   "result": {
+    "mean_M": 0.013733919791075081,
+    "M_default": 0.005619684965898347,
+    "a": 0.0404601945326879,
+    "b": 0.06012297693926554,
+    "c": 0.07347832913868703
+   },
+   "repeat": {
+    "mean_M": 0.008631068654106204,
+    "M_default": 0.02863462861656857,
+    "a": 0.034567530195300344,
+    "b": 0.0561736341422567,
+    "c": 0.062476543715605744
+   }
+  },
+  "dpo_text__dpo_reader": {
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/dpo_text__dpo_reader",
+     "rows_compared": 4,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "surprise": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "max": 0.0,
+     "mean": 0.0,
+     "n_tokens": 512
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/dpo_text__dpo_reader",
+     "rows_compared": 4,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "surprise": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "max": 0.0,
+     "mean": 0.0,
+     "n_tokens": 512
+    }
+   },
+   "limit": 4,
+   "result": {
+    "mean_M": 0.02070116681813369,
+    "M_default": 0.041435361804441045,
+    "a": 0.09549083446080864,
+    "b": 0.2529522054470502,
+    "c": 0.2830296330249462
+   },
+   "repeat": {
+    "mean_M": 0.02367720020036351,
+    "M_default": 0.04616774484189401,
+    "a": 0.09086438784232509,
+    "b": 0.2292525155039934,
+    "c": 0.268943464765564
+   }
+  },
+  "instruct_text__instruct_reader": {
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/instruct_text__instruct_reader",
+     "rows_compared": 4,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "surprise": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "max": 0.0,
+     "mean": 0.0,
+     "n_tokens": 512
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": "/out/olmo3_self/full/native/read/result/assistant/instruct_text__instruct_reader",
+     "rows_compared": 4,
+     "persona": "default",
+     "entropy": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "surprise": {
+      "max": 0.0,
+      "mean": 0.0
+     },
+     "max": 0.0,
+     "mean": 0.0,
+     "n_tokens": 512
+    }
+   },
+   "limit": 4,
+   "result": {
+    "mean_M": 0.01815119844669153,
+    "M_default": 0.033068669934287365,
+    "a": 0.10732459162290275,
+    "b": 0.2587998704268382,
+    "c": 0.2889173990831926
+   },
+   "repeat": {
+    "mean_M": 0.019326453202982208,
+    "M_default": 0.061115987476625666,
+    "a": 0.10705695530542958,
+    "b": 0.2794837418657083,
+    "c": 0.3091083362889595
+   }
+  },
+  "sft_text__base_reader": {
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    }
+   },
+   "limit": 4,
+   "result": {
+    "mean_M": 0.005936674820986645,
+    "M_default": -0.0143054105638994,
+    "a": 0.0053541339360750895,
+    "b": 0.02303144450371082,
+    "c": 0.026176648930861416
+   },
+   "repeat": {
+    "mean_M": 0.006663254067422327,
+    "M_default": -0.027891451480092005,
+    "a": 0.011162958466089723,
+    "b": 0.016099888544816237,
+    "c": 0.016997121465511807
+   }
+  },
+  "dpo_text__base_reader": {
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    }
+   },
+   "limit": 4,
+   "result": {
+    "mean_M": 0.0179651337371354,
+    "M_default": -0.0220909965469199,
+    "a": 0.011852906300471311,
+    "b": 0.060676320241047785,
+    "c": 0.06055978953074188
+   },
+   "repeat": {
+    "mean_M": 0.023528346884604093,
+    "M_default": -0.012122866245197761,
+    "a": -0.010147413382163517,
+    "b": 0.07553161566074078,
+    "c": 0.06900214709532565
+   }
+  },
+  "instruct_text__base_reader": {
+   "g1": {
+    "result": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    },
+    "repeat": {
+     "passed": true,
+     "stored_reference": null,
+     "max": null,
+     "mean": null,
+     "n_tokens": 0,
+     "note": "base: no stored OLMo-3 base reading exists; G1 rests on the prompt and token checks"
+    }
+   },
+   "limit": 4,
+   "result": {
+    "mean_M": 0.020176175484725976,
+    "M_default": -0.01814698068403603,
+    "a": 0.008387994307738067,
+    "b": 0.0659838800246899,
+    "c": 0.06179212912535055
+   },
+   "repeat": {
+    "mean_M": 0.023154958122215064,
+    "M_default": -0.007633043284644592,
+    "a": -0.005119552979102604,
+    "b": 0.07886866422799918,
+    "c": 0.07637132666049859
+   }
+  }
+ },
+ "n_cells": 6,
+ "all_g1_passed": true,
+ "questions": [
+  4
+ ],
+ "min_c_stage": 0.062476543715605744,
+ "min_c_base": 0.016997121465511807,
+ "precondition": {
+  "c_stage_min": 0.1,
+  "c_base_min": 0.05,
+  "passed": false
+ }
+}

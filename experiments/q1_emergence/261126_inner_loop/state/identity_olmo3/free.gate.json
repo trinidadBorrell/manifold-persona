@@ -1,0 +1,32 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/identity_olmo3/free.json",
+   "note": "power: test 1 with 10 questions finds a planted 0.20 in 80% of trials",
+   "op": "==",
+   "passed": false,
+   "path": "gate.rule_as_designed_can_see_0_20",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/identity_olmo3/free.json",
+   "note": "label: judge AI-identity label agrees with the owner on each side (80%)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.judge_label_agrees_with_owner",
+   "value": true
+  }
+ ],
+ "order": "identity_olmo3",
+ "order_sha256": "ff936fa524ac6a07141bff8ba7e9e896bc68a9fcb0f5ab96e3a0bb87307ffe9d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Can the rule see the effect? Does the label agree with the owner?",
+ "step": "free",
+ "time": "2026-11-26T23:21:47+0200"
+}

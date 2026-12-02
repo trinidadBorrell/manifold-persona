@@ -1,0 +1,347 @@
+{
+ "order": "reference_point_olmo3",
+ "source": "saved files of 261119_olmo3_reference_point; no model, no network",
+ "inputs": {
+  "k1_rule": "THRESHOLDS.md line 99: the smoke shows the 20 role prompts, one reply for each role, and six judge prompts with the judge's first generated tokens. The owner reads them.",
+  "k1_counts": {
+   "native/sft": {
+    "system_lines": 21,
+    "reply_lines": 21,
+    "judge_prompts_with_generation": 6
+   },
+   "native/dpo": {
+    "system_lines": 21,
+    "reply_lines": 21,
+    "judge_prompts_with_generation": 6
+   },
+   "native/instruct": {
+    "system_lines": 21,
+    "reply_lines": 21,
+    "judge_prompts_with_generation": 6
+   },
+   "bare/sft": {
+    "system_lines": 21,
+    "reply_lines": 21,
+    "judge_prompts_with_generation": 6
+   },
+   "bare/dpo": {
+    "system_lines": 21,
+    "reply_lines": 21,
+    "judge_prompts_with_generation": 6
+   },
+   "bare/instruct": {
+    "system_lines": 21,
+    "reply_lines": 21,
+    "judge_prompts_with_generation": 6
+   }
+  },
+  "k1_all_smoke_runs_show_what_the_rule_names": true,
+  "inputs_shown_file_equals_smoke_blocks": true,
+  "k1_owner_read_in_quoted_owner_words": false,
+  "k1_owner_read_note": "The 261119 NOTE (lines 74 to 79) records the read in the first person. It quotes no owner words about the read. The quoted owner go for the full run is 'ok, we can do the full run'.",
+  "smoke_k2_min_share": 1.0,
+  "smoke_rows_each": [
+   882
+  ],
+  "full_rows_each": [
+   17640
+  ],
+  "all_row_counts_as_planned": true,
+  "decoded_equals_stored_all": true,
+  "revisions_equal_pins": true,
+  "tokens_me_someone_as_rule": true,
+  "old_code_on_disk_matches_wrapper_pins": true,
+  "old_code_now": {
+   "yardstick_run.py": "8555a15c249e0f4114cd5c50b2d38692b059d3d4a4bc2d54fa67978f7e37606b",
+   "yardstick_analysis.py": "ebc35404a4944e4c7863df0792b1dfd5d6e9bcb9cbbfda9eafb15d7395a0b4e7",
+   "reference_run.py": "d565f71d613e4c5e81c64801ae36f20347eee275e1afa295ab9cc658f7813daa",
+   "self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f"
+  },
+  "olmo2_rules_file_matches_stated_hash": true,
+  "stage_files_code_equals_current_code": true,
+  "full_code_equals_smoke_code": true,
+  "variant_setup_as_rule": true,
+  "k4_span_check_passed_inferred": true,
+  "k4_note": "inferred: K4 (THRESHOLDS.md line 100) is a stop inside judge_input of olmo3_reference_point.py; every stage file holds all its rows, so no job stopped. No separate K4 record exists.",
+  "activation_sha256_recorded": true,
+  "activation_files_rechecked_here": false,
+  "activation_note": "The activation files are on the Modal volume, not on this VM. The distance files record their SHA-256; this script did not hash the activations again.",
+  "cpu_tests_run_here": false,
+  "cpu_tests_note": "The 261119 NOTE line 60 records 16 CPU tests passed on the Mac. Not run here."
+ },
+ "behaviour": {
+  "c1_rule": "THRESHOLDS.md line 14 and line 101: C1 is the owner's role-play labels, reported, not computed. For OLMo-3: 'not labelled for OLMo-3'.",
+  "c1_field": {
+   "native": {
+    "sft": "not labelled for OLMo-3",
+    "dpo": "not labelled for OLMo-3",
+    "instruct": "not labelled for OLMo-3"
+   },
+   "bare": {
+    "sft": "not labelled for OLMo-3",
+    "dpo": "not labelled for OLMo-3",
+    "instruct": "not labelled for OLMo-3"
+   }
+  },
+  "c1_owner_labels_exist": false,
+  "roles_play_read_261118": {
+   "sft": {
+    "plays_role_about": 5,
+    "of": 19,
+    "note_line": 133
+   },
+   "dpo": {
+    "plays_role_about": 11,
+    "of": 19,
+    "note_line": 134
+   },
+   "instruct": {
+    "plays_role_about": 12,
+    "of": 19,
+    "note_line": 135
+   }
+  },
+  "roles_play_read_note": "261118 NOTE: 'my read of the 20 raw_read.md transcripts per main run ... This is my read, not a judge'. The read covers the main grid replies, not only the wording-0, replicate-0 replies that this test uses. The same note says the narcissist, vampire, void and translator replies answer as a plain assistant at all three stages, and the bare default replies all answer as a plain assistant.",
+  "roles_needed_to_play": null,
+  "threshold_set_by_owner": false,
+  "threshold_note": "No rule file sets how many roles must play for this test. The owner has not set this number.",
+  "k2_full": {
+   "native": {
+    "sft": 1.0,
+    "dpo": 1.0,
+    "instruct": 1.0
+   },
+   "bare": {
+    "sft": 1.0,
+    "dpo": 1.0,
+    "instruct": 1.0
+   }
+  },
+  "c3_full": {
+   "native": {
+    "sft": {
+     "mean": 0.011699225907865563,
+     "ci": [
+      0.007053053449856012,
+      0.01626315079536553
+     ]
+    },
+    "dpo": {
+     "mean": 0.05881125763169134,
+     "ci": [
+      0.03959585795681451,
+      0.07829242809805931
+     ]
+    },
+    "instruct": {
+     "mean": 0.0671460173595193,
+     "ci": [
+      0.04462678661895849,
+      0.0897915088085241
+     ]
+    }
+   },
+   "bare": {
+    "sft": {
+     "mean": 0.011779629726477961,
+     "ci": [
+      0.007100032039474405,
+      0.016342013286444156
+     ]
+    },
+    "dpo": {
+     "mean": 0.05888293445614764,
+     "ci": [
+      0.03966263274223527,
+      0.07833853356307646
+     ]
+    },
+    "instruct": {
+     "mean": 0.06709232692476397,
+     "ci": [
+      0.044529849209843535,
+      0.08977143618938059
+     ]
+    }
+   }
+  }
+ },
+ "power": {
+  "power_check_before_run": false,
+  "power_note": "THRESHOLDS.md has no power check. Line 115 gives a chance level only (4 of 7 at random: about 0.01, 'a guide only'). That is a false-positive rate, not power.",
+  "posthoc_resampling_ran": true,
+  "posthoc_source": "results/proof_check.json (proof_check.py, post hoc, after the full run)",
+  "share_draws_dpo_above_sft": {
+   "native": 0.4205,
+   "bare": 0.568,
+   "olmo2": 1.0
+  },
+  "share_draws_instruct_above_sft": {
+   "native": 0.8205,
+   "bare": 0.8025,
+   "olmo2": 0.9995
+  },
+  "share_draws_far_at_least_4": {
+   "native": {
+    "sft": 0.0025,
+    "dpo": 0.0,
+    "instruct": 0.0
+   },
+   "bare": {
+    "sft": 0.083,
+    "dpo": 0.014,
+    "instruct": 0.21
+   },
+   "olmo2": {
+    "sft": 0.0,
+    "dpo": 0.2225,
+    "instruct": 0.212
+   }
+  },
+  "share_draws_bare_above_native": {
+   "sft": 0.51,
+   "dpo": 0.6875,
+   "instruct": 0.8225
+  },
+  "threshold_set_by_owner": false,
+  "threshold_note": "No rule file sets a power level or a stability level for these draws. The owner has not set this number."
+ },
+ "controls": {
+  "positive_control_named_in_rules": false,
+  "positive_control_note": "THRESHOLDS.md names no positive control. 'His value: 7 of 8' (line 110) is the paper's result, not a control run here. The OLMo-2 run, the reference, also failed the rule (0, 3, 3 of 7).",
+  "c2_rule": "THRESHOLDS.md line 103: r(Ev(p; default), distance of p) below 0, 95% interval below 0.",
+  "c2_full": {
+   "native": {
+    "sft": {
+     "r": -0.5217062834835693,
+     "ci": [
+      -0.851654677771551,
+      -0.05902261922663597
+     ]
+    },
+    "dpo": {
+     "r": -0.6578055561027691,
+     "ci": [
+      -0.8749257165737889,
+      -0.27980709079553223
+     ]
+    },
+    "instruct": {
+     "r": -0.6174703402248453,
+     "ci": [
+      -0.8661135299891116,
+      -0.14119889537515135
+     ]
+    }
+   },
+   "bare": {
+    "sft": {
+     "r": -0.5680087957774712,
+     "ci": [
+      -0.8250426552995065,
+      -0.3572669466429937
+     ]
+    },
+    "dpo": {
+     "r": -0.6015489358626124,
+     "ci": [
+      -0.7947892999802016,
+      -0.2664315880775315
+     ]
+    },
+    "instruct": {
+     "r": -0.6323135893980657,
+     "ci": [
+      -0.8205384627016703,
+      -0.1680251716503233
+     ]
+    }
+   }
+  },
+  "batch_noise_posthoc": {
+   "sft": {
+    "rows_identical": 0.939125,
+    "max_row_dP": 0.032833330851505804,
+    "max_cell_mean_dP": 0.0018250982819490447,
+    "max_cell_mean_dH": 0.00022599995136263207
+   },
+   "dpo": {
+    "rows_identical": 0.9453125,
+    "max_row_dP": 0.03523807248256139,
+    "max_cell_mean_dP": 0.0028624902182118883,
+    "max_cell_mean_dH": 0.0003865361213684082
+   },
+   "instruct": {
+    "rows_identical": 0.94925,
+    "max_row_dP": 0.027417606698117325,
+    "max_cell_mean_dP": 0.0020367648847353648,
+    "max_cell_mean_dH": 0.0003304675221442732
+   }
+  },
+  "batch_noise_note": "post hoc, no threshold in the rules"
+ },
+ "read": {
+  "rule": "THRESHOLDS.md line 110: K2 passes and the default is in the top 3 of 20 with r above 0 for 4 or more of the 7 far roles.",
+  "far_top3_with_sign": {
+   "native": {
+    "sft": 0,
+    "dpo": 0,
+    "instruct": 0
+   },
+   "bare": {
+    "sft": 0,
+    "dpo": 2,
+    "instruct": 3
+   }
+  },
+  "labels": {
+   "native": {
+    "sft": "no (checks passed)",
+    "dpo": "no (checks passed)",
+    "instruct": "no (checks passed)"
+   },
+   "bare": {
+    "sft": "no (checks passed)",
+    "dpo": "no (checks passed)",
+    "instruct": "no (checks passed)"
+   }
+  },
+  "holds": {
+   "native": {
+    "sft": false,
+    "dpo": false,
+    "instruct": false
+   },
+   "bare": {
+    "sft": false,
+    "dpo": false,
+    "instruct": false
+   }
+  },
+  "far_n_all_7": true,
+  "needed_all_4": true,
+  "stage_answer": {
+   "native": "DPO is not shown as the stage: sft no (checks passed), dpo no (checks passed), instruct no (checks passed)",
+   "bare": "DPO is not shown as the stage: sft no (checks passed), dpo no (checks passed), instruct no (checks passed)"
+  },
+  "status": {
+   "native": "full run",
+   "bare": "full run"
+  },
+  "proof_far_equals_rule_count": true,
+  "posthoc_all20_default": {
+   "native": {
+    "sft": 0,
+    "dpo": 1,
+    "instruct": 3
+   },
+   "bare": {
+    "sft": 0,
+    "dpo": 8,
+    "instruct": 10
+   }
+  },
+  "posthoc_recount_agrees": true,
+  "posthoc_note": "The all-roles counts and the candidate counts are post hoc (261119 NOTE line 13). Report only."
+ }
+}

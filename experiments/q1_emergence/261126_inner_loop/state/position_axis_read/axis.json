@@ -1,0 +1,65 @@
+{
+ "stages": {
+  "olmo2_sft": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 60
+  },
+  "olmo2_dpo": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 59
+  },
+  "olmo2_instruct": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 60
+  },
+  "olmo3_sft": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 60
+  },
+  "olmo3_dpo": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 60
+  },
+  "olmo3_instruct": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 60
+  },
+  "olmo2_base": {
+   "present": true,
+   "checksums_ok": true,
+   "gate_passed": true,
+   "failed_checks": [],
+   "n_items": 59
+  }
+ },
+ "expected": [
+  "olmo2_sft",
+  "olmo2_dpo",
+  "olmo2_instruct",
+  "olmo3_sft",
+  "olmo3_dpo",
+  "olmo3_instruct",
+  "olmo2_base"
+ ],
+ "control_in_container": true,
+ "all_present": true,
+ "all_passed": true
+}

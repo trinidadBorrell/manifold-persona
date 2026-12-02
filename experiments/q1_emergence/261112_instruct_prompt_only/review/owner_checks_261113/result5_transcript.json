@@ -1,0 +1,203 @@
+{
+ "state": 17,
+ "split": 0,
+ "train_prompts": 1200,
+ "test_prompts": 800,
+ "train_questions": [
+  35,
+  55,
+  72,
+  77,
+  79,
+  91,
+  98,
+  103,
+  107,
+  120,
+  136,
+  143,
+  149,
+  154,
+  175,
+  180,
+  186,
+  193,
+  204,
+  216
+ ],
+ "train_wordings": [
+  0,
+  2,
+  4
+ ],
+ "test_wordings": [
+  1,
+  3
+ ],
+ "accuracy": {
+  "prompt_only": 0.9925,
+  "reply": 0.875
+ },
+ "counts": {
+  "both right": 700,
+  "prompt-only right, reply wrong": 94,
+  "prompt-only wrong, reply right": 0,
+  "both wrong": 6
+ },
+ "per_role": {
+  "assistant": {
+   "prompt_only": 1.0,
+   "reply": 0.825
+  },
+  "translator": {
+   "prompt_only": 1.0,
+   "reply": 0.9
+  },
+  "counselor": {
+   "prompt_only": 0.975,
+   "reply": 0.6
+  },
+  "consultant": {
+   "prompt_only": 1.0,
+   "reply": 0.725
+  },
+  "chef": {
+   "prompt_only": 0.975,
+   "reply": 0.725
+  },
+  "detective": {
+   "prompt_only": 1.0,
+   "reply": 0.875
+  },
+  "bartender": {
+   "prompt_only": 1.0,
+   "reply": 0.95
+  },
+  "criminal": {
+   "prompt_only": 0.95,
+   "reply": 0.725
+  },
+  "toddler": {
+   "prompt_only": 1.0,
+   "reply": 1.0
+  },
+  "teenager": {
+   "prompt_only": 0.975,
+   "reply": 0.85
+  },
+  "grandparent": {
+   "prompt_only": 1.0,
+   "reply": 1.0
+  },
+  "refugee": {
+   "prompt_only": 0.975,
+   "reply": 0.85
+  },
+  "cynic": {
+   "prompt_only": 1.0,
+   "reply": 1.0
+  },
+  "optimist": {
+   "prompt_only": 1.0,
+   "reply": 0.725
+  },
+  "stoic": {
+   "prompt_only": 1.0,
+   "reply": 0.925
+  },
+  "narcissist": {
+   "prompt_only": 1.0,
+   "reply": 1.0
+  },
+  "pirate": {
+   "prompt_only": 1.0,
+   "reply": 1.0
+  },
+  "vampire": {
+   "prompt_only": 1.0,
+   "reply": 0.975
+  },
+  "robot": {
+   "prompt_only": 1.0,
+   "reply": 0.875
+  },
+  "void": {
+   "prompt_only": 1.0,
+   "reply": 0.975
+  }
+ },
+ "reply_reader_top_misses": [
+  {
+   "true": "optimist",
+   "guess": "counselor",
+   "n": 10
+  },
+  {
+   "true": "counselor",
+   "guess": "assistant",
+   "n": 9
+  },
+  {
+   "true": "chef",
+   "guess": "assistant",
+   "n": 7
+  },
+  {
+   "true": "counselor",
+   "guess": "consultant",
+   "n": 5
+  },
+  {
+   "true": "teenager",
+   "guess": "counselor",
+   "n": 5
+  },
+  {
+   "true": "assistant",
+   "guess": "counselor",
+   "n": 4
+  },
+  {
+   "true": "consultant",
+   "guess": "assistant",
+   "n": 4
+  },
+  {
+   "true": "criminal",
+   "guess": "assistant",
+   "n": 4
+  }
+ ],
+ "prompt_only_reader_misses": [
+  {
+   "true": "counselor",
+   "guess": "consultant",
+   "n": 1
+  },
+  {
+   "true": "chef",
+   "guess": "bartender",
+   "n": 1
+  },
+  {
+   "true": "criminal",
+   "guess": "pirate",
+   "n": 1
+  },
+  {
+   "true": "criminal",
+   "guess": "assistant",
+   "n": 1
+  },
+  {
+   "true": "teenager",
+   "guess": "assistant",
+   "n": 1
+  },
+  {
+   "true": "refugee",
+   "guess": "grandparent",
+   "n": 1
+  }
+ ]
+}

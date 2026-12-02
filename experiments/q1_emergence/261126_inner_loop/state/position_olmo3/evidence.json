@@ -1,0 +1,687 @@
+{
+ "source": "OLMo-3 7B Position run of 20/11/2026 (../261120_olmo3_position/results); saved files only, nothing rerun",
+ "inputs": {
+  "c0": {
+   "by_run": {
+    "sft_main": {
+     "passed": true,
+     "manifest_check_passed": true,
+     "n_rows": 21000,
+     "limit": 0,
+     "cells": {
+      "L9": {
+       "min_cos": 0.9999794031973461,
+       "median_cos": 0.9999932777460077,
+       "median_rel_norm": 0.0015353305321082233
+      },
+      "L17": {
+       "min_cos": 0.9993221248090192,
+       "median_cos": 0.999990690193023,
+       "median_rel_norm": 0.0021109608286820286
+      },
+      "L23": {
+       "min_cos": 0.9995784343971642,
+       "median_cos": 0.9999927654159922,
+       "median_rel_norm": 0.0024541313202812894
+      }
+     }
+    },
+    "sft_bare": {
+     "passed": true,
+     "manifest_check_passed": true,
+     "n_rows": 200,
+     "limit": 0,
+     "cells": {
+      "L9": {
+       "min_cos": 0.9999882727379082,
+       "median_cos": 0.9999998784890765,
+       "median_rel_norm": 0.00019861151456593526
+      },
+      "L17": {
+       "min_cos": 0.9999720948302312,
+       "median_cos": 0.999999917048156,
+       "median_rel_norm": 0.0001946024909326656
+      },
+      "L23": {
+       "min_cos": 0.999974314557598,
+       "median_cos": 0.9999999483839321,
+       "median_rel_norm": 0.00019956491779088285
+      }
+     }
+    },
+    "dpo_main": {
+     "passed": true,
+     "manifest_check_passed": true,
+     "n_rows": 21000,
+     "limit": 0,
+     "cells": {
+      "L9": {
+       "min_cos": 0.9999849274166941,
+       "median_cos": 0.9999998818993167,
+       "median_rel_norm": 0.00019837616156345928
+      },
+      "L17": {
+       "min_cos": 0.9997061321330478,
+       "median_cos": 0.9999999122698764,
+       "median_rel_norm": 0.00020293297571873537
+      },
+      "L23": {
+       "min_cos": 0.9997423756993674,
+       "median_cos": 0.999999945333305,
+       "median_rel_norm": 0.00020542649677945376
+      }
+     }
+    },
+    "dpo_bare": {
+     "passed": true,
+     "manifest_check_passed": true,
+     "n_rows": 200,
+     "limit": 0,
+     "cells": {
+      "L9": {
+       "min_cos": 0.9999992098974596,
+       "median_cos": 0.9999998879596147,
+       "median_rel_norm": 0.00018992200057714085
+      },
+      "L17": {
+       "min_cos": 0.9999995356354181,
+       "median_cos": 0.9999999191228404,
+       "median_rel_norm": 0.00018717368063495167
+      },
+      "L23": {
+       "min_cos": 0.9999998566221995,
+       "median_cos": 0.9999999409927521,
+       "median_rel_norm": 0.00020117115915939306
+      }
+     }
+    },
+    "instruct_main": {
+     "passed": true,
+     "manifest_check_passed": true,
+     "n_rows": 21000,
+     "limit": 0,
+     "cells": {
+      "L9": {
+       "min_cos": 0.9999834363816843,
+       "median_cos": 0.9999998718013068,
+       "median_rel_norm": 0.00020426082695216668
+      },
+      "L17": {
+       "min_cos": 0.9996232379993639,
+       "median_cos": 0.9999999029903902,
+       "median_rel_norm": 0.00020904077303563422
+      },
+      "L23": {
+       "min_cos": 0.9994556400764953,
+       "median_cos": 0.9999999439582001,
+       "median_rel_norm": 0.0002057615073576016
+      }
+     }
+    },
+    "instruct_bare": {
+     "passed": true,
+     "manifest_check_passed": true,
+     "n_rows": 200,
+     "limit": 0,
+     "cells": {
+      "L9": {
+       "min_cos": 0.9999991980088477,
+       "median_cos": 0.9999998859254772,
+       "median_rel_norm": 0.00018326560072449288
+      },
+      "L17": {
+       "min_cos": 0.9999994825666862,
+       "median_cos": 0.9999999134987222,
+       "median_rel_norm": 0.0001948993361843584
+      },
+      "L23": {
+       "min_cos": 0.9999998375755754,
+       "median_cos": 0.9999999397275927,
+       "median_rel_norm": 0.0002013918006178418
+      }
+     }
+    }
+   },
+   "rule": {
+    "layers": [
+     9,
+     17,
+     23
+    ],
+    "min_cos": 0.95,
+    "median_cos": 0.99,
+    "median_rel_norm": 0.02
+   },
+   "n_runs": 6,
+   "all_passed": true,
+   "main_rows_21000": true,
+   "bare_rows_200": true,
+   "log_c0_pass_lines": 6,
+   "log_c0_fail_lines": 0
+  },
+  "first16": {
+   "support_passed": true,
+   "n_failures": 0,
+   "min_rows_per_cloud_wording": 188,
+   "n_common": 20901,
+   "n_finite": {
+    "sft": 20901,
+    "dpo": 21000,
+    "instruct": 21000
+   },
+   "finite_count_equals_support_json": {
+    "sft": true,
+    "dpo": true,
+    "instruct": true
+   },
+   "finite_counts_all_equal": true
+  },
+  "keys": {
+   "keys_json_sha256": {
+    "sft": "291e1b907e4764504ebef7ba2261fd69346292afb9c199119df4947392d95119",
+    "dpo": "291e1b907e4764504ebef7ba2261fd69346292afb9c199119df4947392d95119",
+    "instruct": "291e1b907e4764504ebef7ba2261fd69346292afb9c199119df4947392d95119"
+   },
+   "keys_json_identical": true,
+   "note": "analysis_v12.prep runs check_keys and check_first16 before it writes prep.json (analysis_v12.py lines 463-474). That prep.json exists is the record of those checks (inferred)."
+  },
+  "hf_receipt": {
+   "n_inputs": 21,
+   "n_stage_run_inputs": 9,
+   "n_stage_run_inputs_match": 9,
+   "stage_run_inputs_match": true,
+   "n_length_inputs": 12,
+   "n_length_inputs_in_a_receipt": 0,
+   "length_inputs_in_hf_receipt": false,
+   "receipt_files_in_position_folder": [],
+   "note": "The 9 stage-run inputs are in hf_receipt_261119.json. The 12 length-control outputs (first16_acts.npy, keys.json, support.json, manifest.json) have no HF receipt; the wrapper checks them against their own SHA256SUMS.txt only (olmo3_position.py line 160)."
+  },
+  "fingerprint": {
+   "by_file": {
+    "prep": "2dd527e9e6d1ba51c1ae6e3e669f179d1bdda2d5a8d89b998a5d8071b55b824e",
+    "power": "2dd527e9e6d1ba51c1ae6e3e669f179d1bdda2d5a8d89b998a5d8071b55b824e",
+    "results": "2dd527e9e6d1ba51c1ae6e3e669f179d1bdda2d5a8d89b998a5d8071b55b824e",
+    "bare": "2dd527e9e6d1ba51c1ae6e3e669f179d1bdda2d5a8d89b998a5d8071b55b824e"
+   },
+   "value": "2dd527e9e6d1ba51c1ae6e3e669f179d1bdda2d5a8d89b998a5d8071b55b824e",
+   "n_sources": 30,
+   "n_sources_same": 30,
+   "all_equal": true
+  },
+  "code": {
+   "same_in_every_result_file": true,
+   "recorded_equals_files_on_disk": true,
+   "mismatches": [],
+   "length_code_equals_files_on_disk": true,
+   "length_mismatches": [],
+   "modal_position_py_sha256": "126f65230edce21fe7fa97a0c14a23163210cf40b9b5da976cb09f182e06cefe",
+   "note": "No result file records the hash of modal_position.py; it is pinned by the order only."
+  },
+  "runs_finished": {
+   "measure_log_app_completed": true,
+   "bare_log_app_completed": true,
+   "power_log_app_completed": true,
+   "power_log_sources_30": true
+  },
+  "n_valid": {
+   "sft": 20996,
+   "dpo": 21000,
+   "instruct": 21000
+  },
+  "rules": "THRESHOLDS.md v1.2, approved 13/11/2026"
+ },
+ "length_smoke": {
+  "all_passed": true,
+  "n_rows": {
+   "sft_main": 64,
+   "sft_bare": 64,
+   "dpo_main": 64,
+   "dpo_bare": 64,
+   "instruct_main": 64,
+   "instruct_bare": 64
+  }
+ },
+ "behaviour": {
+  "role_play_read": {
+   "found": true,
+   "source": "261118_olmo3_stages/NOTE.md",
+   "header_line": 131,
+   "lines": {
+    "sft": 133,
+    "dpo": 134,
+    "instruct": 135
+   },
+   "plays_of_19_non_default": {
+    "sft": 5,
+    "dpo": 11,
+    "instruct": 12
+   },
+   "quote_before_table": "My read of the 20 raw_read.md transcripts per main run. ... This is my read, not a judge",
+   "reader_note": "The NOTE is written in the owner's first person and says 'my read, not a judge'. The files do not say more about who read the transcripts. Not verified.",
+   "approximate": true
+  },
+  "threshold_set_by_owner": false,
+  "threshold_note": "No rule file sets how many roles must play their role before Position is read. 261118_olmo3_stages/THRESHOLDS.md says no pass rule was set before that run.",
+  "d2": {
+   "sft_full": {
+    "raw_r": 0.6577811019695836,
+    "lo": 0.40518761034025347,
+    "hi": 0.7684277732549163,
+    "passed": false
+   },
+   "sft_first16": {
+    "raw_r": 0.5793025670633828,
+    "lo": 0.31543099055795937,
+    "hi": 0.7237269550550239,
+    "passed": false
+   },
+   "dpo_full": {
+    "raw_r": 0.7727095399930891,
+    "lo": 0.5877151830103613,
+    "hi": 0.8662958037775238,
+    "passed": true
+   },
+   "dpo_first16": {
+    "raw_r": 0.6858824898196626,
+    "lo": 0.47999113115171704,
+    "hi": 0.8065759979428914,
+    "passed": false
+   },
+   "instruct_full": {
+    "raw_r": 0.7816680969439305,
+    "lo": 0.594738310983752,
+    "hi": 0.8723782849109372,
+    "passed": true
+   },
+   "instruct_first16": {
+    "raw_r": 0.693652735678638,
+    "lo": 0.4935675719102156,
+    "hi": 0.8092743076558916,
+    "passed": false
+   }
+  },
+  "d2_floor_from_rules": 0.5,
+  "d2_n_pass": 2,
+  "d2_n": 6,
+  "d2_all_pass": false
+ },
+ "power": {
+  "passed": true,
+  "gated_sources": [
+   "sft_full_s17",
+   "sft_first16_s17",
+   "dpo_full_s17",
+   "dpo_first16_s17",
+   "instruct_full_s17",
+   "instruct_first16_s17"
+  ],
+  "p1_all_gated_pass": true,
+  "p2_all_gated_pass": true,
+  "p1": {
+   "sft_full_s17": {
+    "0.5": {
+     "moved_signed": 0.5091622310059012,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "1.0": {
+     "moved_signed": 1.0183244620118024,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "2.0": {
+     "moved_signed": 2.0366489240236048,
+     "within_10pct": true,
+     "spread_unchanged": true
+    }
+   },
+   "sft_first16_s17": {
+    "0.5": {
+     "moved_signed": 0.5048506287932292,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "1.0": {
+     "moved_signed": 1.009701257586459,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "2.0": {
+     "moved_signed": 2.019402515172917,
+     "within_10pct": true,
+     "spread_unchanged": true
+    }
+   },
+   "dpo_full_s17": {
+    "0.5": {
+     "moved_signed": 0.5058272174079629,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "1.0": {
+     "moved_signed": 1.011654434815926,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "2.0": {
+     "moved_signed": 2.0233088696318524,
+     "within_10pct": true,
+     "spread_unchanged": true
+    }
+   },
+   "dpo_first16_s17": {
+    "0.5": {
+     "moved_signed": 0.5074724347608972,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "1.0": {
+     "moved_signed": 1.0149448695217946,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "2.0": {
+     "moved_signed": 2.029889739043589,
+     "within_10pct": true,
+     "spread_unchanged": true
+    }
+   },
+   "instruct_full_s17": {
+    "0.5": {
+     "moved_signed": 0.5060394461819816,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "1.0": {
+     "moved_signed": 1.0120788923639639,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "2.0": {
+     "moved_signed": 2.0241577847279273,
+     "within_10pct": true,
+     "spread_unchanged": true
+    }
+   },
+   "instruct_first16_s17": {
+    "0.5": {
+     "moved_signed": 0.5076349139364549,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "1.0": {
+     "moved_signed": 1.0152698278729098,
+     "within_10pct": true,
+     "spread_unchanged": true
+    },
+    "2.0": {
+     "moved_signed": 2.0305396557458195,
+     "within_10pct": true,
+     "spread_unchanged": true
+    }
+   }
+  },
+  "p2": {
+   "sft_full_s17": {
+    "0.67": {
+     "spread_moved": -0.4004775665971258,
+     "target": -0.40047756659712525,
+     "within_001": true
+    },
+    "1.5": {
+     "spread_moved": 0.40546510810816466,
+     "target": 0.4054651081081644,
+     "within_001": true
+    }
+   },
+   "sft_first16_s17": {
+    "0.67": {
+     "spread_moved": -0.40047756659712386,
+     "target": -0.40047756659712525,
+     "within_001": true
+    },
+    "1.5": {
+     "spread_moved": 0.40546510810816416,
+     "target": 0.4054651081081644,
+     "within_001": true
+    }
+   },
+   "dpo_full_s17": {
+    "0.67": {
+     "spread_moved": -0.4004775665971263,
+     "target": -0.40047756659712525,
+     "within_001": true
+    },
+    "1.5": {
+     "spread_moved": 0.40546510810816316,
+     "target": 0.4054651081081644,
+     "within_001": true
+    }
+   },
+   "dpo_first16_s17": {
+    "0.67": {
+     "spread_moved": -0.40047756659712586,
+     "target": -0.40047756659712525,
+     "within_001": true
+    },
+    "1.5": {
+     "spread_moved": 0.40546510810816455,
+     "target": 0.4054651081081644,
+     "within_001": true
+    }
+   },
+   "instruct_full_s17": {
+    "0.67": {
+     "spread_moved": -0.4004775665971262,
+     "target": -0.40047756659712525,
+     "within_001": true
+    },
+    "1.5": {
+     "spread_moved": 0.40546510810816483,
+     "target": 0.4054651081081644,
+     "within_001": true
+    }
+   },
+   "instruct_first16_s17": {
+    "0.67": {
+     "spread_moved": -0.4004775665971245,
+     "target": -0.40047756659712525,
+     "within_001": true
+    },
+    "1.5": {
+     "spread_moved": 0.40546510810816483,
+     "target": 0.4054651081081644,
+     "within_001": true
+    }
+   }
+  },
+  "p3": {
+   "sft_to_dpo_position": {
+    "smallest_with_80pct": null,
+    "rate_at_largest_planted": 0.58775,
+    "largest_planted": 1.5
+   },
+   "sft_to_dpo_spread": {
+    "smallest_with_80pct": 0.15,
+    "rate_at_largest_planted": 1.0,
+    "largest_planted": 0.3
+   },
+   "dpo_to_instruct_position": {
+    "smallest_with_80pct": 1.0,
+    "rate_at_largest_planted": 0.99625,
+    "largest_planted": 1.5
+   },
+   "dpo_to_instruct_spread": {
+    "smallest_with_80pct": 0.05,
+    "rate_at_largest_planted": 1.0,
+    "largest_planted": 0.3
+   },
+   "sft_to_instruct_position": {
+    "smallest_with_80pct": null,
+    "rate_at_largest_planted": 0.39425,
+    "largest_planted": 1.5
+   },
+   "sft_to_instruct_spread": {
+    "smallest_with_80pct": 0.15,
+    "rate_at_largest_planted": 1.0,
+    "largest_planted": 0.3
+   }
+  },
+  "p3_confirmatory_pairs_with_a_size": 3,
+  "p3_all_confirmatory_pairs_found_a_size": false,
+  "threshold_set_by_owner": false,
+  "threshold_note": "No rule file sets the change size that P3 must find at 80%. Rules line 95 says only to output the smallest size per stage pair."
+ },
+ "controls": {
+  "orientation": {
+   "profile_corr": {
+    "sft_full_s17": 0.9189055957611926,
+    "sft_first16_s17": 0.7953231017258687,
+    "dpo_full_s17": 0.9981142534642615,
+    "dpo_first16_s17": 0.915832718774635,
+    "instruct_full_s17": 1.0,
+    "instruct_first16_s17": 0.9216223627561054
+   },
+   "min": 0.7953231017258687,
+   "floor_from_rules": 0.5,
+   "all_at_or_above_floor": true
+  },
+  "dropped": {
+   "by_source": {
+    "sft_full_s17": {
+     "dropped_share": 0.0,
+     "dropped_draws": 0,
+     "nonfinite_draws": 0,
+     "n_draws": 4000
+    },
+    "sft_first16_s17": {
+     "dropped_share": 0.0,
+     "dropped_draws": 0,
+     "nonfinite_draws": 0,
+     "n_draws": 4000
+    },
+    "dpo_full_s17": {
+     "dropped_share": 0.0,
+     "dropped_draws": 0,
+     "nonfinite_draws": 0,
+     "n_draws": 4000
+    },
+    "dpo_first16_s17": {
+     "dropped_share": 0.0,
+     "dropped_draws": 0,
+     "nonfinite_draws": 0,
+     "n_draws": 4000
+    },
+    "instruct_full_s17": {
+     "dropped_share": 0.0,
+     "dropped_draws": 0,
+     "nonfinite_draws": 0,
+     "n_draws": 4000
+    },
+    "instruct_first16_s17": {
+     "dropped_share": 0.0,
+     "dropped_draws": 0,
+     "nonfinite_draws": 0,
+     "n_draws": 4000
+    }
+   },
+   "max_dropped_share": 0.0,
+   "nonfinite_total": 0,
+   "ceiling_from_rules": 0.01,
+   "all_within": true
+  },
+  "text_baseline": {
+   "state_minus_text_keys": [
+    "dpo_first16",
+    "dpo_full",
+    "instruct_first16",
+    "instruct_full",
+    "sft_first16",
+    "sft_full"
+   ],
+   "present": true,
+   "note": "report only (rules line 83); not a gate"
+  },
+  "positive_control_exists": false,
+  "positive_control_note": "THRESHOLDS v1.2 names no positive control. P1 and P2 plant shifts in the default rows; they test the measure, not the model. They are under power."
+ },
+ "read": {
+  "n_tests": 10,
+  "n_confirmatory_field": 10,
+  "readings": {
+   "1_position_sft": {
+    "reading": "not read",
+    "views": {
+     "full": "not read",
+     "first16": "not read"
+    }
+   },
+   "2_position_dpo": {
+    "reading": "not read",
+    "views": {
+     "full": "not at one end",
+     "first16": "not read"
+    }
+   },
+   "3_position_instruct": {
+    "reading": "not read",
+    "views": {
+     "full": "not at one end",
+     "first16": "not read"
+    }
+   },
+   "4_spread_sft": {
+    "reading": "not read",
+    "views": {
+     "full": "not read",
+     "first16": "not read"
+    }
+   },
+   "5_spread_dpo": {
+    "reading": "not read",
+    "views": {
+     "full": "wider",
+     "first16": "not read"
+    }
+   },
+   "6_spread_instruct": {
+    "reading": "not read",
+    "views": {
+     "full": "wider",
+     "first16": "not read"
+    }
+   },
+   "7_position_change_sft_to_dpo": {
+    "reading": "not read",
+    "views": {
+     "full": "not read",
+     "first16": "not read"
+    }
+   },
+   "8_position_change_dpo_to_instruct": {
+    "reading": "not read",
+    "views": {
+     "full": "interval includes 0",
+     "first16": "not read"
+    }
+   },
+   "9_spread_change_sft_to_dpo": {
+    "reading": "not read",
+    "views": {
+     "full": "not read",
+     "first16": "not read"
+    }
+   },
+   "10_spread_change_dpo_to_instruct": {
+    "reading": "not read",
+    "views": {
+     "full": "interval includes 0",
+     "first16": "not read"
+    }
+   }
+  },
+  "n_read": 0,
+  "n_not_read": 10,
+  "interval": "99.5% percentile, 4000 crossed draws"
+ }
+}

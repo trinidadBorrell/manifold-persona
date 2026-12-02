@@ -1,0 +1,56 @@
+{
+ "stages": {
+  "sft": {
+   "check": {
+    "n": 19,
+    "judge_yes": 7,
+    "owner_yes": 12,
+    "agree": 12,
+    "agreement": 0.631578947368421,
+    "precision": 0.8571428571428571,
+    "recall": 0.5
+   },
+   "wrong_role": {
+    "n": 100,
+    "n_valid": 100,
+    "passed": 1
+   },
+   "invalid_share": 0.0,
+   "rules": {
+    "J1_filter_allowed": true,
+    "J2_pass": true,
+    "J3_pass": true
+   }
+  },
+  "dpo": {
+   "check": {
+    "n": 19,
+    "judge_yes": 13,
+    "owner_yes": 15,
+    "agree": 13,
+    "agreement": 0.6842105263157895,
+    "precision": 0.8461538461538461,
+    "recall": 0.7333333333333333
+   },
+   "wrong_role": {
+    "n": 100,
+    "n_valid": 100,
+    "passed": 2
+   },
+   "invalid_share": 0.0,
+   "rules": {
+    "J1_filter_allowed": false,
+    "J2_pass": true,
+    "J3_pass": true
+   }
+  }
+ },
+ "equal_to_stored": true,
+ "read_page": "/Users/brendon/persona-manifolds/judge_validation_261029/ownjudge_s0_judge_read_261127.md",
+ "read_page_same_selection_as_score_s0": true,
+ "J1_filter_allowed": {
+  "sft": true,
+  "dpo": false
+ },
+ "note": "J1 at DPO is the owner-check result of 13/11; it is not changed here"
+}

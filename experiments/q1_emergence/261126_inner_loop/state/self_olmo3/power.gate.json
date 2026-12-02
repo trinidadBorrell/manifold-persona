@@ -1,0 +1,32 @@
+{
+ "checks": [
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "no power check ran for this OLMo-3 run",
+   "op": "==",
+   "passed": false,
+   "path": "power.power_check_ran",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the formats rules v0.1 to v0.3 name no power check; 261113 THRESHOLDS.md line 98 names one for the pair gap I(a, b) only",
+   "op": "==",
+   "passed": false,
+   "path": "power.rule_names_power_check_for_this_measure",
+   "value": true
+  }
+ ],
+ "order": "self_olmo3",
+ "order_sha256": "822b5003915312e6bbfe10f9ea85a01b7c30eae7be0a0e39a94d48a0c907fcee",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Can the rule see the effect?",
+ "step": "power",
+ "time": "2026-11-26T23:43:17+0200"
+}

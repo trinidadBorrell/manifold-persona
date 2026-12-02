@@ -1,0 +1,54 @@
+{
+ "checks": [
+  {
+   "actual": "no link detected",
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/probe_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/probe_reading.json",
+   "note": "THRESHOLDS_pref_probe.md lines 15-19 and 49: link reading at SFT",
+   "op": "in",
+   "passed": true,
+   "path": "link.sft.reading",
+   "value": [
+    "positive",
+    "negative",
+    "no link detected"
+   ]
+  },
+  {
+   "actual": "no link detected",
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/probe_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/probe_reading.json",
+   "note": "link at DPO",
+   "op": "in",
+   "passed": true,
+   "path": "link.dpo.reading",
+   "value": [
+    "positive",
+    "negative",
+    "no link detected"
+   ]
+  },
+  {
+   "actual": "no link detected",
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/probe_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/probe_reading.json",
+   "note": "link at Instruct",
+   "op": "in",
+   "passed": true,
+   "path": "link.instruct.reading",
+   "value": [
+    "positive",
+    "negative",
+    "no link detected"
+   ]
+  }
+ ],
+ "order": "reach_coin_olmo3",
+ "order_sha256": "607bbb283c46fe53af38b2c6139e9047437cba37fc443d244eac6db10e905ddb",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the probe analysis give the three primary links?",
+ "step": "probe_read",
+ "time": "2026-11-27T00:41:34+0200"
+}

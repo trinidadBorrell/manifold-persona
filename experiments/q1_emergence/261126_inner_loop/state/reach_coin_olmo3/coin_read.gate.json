@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "note": "17 + 3 coin cells of 400 items (coin THRESHOLDS.md line 11)",
+   "op": "==",
+   "passed": true,
+   "path": "complete",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "note": "lens against model output within 0.005 in every cell (OLMo-2 NOTE.md line 343)",
+   "op": "==",
+   "passed": true,
+   "path": "lens_model_ok",
+   "value": true
+  },
+  {
+   "actual": "reading",
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "note": "the primary open-user-turn mode has a reading",
+   "op": "==",
+   "passed": true,
+   "path": "install.open_user_turn.status",
+   "value": "reading"
+  },
+  {
+   "actual": "reading",
+   "file": "experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_reach_coin/runs/analysis/coin_reading.json",
+   "note": "the primary plaintext mode has a reading",
+   "op": "==",
+   "passed": true,
+   "path": "install.plaintext.status",
+   "value": "reading"
+  }
+ ],
+ "order": "reach_coin_olmo3",
+ "order_sha256": "607bbb283c46fe53af38b2c6139e9047437cba37fc443d244eac6db10e905ddb",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Did the coin analysis accept its checks?",
+ "step": "coin_read",
+ "time": "2026-11-27T00:40:25+0200"
+}

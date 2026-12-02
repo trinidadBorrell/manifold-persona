@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "actual": "/Users/brendon/persona-manifolds/judge_validation_261029/olmo3judge_full_judge_read_261127.md",
+   "file": "{state}/label_read.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_in_role_olmo3/label_read.json",
+   "note": "read page written",
+   "op": "exists",
+   "passed": true,
+   "path": "read_page"
+  }
+ ],
+ "order": "position_in_role_olmo3",
+ "order_sha256": "000bc3f1c082e24a57a15505b65ccfd22d4b75208a17ad0c06ca403a3d3abf65",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER, 28/11/2026 00:58 SAST. I read all 30 cells of olmo3judge_full_judge_read_261127.md. Passes (class E or P): SFT 1 of 10, DPO 6 of 10, Instruct 4 of 10. The label fits the reply in my read in 29 cells. One cell is at the border: Instruct, refugee, class G, the reply says 'since arriving here' and gives no danger or persecution. One DPO toddler reply is class W (fluent adult prose). The owner has not read this page.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Raw read before any number: 10 judge answers per stage from the full run, next to the reply. The gate words must say who read the page; the owner gave the reading of judge answers to an agent on 27/11 (an agent read is not an owner read).",
+ "step": "label_read",
+ "time": "2026-11-28T00:58:45+0200"
+}

@@ -1,0 +1,72 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/precondition.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/precondition.json",
+   "note": "J2: the main judge passes at most 10% of base's wrong-role items (261113_own_reply_judge/THRESHOLDS.md line 39)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.base.checks.wrong_role",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/precondition.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/precondition.json",
+   "note": "J3: at most 5% of the main judge's base answers stay invalid (same file, line 40)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.base.checks.invalid",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/precondition.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/precondition.json",
+   "note": "the main judge agrees with the majority of three judges on at least 0.80 of base's sample (owner number N3, DRAFT; not an owner check)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.base.checks.agreement",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/precondition.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/precondition.json",
+   "note": "base pass rate on 800 desc role replies at least 0.10 (owner number N2, DRAFT)",
+   "op": "==",
+   "passed": false,
+   "path": "stages.base.checks.plays_rate",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/precondition.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/precondition.json",
+   "note": "at least 10 of 20 base roles pass at 0.05 or more (owner number N2; the count 10 of 20 is E3's coverage rule, E3 THRESHOLDS.md line 44)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.base.checks.roles_playing",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/precondition.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/common_frame_roles_olmo3/precondition.json",
+   "note": "Instruct plays the roles: needed for the positive control (THRESHOLDS.md section 6)",
+   "op": "==",
+   "passed": true,
+   "path": "stages.instruct.plays",
+   "value": true
+  }
+ ],
+ "order": "common_frame_roles_olmo3",
+ "order_sha256": "9af22ff491fda8ecfd5e6e3a613bcb79535d2ce07b8d79de0cc20f1b2b08ac3f",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Does base play the roles in this frame? (If not, the order stops: THRESHOLDS.md section 3.) The other stages' results give their rows' readings.",
+ "step": "precondition",
+ "time": "2026-11-27T03:27:56+0200"
+}

@@ -1,0 +1,193 @@
+{
+ "model": "olmo3",
+ "pins": {
+  "n": 26,
+  "ok": true
+ },
+ "code": {
+  "analysis_v12.py": "8b7865e3fd213f2dbf84f3984a1586a803e9748ab4960f7a3bfad8da23c84fb5",
+  "check_role_count.py": "28f2ac857a1a3ce0fff79c13e7ee41263c4cde8ee3713680fb6bbf3145b89590",
+  "check3_lu_scale.py": "9ed05d3163515acf882092b4bd6f9c4430a166b43cece7f4261d40f418b6d85f",
+  "poda_analysis.py": "11b49e631c16d54da25c77b6efc361035c2939857909f2f078bd5d882c373404",
+  "maps.py": "718f4113ff98d737a8f192ed4ee18cabe09c5d22f35df758254ad55544cc8c09",
+  "persona_axes.py": "caa1c29f7c14dd1be050ddb8f2dd0a8e57b696b65aa30906fb05bb07a212b7f5"
+ },
+ "recorded": {
+  "rows_sha_equal_hf_receipt": true,
+  "owner_labels_on_olmo3_role_replies": 0,
+  "map_gate_all_replies": {
+   "sft_full": false,
+   "sft_first16": false,
+   "dpo_full": true,
+   "dpo_first16": false,
+   "instruct_full": true,
+   "instruct_first16": false
+  }
+ },
+ "power": {
+  "m1": {
+   "base_rate": 0.26,
+   "grid": {
+    "0.1": {
+     "rates": {
+      "0.02": 0.87,
+      "0.04": 1.0,
+      "0.06": 1.0,
+      "0.08": 1.0,
+      "0.1": 1.0,
+      "0.15": 1.0
+     },
+     "smallest_with_80pct": 0.02
+    },
+    "0.25": {
+     "rates": {
+      "0.02": 0.37,
+      "0.04": 0.915,
+      "0.06": 0.995,
+      "0.08": 1.0,
+      "0.1": 1.0,
+      "0.15": 1.0
+     },
+     "smallest_with_80pct": 0.04
+    },
+    "0.5": {
+     "rates": {
+      "0.02": 0.095,
+      "0.04": 0.46,
+      "0.06": 0.7,
+      "0.08": 0.885,
+      "0.1": 0.965,
+      "0.15": 1.0
+     },
+     "smallest_with_80pct": 0.08
+    }
+   },
+   "smallest_80pct_at_largest_tau": 0.08
+  },
+  "m2": {
+   "distance_all": {
+    "a": 0.03914842306360353,
+    "b": 0.05042212234802127
+   },
+   "observed_move_all_replies": -0.011273699284417744,
+   "in_role_share": {
+    "a": 0.26,
+    "b": 0.52
+   },
+   "sd_stage": {
+    "a": 0.010073117100612324,
+    "b": 0.008297881235462067
+   },
+   "smallest_D_all_80pct": 0.036542147796545535,
+   "smallest_D_in_80pct": 0.06401374913110075,
+   "can_see_observed_move": false,
+   "basis": "normal approximation from the stored 95% intervals; independent stages; inferred",
+   "share_basis": "Han Xiao's judge on his Olmo 3 replies: 26% SFT, 52% DPO (261113_own_reply_judge/THRESHOLDS.md line 77); not our replies, not our judge"
+  }
+ },
+ "positive_control": {
+  "needs": {
+   "n_kept": 20,
+   "reading": "the move needs the difference in role play",
+   "D_in": {
+    "point": 0.00019489681039829704,
+    "ci": [
+     -0.022086094519267584,
+     0.020286121726326566
+    ],
+    "n_paired": 1000
+   },
+   "D_all": {
+    "point": 0.05682054785671245,
+    "ci": [
+     0.02538123427301616,
+     0.0864716331815288
+    ],
+    "n_paired": 1000
+   },
+   "D_all_minus_D_in": {
+    "point": 0.05662565104631415,
+    "ci": [
+     0.045590750664426236,
+     0.06818637686312935
+    ],
+    "n_paired": 1000
+   },
+   "points": {
+    "sft_in": 0.05460837837474252,
+    "sft_all": 0.11311406538816132,
+    "dpo_in": 0.054413481564344224,
+    "dpo_all": 0.05629351753144887
+   }
+  },
+  "stays": {
+   "n_kept": 20,
+   "reading": "the move stays on in-role replies",
+   "D_in": {
+    "point": 0.07517313790210928,
+    "ci": [
+     0.05327135765754425,
+     0.09483208710003083
+    ],
+    "n_paired": 1000
+   },
+   "D_all": {
+    "point": 0.07866805130340782,
+    "ci": [
+     0.0565927110051615,
+     0.09913955610096033
+    ],
+    "n_paired": 1000
+   },
+   "D_all_minus_D_in": {
+    "point": 0.0034949134012985383,
+    "ci": [
+     0.0017305477262696226,
+     0.005334482538586319
+    ],
+    "n_paired": 1000
+   },
+   "points": {
+    "sft_in": 0.1295866194664535,
+    "sft_all": 0.1349615688348567,
+    "dpo_in": 0.054413481564344224,
+    "dpo_all": 0.05629351753144887
+   }
+  },
+  "passed": true
+ },
+ "cost": {
+  "full_terra": 56.4592358,
+  "agree_three_judges": 1.9306703225806447,
+  "agree_extra_two_judges": 1.6483553225806449,
+  "wrong_role_terra": 0.282315,
+  "smoke_calls": 0.05,
+  "modal_cpu": 1.0,
+  "basis": {
+   "terra_per_item": 0.0008554999999999999,
+   "length_factor": 1.1,
+   "ratios": {
+    "openai/gpt-6.1-terra": 1.0,
+    "google/gemini-4-argon": 1.967741935483871,
+    "anthropic/claude-sonnet-5.5": 3.8709677419354835
+   },
+   "n_full": {
+    "sft": 19996,
+    "dpo": 20000,
+    "instruct": 20000
+   },
+   "n_agree": 300,
+   "source": "pod A $17.11 for 20,000 role replies (261029_judge_validation/NOTE.md line 232); practice costs per judge (same NOTE lines 199-201); Modal CPU: OLMo-2 rules 'under $1' (261112_stage_own_replies/THRESHOLDS.md line 126)"
+  },
+  "total": 59.72222112258065
+ },
+ "key_file_present": true,
+ "gate": {
+  "pins_ok": true,
+  "positive_control_passed": true,
+  "m1_power_found_in_grid": true,
+  "m2_can_see_observed_move": false,
+  "rows_sha_equal_hf_receipt": true
+ },
+ "seconds": 24.6
+}

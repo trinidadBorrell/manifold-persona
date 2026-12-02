@@ -1,0 +1,82 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "the CPU tests of test_rep2.py pass (exact inputs with a fake OLMo-3 tokenizer, grid, seeds, guards)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.tests",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "every pinned run-1 file, rule file and saved result matches its SHA-256 (the frozen code of run 1 is unchanged)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.pins",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "the 40 new questions follow their rule and do not overlap run 1's questions (Self rules v0.4 line 52; THRESHOLDS.md here, 'What the second run changes')",
+   "op": "==",
+   "passed": true,
+   "path": "gate.questions",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "21,000 main and 200 bare keys per stage; the same code reproduces run 1's grids 10c347a1e60d and e0b142cb6a0a (261118 NOTE lines 20, 80); no key of run 2 is a key of run 1",
+   "op": "==",
+   "passed": true,
+   "path": "gate.keys",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "positive control, dry run on synthetic clouds: the unchanged statistics find a planted default within 0.5 role SD of its role, and miss one moved by 3 role SD (THRESHOLDS.md here, Positive control; tests the code path only)",
+   "op": "==",
+   "passed": true,
+   "path": "gate.control_dry",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "P3 on run 1's saved draws (power.json): the SFT-to-DPO position test reaches 80% at some size of the grid 0.25 to 1.5 role SD (v1.2 line 95)",
+   "op": "==",
+   "passed": false,
+   "path": "power.sft_to_dpo_has_size_in_grid",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/free.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/position_olmo3_rep2/free.json",
+   "note": "P3 on run 1: the SFT-to-DPO position test sees the OLMo-2 size, 0.17 role SD (OLMo-2 test 7 point, analysis_v12b results_v12.json), at 80% (THRESHOLDS.md here, owner item 3)",
+   "op": "==",
+   "passed": false,
+   "path": "power.sees_olmo2_size",
+   "value": true
+  }
+ ],
+ "order": "position_olmo3_rep2",
+ "order_sha256": "3ad063643327976ce5813cab5f6012d266537d720487c4a04a278b3bf54c749d",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Inputs right, positive control code path right, and can the rule see the effect?",
+ "step": "free",
+ "time": "2026-11-27T00:29:54+0200"
+}

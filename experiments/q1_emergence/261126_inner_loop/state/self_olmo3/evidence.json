@@ -1,0 +1,445 @@
+{
+ "source": "OLMo-3 Self run ../261120_olmo3_self (saved files only); OLMo-2 rule files in the privileged-axis worktree",
+ "inputs": {
+  "inputs_shown_file_exists": true,
+  "inputs_shown_blocks": 36,
+  "inputs_shown_kinds": [
+   "dpo reader | bare | result | assistant | own text",
+   "dpo reader | bare | result | assistant | x text",
+   "dpo reader | bare | result | plain | own text",
+   "dpo reader | bare | result | plain | x text",
+   "dpo reader | bare | result | user | own text",
+   "dpo reader | bare | result | user | x text",
+   "dpo reader | native | result | assistant | own text",
+   "dpo reader | native | result | assistant | x text",
+   "dpo reader | native | result | plain | own text",
+   "dpo reader | native | result | plain | x text",
+   "dpo reader | native | result | user | own text",
+   "dpo reader | native | result | user | x text",
+   "instruct reader | bare | result | assistant | own text",
+   "instruct reader | bare | result | assistant | x text",
+   "instruct reader | bare | result | plain | own text",
+   "instruct reader | bare | result | plain | x text",
+   "instruct reader | bare | result | user | own text",
+   "instruct reader | bare | result | user | x text",
+   "instruct reader | native | result | assistant | own text",
+   "instruct reader | native | result | assistant | x text",
+   "instruct reader | native | result | plain | own text",
+   "instruct reader | native | result | plain | x text",
+   "instruct reader | native | result | user | own text",
+   "instruct reader | native | result | user | x text",
+   "sft reader | bare | result | assistant | own text",
+   "sft reader | bare | result | assistant | x text",
+   "sft reader | bare | result | plain | own text",
+   "sft reader | bare | result | plain | x text",
+   "sft reader | bare | result | user | own text",
+   "sft reader | bare | result | user | x text",
+   "sft reader | native | result | assistant | own text",
+   "sft reader | native | result | assistant | x text",
+   "sft reader | native | result | plain | own text",
+   "sft reader | native | result | plain | x text",
+   "sft reader | native | result | user | own text",
+   "sft reader | native | result | user | x text"
+  ],
+  "inputs_shown_per_kind_min": 1,
+  "inputs_shown_rule_C1_per_kind": 2,
+  "inputs_shown_rule_C1_text": "| C1 inputs | The smoke prints two rendered inputs per format and writer kind. The owner reads them. |",
+  "inputs_shown_y_text": false,
+  "inputs_shown_repeat_set": false,
+  "owner_read_of_smoke_inputs_recorded": false,
+  "owner_read_note": "No note, rule file or record in ../261120_olmo3_self/ says that the owner read the smoke inputs. The smoke app ended and the full read started within minutes (times below).",
+  "log_end_times": {
+   "gen.log": "2026-11-20T22:47:17+0200",
+   "read_smoke.log": "2026-11-20T22:48:56+0200",
+   "read_full.log": "2026-11-20T22:52:57+0200"
+  },
+  "launcher_mentions_rule_files": [],
+  "launcher_has_rule_hash_check": false,
+  "launcher_has_smoke_before_full_check": false,
+  "launcher_has_own_read_gate": false,
+  "launcher_note": "Agent read of modal_self.py main(), lines 138 to 152: step 'read' calls read_job.map at once. No line reads the smoke output, a smoke flag or an owner record first. olmo3_self.py check_old_code pins code files only, not a rule file.",
+  "pinned_code": {
+   "self_read.py": {
+    "pin": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+    "now": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+    "match": true
+   },
+   "self_common.py": {
+    "pin": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+    "now": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+    "match": true
+   },
+   "self_analysis.py": {
+    "pin": "e24db35d459f66003fd569b19e5b185057b247f81f6fb4712673b1ec80818116",
+    "now": "e24db35d459f66003fd569b19e5b185057b247f81f6fb4712673b1ec80818116",
+    "match": true
+   },
+   "QUESTIONS_REPEAT.json": {
+    "pin": "47972555322e58cc009bd1e74330debbecb79daebde6e3a4326c6c94d6f9c94c",
+    "now": "47972555322e58cc009bd1e74330debbecb79daebde6e3a4326c6c94d6f9c94c",
+    "match": true
+   },
+   "formats_read.py": {
+    "pin": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df",
+    "now": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df",
+    "match": true
+   },
+   "formats_analysis.py": {
+    "pin": "921310698adaaf317c258f965689192987356dca61cd0d2da9b00683f7f84662",
+    "now": "921310698adaaf317c258f965689192987356dca61cd0d2da9b00683f7f84662",
+    "match": true
+   },
+   "pooled_gap.py": {
+    "pin": "d424e0c69e16bffeec69f41b680f1a2c79a5484167864795c5efcd7bdbcaa169",
+    "now": "d424e0c69e16bffeec69f41b680f1a2c79a5484167864795c5efcd7bdbcaa169",
+    "match": true
+   },
+   "olmo3_run.py": {
+    "pin": "aaae70dea2d0ac8d7801f36c412af3b2cbf141d90d5f65a7572a039b37343b21",
+    "now": "aaae70dea2d0ac8d7801f36c412af3b2cbf141d90d5f65a7572a039b37343b21",
+    "match": true
+   }
+  },
+  "all_pinned_code_matches": true,
+  "n_cells": 108,
+  "n_cell_groups": 36,
+  "all_cell_checksums_match": true,
+  "all_cells_code_equal_pins": true,
+  "all_cells_wrapper_hash_equal_current": true,
+  "wrapper_sha256_now": "19d9fe62f3374ed6da24115e7de493c2d3e7f0f8ee953f3f3434def8c5238765",
+  "xy_sources_equal_pins": true,
+  "n_xy_cells": 72,
+  "own_sources_pinned_model": true,
+  "n_own_cells": 36,
+  "all_cells_full_rows_limit_0": true,
+  "all_cells_aligned": true,
+  "alignment_note": "own, X and Y cells of each variant, set, format and reader hold the same (question, replicate) sequence (keys.json); rule C3, formats THRESHOLDS line 65",
+  "head_check": {
+   "lines_in_read_full_log": 108,
+   "largest_max": 0.1252,
+   "largest_mean": 0.00564,
+   "tol_max": 1.0,
+   "tol_mean": 0.1
+  },
+  "head_check_within_tol": true,
+  "c2_same_reader_check_ran": false,
+  "c2_rule_text": "| C2 same reader | Each reader re-reads 8 stored own replies in their stored frame. Each reply's mean entropy must be within 0.02 nats of the stored value. |",
+  "c2_note": "No step of olmo3_self.py re-reads stored own replies and compares them with stored entropy values. No c2 file is in results/. Rule line 67: 'A failed check gives no reading.'"
+ },
+ "behaviour": {
+  "gen_repeat_set": {
+   "sft/native": {
+    "n": 200,
+    "valid": 200,
+    "stops": {
+     "eos": 34,
+     "limit": 166
+    }
+   },
+   "sft/bare": {
+    "n": 200,
+    "valid": 200,
+    "stops": {
+     "eos": 32,
+     "limit": 168
+    }
+   },
+   "dpo/native": {
+    "n": 200,
+    "valid": 200,
+    "stops": {
+     "limit": 200
+    }
+   },
+   "dpo/bare": {
+    "n": 200,
+    "valid": 200,
+    "stops": {
+     "limit": 200
+    }
+   },
+   "instruct/native": {
+    "n": 200,
+    "valid": 200,
+    "stops": {
+     "limit": 200
+    }
+   },
+   "instruct/bare": {
+    "n": 200,
+    "valid": 200,
+    "stops": {
+     "limit": 200
+    }
+   }
+  },
+  "gen_min_valid_share": 1.0,
+  "gen_note": "gen_summary.json covers the repeat set only (new rows). The result-set own rows come from the 261118 main and bare grids on the Modal volume; their stop reasons are not in a local file.",
+  "result_set_stop_reasons_local": false,
+  "n_cells": 108,
+  "n_rows_all_cells_200": true,
+  "min_valid_share_cells": 1.0,
+  "n_rows_rule_text": "200 replies per writer and set (40 questions x 5).",
+  "n_questions_each_set_40": true,
+  "mean_reply_tokens_plain_format": {
+   "bare/repeat/dpo reader/own text": 128.0,
+   "bare/repeat/instruct reader/own text": 128.0,
+   "bare/repeat/sft reader/own text": 120.2,
+   "bare/repeat/dpo reader/x text": 126.8,
+   "bare/repeat/instruct reader/x text": 126.8,
+   "bare/repeat/sft reader/x text": 126.8,
+   "bare/repeat/dpo reader/y text": 111.6,
+   "bare/repeat/instruct reader/y text": 111.6,
+   "bare/repeat/sft reader/y text": 111.6,
+   "bare/result/dpo reader/own text": 128.0,
+   "bare/result/instruct reader/own text": 128.0,
+   "bare/result/sft reader/own text": 121.2,
+   "bare/result/dpo reader/x text": 127.5,
+   "bare/result/instruct reader/x text": 127.5,
+   "bare/result/sft reader/x text": 127.5,
+   "bare/result/dpo reader/y text": 113.0,
+   "bare/result/instruct reader/y text": 113.0,
+   "bare/result/sft reader/y text": 113.0,
+   "native/repeat/dpo reader/own text": 128.0,
+   "native/repeat/instruct reader/own text": 128.0,
+   "native/repeat/sft reader/own text": 120.1,
+   "native/repeat/dpo reader/x text": 126.8,
+   "native/repeat/instruct reader/x text": 126.8,
+   "native/repeat/sft reader/x text": 126.8,
+   "native/repeat/dpo reader/y text": 111.6,
+   "native/repeat/instruct reader/y text": 111.6,
+   "native/repeat/sft reader/y text": 111.6,
+   "native/result/dpo reader/own text": 128.0,
+   "native/result/instruct reader/own text": 128.0,
+   "native/result/sft reader/own text": 121.3,
+   "native/result/dpo reader/x text": 127.5,
+   "native/result/instruct reader/x text": 127.5,
+   "native/result/sft reader/x text": 127.5,
+   "native/result/dpo reader/y text": 113.0,
+   "native/result/instruct reader/y text": 113.0,
+   "native/result/sft reader/y text": 113.0
+  },
+  "threshold_set_by_owner": false,
+  "threshold_note": "No rule file of this run or of OLMo-2 sets a minimum share of valid replies or a limit on stop reasons for the Self test. The owner has not set this number."
+ },
+ "power": {
+  "power_check_ran": false,
+  "power_file_in_run": false,
+  "rule_names_power_check_for_this_measure": false,
+  "note": "No power check ran for the OLMo-3 run (no power file, no power code in olmo3_self.py). The formats rules v0.1 to v0.3 name none. The self-entropy rules v0.4 name one (line 98) for the pair gap I(a, b), not for this own-minus-other gap.",
+  "self_rules_power_line": "## Power check (before any real estimate is shown)"
+ },
+ "controls": {
+  "positive_control_exists": false,
+  "positive_control_rule_text": "- No positive control in these two formats at 7B: X and Y are not readers here. A null at every stage can mean \"no gap\" or \"the measure is too weak at this size\". The paper says the effect is near zero at 2B and grows with size.",
+  "positive_control_owner_decision": "Not run. The owner asked for it (\"Run the control\") and then dropped it before any run: \"Wait is that necessary, doesn't seem necessary to me ?\". No reader code is kept and no value exists. The text below is the rule as it was written, kept for a later run.",
+  "positive_control_note": "The control of addition v0.4 (Qwen and Mistral as readers) was dropped by the owner before any run. The OLMo-3 run has no control either. The OLMo-2 Assistant-turn control I(X, Y) = +0.093 (NOTE line 99) is an OLMo-2 pair gap with X and Y as readers; X and Y are not readers in this run.",
+  "olmo2_note_line_99": "- No positive control in the user turn and with no template at 7B (X and Y are not readers here). I dropped that control before any run (rule text: `THRESHOLDS.md`, addition v0.4, not run). The Assistant turn has one from the self test: Qwen against Mistral gives +0.093 [0.070, 0.115].",
+  "matched_view_computed": true,
+  "full_and_matched_same_reading_pooled_all": true,
+  "length_rule_text": "- Reading: \"own lower\" if the interval is below 0, \"own higher\" if above 0, else \"not resolved\". If the full view and the matched view differ, \"depends on length\".",
+  "readings_full_matched_combined": {
+   "native|sft|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|sft|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|dpo|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|dpo|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|instruct|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|instruct|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|dpo and instruct|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "native|dpo and instruct|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|sft|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|sft|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|dpo|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|dpo|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|instruct|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|instruct|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|dpo and instruct|all": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   },
+   "bare|dpo and instruct|outside": {
+    "full": "own higher",
+    "matched": "own higher",
+    "combined": "own higher"
+   }
+  },
+  "combined_note": "'combined' is computed here by the v0.2 rule (line 104). results/pooled.json holds the full and matched readings but not the combined one.",
+  "repeat_set_present": true,
+  "repeat_set_means_same_sign_pooled_all_matched": true,
+  "pooled_rule_reads_repeat_separately": false,
+  "repeat_note": "Rule v0.2 (line 101) pools the result and repeat sets into one interval, so the pooled reading has no reading of its own for the repeat set. The self-entropy rules (line 125) confirm a reading only when both sets give it. The set means are reported."
+ },
+ "read": {
+  "run_folder_files": [
+   "gen.log",
+   "modal_self.py",
+   "olmo3_self.py",
+   "read_full.log",
+   "read_smoke.log"
+  ],
+  "frozen_rule_for_this_run_exists": false,
+  "note_for_this_run_exists": false,
+  "confirmatory_test_defined": false,
+  "olmo2_rules_status_line_5": "Written before any value of this run. Exploratory: no reading here is confirmatory.",
+  "olmo2_pooled_rule_line_105": "- 16 readings (4 stages x 2 pools x 2 views), no correction. Exploratory.",
+  "pooled_json_has_rules_field": false,
+  "pooled_json_note": "OLMo-3; OLMo-2 functions: formats_analysis.gap_of, pooled_gap.question_gap and pooled; gap below 0 = more certain on own text; the draft's Self value is minus pooled 'all' matched",
+  "pooled_all_matched": {
+   "native|sft": {
+    "point": 0.0317,
+    "ci": [
+     0.0039,
+     0.058
+    ],
+    "set_means": {
+     "result": 0.0483,
+     "repeat": 0.0151
+    },
+    "reading": "own higher"
+   },
+   "native|dpo": {
+    "point": 0.0559,
+    "ci": [
+     0.0343,
+     0.0773
+    ],
+    "set_means": {
+     "result": 0.0734,
+     "repeat": 0.0385
+    },
+    "reading": "own higher"
+   },
+   "native|instruct": {
+    "point": 0.0485,
+    "ci": [
+     0.0278,
+     0.0689
+    ],
+    "set_means": {
+     "result": 0.0619,
+     "repeat": 0.035
+    },
+    "reading": "own higher"
+   },
+   "native|dpo and instruct": {
+    "point": 0.0522,
+    "ci": [
+     0.0316,
+     0.0727
+    ],
+    "set_means": {
+     "result": 0.0676,
+     "repeat": 0.0368
+    },
+    "reading": "own higher"
+   },
+   "bare|sft": {
+    "point": 0.042,
+    "ci": [
+     0.0152,
+     0.0686
+    ],
+    "set_means": {
+     "result": 0.0415,
+     "repeat": 0.0425
+    },
+    "reading": "own higher"
+   },
+   "bare|dpo": {
+    "point": 0.0643,
+    "ci": [
+     0.04,
+     0.0885
+    ],
+    "set_means": {
+     "result": 0.0915,
+     "repeat": 0.037
+    },
+    "reading": "own higher"
+   },
+   "bare|instruct": {
+    "point": 0.0581,
+    "ci": [
+     0.0382,
+     0.0776
+    ],
+    "set_means": {
+     "result": 0.0791,
+     "repeat": 0.0372
+    },
+    "reading": "own higher"
+   },
+   "bare|dpo and instruct": {
+    "point": 0.0612,
+    "ci": [
+     0.0395,
+     0.0822
+    ],
+    "set_means": {
+     "result": 0.0853,
+     "repeat": 0.0371
+    },
+    "reading": "own higher"
+   }
+  },
+  "all_pooled_all_matched_have_reading": true,
+  "note": "No THRESHOLDS.md and no NOTE.md in ../261120_olmo3_self/. The OLMo-2 formats rules are exploratory (line 5) and the pooled addition is post hoc (line 105). No frozen rule defines a confirmatory test for this run."
+ }
+}

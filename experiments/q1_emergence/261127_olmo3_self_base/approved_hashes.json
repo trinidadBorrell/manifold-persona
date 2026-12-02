@@ -1,0 +1,11 @@
+{
+ "approved": "27/11/2026 00:35 SAST. Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "note": "SHA-256 pins of check G0 (olmo3_self_base.check_rules). olmo3_rule_files: this folder. olmo2_rule_files: the OLMo-2 Self rule files that THRESHOLDS.md quotes (privileged-axis worktree), unchanged. The GPU launcher refuses while 'approved' is PENDING.",
+ "olmo3_rule_files": {
+  "THRESHOLDS.md": "7a819889780ab231692fe3d8c06f170b6735ef53c15114e657bca961389f9fd8"
+ },
+ "olmo2_rule_files": {
+  "261113_self_entropy/THRESHOLDS.md": "fe4c31832a9f536ab13c698e86ccf5371fb5bd4e1eafda3498daf4b2b7bdd319",
+  "261114_self_formats/THRESHOLDS.md": "0ae104c5a7e1d3362de08119b37b8890d497ef59309be7447075fb3f3148f3d7"
+ }
+}

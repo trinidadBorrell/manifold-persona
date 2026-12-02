@@ -11,11 +11,11 @@ Reports, for each, the quantities the repo's claims rest on: PC1 share, whether
 PC1 is sequence length, the intrinsic-dimension estimates, the Assistant-Axis
 alignment, and the between/within-role separation.
 
-Build the two clouds with:
-    .venv/bin/python -m extraction.build_and_extract_roles --n_questions 3 \
-        --out_dir data/embeddings_roles_full_fixed
-    .venv/bin/python -m extraction.build_and_extract_roles --n_questions 3 \
-        --keep_sinks --out_dir data/embeddings_roles_full_raw
+Build the two clouds with (the README numbers use the 0.5B model; the extractor default is the 3B model):
+    .venv/bin/python -m extraction.build_and_extract_roles --model Qwen/Qwen2.5-0.5B-Instruct \
+        --n_questions 3 --out_dir data/embeddings_roles_full_fixed
+    .venv/bin/python -m extraction.build_and_extract_roles --model Qwen/Qwen2.5-0.5B-Instruct \
+        --n_questions 3 --keep_sinks --out_dir data/embeddings_roles_full_raw
 
 Then:
     .venv/bin/python diagnostics/02_sink_impact.py
@@ -31,7 +31,7 @@ import numpy as np
 import skdim
 
 from manifold_persona.common import aggregate_by_role
-from manifold_persona.io import load_layer
+from manifold_persona.io import layer_label, load_layer
 
 ESTIMATORS = {
     "TwoNN":   (lambda: skdim.id.TwoNN(),   "global"),
@@ -68,11 +68,11 @@ def pc_spectrum(X):
 def analyse(in_dir: Path, layer: int | None):
     X, meta, manifest = load_layer(view="prompt_avg", layer=layer, in_dir=in_dir)
     X = np.asarray(X, dtype=np.float64)
-    lay = layer if layer is not None else manifest["primary_layer"]
+    lay = layer_label(manifest, layer)   # the real hidden-state index, also for a thinned cloud
     T = meta["n_tokens"].to_numpy(float)
 
     res = {"dir": str(in_dir), "sink_factor": manifest.get("sink_factor"),
-           "layer": lay, "n_records": int(X.shape[0]),
+           "model": manifest.get("model_name"), "layer": lay, "n_records": int(X.shape[0]),
            "n_roles": int(meta["role"].nunique())}
 
     # ---- raw record level: is PC1 sequence length? -------------------------
@@ -92,6 +92,8 @@ def analyse(in_dir: Path, layer: int | None):
 
     cscores, cev, _ = pc_spectrum(C)
     is_def = roles == "default"
+    if not is_def.any():
+        raise SystemExit(f"{in_dir}: no 'default' role, so the Assistant Axis is undefined")
     Cc = C - C.mean(0, keepdims=True)
     axis = Cc[is_def].mean(0) - Cc.mean(0)
     axis = axis / (np.linalg.norm(axis) + 1e-12)
@@ -145,11 +147,24 @@ def main():
                 else:
                     os.environ["MP_ALLOW_UNCLEAN"] = prev
         else:
-            results[tag] = analyse(Path(d), args.layer)
+            # The fixed cloud must pass the clean-cloud guard, also when the caller's shell allows unclean clouds.
+            prev = os.environ.pop("MP_ALLOW_UNCLEAN", None)
+            try:
+                results[tag] = analyse(Path(d), args.layer)
+            finally:
+                if prev is not None:
+                    os.environ["MP_ALLOW_UNCLEAN"] = prev
 
     R, F = results["raw"], results["fixed"]
+    problems = [f"{k}: raw {R[k]} != fixed {F[k]}" for k in ("model", "layer", "n_records", "n_roles") if R[k] != F[k]]
+    if R["sink_factor"] is not None:
+        problems.append(f"the raw cloud has sink_factor {R['sink_factor']}; it must be null")
+    if F["sink_factor"] is None:
+        problems.append("the fixed cloud has no sink_factor")
+    if problems:
+        raise SystemExit("raw and fixed are not a matched pair:\n  " + "\n  ".join(problems))
     line = "=" * 78
-    print(f"\n{line}\nSINK IMPACT  (model={F['n_roles']} roles, layer {F['layer']}, "
+    print(f"\n{line}\nSINK IMPACT  (model={F['model']}, {F['n_roles']} roles, layer {F['layer']}, "
           f"{F['n_records']} records)\n{line}")
     print(f"{'quantity':<44}{'RAW':>16}{'FIXED':>16}")
     print("-" * 78)
@@ -169,7 +184,7 @@ def main():
     print(f"{'role-mean   PCs for 90% variance':<44}"
           f"{R['roles']['pc_for_90pct']:>16}{F['roles']['pc_for_90pct']:>16}")
     print("-" * 78)
-    print(f"{'INTRINSIC DIMENSION (276 role centroids)':<44}{'RAW':>16}{'FIXED':>16}")
+    print(f"{'INTRINSIC DIMENSION (' + str(F['roles']['n']) + ' role centroids)':<44}{'RAW':>16}{'FIXED':>16}")
     for k in ESTIMATORS:
         print(f"  {k:<42}{fmt(R['roles']['intrinsic_dim'][k], 2):>16}"
               f"{fmt(F['roles']['intrinsic_dim'][k], 2):>16}")

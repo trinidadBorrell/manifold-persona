@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "261114 THRESHOLDS.md line 35: '200 replies per writer and set (40 questions x 5)'",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.n_rows_all_cells_200",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "every pooled value uses 40 result and 40 repeat questions",
+   "op": "==",
+   "passed": true,
+   "path": "behaviour.n_questions_each_set_40",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "no rule sets a minimum valid share or a stop-reason limit for this test; the owner has not set this number. Measured: valid share 1.0 in every cell and in gen; repeat-set stops: SFT eos 34 and 32 of 200, DPO and Instruct hit the 128-token limit in 200 of 200",
+   "op": "==",
+   "passed": false,
+   "path": "behaviour.threshold_set_by_owner",
+   "value": true
+  },
+  {
+   "actual": false,
+   "file": "{state}/evidence.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_olmo3/evidence.json",
+   "note": "the result-set own rows (261118 grids) are on the Modal volume; their stop reasons are not in a local file",
+   "op": "==",
+   "passed": false,
+   "path": "behaviour.result_set_stop_reasons_local",
+   "value": true
+  }
+ ],
+ "order": "self_olmo3",
+ "order_sha256": "822b5003915312e6bbfe10f9ea85a01b7c30eae7be0a0e39a94d48a0c907fcee",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": false,
+ "question": "Does the model do what the test needs?",
+ "step": "behaviour",
+ "time": "2026-11-26T23:43:17+0200"
+}

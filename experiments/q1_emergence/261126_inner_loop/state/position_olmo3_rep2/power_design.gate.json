@@ -1,0 +1,32 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "note": "the crossed draws reproduce run 1's source arrays exactly (integrity; no threshold)",
+   "op": "==",
+   "passed": true,
+   "path": "crossed_reproduces_run1",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_position_rep2/fetched/power_design/power_design.json",
+   "note": "the P3 rates of run 1 are reproduced exactly (integrity; v1.2 line 95)",
+   "op": "==",
+   "passed": true,
+   "path": "pairs.sft_to_dpo_position.run1_p3_reproduced",
+   "value": true
+  }
+ ],
+ "order": "position_olmo3_rep2",
+ "order_sha256": "3ad063643327976ce5813cab5f6012d266537d720487c4a04a278b3bf54c749d",
+ "owner_read": "READ BY THE AGENT (manager), NOT BY THE OWNER (owner, 27/11/2026: 'I'll read this tomorrow morning'). The agent read fetched/power_design/power_design.json. For the SFT-to-DPO Position difference of run 1, about 79 percent of the variance comes from the draw of roles and about 18 percent from the draw of questions. No projected design sees the OLMo-2 size (0.17 role SD) at 80 percent: run 2 alone, runs 1 and 2 pooled, 10 replicates, 40 roles, 40 roles with 80 questions, and all 275 roles (smallest seen 1.0 role SD). A fixed role set sees 0.5 role SD. The designs are projections by variance scaling, not new samples. The manager does not start the smoke or the full generation of this order.",
+ "owner_read_needed": true,
+ "passed": true,
+ "question": "Does the power design reproduce run 1, and what can each design see? (the owner reads power_design.json)",
+ "step": "power_design",
+ "time": "2026-11-27T00:43:09+0200"
+}

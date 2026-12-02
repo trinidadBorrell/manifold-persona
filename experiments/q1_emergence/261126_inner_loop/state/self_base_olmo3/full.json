@@ -1,0 +1,84 @@
+{
+ "mode": "full",
+ "writers": {
+  "base/result": {
+   "n_rows": 200,
+   "n_valid": 200,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "marker": 177,
+    "limit": 18,
+    "eos": 5
+   },
+   "mean_kept_tokens": 51.205,
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  },
+  "base/repeat": {
+   "n_rows": 200,
+   "n_valid": 200,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "marker": 178,
+    "limit": 14,
+    "eos": 8
+   },
+   "mean_kept_tokens": 51.515,
+   "model": "allenai/Olmo-3-1025-7B",
+   "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+  },
+  "sft/result": {
+   "n_rows": 200,
+   "n_valid": 200,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "marker": 169,
+    "eos": 25,
+    "limit": 6
+   },
+   "mean_kept_tokens": 45.81,
+   "model": "allenai/Olmo-3-7B-Instruct-SFT",
+   "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549"
+  },
+  "sft/repeat": {
+   "n_rows": 200,
+   "n_valid": 200,
+   "valid_share": 1.0,
+   "stop_reasons": {
+    "marker": 167,
+    "eos": 24,
+    "limit": 9
+   },
+   "mean_kept_tokens": 50.455,
+   "model": "allenai/Olmo-3-7B-Instruct-SFT",
+   "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549"
+  }
+ },
+ "readers": {
+  "base": {
+   "present": true,
+   "g1_passed": true,
+   "c2_passed": true,
+   "c2_max_abs_diff": 0.008764028549194336,
+   "n_cells": 66,
+   "n_cells_want": 66,
+   "passed": true
+  },
+  "sft": {
+   "present": true,
+   "g1_passed": true,
+   "c2_passed": true,
+   "c2_max_abs_diff": 0.007288932800292969,
+   "n_cells": 4,
+   "n_cells_want": 4,
+   "passed": true
+  }
+ },
+ "n_writer_sets": 4,
+ "min_valid_share": 1.0,
+ "base_min_valid_share": 1.0,
+ "all_g1_passed": true,
+ "all_c2_passed": true,
+ "all_cells_complete": true,
+ "min_valid_share_rule": 0.9
+}

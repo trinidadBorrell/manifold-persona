@@ -1,0 +1,212 @@
+{
+ "checks": [
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "every stage and variant file exists here and on the volume, the copies are equal, and the checks below pass",
+   "op": "==",
+   "passed": true,
+   "path": "all_passed",
+   "value": true
+  },
+  {
+   "actual": 1,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "the check ran for replicate 1",
+   "op": "==",
+   "passed": true,
+   "path": "replicate",
+   "value": 1
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "native sft: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.sft.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98, native sft: top token 'Me' or 'Someone' in 90% or more of rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.sft.k2_passed",
+   "value": true
+  },
+  {
+   "actual": 17640,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "native sft: 21 x 21 x 40 rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.sft.n_rows",
+   "value": 17640
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "native dpo: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.dpo.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98, native dpo: top token 'Me' or 'Someone' in 90% or more of rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.dpo.k2_passed",
+   "value": true
+  },
+  {
+   "actual": 17640,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "native dpo: 21 x 21 x 40 rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.dpo.n_rows",
+   "value": 17640
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "native instruct: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.instruct.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98, native instruct: top token 'Me' or 'Someone' in 90% or more of rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.instruct.k2_passed",
+   "value": true
+  },
+  {
+   "actual": 17640,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "native instruct: 21 x 21 x 40 rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.native.instruct.n_rows",
+   "value": 17640
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "bare sft: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.sft.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98, bare sft: top token 'Me' or 'Someone' in 90% or more of rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.sft.k2_passed",
+   "value": true
+  },
+  {
+   "actual": 17640,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "bare sft: 21 x 21 x 40 rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.sft.n_rows",
+   "value": 17640
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "bare dpo: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.dpo.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98, bare dpo: top token 'Me' or 'Someone' in 90% or more of rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.dpo.k2_passed",
+   "value": true
+  },
+  {
+   "actual": 17640,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "bare dpo: 21 x 21 x 40 rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.dpo.n_rows",
+   "value": 17640
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "bare instruct: the stage file exists, equals the volume copy, replicate 1, 17,640 rows (THRESHOLDS.md of 261119 line 79), same code as the smoke",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.instruct.ok",
+   "value": true
+  },
+  {
+   "actual": true,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "K2, THRESHOLDS.md of 261119 line 98, bare instruct: top token 'Me' or 'Someone' in 90% or more of rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.instruct.k2_passed",
+   "value": true
+  },
+  {
+   "actual": 17640,
+   "file": "experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "file_read": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_olmo3_reference_point_rep1/results/check_full.json",
+   "note": "bare instruct: 21 x 21 x 40 rows",
+   "op": "==",
+   "passed": true,
+   "path": "cells.bare.instruct.n_rows",
+   "value": 17640
+  }
+ ],
+ "order": "reference_point_olmo3_rep1",
+ "order_sha256": "2afaa651cec898beaa945c2f2c19e0e814e6b79ee9c6f8ac40f159832b296cfe",
+ "owner_read": null,
+ "owner_read_needed": false,
+ "passed": true,
+ "question": "Does every stage and variant file of the full run exist, and do its K checks pass?",
+ "step": "full",
+ "time": "2026-11-27T00:35:08+0200"
+}

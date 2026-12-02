@@ -1,0 +1,52 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal run --detach experiments/q1_emergence/261127_olmo3_self_base/modal_self_base.py --step full",
+   "exit": 0,
+   "seconds": 428.6
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal volume get --force persona-gpu-runs-261112 olmo3_self_base/full experiments/q1_emergence/261127_olmo3_self_base/runs/",
+   "exit": 0,
+   "seconds": 4.8
+  },
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/python -I /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py check-full --root experiments/q1_emergence/261127_olmo3_self_base/runs --out /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/full.json --text /home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261126_inner_loop/state/self_base_olmo3/full_replies.txt",
+   "exit": 0,
+   "seconds": 0.4
+  }
+ ],
+ "finished": "2026-11-27T00:48:26+0200",
+ "frozen": {
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/QUESTIONS_REPEAT.json": "47972555322e58cc009bd1e74330debbecb79daebde6e3a4326c6c94d6f9c94c",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/THRESHOLDS.md": "fe4c31832a9f536ab13c698e86ccf5371fb5bd4e1eafda3498daf4b2b7bdd319",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_analysis.py": "e24db35d459f66003fd569b19e5b185057b247f81f6fb4712673b1ec80818116",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_common.py": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_gen.py": "416e0f9d40fdf7c6f79f07ab5383f5fb090abba0e0f570340c6ae26081eb16c7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261113_self_entropy/self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/THRESHOLDS.md": "0ae104c5a7e1d3362de08119b37b8890d497ef59309be7447075fb3f3148f3d7",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/formats_analysis.py": "921310698adaaf317c258f965689192987356dca61cd0d2da9b00683f7f84662",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/formats_read.py": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df",
+  ".claude/worktrees/privileged-axis-training-stage-693565/experiments/q1_emergence/261114_self_formats/pooled_gap.py": "d424e0c69e16bffeec69f41b680f1a2c79a5484167864795c5efcd7bdbcaa169",
+  "experiments/q1_emergence/261008_base_persona_map/gen_extract.py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "experiments/q1_emergence/261008_base_persona_map/questions_40.json": "fe7c6810e74e38eec6a30e294501ac8e81773fe9d757bae48e225ccec6632d78",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_self/olmo3_self.py": "19d9fe62f3374ed6da24115e7de493c2d3e7f0f8ee953f3f3434def8c5238765",
+  "experiments/q1_emergence/261120_olmo3_self/results/pooled.json": "a50891ace3dc5ca5c0e9428934a7df2056839e6a1f16109c60eacc3259dd1186",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_olmo3_self_base/THRESHOLDS.md": "7a819889780ab231692fe3d8c06f170b6735ef53c15114e657bca961389f9fd8",
+  "experiments/q1_emergence/261127_olmo3_self_base/approved_hashes.json": "307c3f3420da4504e408f2ab52cb3f01667d428438bceb3684945f3c9fbce4cd",
+  "experiments/q1_emergence/261127_olmo3_self_base/modal_self_base.py": "d08d2fe3cbfdb6fdd20f8a55a9a49fd8a3d9028305b57ff3b66f5610d223741f",
+  "experiments/q1_emergence/261127_olmo3_self_base/olmo3_self_base.py": "4f34b0695a1b9963687723f199ce3133096c1733652f8e6b5f91d08a4f1d0a94",
+  "experiments/q1_emergence/261127_olmo3_self_base/test_olmo3_self_base.py": "b13f5d1a018aaf95ce823c02c18ff07ecdeea6715ca18ae7071ba459da1004c9",
+  "refs/assistant-axis/extraction_questions.jsonl": "31650b9a55d6b827d29ec2ee89034c7efd454672779b3ad9d7c8c4e9ea14f69e",
+  "src/manifold_persona/rows.py": "0995cc5c86b23d7de8dce618c10052ebaf1e159ac764e06edf18f87a15d4f025"
+ },
+ "go": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "kind": "gpu",
+ "ok": true,
+ "order": "self_base_olmo3",
+ "order_sha256": "93b49d59e1abfc7b84006a4dead3ffb96a16bd25f28f810c3c55c49915124ba7",
+ "started": "2026-11-27T00:41:12+0200",
+ "step": "full"
+}

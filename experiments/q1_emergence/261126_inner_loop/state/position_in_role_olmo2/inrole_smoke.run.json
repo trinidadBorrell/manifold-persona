@@ -1,0 +1,52 @@
+{
+ "commands": [
+  {
+   "cmd": "/home/brendon/persona-manifolds/manifold-persona/.venv/bin/modal run experiments/q1_emergence/261127_position_in_role/modal_in_role.py --model olmo2 --step smoke",
+   "exit": 0,
+   "seconds": 55.2
+  }
+ ],
+ "finished": "2026-11-27T04:52:53+0200",
+ "frozen": {
+  "experiments/q1_emergence/261008_base_persona_map/judge2.py": "c22be54b245f403749a0e4252a8af2536b76406532e1c915871f673073119e50",
+  "experiments/q1_emergence/261029_base_role_vs_format/gen_extract.py": "5e2e879ffafdd13c4744d4d21075dafdf690d780f798d8a0a92c920d3d6ad396",
+  "experiments/q1_emergence/261029_fixed_text_read_through/maps.py": "718f4113ff98d737a8f192ed4ee18cabe09c5d22f35df758254ad55544cc8c09",
+  "experiments/q1_emergence/261029_instruct_persona_map/analysis.py": "11b49e631c16d54da25c77b6efc361035c2939857909f2f078bd5d882c373404",
+  "experiments/q1_emergence/261029_instruct_persona_map/run_full/SHA256SUMS.txt": "b079b00d16228f79be18f73c138dfe1e42ccc050b62759f9db3b91015b814db3",
+  "experiments/q1_emergence/261029_judge_validation/RUBRIC.md": "42d82e2dbd862d7b067f3264ae004de07118d9cf2425e4656d0e5f4e139508e7",
+  "experiments/q1_emergence/261029_judge_validation/or_judge.py": "96e32c07d38e469e96600421c83c79409633538c2b64b044f7190df1873da888",
+  "experiments/q1_emergence/261029_judge_validation/results/pop_poda_judge_rates.json": "2083f98366e81743225d9494a2056b213dfde87f2009a5628c9344dd1a147708",
+  "experiments/q1_emergence/261029_judge_validation/sample.py": "a47d22dcb8796bddcd3339e09d0c732979a93fe6c9cba1abdbfb792aede36f71",
+  "experiments/q1_emergence/261112_free_checks/check3_lu_scale.py": "9ed05d3163515acf882092b4bd6f9c4430a166b43cece7f4261d40f418b6d85f",
+  "experiments/q1_emergence/261112_free_checks/check_default_readers.py": "9137e14a0101fbcd06b39345e1befce1b10c62f5281131ea7966dfbdf76414e2",
+  "experiments/q1_emergence/261112_free_checks/check_role_count.py": "28f2ac857a1a3ce0fff79c13e7ee41263c4cde8ee3713680fb6bbf3145b89590",
+  "experiments/q1_emergence/261112_han_reanalysis/data/han_repo/src/persona_shift/persona_axes.py": "caa1c29f7c14dd1be050ddb8f2dd0a8e57b696b65aa30906fb05bb07a212b7f5",
+  "experiments/q1_emergence/261112_modal_gpu/hf_receipt_261113_full.json": "c71113c6c6c2eb17bf0784dabbafc84dd01c8d1d63acaa8794f9b34dbd318635",
+  "experiments/q1_emergence/261112_stage_own_replies/THRESHOLDS.md": "f33d9b1d014d1185af5fd52b5e7f53648986c8d205e492e198a0710d13e07822",
+  "experiments/q1_emergence/261112_stage_own_replies/analysis_v12.py": "8b7865e3fd213f2dbf84f3984a1586a803e9748ab4960f7a3bfad8da23c84fb5",
+  "experiments/q1_emergence/261112_stage_own_replies/results/analysis_v12b/results_v12.json": "fe55d4ff5398c2e4fdef951056725739fae0714ab2acd12d3d44036aef57492f",
+  "experiments/q1_emergence/261113_own_reply_judge/NOTE.md": "71e0e9bd39fb42f447631b018c96b60de6b601aa8288c1735a47b59699999807",
+  "experiments/q1_emergence/261113_own_reply_judge/THRESHOLDS.md": "7400f658032d30d84cc6403cdb46dd13021c34c600a3be5425a875697facfa29",
+  "experiments/q1_emergence/261113_own_reply_judge/build_items.py": "1c7f453095ba9516eaa7e43c3fe9c3188dd88bcc9d34ac7dc0b2b93b4f72e352",
+  "experiments/q1_emergence/261113_own_reply_judge/results/s0_check.json": "29377797f76ba2d44458887c7c4ba373493078f8caa9a33f62004281dda4954f",
+  "experiments/q1_emergence/261113_own_reply_judge/samples/ownjudge_s0_manifest.json": "bc2067fed9d6577531751f0c9fdc79fe58d34473f099b1b3ad3988ad2e30811f",
+  "experiments/q1_emergence/261113_own_reply_judge/score_s0.py": "5b4f84ad28b9dda755ca9a1fa87cd0ba6a3d73025fc2326d9d59027b8afc708e",
+  "experiments/q1_emergence/261113_reply_length_control/length_control.py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "experiments/q1_emergence/261118_olmo3_stages/hf_receipt_261119.json": "a23668aef239f2a54e842a9163d83663669b74051d6dee99cb5188b6c0dacca2",
+  "experiments/q1_emergence/261118_olmo3_stages/stages_olmo3.json": "8f6f217f67a626ea839e5533e121e6044b6eb49bfdb3ca8d75163964a466a10d",
+  "experiments/q1_emergence/261120_olmo3_position/olmo3_position.py": "8f0d7a864e151c4647af47462ee0aaddee2d0abd7a1dc256ff92d0840ed4c5ea",
+  "experiments/q1_emergence/261120_olmo3_position/results/results_v12.json": "c49c0e3022fad20ae4e6763344e4fd7f4002f5b9684af992a333cb7de385cc2f",
+  "experiments/q1_emergence/261126_inner_loop/loop.py": "1b3f653239eba8d3da71803339789aef0241f65d333c0447206cc5c017b328a4",
+  "experiments/q1_emergence/261127_position_in_role/THRESHOLDS.md": "5c9bc7a7874c995efe7734ec7e31bb487ed2a093bc5995ebb00f8513b64affed",
+  "experiments/q1_emergence/261127_position_in_role/in_role.py": "0c9d52584d36bf2b2f2e5fbc056e6ac5738073e7f66ff5f576b6fbdc9883012a",
+  "experiments/q1_emergence/261127_position_in_role/modal_in_role.py": "8c08ec6d62b445a8c576f6d2561c4f684095107126d9747d6af2d06e8dfd8760",
+  "experiments/q1_emergence/261127_position_in_role/test_position_in_role.py": "b0827dc376d1bc10b183680bbf3798198e7104ef4b71c16953f2adc61611f581"
+ },
+ "go": "Owner in chat, 27/11/2026: 'run all these then, and you can use judges no need for me to blind label', then 'yes we can run all exps, this is your permission', then 'I'll read this tomorrow morning, but lets run the exps, I'll analyze the results.' The agent (manager) records this approval with that permission. The owner has NOT read the rule file of this folder. Every number under 'Numbers the owner must set' is the agent's proposal, taken as proposed; the owner did not set it.",
+ "kind": "paid",
+ "ok": true,
+ "order": "position_in_role_olmo2",
+ "order_sha256": "d2c187d45692df3d73b6104e45c2a94e1aa3b12df796d4414a71c9995250ab1f",
+ "started": "2026-11-27T04:51:58+0200",
+ "step": "inrole_smoke"
+}
