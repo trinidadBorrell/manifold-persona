@@ -1,0 +1,209 @@
+{
+ "reader": "dpo",
+ "c2_passed": true,
+ "cells": [
+  {
+   "set": "result",
+   "format": "user",
+   "writer": "base",
+   "n_rows": 200,
+   "seconds": 3.5,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "user",
+   "writer": "sft",
+   "n_rows": 200,
+   "seconds": 5.2,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "user",
+   "writer": "dpo",
+   "n_rows": 200,
+   "seconds": 5.5,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "user",
+   "writer": "instruct",
+   "n_rows": 200,
+   "seconds": 5.7,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "user",
+   "writer": "x",
+   "n_rows": 200,
+   "seconds": 5.1,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "user",
+   "writer": "y",
+   "n_rows": 200,
+   "seconds": 4.0,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "plain",
+   "writer": "base",
+   "n_rows": 200,
+   "seconds": 3.1,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "plain",
+   "writer": "sft",
+   "n_rows": 200,
+   "seconds": 4.8,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "plain",
+   "writer": "dpo",
+   "n_rows": 200,
+   "seconds": 5.4,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "plain",
+   "writer": "instruct",
+   "n_rows": 200,
+   "seconds": 5.4,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "plain",
+   "writer": "x",
+   "n_rows": 200,
+   "seconds": 4.0,
+   "kept": false
+  },
+  {
+   "set": "result",
+   "format": "plain",
+   "writer": "y",
+   "n_rows": 200,
+   "seconds": 3.8,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "user",
+   "writer": "base",
+   "n_rows": 200,
+   "seconds": 3.2,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "user",
+   "writer": "sft",
+   "n_rows": 200,
+   "seconds": 3.9,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "user",
+   "writer": "dpo",
+   "n_rows": 200,
+   "seconds": 4.2,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "user",
+   "writer": "instruct",
+   "n_rows": 200,
+   "seconds": 5.0,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "user",
+   "writer": "x",
+   "n_rows": 200,
+   "seconds": 4.3,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "user",
+   "writer": "y",
+   "n_rows": 200,
+   "seconds": 4.2,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "plain",
+   "writer": "base",
+   "n_rows": 200,
+   "seconds": 2.9,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "plain",
+   "writer": "sft",
+   "n_rows": 200,
+   "seconds": 3.6,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "plain",
+   "writer": "dpo",
+   "n_rows": 200,
+   "seconds": 4.0,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "plain",
+   "writer": "instruct",
+   "n_rows": 200,
+   "seconds": 4.0,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "plain",
+   "writer": "x",
+   "n_rows": 200,
+   "seconds": 4.1,
+   "kept": false
+  },
+  {
+   "set": "repeat",
+   "format": "plain",
+   "writer": "y",
+   "n_rows": 200,
+   "seconds": 3.8,
+   "kept": false
+  }
+ ],
+ "limit": 0,
+ "code": {
+  "self_common.py": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+  "self_gen.py": "416e0f9d40fdf7c6f79f07ab5383f5fb090abba0e0f570340c6ae26081eb16c7",
+  "self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  "length_control_py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "rows_py": "ba1e1e0321768bae59b507e36f37f3a94bccf4a8a8ef716f40d1c2b374190e16",
+  "e3_gen_extract_py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "formats_read_py": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df"
+ },
+ "seconds": 129.2
+}

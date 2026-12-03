@@ -1,0 +1,47 @@
+{
+ "rules": "THRESHOLDS.md v0.1",
+ "set": "repeat",
+ "format": "plain",
+ "writer": "x",
+ "reader": "dpo",
+ "model": "allenai/OLMo-2-1124-7B-DPO",
+ "revision": "e34ea60adff2e575f4fe7569eaffd1b28509b6fd",
+ "dtype": "bfloat16",
+ "attn_implementation": "sdpa",
+ "prefix_text": "<|endoftext|>",
+ "prefix_ids": [
+  100257
+ ],
+ "n_rows": 200,
+ "n_valid": 200,
+ "n_tokens": 25351,
+ "limit": 0,
+ "batch_size": 32,
+ "values": "tokens.npz: entropy and surprise of row i are [offsets[i], offsets[i+1]); row i is keys.json keys[i]; value k of a row is the distribution that predicts reply token k+1",
+ "source": {
+  "set": "repeat_chat",
+  "run": "/out/self_entropy/full/gen/repeat_chat/x",
+  "sha256": {
+   "rows.jsonl": "6aecd999fbff9b48fe80e1c006f94c78500945dc36014b841d47c051bb821180",
+   "manifest.json": "35700d318d70503589299c2462f91b85b824842ad4faace606117ef167d37a07"
+  }
+ },
+ "code": {
+  "self_common.py": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+  "self_gen.py": "416e0f9d40fdf7c6f79f07ab5383f5fb090abba0e0f570340c6ae26081eb16c7",
+  "self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  "length_control_py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "rows_py": "ba1e1e0321768bae59b507e36f37f3a94bccf4a8a8ef716f40d1c2b374190e16",
+  "e3_gen_extract_py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "formats_read_py": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df"
+ },
+ "versions": {
+  "torch": "2.13.0+cu129",
+  "cuda": "12.9",
+  "transformers": "4.47.1",
+  "tokenizers": "0.21.0",
+  "numpy": "2.5.2",
+  "device": "NVIDIA A100 80GB PCIe"
+ },
+ "seconds": 4.1
+}

@@ -1,0 +1,27 @@
+{
+ "reader": "sft",
+ "stored_cell": "/out/self_entropy/full/read/result_chat/sft_text__sft_reader",
+ "n_rows": 8,
+ "tol": 0.02,
+ "max_abs_diff": 0.0025777816772460938,
+ "diffs": [
+  0.0007028579711914062,
+  0.001559138298034668,
+  0.002216339111328125,
+  3.147125244140625e-05,
+  0.0014181137084960938,
+  0.0025777816772460938,
+  0.0014132857322692871,
+  0.0006452798843383789
+ ],
+ "passed": true,
+ "code": {
+  "self_common.py": "34b42ddd667eda2b751b4c3f5e15f67f8db095e034c77e1404ca66162969562b",
+  "self_gen.py": "416e0f9d40fdf7c6f79f07ab5383f5fb090abba0e0f570340c6ae26081eb16c7",
+  "self_read.py": "325fa0365feaa8a04e4f6694ac23642e88ba33c8ac54c5cf533ced1552c5e80f",
+  "length_control_py": "1107661644e086278d331030e61040c0a11303ca6169606d0c8afd146e1c32eb",
+  "rows_py": "ba1e1e0321768bae59b507e36f37f3a94bccf4a8a8ef716f40d1c2b374190e16",
+  "e3_gen_extract_py": "7ba3a98582ac4ce15ebf0661a41dbd7b0c3e9b694e0915d35c26cebcb5e0e62e",
+  "formats_read_py": "d57b9a8c3763d315e1ab2645e3b853e7d6874ab1d5f2a6c55829a583cb3d88df"
+ }
+}
