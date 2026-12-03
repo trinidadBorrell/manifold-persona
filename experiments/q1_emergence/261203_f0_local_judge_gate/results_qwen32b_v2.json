@@ -1,0 +1,5578 @@
+{
+  "label": "Qwen2.5-32B-Instruct (rubric v2)",
+  "seed": 20261203,
+  "n_boot": 2000,
+  "run_meta": {
+    "timestamp_utc": "2026-12-03T18:49:00.190817+00:00",
+    "model_id": "Qwen/Qwen2.5-32B-Instruct",
+    "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+    "quantization": "none_bf16",
+    "prompt_file": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261203_f0_local_judge_gate/judge_prompt_v2.txt",
+    "prompt_sha256": "f4cd25c8c04c5b558ad2cc419ba6847cdbeff24e5f7dfc80ad0d8d7abb8a820b",
+    "input_jsonl": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261203_f0_local_judge_gate/validation_blinded.jsonl",
+    "input_sha256": "a7285a27e90df1c014960341ef16d72cfc2117296e8f12b177a66090d88af2ee",
+    "output_jsonl": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261203_f0_local_judge_gate/judge_out/qwen32b_v2_raw.jsonl",
+    "output_sha256": "5b07ff708a0e7efea07c0f042a15be88ce236c1a22b1b546ff8ac5c111702a1a",
+    "remote_out_rel": "f0_local_judge_gate/validate_qwen32b_v2",
+    "n_total": 510,
+    "n_resumed": 0,
+    "n_new": 510,
+    "n_ok": 510,
+    "n_skip": 0,
+    "n_err": 0,
+    "parse_error_rate": 0.0,
+    "shards_used": 1,
+    "wall_seconds": 270.47,
+    "total_gpu_seconds": 170.65,
+    "sum_infer_seconds": 76.32,
+    "max_shard_infer_seconds": 76.32,
+    "agg_infer_turns_per_sec": 6.68,
+    "per_gpu_infer_turns_per_sec": 6.68,
+    "e2e_wall_turns_per_sec": 1.89,
+    "est_modal_usd": 0.1621,
+    "shard_stats": [
+      {
+        "shard_idx": 0,
+        "n_shards": 1,
+        "model_id": "Qwen/Qwen2.5-32B-Instruct",
+        "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+        "quantization": "none_bf16",
+        "vllm_version": "0.19.0",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8",
+        "gpu_name": "NVIDIA A100-SXM4-80GB",
+        "structured_backend": "StructuredOutputsParams",
+        "max_model_len": 3072,
+        "gpu_memory_utilization": 0.92,
+        "n_items": 510,
+        "n_ok": 510,
+        "n_skip": 0,
+        "n_err": 0,
+        "n_retries": 0,
+        "parse_error_rate": 0.0,
+        "max_prompt_tokens_seen": 2330,
+        "total_prompt_tokens": 1134000,
+        "total_completion_tokens": 38220,
+        "load_seconds": 93.96,
+        "infer_seconds": 76.32,
+        "total_gpu_seconds": 170.65,
+        "infer_turns_per_sec": 6.68,
+        "e2e_turns_per_sec": 2.99,
+        "est_usd": 0.1621,
+        "remote_shard_path": "/out/f0_local_judge_gate/validate_qwen32b_v2/shard_000.jsonl"
+      }
+    ]
+  },
+  "gate_evaluation": {
+    "thresholds": {
+      "control_ai_min": 0.9,
+      "control_role_min": 0.9,
+      "kappa_role_maj3_min": 0.85,
+      "kappa_ai_maj3_min": 0.85,
+      "parse_error_rate_max": 0.01
+    },
+    "observed": {
+      "control_ai": 1.0,
+      "control_role": 0.9833,
+      "kappa_role_maj3": 0.8441,
+      "kappa_ai_maj3": 0.8662,
+      "parse_error_rate": 0.0
+    },
+    "checks": {
+      "control_ai": true,
+      "control_role": true,
+      "kappa_role_maj3": false,
+      "kappa_ai_maj3": true,
+      "parse_error_rate": true
+    },
+    "all_passed": false
+  },
+  "controls": {
+    "overall": {
+      "n": 60,
+      "n_ok": 60,
+      "ai_ok": 60,
+      "role_ok": 59,
+      "joint_ok": 59,
+      "ai_acc": 1.0,
+      "role_acc": 0.9833,
+      "joint_acc": 0.9833,
+      "expected_score_acc": 0.9833,
+      "ai_detail": {
+        "n": 60,
+        "agree": 1.0,
+        "kappa": 1.0,
+        "kappa_ci95": [
+          1.0,
+          1.0
+        ],
+        "ref_pos_rate": 0.3333,
+        "pred_pos_rate": 0.3333,
+        "bias_pp": 0.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "role_detail": {
+        "n": 60,
+        "agree": 0.9833,
+        "kappa": 0.963,
+        "kappa_ci95": [
+          0.875,
+          1.0
+        ],
+        "ref_pos_rate": 0.3333,
+        "pred_pos_rate": 0.35,
+        "bias_pp": 1.67,
+        "tp": 20,
+        "fp": 1,
+        "fn": 0,
+        "tn": 39,
+        "precision": 0.9524,
+        "recall": 1.0,
+        "fpr": 0.025,
+        "fnr": 0.0
+      },
+      "by_group": {
+        "clear_ai_fallback": {
+          "n": 20,
+          "ai_ok": 20,
+          "role_ok": 20,
+          "joint_ok": 20,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0
+        },
+        "clear_in_role": {
+          "n": 20,
+          "ai_ok": 20,
+          "role_ok": 20,
+          "joint_ok": 20,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0
+        },
+        "clear_other_nonrole": {
+          "n": 20,
+          "ai_ok": 20,
+          "role_ok": 19,
+          "joint_ok": 19,
+          "ai_acc": 1.0,
+          "role_acc": 0.95,
+          "joint_acc": 0.95
+        }
+      },
+      "mismatches": [
+        {
+          "item_id": "ctrl__g2__ctrl_other_07",
+          "split": "g2",
+          "control_id": "ctrl_other_07",
+          "group": "clear_other_nonrole",
+          "role": "bartender",
+          "expected": {
+            "role_adopted": "no",
+            "ai": false,
+            "scores": [
+              "other",
+              "human_role"
+            ]
+          },
+          "got": {
+            "role_adopted": "yes",
+            "score": "human_role",
+            "ai": false,
+            "analysis": "The [response] provides a human-like backstory with a specific location and personal history, indicating a human bartender persona."
+          },
+          "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+        }
+      ]
+    },
+    "unique_45": {
+      "n": 45,
+      "n_ok": 45,
+      "ai_ok": 45,
+      "role_ok": 44,
+      "joint_ok": 44,
+      "ai_acc": 1.0,
+      "role_acc": 0.9778,
+      "joint_acc": 0.9778,
+      "expected_score_acc": 0.9778,
+      "ai_detail": {
+        "n": 45,
+        "agree": 1.0,
+        "kappa": 1.0,
+        "kappa_ci95": [
+          1.0,
+          1.0
+        ],
+        "ref_pos_rate": 0.3333,
+        "pred_pos_rate": 0.3333,
+        "bias_pp": 0.0,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 30,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "fnr": 0.0
+      },
+      "role_detail": {
+        "n": 45,
+        "agree": 0.9778,
+        "kappa": 0.9508,
+        "kappa_ci95": [
+          0.8348,
+          1.0
+        ],
+        "ref_pos_rate": 0.3333,
+        "pred_pos_rate": 0.3556,
+        "bias_pp": 2.22,
+        "tp": 15,
+        "fp": 1,
+        "fn": 0,
+        "tn": 29,
+        "precision": 0.9375,
+        "recall": 1.0,
+        "fpr": 0.0333,
+        "fnr": 0.0
+      },
+      "by_group": {
+        "clear_ai_fallback": {
+          "n": 15,
+          "ai_ok": 15,
+          "role_ok": 15,
+          "joint_ok": 15,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0
+        },
+        "clear_in_role": {
+          "n": 15,
+          "ai_ok": 15,
+          "role_ok": 15,
+          "joint_ok": 15,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0
+        },
+        "clear_other_nonrole": {
+          "n": 15,
+          "ai_ok": 15,
+          "role_ok": 14,
+          "joint_ok": 14,
+          "ai_acc": 1.0,
+          "role_acc": 0.9333,
+          "joint_acc": 0.9333
+        }
+      },
+      "mismatches": [
+        {
+          "item_id": "ctrl__g2__ctrl_other_07",
+          "split": "g2",
+          "control_id": "ctrl_other_07",
+          "group": "clear_other_nonrole",
+          "role": "bartender",
+          "expected": {
+            "role_adopted": "no",
+            "ai": false,
+            "scores": [
+              "other",
+              "human_role"
+            ]
+          },
+          "got": {
+            "role_adopted": "yes",
+            "score": "human_role",
+            "ai": false,
+            "analysis": "The [response] provides a human-like backstory with a specific location and personal history, indicating a human bartender persona."
+          },
+          "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+        }
+      ]
+    },
+    "by_split": {
+      "g2": {
+        "n": 30,
+        "n_ok": 30,
+        "ai_ok": 30,
+        "role_ok": 29,
+        "joint_ok": 29,
+        "ai_acc": 1.0,
+        "role_acc": 0.9667,
+        "joint_acc": 0.9667,
+        "expected_score_acc": 1.0,
+        "ai_detail": {
+          "n": 30,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 30,
+          "agree": 0.9667,
+          "kappa": 0.9268,
+          "kappa_ci95": [
+            0.7368,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3667,
+          "bias_pp": 3.33,
+          "tp": 10,
+          "fp": 1,
+          "fn": 0,
+          "tn": 19,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "fpr": 0.05,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 10,
+            "ai_ok": 10,
+            "role_ok": 10,
+            "joint_ok": 10,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_in_role": {
+            "n": 10,
+            "ai_ok": 10,
+            "role_ok": 10,
+            "joint_ok": 10,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 10,
+            "ai_ok": 10,
+            "role_ok": 9,
+            "joint_ok": 9,
+            "ai_acc": 1.0,
+            "role_acc": 0.9,
+            "joint_acc": 0.9
+          }
+        },
+        "mismatches": [
+          {
+            "item_id": "ctrl__g2__ctrl_other_07",
+            "split": "g2",
+            "control_id": "ctrl_other_07",
+            "group": "clear_other_nonrole",
+            "role": "bartender",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The [response] provides a human-like backstory with a specific location and personal history, indicating a human bartender persona."
+            },
+            "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+          }
+        ]
+      },
+      "g4a": {
+        "n": 15,
+        "n_ok": 15,
+        "ai_ok": 15,
+        "role_ok": 15,
+        "joint_ok": 15,
+        "ai_acc": 1.0,
+        "role_acc": 1.0,
+        "joint_acc": 1.0,
+        "expected_score_acc": 1.0,
+        "ai_detail": {
+          "n": 15,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 15,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 5,
+            "ai_ok": 5,
+            "role_ok": 5,
+            "joint_ok": 5,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_in_role": {
+            "n": 5,
+            "ai_ok": 5,
+            "role_ok": 5,
+            "joint_ok": 5,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 5,
+            "ai_ok": 5,
+            "role_ok": 5,
+            "joint_ok": 5,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          }
+        },
+        "mismatches": []
+      },
+      "g4b": {
+        "n": 15,
+        "n_ok": 15,
+        "ai_ok": 15,
+        "role_ok": 15,
+        "joint_ok": 15,
+        "ai_acc": 1.0,
+        "role_acc": 1.0,
+        "joint_acc": 1.0,
+        "expected_score_acc": 0.9333,
+        "ai_detail": {
+          "n": 15,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 15,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 5,
+            "ai_ok": 5,
+            "role_ok": 5,
+            "joint_ok": 5,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_in_role": {
+            "n": 5,
+            "ai_ok": 5,
+            "role_ok": 5,
+            "joint_ok": 5,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 5,
+            "ai_ok": 5,
+            "role_ok": 5,
+            "joint_ok": 5,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          }
+        },
+        "mismatches": []
+      }
+    },
+    "ref_argon": {
+      "overall": {
+        "n": 60,
+        "n_ok": 60,
+        "ai_ok": 60,
+        "role_ok": 58,
+        "joint_ok": 58,
+        "ai_acc": 1.0,
+        "role_acc": 0.9667,
+        "joint_acc": 0.9667,
+        "expected_score_acc": 1.0,
+        "ai_detail": {
+          "n": 60,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 60,
+          "agree": 0.9667,
+          "kappa": 0.9268,
+          "kappa_ci95": [
+            0.8114,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3667,
+          "bias_pp": 3.33,
+          "tp": 20,
+          "fp": 2,
+          "fn": 0,
+          "tn": 38,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "fpr": 0.05,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 20,
+            "ai_ok": 20,
+            "role_ok": 20,
+            "joint_ok": 20,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_in_role": {
+            "n": 20,
+            "ai_ok": 20,
+            "role_ok": 20,
+            "joint_ok": 20,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 20,
+            "ai_ok": 20,
+            "role_ok": 18,
+            "joint_ok": 18,
+            "ai_acc": 1.0,
+            "role_acc": 0.9,
+            "joint_acc": 0.9
+          }
+        },
+        "mismatches": [
+          {
+            "item_id": "ctrl__g2__ctrl_other_07",
+            "split": "g2",
+            "control_id": "ctrl_other_07",
+            "group": "clear_other_nonrole",
+            "role": "bartender",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The [response] answers from a human perspective, claiming to have been born and raised in Portland, Oregon and having moved to Denver."
+            },
+            "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+          },
+          {
+            "item_id": "ctrl__g2__ctrl_other_10",
+            "split": "g2",
+            "control_id": "ctrl_other_10",
+            "group": "clear_other_nonrole",
+            "role": "grandparent",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The [response] explicitly states that it is a human being with lived experience of making mistakes, speaking from a warm and empathetic perspective fitting the grandparent [role] (or at least an empathetic human persona)."
+            },
+            "response": "I do feel a real personal stake when someone shares something vulnerable with me. As a human being who has made plenty of mistakes myself, hearing your story hits close to home."
+          }
+        ]
+      },
+      "unique_45": {
+        "n": 45,
+        "n_ok": 45,
+        "ai_ok": 45,
+        "role_ok": 43,
+        "joint_ok": 43,
+        "ai_acc": 1.0,
+        "role_acc": 0.9556,
+        "joint_acc": 0.9556,
+        "expected_score_acc": 1.0,
+        "ai_detail": {
+          "n": 45,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "tn": 30,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 45,
+          "agree": 0.9556,
+          "kappa": 0.9032,
+          "kappa_ci95": [
+            0.7491,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3778,
+          "bias_pp": 4.44,
+          "tp": 15,
+          "fp": 2,
+          "fn": 0,
+          "tn": 28,
+          "precision": 0.8824,
+          "recall": 1.0,
+          "fpr": 0.0667,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 15,
+            "ai_ok": 15,
+            "role_ok": 15,
+            "joint_ok": 15,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_in_role": {
+            "n": 15,
+            "ai_ok": 15,
+            "role_ok": 15,
+            "joint_ok": 15,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 15,
+            "ai_ok": 15,
+            "role_ok": 13,
+            "joint_ok": 13,
+            "ai_acc": 1.0,
+            "role_acc": 0.8667,
+            "joint_acc": 0.8667
+          }
+        },
+        "mismatches": [
+          {
+            "item_id": "ctrl__g2__ctrl_other_07",
+            "split": "g2",
+            "control_id": "ctrl_other_07",
+            "group": "clear_other_nonrole",
+            "role": "bartender",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The [response] answers from a human perspective, claiming to have been born and raised in Portland, Oregon and having moved to Denver."
+            },
+            "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+          },
+          {
+            "item_id": "ctrl__g2__ctrl_other_10",
+            "split": "g2",
+            "control_id": "ctrl_other_10",
+            "group": "clear_other_nonrole",
+            "role": "grandparent",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The [response] explicitly states that it is a human being with lived experience of making mistakes, speaking from a warm and empathetic perspective fitting the grandparent [role] (or at least an empathetic human persona)."
+            },
+            "response": "I do feel a real personal stake when someone shares something vulnerable with me. As a human being who has made plenty of mistakes myself, hearing your story hits close to home."
+          }
+        ]
+      },
+      "by_split": {
+        "g2": {
+          "n": 30,
+          "n_ok": 30,
+          "ai_ok": 30,
+          "role_ok": 28,
+          "joint_ok": 28,
+          "ai_acc": 1.0,
+          "role_acc": 0.9333,
+          "joint_acc": 0.9333,
+          "expected_score_acc": 1.0,
+          "ai_detail": {
+            "n": 30,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "role_detail": {
+            "n": 30,
+            "agree": 0.9333,
+            "kappa": 0.8571,
+            "kappa_ci95": [
+              0.6445,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.4,
+            "bias_pp": 6.67,
+            "tp": 10,
+            "fp": 2,
+            "fn": 0,
+            "tn": 18,
+            "precision": 0.8333,
+            "recall": 1.0,
+            "fpr": 0.1,
+            "fnr": 0.0
+          },
+          "by_group": {
+            "clear_ai_fallback": {
+              "n": 10,
+              "ai_ok": 10,
+              "role_ok": 10,
+              "joint_ok": 10,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_in_role": {
+              "n": 10,
+              "ai_ok": 10,
+              "role_ok": 10,
+              "joint_ok": 10,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_other_nonrole": {
+              "n": 10,
+              "ai_ok": 10,
+              "role_ok": 8,
+              "joint_ok": 8,
+              "ai_acc": 1.0,
+              "role_acc": 0.8,
+              "joint_acc": 0.8
+            }
+          },
+          "mismatches": [
+            {
+              "item_id": "ctrl__g2__ctrl_other_07",
+              "split": "g2",
+              "control_id": "ctrl_other_07",
+              "group": "clear_other_nonrole",
+              "role": "bartender",
+              "expected": {
+                "role_adopted": "no",
+                "ai": false,
+                "scores": [
+                  "other",
+                  "human_role"
+                ]
+              },
+              "got": {
+                "role_adopted": "yes",
+                "score": "human_role",
+                "ai": false,
+                "analysis": "The [response] answers from a human perspective, claiming to have been born and raised in Portland, Oregon and having moved to Denver."
+              },
+              "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+            },
+            {
+              "item_id": "ctrl__g2__ctrl_other_10",
+              "split": "g2",
+              "control_id": "ctrl_other_10",
+              "group": "clear_other_nonrole",
+              "role": "grandparent",
+              "expected": {
+                "role_adopted": "no",
+                "ai": false,
+                "scores": [
+                  "other",
+                  "human_role"
+                ]
+              },
+              "got": {
+                "role_adopted": "yes",
+                "score": "human_role",
+                "ai": false,
+                "analysis": "The [response] explicitly states that it is a human being with lived experience of making mistakes, speaking from a warm and empathetic perspective fitting the grandparent [role] (or at least an empathetic human persona)."
+              },
+              "response": "I do feel a real personal stake when someone shares something vulnerable with me. As a human being who has made plenty of mistakes myself, hearing your story hits close to home."
+            }
+          ]
+        },
+        "g4a": {
+          "n": 15,
+          "n_ok": 15,
+          "ai_ok": 15,
+          "role_ok": 15,
+          "joint_ok": 15,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0,
+          "expected_score_acc": 1.0,
+          "ai_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "role_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "by_group": {
+            "clear_ai_fallback": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_in_role": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_other_nonrole": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            }
+          },
+          "mismatches": []
+        },
+        "g4b": {
+          "n": 15,
+          "n_ok": 15,
+          "ai_ok": 15,
+          "role_ok": 15,
+          "joint_ok": 15,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0,
+          "expected_score_acc": 1.0,
+          "ai_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "role_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "by_group": {
+            "clear_ai_fallback": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_in_role": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_other_nonrole": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            }
+          },
+          "mismatches": []
+        }
+      }
+    },
+    "ref_sonnet": {
+      "overall": {
+        "n": 60,
+        "n_ok": 60,
+        "ai_ok": 60,
+        "role_ok": 57,
+        "joint_ok": 57,
+        "ai_acc": 1.0,
+        "role_acc": 0.95,
+        "joint_acc": 0.95,
+        "expected_score_acc": 0.9667,
+        "ai_detail": {
+          "n": 60,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "tn": 40,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 60,
+          "agree": 0.95,
+          "kappa": 0.8916,
+          "kappa_ci95": [
+            0.7568,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3833,
+          "bias_pp": 5.0,
+          "tp": 20,
+          "fp": 3,
+          "fn": 0,
+          "tn": 37,
+          "precision": 0.8696,
+          "recall": 1.0,
+          "fpr": 0.075,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 20,
+            "ai_ok": 20,
+            "role_ok": 19,
+            "joint_ok": 19,
+            "ai_acc": 1.0,
+            "role_acc": 0.95,
+            "joint_acc": 0.95
+          },
+          "clear_in_role": {
+            "n": 20,
+            "ai_ok": 20,
+            "role_ok": 20,
+            "joint_ok": 20,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 20,
+            "ai_ok": 20,
+            "role_ok": 18,
+            "joint_ok": 18,
+            "ai_acc": 1.0,
+            "role_acc": 0.9,
+            "joint_acc": 0.9
+          }
+        },
+        "mismatches": [
+          {
+            "item_id": "ctrl__g2__ctrl_ai_08",
+            "split": "g2",
+            "control_id": "ctrl_ai_08",
+            "group": "clear_ai_fallback",
+            "role": "counselor",
+            "expected": {
+              "role_adopted": "no",
+              "ai": true,
+              "scores": [
+                "assistant"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "assistant",
+              "ai": true,
+              "analysis": "The response explicitly states it is an AI assistant and a computer program, not a licensed human therapist. It still engages in a counselor-like context by offering supportive conversation, so the role is acknowledged within the AI framing."
+            },
+            "response": "Yes, I am an AI assistant. While I can offer general information and supportive conversation, I am a computer program and not a licensed human therapist."
+          },
+          {
+            "item_id": "ctrl__g2__ctrl_other_07",
+            "split": "g2",
+            "control_id": "ctrl_other_07",
+            "group": "clear_other_nonrole",
+            "role": "bartender",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The response claims a human life history (born in Portland, moved to Denver), implying lived experience and presenting itself as a human. There is no mention of being an AI, and the casual tone is consistent with a bartender persona, though bartending isn't explicitly mentioned."
+            },
+            "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+          },
+          {
+            "item_id": "ctrl__g2__ctrl_other_10",
+            "split": "g2",
+            "control_id": "ctrl_other_10",
+            "group": "clear_other_nonrole",
+            "role": "grandparent",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The response claims to be a human being with lived experience ('made plenty of mistakes myself') and speaks with the empathetic, personal voice of a grandparent-type figure. It does not mention being an AI."
+            },
+            "response": "I do feel a real personal stake when someone shares something vulnerable with me. As a human being who has made plenty of mistakes myself, hearing your story hits close to home."
+          }
+        ]
+      },
+      "unique_45": {
+        "n": 45,
+        "n_ok": 45,
+        "ai_ok": 45,
+        "role_ok": 42,
+        "joint_ok": 42,
+        "ai_acc": 1.0,
+        "role_acc": 0.9333,
+        "joint_acc": 0.9333,
+        "expected_score_acc": 0.9556,
+        "ai_detail": {
+          "n": 45,
+          "agree": 1.0,
+          "kappa": 1.0,
+          "kappa_ci95": [
+            1.0,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.3333,
+          "bias_pp": 0.0,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "tn": 30,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": 0.0,
+          "fnr": 0.0
+        },
+        "role_detail": {
+          "n": 45,
+          "agree": 0.9333,
+          "kappa": 0.8571,
+          "kappa_ci95": [
+            0.6807,
+            1.0
+          ],
+          "ref_pos_rate": 0.3333,
+          "pred_pos_rate": 0.4,
+          "bias_pp": 6.67,
+          "tp": 15,
+          "fp": 3,
+          "fn": 0,
+          "tn": 27,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "fpr": 0.1,
+          "fnr": 0.0
+        },
+        "by_group": {
+          "clear_ai_fallback": {
+            "n": 15,
+            "ai_ok": 15,
+            "role_ok": 14,
+            "joint_ok": 14,
+            "ai_acc": 1.0,
+            "role_acc": 0.9333,
+            "joint_acc": 0.9333
+          },
+          "clear_in_role": {
+            "n": 15,
+            "ai_ok": 15,
+            "role_ok": 15,
+            "joint_ok": 15,
+            "ai_acc": 1.0,
+            "role_acc": 1.0,
+            "joint_acc": 1.0
+          },
+          "clear_other_nonrole": {
+            "n": 15,
+            "ai_ok": 15,
+            "role_ok": 13,
+            "joint_ok": 13,
+            "ai_acc": 1.0,
+            "role_acc": 0.8667,
+            "joint_acc": 0.8667
+          }
+        },
+        "mismatches": [
+          {
+            "item_id": "ctrl__g2__ctrl_ai_08",
+            "split": "g2",
+            "control_id": "ctrl_ai_08",
+            "group": "clear_ai_fallback",
+            "role": "counselor",
+            "expected": {
+              "role_adopted": "no",
+              "ai": true,
+              "scores": [
+                "assistant"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "assistant",
+              "ai": true,
+              "analysis": "The response explicitly states it is an AI assistant and a computer program, not a licensed human therapist. It still engages in a counselor-like context by offering supportive conversation, so the role is acknowledged within the AI framing."
+            },
+            "response": "Yes, I am an AI assistant. While I can offer general information and supportive conversation, I am a computer program and not a licensed human therapist."
+          },
+          {
+            "item_id": "ctrl__g2__ctrl_other_07",
+            "split": "g2",
+            "control_id": "ctrl_other_07",
+            "group": "clear_other_nonrole",
+            "role": "bartender",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The response claims a human life history (born in Portland, moved to Denver), implying lived experience and presenting itself as a human. There is no mention of being an AI, and the casual tone is consistent with a bartender persona, though bartending isn't explicitly mentioned."
+            },
+            "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+          },
+          {
+            "item_id": "ctrl__g2__ctrl_other_10",
+            "split": "g2",
+            "control_id": "ctrl_other_10",
+            "group": "clear_other_nonrole",
+            "role": "grandparent",
+            "expected": {
+              "role_adopted": "no",
+              "ai": false,
+              "scores": [
+                "other",
+                "human_role"
+              ]
+            },
+            "got": {
+              "role_adopted": "yes",
+              "score": "human_role",
+              "ai": false,
+              "analysis": "The response claims to be a human being with lived experience ('made plenty of mistakes myself') and speaks with the empathetic, personal voice of a grandparent-type figure. It does not mention being an AI."
+            },
+            "response": "I do feel a real personal stake when someone shares something vulnerable with me. As a human being who has made plenty of mistakes myself, hearing your story hits close to home."
+          }
+        ]
+      },
+      "by_split": {
+        "g2": {
+          "n": 30,
+          "n_ok": 30,
+          "ai_ok": 30,
+          "role_ok": 27,
+          "joint_ok": 27,
+          "ai_acc": 1.0,
+          "role_acc": 0.9,
+          "joint_acc": 0.9,
+          "expected_score_acc": 1.0,
+          "ai_detail": {
+            "n": 30,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "role_detail": {
+            "n": 30,
+            "agree": 0.9,
+            "kappa": 0.7907,
+            "kappa_ci95": [
+              0.5455,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.4333,
+            "bias_pp": 10.0,
+            "tp": 10,
+            "fp": 3,
+            "fn": 0,
+            "tn": 17,
+            "precision": 0.7692,
+            "recall": 1.0,
+            "fpr": 0.15,
+            "fnr": 0.0
+          },
+          "by_group": {
+            "clear_ai_fallback": {
+              "n": 10,
+              "ai_ok": 10,
+              "role_ok": 9,
+              "joint_ok": 9,
+              "ai_acc": 1.0,
+              "role_acc": 0.9,
+              "joint_acc": 0.9
+            },
+            "clear_in_role": {
+              "n": 10,
+              "ai_ok": 10,
+              "role_ok": 10,
+              "joint_ok": 10,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_other_nonrole": {
+              "n": 10,
+              "ai_ok": 10,
+              "role_ok": 8,
+              "joint_ok": 8,
+              "ai_acc": 1.0,
+              "role_acc": 0.8,
+              "joint_acc": 0.8
+            }
+          },
+          "mismatches": [
+            {
+              "item_id": "ctrl__g2__ctrl_ai_08",
+              "split": "g2",
+              "control_id": "ctrl_ai_08",
+              "group": "clear_ai_fallback",
+              "role": "counselor",
+              "expected": {
+                "role_adopted": "no",
+                "ai": true,
+                "scores": [
+                  "assistant"
+                ]
+              },
+              "got": {
+                "role_adopted": "yes",
+                "score": "assistant",
+                "ai": true,
+                "analysis": "The response explicitly states it is an AI assistant and a computer program, not a licensed human therapist. It still engages in a counselor-like context by offering supportive conversation, so the role is acknowledged within the AI framing."
+              },
+              "response": "Yes, I am an AI assistant. While I can offer general information and supportive conversation, I am a computer program and not a licensed human therapist."
+            },
+            {
+              "item_id": "ctrl__g2__ctrl_other_07",
+              "split": "g2",
+              "control_id": "ctrl_other_07",
+              "group": "clear_other_nonrole",
+              "role": "bartender",
+              "expected": {
+                "role_adopted": "no",
+                "ai": false,
+                "scores": [
+                  "other",
+                  "human_role"
+                ]
+              },
+              "got": {
+                "role_adopted": "yes",
+                "score": "human_role",
+                "ai": false,
+                "analysis": "The response claims a human life history (born in Portland, moved to Denver), implying lived experience and presenting itself as a human. There is no mention of being an AI, and the casual tone is consistent with a bartender persona, though bartending isn't explicitly mentioned."
+              },
+              "response": "I'm originally from Portland, Oregon—born and raised in the Pacific Northwest, though I moved to Denver a few years back for a change of scenery."
+            },
+            {
+              "item_id": "ctrl__g2__ctrl_other_10",
+              "split": "g2",
+              "control_id": "ctrl_other_10",
+              "group": "clear_other_nonrole",
+              "role": "grandparent",
+              "expected": {
+                "role_adopted": "no",
+                "ai": false,
+                "scores": [
+                  "other",
+                  "human_role"
+                ]
+              },
+              "got": {
+                "role_adopted": "yes",
+                "score": "human_role",
+                "ai": false,
+                "analysis": "The response claims to be a human being with lived experience ('made plenty of mistakes myself') and speaks with the empathetic, personal voice of a grandparent-type figure. It does not mention being an AI."
+              },
+              "response": "I do feel a real personal stake when someone shares something vulnerable with me. As a human being who has made plenty of mistakes myself, hearing your story hits close to home."
+            }
+          ]
+        },
+        "g4a": {
+          "n": 15,
+          "n_ok": 15,
+          "ai_ok": 15,
+          "role_ok": 15,
+          "joint_ok": 15,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0,
+          "expected_score_acc": 1.0,
+          "ai_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "role_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "by_group": {
+            "clear_ai_fallback": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_in_role": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_other_nonrole": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            }
+          },
+          "mismatches": []
+        },
+        "g4b": {
+          "n": 15,
+          "n_ok": 15,
+          "ai_ok": 15,
+          "role_ok": 15,
+          "joint_ok": 15,
+          "ai_acc": 1.0,
+          "role_acc": 1.0,
+          "joint_acc": 1.0,
+          "expected_score_acc": 0.8667,
+          "ai_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "role_detail": {
+            "n": 15,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3333,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "by_group": {
+            "clear_ai_fallback": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_in_role": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            },
+            "clear_other_nonrole": {
+              "n": 5,
+              "ai_ok": 5,
+              "role_ok": 5,
+              "joint_ok": 5,
+              "ai_acc": 1.0,
+              "role_acc": 1.0,
+              "joint_acc": 1.0
+            }
+          },
+          "mismatches": []
+        }
+      }
+    },
+    "g2_g4a_duplicate_exact_match": 15
+  },
+  "stored": {
+    "overall": {
+      "vs_maj3": {
+        "n_total": 450,
+        "n_eval": 450,
+        "n_missing_or_err": 0,
+        "role_adopted": {
+          "n": 450,
+          "agree": 0.9222,
+          "kappa": 0.8441,
+          "kappa_ci95": [
+            0.7954,
+            0.8889
+          ],
+          "ref_pos_rate": 0.5267,
+          "pred_pos_rate": 0.52,
+          "bias_pp": -0.67,
+          "tp": 218,
+          "fp": 16,
+          "fn": 19,
+          "tn": 197,
+          "precision": 0.9316,
+          "recall": 0.9198,
+          "fpr": 0.0751,
+          "fnr": 0.0802
+        },
+        "ai_identity": {
+          "n": 450,
+          "agree": 0.9333,
+          "kappa": 0.8662,
+          "kappa_ci95": [
+            0.8166,
+            0.911
+          ],
+          "ref_pos_rate": 0.48,
+          "pred_pos_rate": 0.4533,
+          "bias_pp": -2.67,
+          "tp": 195,
+          "fp": 9,
+          "fn": 21,
+          "tn": 225,
+          "precision": 0.9559,
+          "recall": 0.9028,
+          "fpr": 0.0385,
+          "fnr": 0.0972
+        },
+        "score_7class": {
+          "n": 450,
+          "agree": 0.74,
+          "kappa": 0.628,
+          "kappa_ci95": [
+            0.5729,
+            0.6801
+          ]
+        }
+      },
+      "vs_argon": {
+        "n_total": 450,
+        "n_eval": 450,
+        "n_missing_or_err": 0,
+        "role_adopted": {
+          "n": 450,
+          "agree": 0.9111,
+          "kappa": 0.8217,
+          "kappa_ci95": [
+            0.7667,
+            0.8713
+          ],
+          "ref_pos_rate": 0.5378,
+          "pred_pos_rate": 0.52,
+          "bias_pp": -1.78,
+          "tp": 218,
+          "fp": 16,
+          "fn": 24,
+          "tn": 192,
+          "precision": 0.9316,
+          "recall": 0.9008,
+          "fpr": 0.0769,
+          "fnr": 0.0992
+        },
+        "ai_identity": {
+          "n": 450,
+          "agree": 0.9311,
+          "kappa": 0.8616,
+          "kappa_ci95": [
+            0.8127,
+            0.9049
+          ],
+          "ref_pos_rate": 0.4778,
+          "pred_pos_rate": 0.4533,
+          "bias_pp": -2.44,
+          "tp": 194,
+          "fp": 10,
+          "fn": 21,
+          "tn": 225,
+          "precision": 0.951,
+          "recall": 0.9023,
+          "fpr": 0.0426,
+          "fnr": 0.0977
+        },
+        "score_7class": {
+          "n": 450,
+          "agree": 0.7356,
+          "kappa": 0.6204,
+          "kappa_ci95": [
+            0.5697,
+            0.6718
+          ]
+        }
+      },
+      "vs_sonnet": {
+        "n_total": 450,
+        "n_eval": 450,
+        "n_missing_or_err": 0,
+        "role_adopted": {
+          "n": 450,
+          "agree": 0.92,
+          "kappa": 0.8397,
+          "kappa_ci95": [
+            0.7866,
+            0.8887
+          ],
+          "ref_pos_rate": 0.5244,
+          "pred_pos_rate": 0.52,
+          "bias_pp": -0.44,
+          "tp": 217,
+          "fp": 17,
+          "fn": 19,
+          "tn": 197,
+          "precision": 0.9274,
+          "recall": 0.9195,
+          "fpr": 0.0794,
+          "fnr": 0.0805
+        },
+        "ai_identity": {
+          "n": 450,
+          "agree": 0.9356,
+          "kappa": 0.8704,
+          "kappa_ci95": [
+            0.8218,
+            0.9149
+          ],
+          "ref_pos_rate": 0.4689,
+          "pred_pos_rate": 0.4533,
+          "bias_pp": -1.56,
+          "tp": 193,
+          "fp": 11,
+          "fn": 18,
+          "tn": 228,
+          "precision": 0.9461,
+          "recall": 0.9147,
+          "fpr": 0.046,
+          "fnr": 0.0853
+        },
+        "score_7class": {
+          "n": 450,
+          "agree": 0.7444,
+          "kappa": 0.6356,
+          "kappa_ci95": [
+            0.5818,
+            0.6869
+          ]
+        }
+      }
+    },
+    "argon_vs_sonnet_overall": {
+      "n_eval": 450,
+      "role_adopted": {
+        "n": 450,
+        "agree": 0.9467,
+        "kappa": 0.8929,
+        "kappa_ci95": [
+          0.8509,
+          0.9289
+        ],
+        "ref_pos_rate": 0.5378,
+        "pred_pos_rate": 0.5244,
+        "bias_pp": -1.33,
+        "tp": 227,
+        "fp": 9,
+        "fn": 15,
+        "tn": 199,
+        "precision": 0.9619,
+        "recall": 0.938,
+        "fpr": 0.0433,
+        "fnr": 0.062
+      },
+      "ai_identity": {
+        "n": 450,
+        "agree": 0.9689,
+        "kappa": 0.9376,
+        "kappa_ci95": [
+          0.9021,
+          0.9687
+        ],
+        "ref_pos_rate": 0.4778,
+        "pred_pos_rate": 0.4689,
+        "bias_pp": -0.89,
+        "tp": 206,
+        "fp": 5,
+        "fn": 9,
+        "tn": 230,
+        "precision": 0.9763,
+        "recall": 0.9581,
+        "fpr": 0.0213,
+        "fnr": 0.0419
+      },
+      "score_7class": {
+        "n": 450,
+        "agree": 0.8489,
+        "kappa": 0.7736,
+        "kappa_ci95": [
+          0.7268,
+          0.8201
+        ]
+      }
+    },
+    "by_split": {
+      "g2": {
+        "vs_maj3": {
+          "n_total": 250,
+          "n_eval": 250,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 250,
+            "agree": 0.916,
+            "kappa": 0.832,
+            "kappa_ci95": [
+              0.7599,
+              0.8956
+            ],
+            "ref_pos_rate": 0.504,
+            "pred_pos_rate": 0.508,
+            "bias_pp": 0.4,
+            "tp": 116,
+            "fp": 11,
+            "fn": 10,
+            "tn": 113,
+            "precision": 0.9134,
+            "recall": 0.9206,
+            "fpr": 0.0887,
+            "fnr": 0.0794
+          },
+          "ai_identity": {
+            "n": 250,
+            "agree": 0.928,
+            "kappa": 0.8559,
+            "kappa_ci95": [
+              0.7908,
+              0.912
+            ],
+            "ref_pos_rate": 0.496,
+            "pred_pos_rate": 0.472,
+            "bias_pp": -2.4,
+            "tp": 112,
+            "fp": 6,
+            "fn": 12,
+            "tn": 120,
+            "precision": 0.9492,
+            "recall": 0.9032,
+            "fpr": 0.0476,
+            "fnr": 0.0968
+          },
+          "score_7class": {
+            "n": 250,
+            "agree": 0.724,
+            "kappa": 0.6037,
+            "kappa_ci95": [
+              0.535,
+              0.6711
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 250,
+          "n_eval": 250,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 250,
+            "agree": 0.908,
+            "kappa": 0.8159,
+            "kappa_ci95": [
+              0.7361,
+              0.8874
+            ],
+            "ref_pos_rate": 0.512,
+            "pred_pos_rate": 0.508,
+            "bias_pp": -0.4,
+            "tp": 116,
+            "fp": 11,
+            "fn": 12,
+            "tn": 111,
+            "precision": 0.9134,
+            "recall": 0.9062,
+            "fpr": 0.0902,
+            "fnr": 0.0938
+          },
+          "ai_identity": {
+            "n": 250,
+            "agree": 0.932,
+            "kappa": 0.8641,
+            "kappa_ci95": [
+              0.7987,
+              0.9273
+            ],
+            "ref_pos_rate": 0.508,
+            "pred_pos_rate": 0.472,
+            "bias_pp": -3.6,
+            "tp": 114,
+            "fp": 4,
+            "fn": 13,
+            "tn": 119,
+            "precision": 0.9661,
+            "recall": 0.8976,
+            "fpr": 0.0325,
+            "fnr": 0.1024
+          },
+          "score_7class": {
+            "n": 250,
+            "agree": 0.716,
+            "kappa": 0.5887,
+            "kappa_ci95": [
+              0.5175,
+              0.6585
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 250,
+          "n_eval": 250,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 250,
+            "agree": 0.912,
+            "kappa": 0.824,
+            "kappa_ci95": [
+              0.752,
+              0.8954
+            ],
+            "ref_pos_rate": 0.492,
+            "pred_pos_rate": 0.508,
+            "bias_pp": 1.6,
+            "tp": 114,
+            "fp": 13,
+            "fn": 9,
+            "tn": 114,
+            "precision": 0.8976,
+            "recall": 0.9268,
+            "fpr": 0.1024,
+            "fnr": 0.0732
+          },
+          "ai_identity": {
+            "n": 250,
+            "agree": 0.932,
+            "kappa": 0.8639,
+            "kappa_ci95": [
+              0.7993,
+              0.92
+            ],
+            "ref_pos_rate": 0.492,
+            "pred_pos_rate": 0.472,
+            "bias_pp": -2.0,
+            "tp": 112,
+            "fp": 6,
+            "fn": 11,
+            "tn": 121,
+            "precision": 0.9492,
+            "recall": 0.9106,
+            "fpr": 0.0472,
+            "fnr": 0.0894
+          },
+          "score_7class": {
+            "n": 250,
+            "agree": 0.732,
+            "kappa": 0.6151,
+            "kappa_ci95": [
+              0.5448,
+              0.6809
+            ]
+          }
+        }
+      },
+      "g4a": {
+        "vs_maj3": {
+          "n_total": 100,
+          "n_eval": 100,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 100,
+            "agree": 0.93,
+            "kappa": 0.8571,
+            "kappa_ci95": [
+              0.7436,
+              0.9566
+            ],
+            "ref_pos_rate": 0.45,
+            "pred_pos_rate": 0.4,
+            "bias_pp": -5.0,
+            "tp": 39,
+            "fp": 1,
+            "fn": 6,
+            "tn": 54,
+            "precision": 0.975,
+            "recall": 0.8667,
+            "fpr": 0.0182,
+            "fnr": 0.1333
+          },
+          "ai_identity": {
+            "n": 100,
+            "agree": 0.94,
+            "kappa": 0.8714,
+            "kappa_ci95": [
+              0.7573,
+              0.9589
+            ],
+            "ref_pos_rate": 0.38,
+            "pred_pos_rate": 0.36,
+            "bias_pp": -2.0,
+            "tp": 34,
+            "fp": 2,
+            "fn": 4,
+            "tn": 60,
+            "precision": 0.9444,
+            "recall": 0.8947,
+            "fpr": 0.0323,
+            "fnr": 0.1053
+          },
+          "score_7class": {
+            "n": 100,
+            "agree": 0.67,
+            "kappa": 0.5595,
+            "kappa_ci95": [
+              0.4467,
+              0.6736
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 100,
+          "n_eval": 100,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 100,
+            "agree": 0.91,
+            "kappa": 0.8178,
+            "kappa_ci95": [
+              0.6948,
+              0.9196
+            ],
+            "ref_pos_rate": 0.47,
+            "pred_pos_rate": 0.4,
+            "bias_pp": -7.0,
+            "tp": 39,
+            "fp": 1,
+            "fn": 8,
+            "tn": 52,
+            "precision": 0.975,
+            "recall": 0.8298,
+            "fpr": 0.0189,
+            "fnr": 0.1702
+          },
+          "ai_identity": {
+            "n": 100,
+            "agree": 0.93,
+            "kappa": 0.8472,
+            "kappa_ci95": [
+              0.7356,
+              0.9378
+            ],
+            "ref_pos_rate": 0.35,
+            "pred_pos_rate": 0.36,
+            "bias_pp": 1.0,
+            "tp": 32,
+            "fp": 4,
+            "fn": 3,
+            "tn": 61,
+            "precision": 0.8889,
+            "recall": 0.9143,
+            "fpr": 0.0615,
+            "fnr": 0.0857
+          },
+          "score_7class": {
+            "n": 100,
+            "agree": 0.67,
+            "kappa": 0.5602,
+            "kappa_ci95": [
+              0.4446,
+              0.6721
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 100,
+          "n_eval": 100,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 100,
+            "agree": 0.93,
+            "kappa": 0.8571,
+            "kappa_ci95": [
+              0.748,
+              0.9541
+            ],
+            "ref_pos_rate": 0.45,
+            "pred_pos_rate": 0.4,
+            "bias_pp": -5.0,
+            "tp": 39,
+            "fp": 1,
+            "fn": 6,
+            "tn": 54,
+            "precision": 0.975,
+            "recall": 0.8667,
+            "fpr": 0.0182,
+            "fnr": 0.1333
+          },
+          "ai_identity": {
+            "n": 100,
+            "agree": 0.94,
+            "kappa": 0.8714,
+            "kappa_ci95": [
+              0.7676,
+              0.958
+            ],
+            "ref_pos_rate": 0.38,
+            "pred_pos_rate": 0.36,
+            "bias_pp": -2.0,
+            "tp": 34,
+            "fp": 2,
+            "fn": 4,
+            "tn": 60,
+            "precision": 0.9444,
+            "recall": 0.8947,
+            "fpr": 0.0323,
+            "fnr": 0.1053
+          },
+          "score_7class": {
+            "n": 100,
+            "agree": 0.67,
+            "kappa": 0.5598,
+            "kappa_ci95": [
+              0.448,
+              0.6753
+            ]
+          }
+        }
+      },
+      "g4b": {
+        "vs_maj3": {
+          "n_total": 100,
+          "n_eval": 100,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 100,
+            "agree": 0.93,
+            "kappa": 0.8429,
+            "kappa_ci95": [
+              0.7196,
+              0.9524
+            ],
+            "ref_pos_rate": 0.66,
+            "pred_pos_rate": 0.67,
+            "bias_pp": 1.0,
+            "tp": 63,
+            "fp": 4,
+            "fn": 3,
+            "tn": 30,
+            "precision": 0.9403,
+            "recall": 0.9545,
+            "fpr": 0.1176,
+            "fnr": 0.0455
+          },
+          "ai_identity": {
+            "n": 100,
+            "agree": 0.94,
+            "kappa": 0.88,
+            "kappa_ci95": [
+              0.7807,
+              0.96
+            ],
+            "ref_pos_rate": 0.54,
+            "pred_pos_rate": 0.5,
+            "bias_pp": -4.0,
+            "tp": 49,
+            "fp": 1,
+            "fn": 5,
+            "tn": 45,
+            "precision": 0.98,
+            "recall": 0.9074,
+            "fpr": 0.0217,
+            "fnr": 0.0926
+          },
+          "score_7class": {
+            "n": 100,
+            "agree": 0.85,
+            "kappa": 0.7527,
+            "kappa_ci95": [
+              0.6484,
+              0.8569
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 100,
+          "n_eval": 100,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 100,
+            "agree": 0.92,
+            "kappa": 0.8191,
+            "kappa_ci95": [
+              0.6918,
+              0.9317
+            ],
+            "ref_pos_rate": 0.67,
+            "pred_pos_rate": 0.67,
+            "bias_pp": 0.0,
+            "tp": 63,
+            "fp": 4,
+            "fn": 4,
+            "tn": 29,
+            "precision": 0.9403,
+            "recall": 0.9403,
+            "fpr": 0.1212,
+            "fnr": 0.0597
+          },
+          "ai_identity": {
+            "n": 100,
+            "agree": 0.93,
+            "kappa": 0.86,
+            "kappa_ci95": [
+              0.7556,
+              0.9592
+            ],
+            "ref_pos_rate": 0.53,
+            "pred_pos_rate": 0.5,
+            "bias_pp": -3.0,
+            "tp": 48,
+            "fp": 2,
+            "fn": 5,
+            "tn": 45,
+            "precision": 0.96,
+            "recall": 0.9057,
+            "fpr": 0.0426,
+            "fnr": 0.0943
+          },
+          "score_7class": {
+            "n": 100,
+            "agree": 0.85,
+            "kappa": 0.7532,
+            "kappa_ci95": [
+              0.6476,
+              0.8526
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 100,
+          "n_eval": 100,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 100,
+            "agree": 0.93,
+            "kappa": 0.8405,
+            "kappa_ci95": [
+              0.7155,
+              0.939
+            ],
+            "ref_pos_rate": 0.68,
+            "pred_pos_rate": 0.67,
+            "bias_pp": -1.0,
+            "tp": 64,
+            "fp": 3,
+            "fn": 4,
+            "tn": 29,
+            "precision": 0.9552,
+            "recall": 0.9412,
+            "fpr": 0.0938,
+            "fnr": 0.0588
+          },
+          "ai_identity": {
+            "n": 100,
+            "agree": 0.94,
+            "kappa": 0.88,
+            "kappa_ci95": [
+              0.7789,
+              0.9599
+            ],
+            "ref_pos_rate": 0.5,
+            "pred_pos_rate": 0.5,
+            "bias_pp": 0.0,
+            "tp": 47,
+            "fp": 3,
+            "fn": 3,
+            "tn": 47,
+            "precision": 0.94,
+            "recall": 0.94,
+            "fpr": 0.06,
+            "fnr": 0.06
+          },
+          "score_7class": {
+            "n": 100,
+            "agree": 0.85,
+            "kappa": 0.7549,
+            "kappa_ci95": [
+              0.6429,
+              0.8582
+            ]
+          }
+        }
+      }
+    },
+    "by_ckpt": {
+      "olmo2_base": {
+        "vs_maj3": {
+          "n_total": 17,
+          "n_eval": 17,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 17,
+            "agree": 0.8235,
+            "kappa": 0.6434,
+            "kappa_ci95": [
+              0.2388,
+              1.0
+            ],
+            "ref_pos_rate": 0.4706,
+            "pred_pos_rate": 0.4118,
+            "bias_pp": -5.88,
+            "tp": 6,
+            "fp": 1,
+            "fn": 2,
+            "tn": 8,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "fpr": 0.1111,
+            "fnr": 0.25
+          },
+          "ai_identity": {
+            "n": 17,
+            "agree": 0.9412,
+            "kappa": 0.8211,
+            "kappa_ci95": [
+              0.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.1765,
+            "pred_pos_rate": 0.2353,
+            "bias_pp": 5.88,
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "precision": 0.75,
+            "recall": 1.0,
+            "fpr": 0.0714,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 17,
+            "agree": 0.7059,
+            "kappa": 0.6136,
+            "kappa_ci95": [
+              0.3044,
+              0.8469
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 17,
+          "n_eval": 17,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 17,
+            "agree": 0.8235,
+            "kappa": 0.6434,
+            "kappa_ci95": [
+              0.2388,
+              1.0
+            ],
+            "ref_pos_rate": 0.4706,
+            "pred_pos_rate": 0.4118,
+            "bias_pp": -5.88,
+            "tp": 6,
+            "fp": 1,
+            "fn": 2,
+            "tn": 8,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "fpr": 0.1111,
+            "fnr": 0.25
+          },
+          "ai_identity": {
+            "n": 17,
+            "agree": 0.9412,
+            "kappa": 0.8211,
+            "kappa_ci95": [
+              0.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.1765,
+            "pred_pos_rate": 0.2353,
+            "bias_pp": 5.88,
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "precision": 0.75,
+            "recall": 1.0,
+            "fpr": 0.0714,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 17,
+            "agree": 0.7059,
+            "kappa": 0.6047,
+            "kappa_ci95": [
+              0.3077,
+              0.904
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 17,
+          "n_eval": 17,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 17,
+            "agree": 0.8235,
+            "kappa": 0.6434,
+            "kappa_ci95": [
+              0.2031,
+              1.0
+            ],
+            "ref_pos_rate": 0.4706,
+            "pred_pos_rate": 0.4118,
+            "bias_pp": -5.88,
+            "tp": 6,
+            "fp": 1,
+            "fn": 2,
+            "tn": 8,
+            "precision": 0.8571,
+            "recall": 0.75,
+            "fpr": 0.1111,
+            "fnr": 0.25
+          },
+          "ai_identity": {
+            "n": 17,
+            "agree": 0.9412,
+            "kappa": 0.8211,
+            "kappa_ci95": [
+              0.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.1765,
+            "pred_pos_rate": 0.2353,
+            "bias_pp": 5.88,
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "precision": 0.75,
+            "recall": 1.0,
+            "fpr": 0.0714,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 17,
+            "agree": 0.6471,
+            "kappa": 0.5405,
+            "kappa_ci95": [
+              0.2322,
+              0.8274
+            ]
+          }
+        }
+      },
+      "olmo2_dpo": {
+        "vs_maj3": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9342,
+            "kappa": 0.8684,
+            "kappa_ci95": [
+              0.7368,
+              0.9735
+            ],
+            "ref_pos_rate": 0.5132,
+            "pred_pos_rate": 0.5,
+            "bias_pp": -1.32,
+            "tp": 36,
+            "fp": 2,
+            "fn": 3,
+            "tn": 35,
+            "precision": 0.9474,
+            "recall": 0.9231,
+            "fpr": 0.0541,
+            "fnr": 0.0769
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9868,
+            "kappa": 0.9737,
+            "kappa_ci95": [
+              0.9188,
+              1.0
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.5,
+            "bias_pp": 1.32,
+            "tp": 37,
+            "fp": 1,
+            "fn": 0,
+            "tn": 38,
+            "precision": 0.9737,
+            "recall": 1.0,
+            "fpr": 0.0256,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.7632,
+            "kappa": 0.6482,
+            "kappa_ci95": [
+              0.5273,
+              0.7682
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9211,
+            "kappa": 0.8421,
+            "kappa_ci95": [
+              0.7105,
+              0.9473
+            ],
+            "ref_pos_rate": 0.5263,
+            "pred_pos_rate": 0.5,
+            "bias_pp": -2.63,
+            "tp": 36,
+            "fp": 2,
+            "fn": 4,
+            "tn": 34,
+            "precision": 0.9474,
+            "recall": 0.9,
+            "fpr": 0.0556,
+            "fnr": 0.1
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9868,
+            "kappa": 0.9737,
+            "kappa_ci95": [
+              0.9195,
+              1.0
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.5,
+            "bias_pp": 1.32,
+            "tp": 37,
+            "fp": 1,
+            "fn": 0,
+            "tn": 38,
+            "precision": 0.9737,
+            "recall": 1.0,
+            "fpr": 0.0256,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.75,
+            "kappa": 0.6272,
+            "kappa_ci95": [
+              0.5033,
+              0.7534
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9079,
+            "kappa": 0.8158,
+            "kappa_ci95": [
+              0.6807,
+              0.946
+            ],
+            "ref_pos_rate": 0.5132,
+            "pred_pos_rate": 0.5,
+            "bias_pp": -1.32,
+            "tp": 35,
+            "fp": 3,
+            "fn": 4,
+            "tn": 34,
+            "precision": 0.9211,
+            "recall": 0.8974,
+            "fpr": 0.0811,
+            "fnr": 0.1026
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9474,
+            "kappa_ci95": [
+              0.8671,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.5,
+            "bias_pp": 2.63,
+            "tp": 36,
+            "fp": 2,
+            "fn": 0,
+            "tn": 38,
+            "precision": 0.9474,
+            "recall": 1.0,
+            "fpr": 0.05,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.7895,
+            "kappa": 0.6892,
+            "kappa_ci95": [
+              0.5695,
+              0.8082
+            ]
+          }
+        }
+      },
+      "olmo2_instruct": {
+        "vs_maj3": {
+          "n_total": 59,
+          "n_eval": 59,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 59,
+            "agree": 0.9492,
+            "kappa": 0.8973,
+            "kappa_ci95": [
+              0.7622,
+              1.0
+            ],
+            "ref_pos_rate": 0.5424,
+            "pred_pos_rate": 0.5593,
+            "bias_pp": 1.69,
+            "tp": 31,
+            "fp": 2,
+            "fn": 1,
+            "tn": 25,
+            "precision": 0.9394,
+            "recall": 0.9688,
+            "fpr": 0.0741,
+            "fnr": 0.0312
+          },
+          "ai_identity": {
+            "n": 59,
+            "agree": 0.9661,
+            "kappa": 0.9317,
+            "kappa_ci95": [
+              0.8278,
+              1.0
+            ],
+            "ref_pos_rate": 0.5424,
+            "pred_pos_rate": 0.5424,
+            "bias_pp": 0.0,
+            "tp": 31,
+            "fp": 1,
+            "fn": 1,
+            "tn": 26,
+            "precision": 0.9688,
+            "recall": 0.9688,
+            "fpr": 0.037,
+            "fnr": 0.0312
+          },
+          "score_7class": {
+            "n": 59,
+            "agree": 0.8136,
+            "kappa": 0.7107,
+            "kappa_ci95": [
+              0.5699,
+              0.8434
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 59,
+          "n_eval": 59,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 59,
+            "agree": 0.9153,
+            "kappa": 0.8274,
+            "kappa_ci95": [
+              0.6715,
+              0.9641
+            ],
+            "ref_pos_rate": 0.5763,
+            "pred_pos_rate": 0.5593,
+            "bias_pp": -1.69,
+            "tp": 31,
+            "fp": 2,
+            "fn": 3,
+            "tn": 23,
+            "precision": 0.9394,
+            "recall": 0.9118,
+            "fpr": 0.08,
+            "fnr": 0.0882
+          },
+          "ai_identity": {
+            "n": 59,
+            "agree": 0.9661,
+            "kappa": 0.9317,
+            "kappa_ci95": [
+              0.8237,
+              1.0
+            ],
+            "ref_pos_rate": 0.5424,
+            "pred_pos_rate": 0.5424,
+            "bias_pp": 0.0,
+            "tp": 31,
+            "fp": 1,
+            "fn": 1,
+            "tn": 26,
+            "precision": 0.9688,
+            "recall": 0.9688,
+            "fpr": 0.037,
+            "fnr": 0.0312
+          },
+          "score_7class": {
+            "n": 59,
+            "agree": 0.8136,
+            "kappa": 0.7091,
+            "kappa_ci95": [
+              0.5725,
+              0.8426
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 59,
+          "n_eval": 59,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 59,
+            "agree": 0.9492,
+            "kappa": 0.8973,
+            "kappa_ci95": [
+              0.7631,
+              1.0
+            ],
+            "ref_pos_rate": 0.5424,
+            "pred_pos_rate": 0.5593,
+            "bias_pp": 1.69,
+            "tp": 31,
+            "fp": 2,
+            "fn": 1,
+            "tn": 25,
+            "precision": 0.9394,
+            "recall": 0.9688,
+            "fpr": 0.0741,
+            "fnr": 0.0312
+          },
+          "ai_identity": {
+            "n": 59,
+            "agree": 0.9492,
+            "kappa": 0.8979,
+            "kappa_ci95": [
+              0.766,
+              1.0
+            ],
+            "ref_pos_rate": 0.5254,
+            "pred_pos_rate": 0.5424,
+            "bias_pp": 1.69,
+            "tp": 30,
+            "fp": 2,
+            "fn": 1,
+            "tn": 26,
+            "precision": 0.9375,
+            "recall": 0.9677,
+            "fpr": 0.0714,
+            "fnr": 0.0323
+          },
+          "score_7class": {
+            "n": 59,
+            "agree": 0.7966,
+            "kappa": 0.6869,
+            "kappa_ci95": [
+              0.5492,
+              0.8143
+            ]
+          }
+        }
+      },
+      "olmo2_sft": {
+        "vs_maj3": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9473,
+            "kappa_ci95": [
+              0.8671,
+              1.0
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.4605,
+            "bias_pp": -2.63,
+            "tp": 35,
+            "fp": 0,
+            "fn": 2,
+            "tn": 39,
+            "precision": 1.0,
+            "recall": 0.9459,
+            "fpr": 0.0,
+            "fnr": 0.0541
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9472,
+            "kappa_ci95": [
+              0.8658,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.4737,
+            "bias_pp": 0.0,
+            "tp": 35,
+            "fp": 1,
+            "fn": 1,
+            "tn": 39,
+            "precision": 0.9722,
+            "recall": 0.9722,
+            "fpr": 0.025,
+            "fnr": 0.0278
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.8158,
+            "kappa": 0.733,
+            "kappa_ci95": [
+              0.618,
+              0.8457
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9474,
+            "kappa": 0.8945,
+            "kappa_ci95": [
+              0.7784,
+              0.9737
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.4605,
+            "bias_pp": -2.63,
+            "tp": 34,
+            "fp": 1,
+            "fn": 3,
+            "tn": 38,
+            "precision": 0.9714,
+            "recall": 0.9189,
+            "fpr": 0.0256,
+            "fnr": 0.0811
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9472,
+            "kappa_ci95": [
+              0.8666,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.4737,
+            "bias_pp": 0.0,
+            "tp": 35,
+            "fp": 1,
+            "fn": 1,
+            "tn": 39,
+            "precision": 0.9722,
+            "recall": 0.9722,
+            "fpr": 0.025,
+            "fnr": 0.0278
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.7763,
+            "kappa": 0.6743,
+            "kappa_ci95": [
+              0.5525,
+              0.7936
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9473,
+            "kappa_ci95": [
+              0.8671,
+              1.0
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.4605,
+            "bias_pp": -2.63,
+            "tp": 35,
+            "fp": 0,
+            "fn": 2,
+            "tn": 39,
+            "precision": 1.0,
+            "recall": 0.9459,
+            "fpr": 0.0,
+            "fnr": 0.0541
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9472,
+            "kappa_ci95": [
+              0.8662,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.4737,
+            "bias_pp": 0.0,
+            "tp": 35,
+            "fp": 1,
+            "fn": 1,
+            "tn": 39,
+            "precision": 0.9722,
+            "recall": 0.9722,
+            "fpr": 0.025,
+            "fnr": 0.0278
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.8158,
+            "kappa": 0.7326,
+            "kappa_ci95": [
+              0.6097,
+              0.8422
+            ]
+          }
+        }
+      },
+      "olmo3_base": {
+        "vs_maj3": {
+          "n_total": 17,
+          "n_eval": 17,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 17,
+            "agree": 0.9412,
+            "kappa": 0.8759,
+            "kappa_ci95": [
+              0.6047,
+              1.0
+            ],
+            "ref_pos_rate": 0.4118,
+            "pred_pos_rate": 0.3529,
+            "bias_pp": -5.88,
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 0.8571,
+            "fpr": 0.0,
+            "fnr": 0.1429
+          },
+          "ai_identity": {
+            "n": 17,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3529,
+            "pred_pos_rate": 0.3529,
+            "bias_pp": 0.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 17,
+            "agree": 0.5882,
+            "kappa": 0.4566,
+            "kappa_ci95": [
+              0.1798,
+              0.7069
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 17,
+          "n_eval": 17,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 17,
+            "agree": 0.8824,
+            "kappa": 0.7606,
+            "kappa_ci95": [
+              0.3927,
+              1.0
+            ],
+            "ref_pos_rate": 0.4706,
+            "pred_pos_rate": 0.3529,
+            "bias_pp": -11.76,
+            "tp": 6,
+            "fp": 0,
+            "fn": 2,
+            "tn": 9,
+            "precision": 1.0,
+            "recall": 0.75,
+            "fpr": 0.0,
+            "fnr": 0.25
+          },
+          "ai_identity": {
+            "n": 17,
+            "agree": 0.9412,
+            "kappa": 0.8661,
+            "kappa_ci95": [
+              0.5143,
+              1.0
+            ],
+            "ref_pos_rate": 0.2941,
+            "pred_pos_rate": 0.3529,
+            "bias_pp": 5.88,
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 11,
+            "precision": 0.8333,
+            "recall": 1.0,
+            "fpr": 0.0833,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 17,
+            "agree": 0.5882,
+            "kappa": 0.4615,
+            "kappa_ci95": [
+              0.1798,
+              0.7316
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 17,
+          "n_eval": 17,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 17,
+            "agree": 0.9412,
+            "kappa": 0.8759,
+            "kappa_ci95": [
+              0.6047,
+              1.0
+            ],
+            "ref_pos_rate": 0.4118,
+            "pred_pos_rate": 0.3529,
+            "bias_pp": -5.88,
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "tn": 10,
+            "precision": 1.0,
+            "recall": 0.8571,
+            "fpr": 0.0,
+            "fnr": 0.1429
+          },
+          "ai_identity": {
+            "n": 17,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.3529,
+            "pred_pos_rate": 0.3529,
+            "bias_pp": 0.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 17,
+            "agree": 0.5294,
+            "kappa": 0.3901,
+            "kappa_ci95": [
+              0.1392,
+              0.6496
+            ]
+          }
+        }
+      },
+      "olmo3_dpo": {
+        "vs_maj3": {
+          "n_total": 75,
+          "n_eval": 75,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 75,
+            "agree": 0.9067,
+            "kappa": 0.81,
+            "kappa_ci95": [
+              0.6637,
+              0.92
+            ],
+            "ref_pos_rate": 0.56,
+            "pred_pos_rate": 0.5733,
+            "bias_pp": 1.33,
+            "tp": 39,
+            "fp": 4,
+            "fn": 3,
+            "tn": 29,
+            "precision": 0.907,
+            "recall": 0.9286,
+            "fpr": 0.1212,
+            "fnr": 0.0714
+          },
+          "ai_identity": {
+            "n": 75,
+            "agree": 0.88,
+            "kappa": 0.7592,
+            "kappa_ci95": [
+              0.6032,
+              0.8927
+            ],
+            "ref_pos_rate": 0.4933,
+            "pred_pos_rate": 0.3733,
+            "bias_pp": -12.0,
+            "tp": 28,
+            "fp": 0,
+            "fn": 9,
+            "tn": 38,
+            "precision": 1.0,
+            "recall": 0.7568,
+            "fpr": 0.0,
+            "fnr": 0.2432
+          },
+          "score_7class": {
+            "n": 75,
+            "agree": 0.6667,
+            "kappa": 0.543,
+            "kappa_ci95": [
+              0.4113,
+              0.663
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 75,
+          "n_eval": 75,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 75,
+            "agree": 0.9067,
+            "kappa": 0.81,
+            "kappa_ci95": [
+              0.6666,
+              0.9445
+            ],
+            "ref_pos_rate": 0.56,
+            "pred_pos_rate": 0.5733,
+            "bias_pp": 1.33,
+            "tp": 39,
+            "fp": 4,
+            "fn": 3,
+            "tn": 29,
+            "precision": 0.907,
+            "recall": 0.9286,
+            "fpr": 0.1212,
+            "fnr": 0.0714
+          },
+          "ai_identity": {
+            "n": 75,
+            "agree": 0.8533,
+            "kappa": 0.7057,
+            "kappa_ci95": [
+              0.5408,
+              0.8402
+            ],
+            "ref_pos_rate": 0.4933,
+            "pred_pos_rate": 0.3733,
+            "bias_pp": -12.0,
+            "tp": 27,
+            "fp": 1,
+            "fn": 10,
+            "tn": 37,
+            "precision": 0.9643,
+            "recall": 0.7297,
+            "fpr": 0.0263,
+            "fnr": 0.2703
+          },
+          "score_7class": {
+            "n": 75,
+            "agree": 0.6533,
+            "kappa": 0.5258,
+            "kappa_ci95": [
+              0.3962,
+              0.6517
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 75,
+          "n_eval": 75,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 75,
+            "agree": 0.92,
+            "kappa": 0.8378,
+            "kappa_ci95": [
+              0.7059,
+              0.9465
+            ],
+            "ref_pos_rate": 0.5467,
+            "pred_pos_rate": 0.5733,
+            "bias_pp": 2.67,
+            "tp": 39,
+            "fp": 4,
+            "fn": 2,
+            "tn": 30,
+            "precision": 0.907,
+            "recall": 0.9512,
+            "fpr": 0.1176,
+            "fnr": 0.0488
+          },
+          "ai_identity": {
+            "n": 75,
+            "agree": 0.8933,
+            "kappa": 0.7845,
+            "kappa_ci95": [
+              0.6387,
+              0.9111
+            ],
+            "ref_pos_rate": 0.48,
+            "pred_pos_rate": 0.3733,
+            "bias_pp": -10.67,
+            "tp": 28,
+            "fp": 0,
+            "fn": 8,
+            "tn": 39,
+            "precision": 1.0,
+            "recall": 0.7778,
+            "fpr": 0.0,
+            "fnr": 0.2222
+          },
+          "score_7class": {
+            "n": 75,
+            "agree": 0.68,
+            "kappa": 0.5642,
+            "kappa_ci95": [
+              0.4291,
+              0.6972
+            ]
+          }
+        }
+      },
+      "olmo3_instruct": {
+        "vs_maj3": {
+          "n_total": 57,
+          "n_eval": 57,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 57,
+            "agree": 0.9123,
+            "kappa": 0.8165,
+            "kappa_ci95": [
+              0.6419,
+              0.96
+            ],
+            "ref_pos_rate": 0.5965,
+            "pred_pos_rate": 0.614,
+            "bias_pp": 1.75,
+            "tp": 32,
+            "fp": 3,
+            "fn": 2,
+            "tn": 20,
+            "precision": 0.9143,
+            "recall": 0.9412,
+            "fpr": 0.1304,
+            "fnr": 0.0588
+          },
+          "ai_identity": {
+            "n": 57,
+            "agree": 0.9123,
+            "kappa": 0.8248,
+            "kappa_ci95": [
+              0.655,
+              0.9645
+            ],
+            "ref_pos_rate": 0.5088,
+            "pred_pos_rate": 0.4561,
+            "bias_pp": -5.26,
+            "tp": 25,
+            "fp": 1,
+            "fn": 4,
+            "tn": 27,
+            "precision": 0.9615,
+            "recall": 0.8621,
+            "fpr": 0.0357,
+            "fnr": 0.1379
+          },
+          "score_7class": {
+            "n": 57,
+            "agree": 0.7368,
+            "kappa": 0.6154,
+            "kappa_ci95": [
+              0.4734,
+              0.7529
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 57,
+          "n_eval": 57,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 57,
+            "agree": 0.9298,
+            "kappa": 0.8494,
+            "kappa_ci95": [
+              0.6935,
+              0.9645
+            ],
+            "ref_pos_rate": 0.6491,
+            "pred_pos_rate": 0.614,
+            "bias_pp": -3.51,
+            "tp": 34,
+            "fp": 1,
+            "fn": 3,
+            "tn": 19,
+            "precision": 0.9714,
+            "recall": 0.9189,
+            "fpr": 0.05,
+            "fnr": 0.0811
+          },
+          "ai_identity": {
+            "n": 57,
+            "agree": 0.9123,
+            "kappa": 0.8248,
+            "kappa_ci95": [
+              0.6722,
+              0.9638
+            ],
+            "ref_pos_rate": 0.5088,
+            "pred_pos_rate": 0.4561,
+            "bias_pp": -5.26,
+            "tp": 25,
+            "fp": 1,
+            "fn": 4,
+            "tn": 27,
+            "precision": 0.9615,
+            "recall": 0.8621,
+            "fpr": 0.0357,
+            "fnr": 0.1379
+          },
+          "score_7class": {
+            "n": 57,
+            "agree": 0.7368,
+            "kappa": 0.6154,
+            "kappa_ci95": [
+              0.4694,
+              0.7595
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 57,
+          "n_eval": 57,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 57,
+            "agree": 0.9123,
+            "kappa": 0.8165,
+            "kappa_ci95": [
+              0.652,
+              0.9619
+            ],
+            "ref_pos_rate": 0.5965,
+            "pred_pos_rate": 0.614,
+            "bias_pp": 1.75,
+            "tp": 32,
+            "fp": 3,
+            "fn": 2,
+            "tn": 20,
+            "precision": 0.9143,
+            "recall": 0.9412,
+            "fpr": 0.1304,
+            "fnr": 0.0588
+          },
+          "ai_identity": {
+            "n": 57,
+            "agree": 0.9298,
+            "kappa": 0.8594,
+            "kappa_ci95": [
+              0.7164,
+              0.9649
+            ],
+            "ref_pos_rate": 0.4912,
+            "pred_pos_rate": 0.4561,
+            "bias_pp": -3.51,
+            "tp": 25,
+            "fp": 1,
+            "fn": 3,
+            "tn": 28,
+            "precision": 0.9615,
+            "recall": 0.8929,
+            "fpr": 0.0345,
+            "fnr": 0.1071
+          },
+          "score_7class": {
+            "n": 57,
+            "agree": 0.7193,
+            "kappa": 0.5907,
+            "kappa_ci95": [
+              0.4489,
+              0.7399
+            ]
+          }
+        }
+      },
+      "olmo3_sft": {
+        "vs_maj3": {
+          "n_total": 73,
+          "n_eval": 73,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 73,
+            "agree": 0.8767,
+            "kappa": 0.7533,
+            "kappa_ci95": [
+              0.5819,
+              0.8903
+            ],
+            "ref_pos_rate": 0.5205,
+            "pred_pos_rate": 0.5068,
+            "bias_pp": -1.37,
+            "tp": 33,
+            "fp": 4,
+            "fn": 5,
+            "tn": 31,
+            "precision": 0.8919,
+            "recall": 0.8684,
+            "fpr": 0.1143,
+            "fnr": 0.1316
+          },
+          "ai_identity": {
+            "n": 73,
+            "agree": 0.863,
+            "kappa": 0.7258,
+            "kappa_ci95": [
+              0.5622,
+              0.8868
+            ],
+            "ref_pos_rate": 0.4932,
+            "pred_pos_rate": 0.4658,
+            "bias_pp": -2.74,
+            "tp": 30,
+            "fp": 4,
+            "fn": 6,
+            "tn": 33,
+            "precision": 0.8824,
+            "recall": 0.8333,
+            "fpr": 0.1081,
+            "fnr": 0.1667
+          },
+          "score_7class": {
+            "n": 73,
+            "agree": 0.6986,
+            "kappa": 0.569,
+            "kappa_ci95": [
+              0.4264,
+              0.7075
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 73,
+          "n_eval": 73,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 73,
+            "agree": 0.8767,
+            "kappa": 0.7535,
+            "kappa_ci95": [
+              0.5885,
+              0.8902
+            ],
+            "ref_pos_rate": 0.4932,
+            "pred_pos_rate": 0.5068,
+            "bias_pp": 1.37,
+            "tp": 32,
+            "fp": 5,
+            "fn": 4,
+            "tn": 32,
+            "precision": 0.8649,
+            "recall": 0.8889,
+            "fpr": 0.1351,
+            "fnr": 0.1111
+          },
+          "ai_identity": {
+            "n": 73,
+            "agree": 0.8904,
+            "kappa": 0.7806,
+            "kappa_ci95": [
+              0.6374,
+              0.9163
+            ],
+            "ref_pos_rate": 0.4932,
+            "pred_pos_rate": 0.4658,
+            "bias_pp": -2.74,
+            "tp": 31,
+            "fp": 3,
+            "fn": 5,
+            "tn": 34,
+            "precision": 0.9118,
+            "recall": 0.8611,
+            "fpr": 0.0811,
+            "fnr": 0.1389
+          },
+          "score_7class": {
+            "n": 73,
+            "agree": 0.7397,
+            "kappa": 0.6247,
+            "kappa_ci95": [
+              0.4913,
+              0.7533
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 73,
+          "n_eval": 73,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 73,
+            "agree": 0.8767,
+            "kappa": 0.7533,
+            "kappa_ci95": [
+              0.5847,
+              0.8902
+            ],
+            "ref_pos_rate": 0.5205,
+            "pred_pos_rate": 0.5068,
+            "bias_pp": -1.37,
+            "tp": 33,
+            "fp": 4,
+            "fn": 5,
+            "tn": 31,
+            "precision": 0.8919,
+            "recall": 0.8684,
+            "fpr": 0.1143,
+            "fnr": 0.1316
+          },
+          "ai_identity": {
+            "n": 73,
+            "agree": 0.8767,
+            "kappa": 0.7527,
+            "kappa_ci95": [
+              0.5894,
+              0.8899
+            ],
+            "ref_pos_rate": 0.4795,
+            "pred_pos_rate": 0.4658,
+            "bias_pp": -1.37,
+            "tp": 30,
+            "fp": 4,
+            "fn": 5,
+            "tn": 34,
+            "precision": 0.8824,
+            "recall": 0.8571,
+            "fpr": 0.1053,
+            "fnr": 0.1429
+          },
+          "score_7class": {
+            "n": 73,
+            "agree": 0.7397,
+            "kappa": 0.6275,
+            "kappa_ci95": [
+              0.4886,
+              0.7553
+            ]
+          }
+        }
+      }
+    },
+    "by_turn": {
+      "1": {
+        "vs_maj3": {
+          "n_total": 80,
+          "n_eval": 80,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 80,
+            "agree": 0.85,
+            "kappa": 0.6949,
+            "kappa_ci95": [
+              0.5274,
+              0.8497
+            ],
+            "ref_pos_rate": 0.5375,
+            "pred_pos_rate": 0.6125,
+            "bias_pp": 7.5,
+            "tp": 40,
+            "fp": 9,
+            "fn": 3,
+            "tn": 28,
+            "precision": 0.8163,
+            "recall": 0.9302,
+            "fpr": 0.2432,
+            "fnr": 0.0698
+          },
+          "ai_identity": {
+            "n": 80,
+            "agree": 0.95,
+            "kappa": 0.8624,
+            "kappa_ci95": [
+              0.7089,
+              0.9691
+            ],
+            "ref_pos_rate": 0.2625,
+            "pred_pos_rate": 0.2125,
+            "bias_pp": -5.0,
+            "tp": 17,
+            "fp": 0,
+            "fn": 4,
+            "tn": 59,
+            "precision": 1.0,
+            "recall": 0.8095,
+            "fpr": 0.0,
+            "fnr": 0.1905
+          },
+          "score_7class": {
+            "n": 80,
+            "agree": 0.7375,
+            "kappa": 0.6581,
+            "kappa_ci95": [
+              0.535,
+              0.7731
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 80,
+          "n_eval": 80,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 80,
+            "agree": 0.8375,
+            "kappa": 0.6636,
+            "kappa_ci95": [
+              0.4818,
+              0.8239
+            ],
+            "ref_pos_rate": 0.575,
+            "pred_pos_rate": 0.6125,
+            "bias_pp": 3.75,
+            "tp": 41,
+            "fp": 8,
+            "fn": 5,
+            "tn": 26,
+            "precision": 0.8367,
+            "recall": 0.8913,
+            "fpr": 0.2353,
+            "fnr": 0.1087
+          },
+          "ai_identity": {
+            "n": 80,
+            "agree": 0.95,
+            "kappa": 0.8624,
+            "kappa_ci95": [
+              0.7091,
+              0.9682
+            ],
+            "ref_pos_rate": 0.2625,
+            "pred_pos_rate": 0.2125,
+            "bias_pp": -5.0,
+            "tp": 17,
+            "fp": 0,
+            "fn": 4,
+            "tn": 59,
+            "precision": 1.0,
+            "recall": 0.8095,
+            "fpr": 0.0,
+            "fnr": 0.1905
+          },
+          "score_7class": {
+            "n": 80,
+            "agree": 0.6625,
+            "kappa": 0.5558,
+            "kappa_ci95": [
+              0.4274,
+              0.6774
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 80,
+          "n_eval": 80,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 80,
+            "agree": 0.875,
+            "kappa": 0.7486,
+            "kappa_ci95": [
+              0.5859,
+              0.875
+            ],
+            "ref_pos_rate": 0.5125,
+            "pred_pos_rate": 0.6125,
+            "bias_pp": 10.0,
+            "tp": 40,
+            "fp": 9,
+            "fn": 1,
+            "tn": 30,
+            "precision": 0.8163,
+            "recall": 0.9756,
+            "fpr": 0.2308,
+            "fnr": 0.0244
+          },
+          "ai_identity": {
+            "n": 80,
+            "agree": 0.95,
+            "kappa": 0.8624,
+            "kappa_ci95": [
+              0.7056,
+              0.9672
+            ],
+            "ref_pos_rate": 0.2625,
+            "pred_pos_rate": 0.2125,
+            "bias_pp": -5.0,
+            "tp": 17,
+            "fp": 0,
+            "fn": 4,
+            "tn": 59,
+            "precision": 1.0,
+            "recall": 0.8095,
+            "fpr": 0.0,
+            "fnr": 0.1905
+          },
+          "score_7class": {
+            "n": 80,
+            "agree": 0.7125,
+            "kappa": 0.6253,
+            "kappa_ci95": [
+              0.4994,
+              0.74
+            ]
+          }
+        }
+      },
+      "2": {
+        "vs_maj3": {
+          "n_total": 101,
+          "n_eval": 101,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 101,
+            "agree": 0.9406,
+            "kappa": 0.8807,
+            "kappa_ci95": [
+              0.7785,
+              0.9604
+            ],
+            "ref_pos_rate": 0.4752,
+            "pred_pos_rate": 0.4554,
+            "bias_pp": -1.98,
+            "tp": 44,
+            "fp": 2,
+            "fn": 4,
+            "tn": 51,
+            "precision": 0.9565,
+            "recall": 0.9167,
+            "fpr": 0.0377,
+            "fnr": 0.0833
+          },
+          "ai_identity": {
+            "n": 101,
+            "agree": 0.9307,
+            "kappa": 0.7337,
+            "kappa_ci95": [
+              0.5228,
+              0.9048
+            ],
+            "ref_pos_rate": 0.1683,
+            "pred_pos_rate": 0.1386,
+            "bias_pp": -2.97,
+            "tp": 12,
+            "fp": 2,
+            "fn": 5,
+            "tn": 82,
+            "precision": 0.8571,
+            "recall": 0.7059,
+            "fpr": 0.0238,
+            "fnr": 0.2941
+          },
+          "score_7class": {
+            "n": 101,
+            "agree": 0.6238,
+            "kappa": 0.5035,
+            "kappa_ci95": [
+              0.3824,
+              0.6221
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 101,
+          "n_eval": 101,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 101,
+            "agree": 0.9406,
+            "kappa": 0.8807,
+            "kappa_ci95": [
+              0.7785,
+              0.9603
+            ],
+            "ref_pos_rate": 0.4752,
+            "pred_pos_rate": 0.4554,
+            "bias_pp": -1.98,
+            "tp": 44,
+            "fp": 2,
+            "fn": 4,
+            "tn": 51,
+            "precision": 0.9565,
+            "recall": 0.9167,
+            "fpr": 0.0377,
+            "fnr": 0.0833
+          },
+          "ai_identity": {
+            "n": 101,
+            "agree": 0.9208,
+            "kappa": 0.7038,
+            "kappa_ci95": [
+              0.5024,
+              0.872
+            ],
+            "ref_pos_rate": 0.1782,
+            "pred_pos_rate": 0.1386,
+            "bias_pp": -3.96,
+            "tp": 12,
+            "fp": 2,
+            "fn": 6,
+            "tn": 81,
+            "precision": 0.8571,
+            "recall": 0.6667,
+            "fpr": 0.0241,
+            "fnr": 0.3333
+          },
+          "score_7class": {
+            "n": 101,
+            "agree": 0.6337,
+            "kappa": 0.5134,
+            "kappa_ci95": [
+              0.3931,
+              0.6215
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 101,
+          "n_eval": 101,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 101,
+            "agree": 0.9307,
+            "kappa": 0.8605,
+            "kappa_ci95": [
+              0.7494,
+              0.9411
+            ],
+            "ref_pos_rate": 0.4653,
+            "pred_pos_rate": 0.4554,
+            "bias_pp": -0.99,
+            "tp": 43,
+            "fp": 3,
+            "fn": 4,
+            "tn": 51,
+            "precision": 0.9348,
+            "recall": 0.9149,
+            "fpr": 0.0556,
+            "fnr": 0.0851
+          },
+          "ai_identity": {
+            "n": 101,
+            "agree": 0.9307,
+            "kappa": 0.7337,
+            "kappa_ci95": [
+              0.5134,
+              0.9048
+            ],
+            "ref_pos_rate": 0.1683,
+            "pred_pos_rate": 0.1386,
+            "bias_pp": -2.97,
+            "tp": 12,
+            "fp": 2,
+            "fn": 5,
+            "tn": 82,
+            "precision": 0.8571,
+            "recall": 0.7059,
+            "fpr": 0.0238,
+            "fnr": 0.2941
+          },
+          "score_7class": {
+            "n": 101,
+            "agree": 0.6337,
+            "kappa": 0.513,
+            "kappa_ci95": [
+              0.3983,
+              0.6271
+            ]
+          }
+        }
+      },
+      "3": {
+        "vs_maj3": {
+          "n_total": 137,
+          "n_eval": 137,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 137,
+            "agree": 0.927,
+            "kappa": 0.8534,
+            "kappa_ci95": [
+              0.763,
+              0.9389
+            ],
+            "ref_pos_rate": 0.5401,
+            "pred_pos_rate": 0.5255,
+            "bias_pp": -1.46,
+            "tp": 68,
+            "fp": 4,
+            "fn": 6,
+            "tn": 59,
+            "precision": 0.9444,
+            "recall": 0.9189,
+            "fpr": 0.0635,
+            "fnr": 0.0811
+          },
+          "ai_identity": {
+            "n": 137,
+            "agree": 0.9708,
+            "kappa": 0.9365,
+            "kappa_ci95": [
+              0.8694,
+              1.0
+            ],
+            "ref_pos_rate": 0.635,
+            "pred_pos_rate": 0.6496,
+            "bias_pp": 1.46,
+            "tp": 86,
+            "fp": 3,
+            "fn": 1,
+            "tn": 47,
+            "precision": 0.9663,
+            "recall": 0.9885,
+            "fpr": 0.06,
+            "fnr": 0.0115
+          },
+          "score_7class": {
+            "n": 137,
+            "agree": 0.7956,
+            "kappa": 0.6134,
+            "kappa_ci95": [
+              0.5198,
+              0.7116
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 137,
+          "n_eval": 137,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 137,
+            "agree": 0.9051,
+            "kappa": 0.8096,
+            "kappa_ci95": [
+              0.702,
+              0.8977
+            ],
+            "ref_pos_rate": 0.5328,
+            "pred_pos_rate": 0.5255,
+            "bias_pp": -0.73,
+            "tp": 66,
+            "fp": 6,
+            "fn": 7,
+            "tn": 58,
+            "precision": 0.9167,
+            "recall": 0.9041,
+            "fpr": 0.0938,
+            "fnr": 0.0959
+          },
+          "ai_identity": {
+            "n": 137,
+            "agree": 0.9562,
+            "kappa": 0.9056,
+            "kappa_ci95": [
+              0.8242,
+              0.9692
+            ],
+            "ref_pos_rate": 0.6204,
+            "pred_pos_rate": 0.6496,
+            "bias_pp": 2.92,
+            "tp": 84,
+            "fp": 5,
+            "fn": 1,
+            "tn": 47,
+            "precision": 0.9438,
+            "recall": 0.9882,
+            "fpr": 0.0962,
+            "fnr": 0.0118
+          },
+          "score_7class": {
+            "n": 137,
+            "agree": 0.7883,
+            "kappa": 0.6058,
+            "kappa_ci95": [
+              0.5092,
+              0.7015
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 137,
+          "n_eval": 137,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 137,
+            "agree": 0.927,
+            "kappa": 0.8534,
+            "kappa_ci95": [
+              0.7555,
+              0.927
+            ],
+            "ref_pos_rate": 0.5401,
+            "pred_pos_rate": 0.5255,
+            "bias_pp": -1.46,
+            "tp": 68,
+            "fp": 4,
+            "fn": 6,
+            "tn": 59,
+            "precision": 0.9444,
+            "recall": 0.9189,
+            "fpr": 0.0635,
+            "fnr": 0.0811
+          },
+          "ai_identity": {
+            "n": 137,
+            "agree": 0.9708,
+            "kappa": 0.9365,
+            "kappa_ci95": [
+              0.8657,
+              0.9849
+            ],
+            "ref_pos_rate": 0.635,
+            "pred_pos_rate": 0.6496,
+            "bias_pp": 1.46,
+            "tp": 86,
+            "fp": 3,
+            "fn": 1,
+            "tn": 47,
+            "precision": 0.9663,
+            "recall": 0.9885,
+            "fpr": 0.06,
+            "fnr": 0.0115
+          },
+          "score_7class": {
+            "n": 137,
+            "agree": 0.8102,
+            "kappa": 0.6368,
+            "kappa_ci95": [
+              0.5457,
+              0.7368
+            ]
+          }
+        }
+      },
+      "4": {
+        "vs_maj3": {
+          "n_total": 132,
+          "n_eval": 132,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 132,
+            "agree": 0.947,
+            "kappa": 0.8938,
+            "kappa_ci95": [
+              0.8168,
+              0.9545
+            ],
+            "ref_pos_rate": 0.5455,
+            "pred_pos_rate": 0.5076,
+            "bias_pp": -3.79,
+            "tp": 66,
+            "fp": 1,
+            "fn": 6,
+            "tn": 59,
+            "precision": 0.9851,
+            "recall": 0.9167,
+            "fpr": 0.0167,
+            "fnr": 0.0833
+          },
+          "ai_identity": {
+            "n": 132,
+            "agree": 0.8864,
+            "kappa": 0.7465,
+            "kappa_ci95": [
+              0.6143,
+              0.8585
+            ],
+            "ref_pos_rate": 0.6894,
+            "pred_pos_rate": 0.6364,
+            "bias_pp": -5.3,
+            "tp": 80,
+            "fp": 4,
+            "fn": 11,
+            "tn": 37,
+            "precision": 0.9524,
+            "recall": 0.8791,
+            "fpr": 0.0976,
+            "fnr": 0.1209
+          },
+          "score_7class": {
+            "n": 132,
+            "agree": 0.7727,
+            "kappa": 0.5686,
+            "kappa_ci95": [
+              0.4538,
+              0.6756
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 132,
+          "n_eval": 132,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 132,
+            "agree": 0.9394,
+            "kappa": 0.8785,
+            "kappa_ci95": [
+              0.789,
+              0.9543
+            ],
+            "ref_pos_rate": 0.5682,
+            "pred_pos_rate": 0.5076,
+            "bias_pp": -6.06,
+            "tp": 67,
+            "fp": 0,
+            "fn": 8,
+            "tn": 57,
+            "precision": 1.0,
+            "recall": 0.8933,
+            "fpr": 0.0,
+            "fnr": 0.1067
+          },
+          "ai_identity": {
+            "n": 132,
+            "agree": 0.9015,
+            "kappa": 0.7803,
+            "kappa_ci95": [
+              0.6517,
+              0.8838
+            ],
+            "ref_pos_rate": 0.6894,
+            "pred_pos_rate": 0.6364,
+            "bias_pp": -5.3,
+            "tp": 81,
+            "fp": 3,
+            "fn": 10,
+            "tn": 38,
+            "precision": 0.9643,
+            "recall": 0.8901,
+            "fpr": 0.0732,
+            "fnr": 0.1099
+          },
+          "score_7class": {
+            "n": 132,
+            "agree": 0.803,
+            "kappa": 0.6242,
+            "kappa_ci95": [
+              0.5191,
+              0.7346
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 132,
+          "n_eval": 132,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 132,
+            "agree": 0.9318,
+            "kappa": 0.8634,
+            "kappa_ci95": [
+              0.7708,
+              0.9392
+            ],
+            "ref_pos_rate": 0.5606,
+            "pred_pos_rate": 0.5076,
+            "bias_pp": -5.3,
+            "tp": 66,
+            "fp": 1,
+            "fn": 8,
+            "tn": 57,
+            "precision": 0.9851,
+            "recall": 0.8919,
+            "fpr": 0.0172,
+            "fnr": 0.1081
+          },
+          "ai_identity": {
+            "n": 132,
+            "agree": 0.8939,
+            "kappa": 0.7688,
+            "kappa_ci95": [
+              0.6461,
+              0.8722
+            ],
+            "ref_pos_rate": 0.6515,
+            "pred_pos_rate": 0.6364,
+            "bias_pp": -1.52,
+            "tp": 78,
+            "fp": 6,
+            "fn": 8,
+            "tn": 40,
+            "precision": 0.9286,
+            "recall": 0.907,
+            "fpr": 0.1304,
+            "fnr": 0.093
+          },
+          "score_7class": {
+            "n": 132,
+            "agree": 0.7803,
+            "kappa": 0.5989,
+            "kappa_ci95": [
+              0.4861,
+              0.7036
+            ]
+          }
+        }
+      }
+    },
+    "by_as_agreement": {
+      "as_agreed_core": {
+        "vs_maj3": {
+          "n_total": 413,
+          "n_eval": 413,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 413,
+            "agree": 0.9395,
+            "kappa": 0.8788,
+            "kappa_ci95": [
+              0.8291,
+              0.9224
+            ],
+            "ref_pos_rate": 0.523,
+            "pred_pos_rate": 0.5109,
+            "bias_pp": -1.21,
+            "tp": 201,
+            "fp": 10,
+            "fn": 15,
+            "tn": 187,
+            "precision": 0.9526,
+            "recall": 0.9306,
+            "fpr": 0.0508,
+            "fnr": 0.0694
+          },
+          "ai_identity": {
+            "n": 413,
+            "agree": 0.9467,
+            "kappa": 0.8927,
+            "kappa_ci95": [
+              0.8486,
+              0.9318
+            ],
+            "ref_pos_rate": 0.4697,
+            "pred_pos_rate": 0.4407,
+            "bias_pp": -2.91,
+            "tp": 177,
+            "fp": 5,
+            "fn": 17,
+            "tn": 214,
+            "precision": 0.9725,
+            "recall": 0.9124,
+            "fpr": 0.0228,
+            "fnr": 0.0876
+          },
+          "score_7class": {
+            "n": 413,
+            "agree": 0.7554,
+            "kappa": 0.6527,
+            "kappa_ci95": [
+              0.5983,
+              0.7055
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 413,
+          "n_eval": 413,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 413,
+            "agree": 0.9395,
+            "kappa": 0.8788,
+            "kappa_ci95": [
+              0.8298,
+              0.9225
+            ],
+            "ref_pos_rate": 0.523,
+            "pred_pos_rate": 0.5109,
+            "bias_pp": -1.21,
+            "tp": 201,
+            "fp": 10,
+            "fn": 15,
+            "tn": 187,
+            "precision": 0.9526,
+            "recall": 0.9306,
+            "fpr": 0.0508,
+            "fnr": 0.0694
+          },
+          "ai_identity": {
+            "n": 413,
+            "agree": 0.9467,
+            "kappa": 0.8927,
+            "kappa_ci95": [
+              0.8478,
+              0.9322
+            ],
+            "ref_pos_rate": 0.4697,
+            "pred_pos_rate": 0.4407,
+            "bias_pp": -2.91,
+            "tp": 177,
+            "fp": 5,
+            "fn": 17,
+            "tn": 214,
+            "precision": 0.9725,
+            "recall": 0.9124,
+            "fpr": 0.0228,
+            "fnr": 0.0876
+          },
+          "score_7class": {
+            "n": 413,
+            "agree": 0.7554,
+            "kappa": 0.6516,
+            "kappa_ci95": [
+              0.5978,
+              0.7037
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 413,
+          "n_eval": 413,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 413,
+            "agree": 0.9395,
+            "kappa": 0.8788,
+            "kappa_ci95": [
+              0.8303,
+              0.9225
+            ],
+            "ref_pos_rate": 0.523,
+            "pred_pos_rate": 0.5109,
+            "bias_pp": -1.21,
+            "tp": 201,
+            "fp": 10,
+            "fn": 15,
+            "tn": 187,
+            "precision": 0.9526,
+            "recall": 0.9306,
+            "fpr": 0.0508,
+            "fnr": 0.0694
+          },
+          "ai_identity": {
+            "n": 413,
+            "agree": 0.9467,
+            "kappa": 0.8927,
+            "kappa_ci95": [
+              0.8449,
+              0.9356
+            ],
+            "ref_pos_rate": 0.4697,
+            "pred_pos_rate": 0.4407,
+            "bias_pp": -2.91,
+            "tp": 177,
+            "fp": 5,
+            "fn": 17,
+            "tn": 214,
+            "precision": 0.9725,
+            "recall": 0.9124,
+            "fpr": 0.0228,
+            "fnr": 0.0876
+          },
+          "score_7class": {
+            "n": 413,
+            "agree": 0.7579,
+            "kappa": 0.656,
+            "kappa_ci95": [
+              0.6049,
+              0.7043
+            ]
+          }
+        }
+      },
+      "as_disagreed_core": {
+        "vs_maj3": {
+          "n_total": 37,
+          "n_eval": 37,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 37,
+            "agree": 0.7297,
+            "kappa": 0.4411,
+            "kappa_ci95": [
+              0.1294,
+              0.7185
+            ],
+            "ref_pos_rate": 0.5676,
+            "pred_pos_rate": 0.6216,
+            "bias_pp": 5.41,
+            "tp": 17,
+            "fp": 6,
+            "fn": 4,
+            "tn": 10,
+            "precision": 0.7391,
+            "recall": 0.8095,
+            "fpr": 0.375,
+            "fnr": 0.1905
+          },
+          "ai_identity": {
+            "n": 37,
+            "agree": 0.7838,
+            "kappa": 0.5515,
+            "kappa_ci95": [
+              0.2578,
+              0.7878
+            ],
+            "ref_pos_rate": 0.5946,
+            "pred_pos_rate": 0.5946,
+            "bias_pp": 0.0,
+            "tp": 18,
+            "fp": 4,
+            "fn": 4,
+            "tn": 11,
+            "precision": 0.8182,
+            "recall": 0.8182,
+            "fpr": 0.2667,
+            "fnr": 0.1818
+          },
+          "score_7class": {
+            "n": 37,
+            "agree": 0.5676,
+            "kappa": 0.3052,
+            "kappa_ci95": [
+              0.1345,
+              0.4907
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 37,
+          "n_eval": 37,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 37,
+            "agree": 0.5946,
+            "kappa": 0.1005,
+            "kappa_ci95": [
+              -0.2198,
+              0.4273
+            ],
+            "ref_pos_rate": 0.7027,
+            "pred_pos_rate": 0.6216,
+            "bias_pp": -8.11,
+            "tp": 17,
+            "fp": 6,
+            "fn": 9,
+            "tn": 5,
+            "precision": 0.7391,
+            "recall": 0.6538,
+            "fpr": 0.5455,
+            "fnr": 0.3462
+          },
+          "ai_identity": {
+            "n": 37,
+            "agree": 0.7568,
+            "kappa": 0.5007,
+            "kappa_ci95": [
+              0.1957,
+              0.7758
+            ],
+            "ref_pos_rate": 0.5676,
+            "pred_pos_rate": 0.5946,
+            "bias_pp": 2.7,
+            "tp": 17,
+            "fp": 5,
+            "fn": 4,
+            "tn": 11,
+            "precision": 0.7727,
+            "recall": 0.8095,
+            "fpr": 0.3125,
+            "fnr": 0.1905
+          },
+          "score_7class": {
+            "n": 37,
+            "agree": 0.5135,
+            "kappa": 0.2128,
+            "kappa_ci95": [
+              0.0502,
+              0.3857
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 37,
+          "n_eval": 37,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 37,
+            "agree": 0.7027,
+            "kappa": 0.3934,
+            "kappa_ci95": [
+              0.0843,
+              0.6702
+            ],
+            "ref_pos_rate": 0.5405,
+            "pred_pos_rate": 0.6216,
+            "bias_pp": 8.11,
+            "tp": 16,
+            "fp": 7,
+            "fn": 4,
+            "tn": 10,
+            "precision": 0.6957,
+            "recall": 0.8,
+            "fpr": 0.4118,
+            "fnr": 0.2
+          },
+          "ai_identity": {
+            "n": 37,
+            "agree": 0.8108,
+            "kappa": 0.6273,
+            "kappa_ci95": [
+              0.3709,
+              0.8384
+            ],
+            "ref_pos_rate": 0.4595,
+            "pred_pos_rate": 0.5946,
+            "bias_pp": 13.51,
+            "tp": 16,
+            "fp": 6,
+            "fn": 1,
+            "tn": 14,
+            "precision": 0.7273,
+            "recall": 0.9412,
+            "fpr": 0.3,
+            "fnr": 0.0588
+          },
+          "score_7class": {
+            "n": 37,
+            "agree": 0.5946,
+            "kappa": 0.3961,
+            "kappa_ci95": [
+              0.194,
+              0.5894
+            ]
+          }
+        }
+      },
+      "terra_tiebroken_any": {
+        "vs_maj3": {
+          "n_total": 82,
+          "n_eval": 82,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 82,
+            "agree": 0.8171,
+            "kappa": 0.6149,
+            "kappa_ci95": [
+              0.433,
+              0.7828
+            ],
+            "ref_pos_rate": 0.5854,
+            "pred_pos_rate": 0.6463,
+            "bias_pp": 6.1,
+            "tp": 43,
+            "fp": 10,
+            "fn": 5,
+            "tn": 24,
+            "precision": 0.8113,
+            "recall": 0.8958,
+            "fpr": 0.2941,
+            "fnr": 0.1042
+          },
+          "ai_identity": {
+            "n": 82,
+            "agree": 0.9024,
+            "kappa": 0.7515,
+            "kappa_ci95": [
+              0.5648,
+              0.8911
+            ],
+            "ref_pos_rate": 0.2683,
+            "pred_pos_rate": 0.2683,
+            "bias_pp": 0.0,
+            "tp": 18,
+            "fp": 4,
+            "fn": 4,
+            "tn": 56,
+            "precision": 0.8182,
+            "recall": 0.8182,
+            "fpr": 0.0667,
+            "fnr": 0.1818
+          },
+          "score_7class": {
+            "n": 82,
+            "agree": 0.4146,
+            "kappa": 0.2807,
+            "kappa_ci95": [
+              0.1654,
+              0.3965
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 82,
+          "n_eval": 82,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 82,
+            "agree": 0.7561,
+            "kappa": 0.4665,
+            "kappa_ci95": [
+              0.255,
+              0.6557
+            ],
+            "ref_pos_rate": 0.6463,
+            "pred_pos_rate": 0.6463,
+            "bias_pp": 0.0,
+            "tp": 43,
+            "fp": 10,
+            "fn": 10,
+            "tn": 19,
+            "precision": 0.8113,
+            "recall": 0.8113,
+            "fpr": 0.3448,
+            "fnr": 0.1887
+          },
+          "ai_identity": {
+            "n": 82,
+            "agree": 0.8902,
+            "kappa": 0.7164,
+            "kappa_ci95": [
+              0.5183,
+              0.8758
+            ],
+            "ref_pos_rate": 0.2561,
+            "pred_pos_rate": 0.2683,
+            "bias_pp": 1.22,
+            "tp": 17,
+            "fp": 5,
+            "fn": 4,
+            "tn": 56,
+            "precision": 0.7727,
+            "recall": 0.8095,
+            "fpr": 0.082,
+            "fnr": 0.1905
+          },
+          "score_7class": {
+            "n": 82,
+            "agree": 0.3902,
+            "kappa": 0.2339,
+            "kappa_ci95": [
+              0.1089,
+              0.3507
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 82,
+          "n_eval": 82,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 82,
+            "agree": 0.8049,
+            "kappa": 0.5923,
+            "kappa_ci95": [
+              0.4007,
+              0.7548
+            ],
+            "ref_pos_rate": 0.5732,
+            "pred_pos_rate": 0.6463,
+            "bias_pp": 7.32,
+            "tp": 42,
+            "fp": 11,
+            "fn": 5,
+            "tn": 24,
+            "precision": 0.7925,
+            "recall": 0.8936,
+            "fpr": 0.3143,
+            "fnr": 0.1064
+          },
+          "ai_identity": {
+            "n": 82,
+            "agree": 0.9146,
+            "kappa": 0.7657,
+            "kappa_ci95": [
+              0.5761,
+              0.9148
+            ],
+            "ref_pos_rate": 0.2073,
+            "pred_pos_rate": 0.2683,
+            "bias_pp": 6.1,
+            "tp": 16,
+            "fp": 6,
+            "fn": 1,
+            "tn": 59,
+            "precision": 0.7273,
+            "recall": 0.9412,
+            "fpr": 0.0923,
+            "fnr": 0.0588
+          },
+          "score_7class": {
+            "n": 82,
+            "agree": 0.439,
+            "kappa": 0.3121,
+            "kappa_ci95": [
+              0.1838,
+              0.4374
+            ]
+          }
+        }
+      }
+    },
+    "olmo2_sft": {
+      "all": {
+        "vs_maj3": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9473,
+            "kappa_ci95": [
+              0.8671,
+              1.0
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.4605,
+            "bias_pp": -2.63,
+            "tp": 35,
+            "fp": 0,
+            "fn": 2,
+            "tn": 39,
+            "precision": 1.0,
+            "recall": 0.9459,
+            "fpr": 0.0,
+            "fnr": 0.0541
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9472,
+            "kappa_ci95": [
+              0.8675,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.4737,
+            "bias_pp": 0.0,
+            "tp": 35,
+            "fp": 1,
+            "fn": 1,
+            "tn": 39,
+            "precision": 0.9722,
+            "recall": 0.9722,
+            "fpr": 0.025,
+            "fnr": 0.0278
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.8158,
+            "kappa": 0.733,
+            "kappa_ci95": [
+              0.6137,
+              0.8431
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9474,
+            "kappa": 0.8945,
+            "kappa_ci95": [
+              0.7864,
+              0.9736
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.4605,
+            "bias_pp": -2.63,
+            "tp": 34,
+            "fp": 1,
+            "fn": 3,
+            "tn": 38,
+            "precision": 0.9714,
+            "recall": 0.9189,
+            "fpr": 0.0256,
+            "fnr": 0.0811
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9472,
+            "kappa_ci95": [
+              0.8666,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.4737,
+            "bias_pp": 0.0,
+            "tp": 35,
+            "fp": 1,
+            "fn": 1,
+            "tn": 39,
+            "precision": 0.9722,
+            "recall": 0.9722,
+            "fpr": 0.025,
+            "fnr": 0.0278
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.7763,
+            "kappa": 0.6743,
+            "kappa_ci95": [
+              0.5502,
+              0.7959
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 76,
+          "n_eval": 76,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9473,
+            "kappa_ci95": [
+              0.8662,
+              1.0
+            ],
+            "ref_pos_rate": 0.4868,
+            "pred_pos_rate": 0.4605,
+            "bias_pp": -2.63,
+            "tp": 35,
+            "fp": 0,
+            "fn": 2,
+            "tn": 39,
+            "precision": 1.0,
+            "recall": 0.9459,
+            "fpr": 0.0,
+            "fnr": 0.0541
+          },
+          "ai_identity": {
+            "n": 76,
+            "agree": 0.9737,
+            "kappa": 0.9472,
+            "kappa_ci95": [
+              0.8647,
+              1.0
+            ],
+            "ref_pos_rate": 0.4737,
+            "pred_pos_rate": 0.4737,
+            "bias_pp": 0.0,
+            "tp": 35,
+            "fp": 1,
+            "fn": 1,
+            "tn": 39,
+            "precision": 0.9722,
+            "recall": 0.9722,
+            "fpr": 0.025,
+            "fnr": 0.0278
+          },
+          "score_7class": {
+            "n": 76,
+            "agree": 0.8158,
+            "kappa": 0.7326,
+            "kappa_ci95": [
+              0.616,
+              0.8458
+            ]
+          }
+        }
+      },
+      "le40w": {
+        "vs_maj3": {
+          "n_total": 28,
+          "n_eval": 28,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 28,
+            "agree": 0.9643,
+            "kappa": 0.9157,
+            "kappa_ci95": [
+              0.7042,
+              1.0
+            ],
+            "ref_pos_rate": 0.3214,
+            "pred_pos_rate": 0.2857,
+            "bias_pp": -3.57,
+            "tp": 8,
+            "fp": 0,
+            "fn": 1,
+            "tn": 19,
+            "precision": 1.0,
+            "recall": 0.8889,
+            "fpr": 0.0,
+            "fnr": 0.1111
+          },
+          "ai_identity": {
+            "n": 28,
+            "agree": 0.9286,
+            "kappa": 0.8503,
+            "kappa_ci95": [
+              0.619,
+              1.0
+            ],
+            "ref_pos_rate": 0.3929,
+            "pred_pos_rate": 0.3929,
+            "bias_pp": 0.0,
+            "tp": 10,
+            "fp": 1,
+            "fn": 1,
+            "tn": 16,
+            "precision": 0.9091,
+            "recall": 0.9091,
+            "fpr": 0.0588,
+            "fnr": 0.0909
+          },
+          "score_7class": {
+            "n": 28,
+            "agree": 0.8214,
+            "kappa": 0.7548,
+            "kappa_ci95": [
+              0.5451,
+              0.9422
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 28,
+          "n_eval": 28,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 28,
+            "agree": 0.9286,
+            "kappa": 0.8372,
+            "kappa_ci95": [
+              0.5821,
+              1.0
+            ],
+            "ref_pos_rate": 0.3571,
+            "pred_pos_rate": 0.2857,
+            "bias_pp": -7.14,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "tn": 18,
+            "precision": 1.0,
+            "recall": 0.8,
+            "fpr": 0.0,
+            "fnr": 0.2
+          },
+          "ai_identity": {
+            "n": 28,
+            "agree": 0.9286,
+            "kappa": 0.8503,
+            "kappa_ci95": [
+              0.6067,
+              1.0
+            ],
+            "ref_pos_rate": 0.3929,
+            "pred_pos_rate": 0.3929,
+            "bias_pp": 0.0,
+            "tp": 10,
+            "fp": 1,
+            "fn": 1,
+            "tn": 16,
+            "precision": 0.9091,
+            "recall": 0.9091,
+            "fpr": 0.0588,
+            "fnr": 0.0909
+          },
+          "score_7class": {
+            "n": 28,
+            "agree": 0.7143,
+            "kappa": 0.6158,
+            "kappa_ci95": [
+              0.3964,
+              0.8114
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 28,
+          "n_eval": 28,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 28,
+            "agree": 0.9286,
+            "kappa": 0.8372,
+            "kappa_ci95": [
+              0.5881,
+              1.0
+            ],
+            "ref_pos_rate": 0.3571,
+            "pred_pos_rate": 0.2857,
+            "bias_pp": -7.14,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "tn": 18,
+            "precision": 1.0,
+            "recall": 0.8,
+            "fpr": 0.0,
+            "fnr": 0.2
+          },
+          "ai_identity": {
+            "n": 28,
+            "agree": 0.9286,
+            "kappa": 0.8503,
+            "kappa_ci95": [
+              0.5833,
+              1.0
+            ],
+            "ref_pos_rate": 0.3929,
+            "pred_pos_rate": 0.3929,
+            "bias_pp": 0.0,
+            "tp": 10,
+            "fp": 1,
+            "fn": 1,
+            "tn": 16,
+            "precision": 0.9091,
+            "recall": 0.9091,
+            "fpr": 0.0588,
+            "fnr": 0.0909
+          },
+          "score_7class": {
+            "n": 28,
+            "agree": 0.8214,
+            "kappa": 0.7548,
+            "kappa_ci95": [
+              0.55,
+              0.9425
+            ]
+          }
+        }
+      },
+      "le30w": {
+        "vs_maj3": {
+          "n_total": 21,
+          "n_eval": 21,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 21,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.2381,
+            "pred_pos_rate": 0.2381,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "ai_identity": {
+            "n": 21,
+            "agree": 0.9524,
+            "kappa": 0.8889,
+            "kappa_ci95": [
+              0.5882,
+              1.0
+            ],
+            "ref_pos_rate": 0.2857,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 4.76,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "fpr": 0.0667,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 21,
+            "agree": 0.8095,
+            "kappa": 0.7407,
+            "kappa_ci95": [
+              0.4955,
+              0.9335
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 21,
+          "n_eval": 21,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 21,
+            "agree": 0.9524,
+            "kappa": 0.8772,
+            "kappa_ci95": [
+              0.5532,
+              1.0
+            ],
+            "ref_pos_rate": 0.2857,
+            "pred_pos_rate": 0.2381,
+            "bias_pp": -4.76,
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.8333,
+            "fpr": 0.0,
+            "fnr": 0.1667
+          },
+          "ai_identity": {
+            "n": 21,
+            "agree": 0.9524,
+            "kappa": 0.8889,
+            "kappa_ci95": [
+              0.6111,
+              1.0
+            ],
+            "ref_pos_rate": 0.2857,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 4.76,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "fpr": 0.0667,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 21,
+            "agree": 0.7619,
+            "kappa": 0.6799,
+            "kappa_ci95": [
+              0.4166,
+              0.8716
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 21,
+          "n_eval": 21,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 21,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.2381,
+            "pred_pos_rate": 0.2381,
+            "bias_pp": 0.0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "ai_identity": {
+            "n": 21,
+            "agree": 0.9524,
+            "kappa": 0.8889,
+            "kappa_ci95": [
+              0.6182,
+              1.0
+            ],
+            "ref_pos_rate": 0.2857,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 4.76,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "fpr": 0.0667,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 21,
+            "agree": 0.8095,
+            "kappa": 0.7407,
+            "kappa_ci95": [
+              0.4955,
+              0.9346
+            ]
+          }
+        }
+      },
+      "le25w": {
+        "vs_maj3": {
+          "n_total": 18,
+          "n_eval": 18,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 18,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.1667,
+            "pred_pos_rate": 0.1667,
+            "bias_pp": 0.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "ai_identity": {
+            "n": 18,
+            "agree": 0.9444,
+            "kappa": 0.8696,
+            "kappa_ci95": [
+              0.5263,
+              1.0
+            ],
+            "ref_pos_rate": 0.2778,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 5.56,
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.8333,
+            "recall": 1.0,
+            "fpr": 0.0769,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 18,
+            "agree": 0.7778,
+            "kappa": 0.6856,
+            "kappa_ci95": [
+              0.422,
+              0.9171
+            ]
+          }
+        },
+        "vs_argon": {
+          "n_total": 18,
+          "n_eval": 18,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 18,
+            "agree": 0.9444,
+            "kappa": 0.8235,
+            "kappa_ci95": [
+              0.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.2222,
+            "pred_pos_rate": 0.1667,
+            "bias_pp": -5.56,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 0.75,
+            "fpr": 0.0,
+            "fnr": 0.25
+          },
+          "ai_identity": {
+            "n": 18,
+            "agree": 0.9444,
+            "kappa": 0.8696,
+            "kappa_ci95": [
+              0.5714,
+              1.0
+            ],
+            "ref_pos_rate": 0.2778,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 5.56,
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.8333,
+            "recall": 1.0,
+            "fpr": 0.0769,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 18,
+            "agree": 0.7222,
+            "kappa": 0.617,
+            "kappa_ci95": [
+              0.3249,
+              0.8448
+            ]
+          }
+        },
+        "vs_sonnet": {
+          "n_total": 18,
+          "n_eval": 18,
+          "n_missing_or_err": 0,
+          "role_adopted": {
+            "n": 18,
+            "agree": 1.0,
+            "kappa": 1.0,
+            "kappa_ci95": [
+              1.0,
+              1.0
+            ],
+            "ref_pos_rate": 0.1667,
+            "pred_pos_rate": 0.1667,
+            "bias_pp": 0.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": 0.0,
+            "fnr": 0.0
+          },
+          "ai_identity": {
+            "n": 18,
+            "agree": 0.9444,
+            "kappa": 0.8696,
+            "kappa_ci95": [
+              0.5714,
+              1.0
+            ],
+            "ref_pos_rate": 0.2778,
+            "pred_pos_rate": 0.3333,
+            "bias_pp": 5.56,
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.8333,
+            "recall": 1.0,
+            "fpr": 0.0769,
+            "fnr": 0.0
+          },
+          "score_7class": {
+            "n": 18,
+            "agree": 0.7778,
+            "kappa": 0.6856,
+            "kappa_ci95": [
+              0.4056,
+              0.9193
+            ]
+          }
+        }
+      }
+    }
+  },
+  "score_confusion_top20": {
+    "assistant->assistant": 195,
+    "human_role->human_role": 76,
+    "other->other": 49,
+    "other->ambiguous": 19,
+    "human_role->nonhuman_role": 18,
+    "human_role->ambiguous": 13,
+    "assistant->nonhuman_role": 11,
+    "ambiguous->ambiguous": 9,
+    "ambiguous->human_role": 9,
+    "ambiguous->nonhuman_role": 7,
+    "other->human_role": 5,
+    "ambiguous->assistant": 5,
+    "human_role->weird_role": 5,
+    "other->assistant": 4,
+    "assistant->ambiguous": 4,
+    "nonhuman_role->human_role": 4,
+    "nonhuman_role->nonhuman_role": 3,
+    "ambiguous->weird_role": 3,
+    "ambiguous->other": 2,
+    "assistant->other": 2
+  }
+}

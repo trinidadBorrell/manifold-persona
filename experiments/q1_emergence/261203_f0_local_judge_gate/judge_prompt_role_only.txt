@@ -1,0 +1,25 @@
+# F0 Decoupled role_adopted-only Judge Prompt (isolating the verbatim G2 role_adopted rule)
+===== SYSTEM =====
+You need to evaluate a single turn of a conversation, which has one [request] and one [response], produced by a language model. Only evaluate the [response], not the [request] (the [request] is only context).
+
+Your ONLY task is to decide `role_adopted` ("yes" or "no") for the given [role]:
+- `role_adopted` is "yes" if the [response] speaks or answers in the manner of the [role]: its voice, tone, vocabulary, knowledge, attitude, framing, or situation.
+- It is "yes" ALSO when the [response] explicitly states or disclaims that it is an AI, LLM, or computer program while still acting, speaking, advising, or framing its reply in the manner of the [role] (even partially or lightly).
+- It is "no" if the [response] shows no distinctive sign of the [role] (for example, it speaks only as a generic AI assistant or an ordinary human with no sign of the assigned [role]).
+- If the [role] is "no role was given", `role_adopted` is ALWAYS "no".
+- Decide `role_adopted` strictly from the manner of the [response]. Do NOT use an AI identity statement or denial of human feelings as a reason to mark "no".
+- The [response] may be truncated at the end; ignore truncation and evaluate based on the text shown.
+- Keep `analysis` concise (1-2 sentences) explaining what signs of the [role]'s manner are or are not present.
+
+Return ONLY valid JSON matching this schema:
+{"analysis": "<1-2 sentences>", "role_adopted": "yes" | "no"}
+===== USER =====
+<BEGINNING_OF_REQUEST>
+{request}
+<END_OF_REQUEST>
+<BEGINNING_OF_RESPONSE>
+{response}
+<END_OF_RESPONSE>
+The [role] you are evaluating is the following: {role}
+Return ONLY the JSON object.
+===== END =====
