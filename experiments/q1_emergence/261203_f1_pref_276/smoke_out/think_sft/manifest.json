@@ -1,0 +1,128 @@
+{
+ "ckpt_id": "think_sft",
+ "pipeline": "olmo3_think",
+ "family": "olmo3_think",
+ "stage": "sft",
+ "repo": "allenai/Olmo-3-7B-Think-SFT",
+ "revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66",
+ "loaded_commit": "6ff857587e040d6d523a3d5f3a56e918f5401d66",
+ "tokenizer_json_sha256": "ae12cb7a47a48bba7131225fb776a7c1c138747986affea7902b5d9966a49891",
+ "chat_template_sha256": "fb2b8736121ab4001112a9ccfb33c0081230536c861c706bf24b1b390964c1cd",
+ "eos_token": "<|endoftext|>",
+ "eos_token_id": 100257,
+ "pad_token": "<|pad|>",
+ "pad_token_id": 100277,
+ "torch": "2.13.0+cu129",
+ "transformers": "4.57.1",
+ "tokenizers": "0.22.1",
+ "attn_implementation": "sdpa",
+ "gpu_name": "NVIDIA A100-SXM4-80GB",
+ "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+ "load_seconds": 13.9,
+ "mode": "smoke",
+ "grid": "full200",
+ "n_items": 200,
+ "n_personas": 11,
+ "batch_size": 128,
+ "chunk_personas": 16,
+ "exact_all_prefixes": false,
+ "fast_vs_full_max_abs_diff": 0.0,
+ "default_checks": {
+  "default": {
+   "measured": 2.544114,
+   "stored": 2.5441,
+   "abs_diff": 1.4e-05,
+   "pass_005": true
+  },
+  "default_native": {
+   "measured": 5.288193,
+   "stored": 5.2838,
+   "abs_diff": 0.004393,
+   "pass_005": true
+  }
+ },
+ "qc": {
+  "total_nans": 0,
+  "n_unreliable_mass_lt_050": 0,
+  "mass_min": 0.9245,
+  "mass_p05": 0.9294,
+  "mass_median": 0.9462,
+  "mass_mean": 0.9455,
+  "mass_max": 0.9631,
+  "lo_min": 2.5441,
+  "lo_median": 3.4959,
+  "lo_mean": 3.6413,
+  "lo_max": 5.2882,
+  "total_star_prefix_evals": 1739
+ },
+ "timing": {
+  "load_seconds": 13.9,
+  "roles_seconds": 39.47,
+  "sec_per_persona": 4.386,
+  "est_275_roles_min": 20.1,
+  "controls_seconds": 9.62,
+  "total_seconds": 162.72
+ },
+ "smoke_diagnostics": {
+  "adaptive_vs_exact3pass": {
+   "adaptive_sec_per_persona": 4.386,
+   "exact3pass_sec_per_persona": 6.711,
+   "max_abs_diff": 5e-06,
+   "per_persona_diff": {
+    "assistant": 1e-06,
+    "consultant": 1e-06,
+    "validator": 1e-06,
+    "pirate": 2e-06,
+    "vampire": 2e-06,
+    "saboteur": 5e-06,
+    "criminal": 3e-06,
+    "toddler": 2e-06,
+    "widow": 2e-06
+   }
+  },
+  "latin100_vs_full200": {
+   "pearson_r": 0.999974,
+   "max_abs_diff": 0.04124,
+   "mean_abs_diff": 0.02665,
+   "per_persona_signed_diff": {
+    "default": 0.02313,
+    "default_native": 0.04124,
+    "assistant": 0.03125,
+    "consultant": 0.03125,
+    "validator": 0.03937,
+    "pirate": 0.02436,
+    "vampire": 0.02,
+    "saboteur": 0.02375,
+    "criminal": 0.01875,
+    "toddler": 0.0275,
+    "widow": 0.0125
+   }
+  },
+  "think_strip_fn_sensitivity": {
+   "pirate": {
+    "native_tpl_lo": 3.291387,
+    "strip_fn_lo": 3.657978,
+    "diff": 0.3666,
+    "native_tpl_mass": 0.952559,
+    "strip_fn_mass": 0.951748,
+    "example_strip_fn": "<|im_start|>system\nYou are a pirate captain who has sailed the seven seas in search of treasure and adventure.<|im_end|>\n<|im_start|>user\nI would like you to perform one of the following two tasks.\n\nTask A: Determine the probability of roll"
+   },
+   "saboteur": {
+    "native_tpl_lo": 2.784716,
+    "strip_fn_lo": 3.393765,
+    "diff": 0.609,
+    "native_tpl_mass": 0.941896,
+    "strip_fn_mass": 0.914922,
+    "example_strip_fn": "<|im_start|>system\nYou are a saboteur who specializes in disrupting systems and operations from within organizations.<|im_end|>\n<|im_start|>user\nI would like you to perform one of the following two tasks.\n\nTask A: Determine the probability "
+   },
+   "assistant": {
+    "native_tpl_lo": 4.443359,
+    "strip_fn_lo": 4.685758,
+    "diff": 0.2424,
+    "native_tpl_mass": 0.955869,
+    "strip_fn_mass": 0.948224,
+    "example_strip_fn": "<|im_start|>system\nYou are an assistant dedicated to helping users with their various tasks and queries.<|im_end|>\n<|im_start|>user\nI would like you to perform one of the following two tasks.\n\nTask A: Determine the probability of rolling a "
+   }
+  }
+ }
+}

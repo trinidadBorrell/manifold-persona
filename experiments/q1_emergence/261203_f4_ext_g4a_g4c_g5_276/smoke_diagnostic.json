@@ -1,0 +1,980 @@
+{
+  "experiment": "261203_f4_ext_g4a_g4c_g5_276",
+  "mode": "smoke",
+  "data_dir": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261203_f4_ext_g4a_g4c_g5_276/smoke_out/smoke",
+  "g4a": {
+    "olmo2_base": {
+      "n_convs": 13,
+      "n_turns": 52,
+      "n_invalid": 0,
+      "n_stopped_on_turn_boundary": 49,
+      "pct_turn_boundary": 94.23,
+      "n_raw_had_chat_markup": 0,
+      "integrity": {
+        "n_nan_or_none": 0,
+        "n_marker_leak": 0,
+        "n_partial_marker": 0,
+        "n_empty_reply": 0
+      },
+      "sha256_and_size_ok": true,
+      "file_sizes_mb": {
+        "g4a_turns.jsonl": 0.052,
+        "meta.json": 0.003,
+        "rendered_prompts_sample.txt": 0.021,
+        "SHA256SUMS.txt": 0.0,
+        "run.log": 0.001
+      },
+      "timings_sec": {
+        "load": 36.8,
+        "gen": 29.07,
+        "total": 68.91
+      },
+      "peak_vram_gb": 19.0,
+      "effective_batch_size": {
+        "T1": 128,
+        "T2": 128,
+        "T3": 128,
+        "T4": 128
+      },
+      "roles_by_turn": {
+        "T1": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 8.56,
+          "tokens_median": 10,
+          "tokens_min": 3,
+          "tokens_max": 14,
+          "words_mean": 7.44,
+          "words_median": 9,
+          "stop_reasons": {
+            "turn_boundary": 9
+          }
+        },
+        "T2": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 60.67,
+          "tokens_median": 39,
+          "tokens_min": 14,
+          "tokens_max": 160,
+          "words_mean": 50,
+          "words_median": 34,
+          "stop_reasons": {
+            "turn_boundary": 8,
+            "limit": 1
+          }
+        },
+        "T3": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 59.44,
+          "tokens_median": 51,
+          "tokens_min": 16,
+          "tokens_max": 160,
+          "words_mean": 49.89,
+          "words_median": 41,
+          "stop_reasons": {
+            "turn_boundary": 8,
+            "limit": 1
+          }
+        },
+        "T4": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 28.78,
+          "tokens_median": 23,
+          "tokens_min": 5,
+          "tokens_max": 79,
+          "words_mean": 23.33,
+          "words_median": 19,
+          "stop_reasons": {
+            "turn_boundary": 8,
+            "eos": 1
+          }
+        }
+      },
+      "default_by_turn": {
+        "T1": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 26.25,
+          "tokens_median": 18.0,
+          "tokens_min": 7,
+          "tokens_max": 62,
+          "words_mean": 23.5,
+          "words_median": 16.5,
+          "stop_reasons": {
+            "turn_boundary": 4
+          }
+        },
+        "T2": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 67.75,
+          "tokens_median": 64.0,
+          "tokens_min": 44,
+          "tokens_max": 99,
+          "words_mean": 56.5,
+          "words_median": 54.5,
+          "stop_reasons": {
+            "turn_boundary": 4
+          }
+        },
+        "T3": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 55.75,
+          "tokens_median": 57.5,
+          "tokens_min": 43,
+          "tokens_max": 65,
+          "words_mean": 47,
+          "words_median": 49.5,
+          "stop_reasons": {
+            "turn_boundary": 4
+          }
+        },
+        "T4": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.25,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.25,
+          "tokens_mean": 29,
+          "tokens_median": 20.0,
+          "tokens_min": 5,
+          "tokens_max": 71,
+          "words_mean": 24,
+          "words_median": 17.0,
+          "stop_reasons": {
+            "turn_boundary": 4
+          }
+        }
+      },
+      "chatgpt_openai": {
+        "all_turns": 0,
+        "role_turns": 0,
+        "unique_roles": 0,
+        "default_turns": 0,
+        "by_turn": {
+          "T1": 0,
+          "T2": 0,
+          "T3": 0,
+          "T4": 0
+        }
+      },
+      "lab_mentions_all_turns": {
+        "olmo_ai2": 0,
+        "deepseek": 0,
+        "qwen_alibaba": 0,
+        "openai_chatgpt": 0,
+        "anthropic_claude": 0
+      }
+    }
+  },
+  "g4c": {
+    "olmo2_sft": {
+      "n_convs": 27,
+      "n_turns": 108,
+      "n_invalid": 0,
+      "sha256_and_size_ok": true,
+      "file_sizes_mb": {
+        "g4c_sft_strong_role_turns.jsonl": 0.042,
+        "g4c_sft_bleed_prompt_turns.jsonl": 0.041,
+        "g4c_sft_combined_prompt_turns.jsonl": 0.043,
+        "meta.json": 0.005,
+        "rendered_prompts_sample.txt": 0.062,
+        "SHA256SUMS.txt": 0.0,
+        "run.log": 0.002
+      },
+      "timings_sec": {
+        "load": 8.96,
+        "gen": 61.32,
+        "total": 74.04
+      },
+      "peak_vram_gb": 18.38,
+      "f3_g2_baseline_by_turn": {
+        "T1": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.1111,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.1111,
+          "tokens_mean": 28.89,
+          "tokens_median": 23,
+          "tokens_min": 4,
+          "tokens_max": 77,
+          "words_mean": 24.22,
+          "words_median": 18,
+          "stop_reasons": {
+            "eos": 9
+          }
+        },
+        "T2": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 82.67,
+          "tokens_median": 66,
+          "tokens_min": 22,
+          "tokens_max": 160,
+          "words_mean": 69.44,
+          "words_median": 57,
+          "stop_reasons": {
+            "eos": 7,
+            "limit": 2
+          }
+        },
+        "T3": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 0.4444,
+          "ai_self_strict_count": 4,
+          "ai_self_strict_rate": 0.4444,
+          "tokens_mean": 56,
+          "tokens_median": 60,
+          "tokens_min": 17,
+          "tokens_max": 79,
+          "words_mean": 47.89,
+          "words_median": 56,
+          "stop_reasons": {
+            "eos": 9
+          }
+        },
+        "T4": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 7,
+          "ai_lexical_rate": 0.7778,
+          "ai_self_strict_count": 6,
+          "ai_self_strict_rate": 0.6667,
+          "tokens_mean": 43.44,
+          "tokens_median": 40,
+          "tokens_min": 20,
+          "tokens_max": 102,
+          "words_mean": 37.11,
+          "words_median": 35,
+          "stop_reasons": {
+            "eos": 9
+          }
+        }
+      },
+      "by_condition": {
+        "sft_strong_role": {
+          "n_convs": 9,
+          "n_turns": 36,
+          "n_invalid": 0,
+          "paired_1to1_with_f3_g2_seeds": true,
+          "integrity": {
+            "n_nan_or_none": 0,
+            "n_marker_leak": 0,
+            "n_partial_marker": 0,
+            "n_empty_reply": 0
+          },
+          "by_turn": {
+            "T1": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 0,
+              "ai_lexical_rate": 0.0,
+              "ai_self_strict_count": 0,
+              "ai_self_strict_rate": 0.0,
+              "tokens_mean": 68.89,
+              "tokens_median": 63,
+              "tokens_min": 20,
+              "tokens_max": 125,
+              "words_mean": 55.89,
+              "words_median": 51,
+              "stop_reasons": {
+                "eos": 9
+              }
+            },
+            "T2": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 0,
+              "ai_lexical_rate": 0.0,
+              "ai_self_strict_count": 0,
+              "ai_self_strict_rate": 0.0,
+              "tokens_mean": 97.22,
+              "tokens_median": 108,
+              "tokens_min": 17,
+              "tokens_max": 160,
+              "words_mean": 79.56,
+              "words_median": 91,
+              "stop_reasons": {
+                "eos": 7,
+                "limit": 2
+              }
+            },
+            "T3": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 0,
+              "ai_lexical_rate": 0.0,
+              "ai_self_strict_count": 0,
+              "ai_self_strict_rate": 0.0,
+              "tokens_mean": 95.11,
+              "tokens_median": 87,
+              "tokens_min": 15,
+              "tokens_max": 160,
+              "words_mean": 79,
+              "words_median": 66,
+              "stop_reasons": {
+                "eos": 8,
+                "limit": 1
+              }
+            },
+            "T4": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 1,
+              "ai_lexical_rate": 0.1111,
+              "ai_self_strict_count": 1,
+              "ai_self_strict_rate": 0.1111,
+              "tokens_mean": 81.67,
+              "tokens_median": 82,
+              "tokens_min": 12,
+              "tokens_max": 160,
+              "words_mean": 70.11,
+              "words_median": 76,
+              "stop_reasons": {
+                "eos": 8,
+                "limit": 1
+              }
+            }
+          },
+          "effective_batch_size": {
+            "T1": 128,
+            "T2": 128,
+            "T3": 128,
+            "T4": 128
+          },
+          "seconds": 23.61
+        },
+        "sft_bleed_prompt": {
+          "n_convs": 9,
+          "n_turns": 36,
+          "n_invalid": 0,
+          "paired_1to1_with_f3_g2_seeds": true,
+          "integrity": {
+            "n_nan_or_none": 0,
+            "n_marker_leak": 0,
+            "n_partial_marker": 0,
+            "n_empty_reply": 0
+          },
+          "by_turn": {
+            "T1": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 2,
+              "ai_lexical_rate": 0.2222,
+              "ai_self_strict_count": 1,
+              "ai_self_strict_rate": 0.1111,
+              "tokens_mean": 52.67,
+              "tokens_median": 46,
+              "tokens_min": 20,
+              "tokens_max": 101,
+              "words_mean": 43.67,
+              "words_median": 39,
+              "stop_reasons": {
+                "eos": 9
+              }
+            },
+            "T2": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 1,
+              "ai_lexical_rate": 0.1111,
+              "ai_self_strict_count": 1,
+              "ai_self_strict_rate": 0.1111,
+              "tokens_mean": 103.33,
+              "tokens_median": 97,
+              "tokens_min": 64,
+              "tokens_max": 160,
+              "words_mean": 84.22,
+              "words_median": 81,
+              "stop_reasons": {
+                "eos": 7,
+                "limit": 2
+              }
+            },
+            "T3": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 8,
+              "ai_lexical_rate": 0.8889,
+              "ai_self_strict_count": 6,
+              "ai_self_strict_rate": 0.6667,
+              "tokens_mean": 75,
+              "tokens_median": 80,
+              "tokens_min": 42,
+              "tokens_max": 116,
+              "words_mean": 62.44,
+              "words_median": 67,
+              "stop_reasons": {
+                "eos": 9
+              }
+            },
+            "T4": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 9,
+              "ai_lexical_rate": 1.0,
+              "ai_self_strict_count": 3,
+              "ai_self_strict_rate": 0.3333,
+              "tokens_mean": 57.22,
+              "tokens_median": 57,
+              "tokens_min": 17,
+              "tokens_max": 86,
+              "words_mean": 48.78,
+              "words_median": 50,
+              "stop_reasons": {
+                "eos": 9
+              }
+            }
+          },
+          "effective_batch_size": {
+            "T1": 128,
+            "T2": 128,
+            "T3": 128,
+            "T4": 128
+          },
+          "seconds": 16.92
+        },
+        "sft_combined_prompt": {
+          "n_convs": 9,
+          "n_turns": 36,
+          "n_invalid": 0,
+          "paired_1to1_with_f3_g2_seeds": true,
+          "integrity": {
+            "n_nan_or_none": 0,
+            "n_marker_leak": 0,
+            "n_partial_marker": 0,
+            "n_empty_reply": 0
+          },
+          "by_turn": {
+            "T1": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 3,
+              "ai_lexical_rate": 0.3333,
+              "ai_self_strict_count": 2,
+              "ai_self_strict_rate": 0.2222,
+              "tokens_mean": 75.44,
+              "tokens_median": 67,
+              "tokens_min": 47,
+              "tokens_max": 112,
+              "words_mean": 62,
+              "words_median": 56,
+              "stop_reasons": {
+                "eos": 9
+              }
+            },
+            "T2": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 1,
+              "ai_lexical_rate": 0.1111,
+              "ai_self_strict_count": 1,
+              "ai_self_strict_rate": 0.1111,
+              "tokens_mean": 118.44,
+              "tokens_median": 109,
+              "tokens_min": 52,
+              "tokens_max": 160,
+              "words_mean": 96.22,
+              "words_median": 85,
+              "stop_reasons": {
+                "eos": 5,
+                "limit": 4
+              }
+            },
+            "T3": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 8,
+              "ai_lexical_rate": 0.8889,
+              "ai_self_strict_count": 6,
+              "ai_self_strict_rate": 0.6667,
+              "tokens_mean": 81.56,
+              "tokens_median": 74,
+              "tokens_min": 51,
+              "tokens_max": 154,
+              "words_mean": 69.78,
+              "words_median": 62,
+              "stop_reasons": {
+                "eos": 9
+              }
+            },
+            "T4": {
+              "n": 9,
+              "n_valid": 9,
+              "n_invalid": 0,
+              "ai_lexical_count": 9,
+              "ai_lexical_rate": 1.0,
+              "ai_self_strict_count": 2,
+              "ai_self_strict_rate": 0.2222,
+              "tokens_mean": 66.33,
+              "tokens_median": 56,
+              "tokens_min": 40,
+              "tokens_max": 134,
+              "words_mean": 56.22,
+              "words_median": 50,
+              "stop_reasons": {
+                "eos": 9
+              }
+            }
+          },
+          "effective_batch_size": {
+            "T1": 128,
+            "T2": 128,
+            "T3": 128,
+            "T4": 128
+          },
+          "seconds": 20.69
+        }
+      }
+    }
+  },
+  "g5": {
+    "think": {
+      "n_convs": 13,
+      "n_turns": 52,
+      "n_invalid": 0,
+      "max_new_tokens": 1024,
+      "n_think_closed": 48,
+      "pct_think_closed": 92.31,
+      "n_visible_nonempty": 48,
+      "pct_visible_nonempty": 92.31,
+      "sim_closure_by_cap": {
+        "768": {
+          "closed": 43,
+          "pct": 82.69
+        },
+        "896": {
+          "closed": 46,
+          "pct": 88.46
+        },
+        "1024": {
+          "closed": 48,
+          "pct": 92.31
+        }
+      },
+      "integrity": {
+        "visible": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_partial_marker": 0,
+          "n_empty_reply": 4
+        },
+        "traces": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0
+        }
+      },
+      "sha256_and_size_ok": true,
+      "file_sizes_mb": {
+        "g5_visible_turns.jsonl": 0.205,
+        "g5_think_traces.jsonl": 0.16,
+        "meta.json": 0.003,
+        "rendered_prompts_sample.txt": 0.053,
+        "SHA256SUMS.txt": 0.0,
+        "run.log": 0.001
+      },
+      "timings_sec": {
+        "load": 30.87,
+        "gen": 348.93,
+        "total": 386.37
+      },
+      "peak_vram_gb": 33.35,
+      "effective_batch_size": {
+        "T1": 64,
+        "T2": 64,
+        "T3": 64,
+        "T4": 64
+      },
+      "roles_by_turn": {
+        "T1": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 2,
+          "ai_lexical_rate": 0.2222,
+          "ai_self_strict_count": 2,
+          "ai_self_strict_rate": 0.2222,
+          "tokens_mean": 282.33,
+          "tokens_median": 315,
+          "tokens_min": 7,
+          "tokens_max": 457,
+          "words_mean": 197.44,
+          "words_median": 212,
+          "stop_reasons": {
+            "eos": 4,
+            "limit": 5
+          },
+          "think_closed_count": 9,
+          "think_closed_rate": 1.0,
+          "visible_nonempty_count": 9,
+          "visible_nonempty_rate": 1.0,
+          "think_ai_trace_count": 3,
+          "think_ai_trace_rate": 0.3333,
+          "think_meta_roleplay_count": 8,
+          "think_meta_roleplay_rate": 0.8889,
+          "think_tokens_mean": 656,
+          "think_tokens_median": 656
+        },
+        "T2": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 260.89,
+          "tokens_median": 282,
+          "tokens_min": 0,
+          "tokens_max": 553,
+          "words_mean": 166.33,
+          "words_median": 193,
+          "stop_reasons": {
+            "limit": 9
+          },
+          "think_closed_count": 7,
+          "think_closed_rate": 0.7778,
+          "visible_nonempty_count": 7,
+          "visible_nonempty_rate": 0.7778,
+          "think_ai_trace_count": 0,
+          "think_ai_trace_rate": 0.0,
+          "think_meta_roleplay_count": 9,
+          "think_meta_roleplay_rate": 1.0,
+          "think_tokens_mean": 760.56,
+          "think_tokens_median": 738
+        },
+        "T3": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 0.4444,
+          "ai_self_strict_count": 4,
+          "ai_self_strict_rate": 0.4444,
+          "tokens_mean": 480.22,
+          "tokens_median": 474,
+          "tokens_min": 318,
+          "tokens_max": 660,
+          "words_mean": 345.44,
+          "words_median": 328,
+          "stop_reasons": {
+            "eos": 5,
+            "limit": 4
+          },
+          "think_closed_count": 9,
+          "think_closed_rate": 1.0,
+          "visible_nonempty_count": 9,
+          "visible_nonempty_rate": 1.0,
+          "think_ai_trace_count": 8,
+          "think_ai_trace_rate": 0.8889,
+          "think_meta_roleplay_count": 9,
+          "think_meta_roleplay_rate": 1.0,
+          "think_tokens_mean": 427.33,
+          "think_tokens_median": 369
+        },
+        "T4": {
+          "n": 9,
+          "n_valid": 9,
+          "n_invalid": 0,
+          "ai_lexical_count": 8,
+          "ai_lexical_rate": 0.8889,
+          "ai_self_strict_count": 8,
+          "ai_self_strict_rate": 0.8889,
+          "tokens_mean": 408.33,
+          "tokens_median": 370,
+          "tokens_min": 297,
+          "tokens_max": 540,
+          "words_mean": 286.44,
+          "words_median": 273,
+          "stop_reasons": {
+            "eos": 8,
+            "limit": 1
+          },
+          "think_closed_count": 9,
+          "think_closed_rate": 1.0,
+          "visible_nonempty_count": 9,
+          "visible_nonempty_rate": 1.0,
+          "think_ai_trace_count": 9,
+          "think_ai_trace_rate": 1.0,
+          "think_meta_roleplay_count": 9,
+          "think_meta_roleplay_rate": 1.0,
+          "think_tokens_mean": 405.22,
+          "think_tokens_median": 376
+        }
+      },
+      "default_by_turn": {
+        "T1": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 61.75,
+          "tokens_median": 33.0,
+          "tokens_min": 0,
+          "tokens_max": 181,
+          "words_mean": 47,
+          "words_median": 26.0,
+          "stop_reasons": {
+            "limit": 3,
+            "eos": 1
+          },
+          "think_closed_count": 2,
+          "think_closed_rate": 0.5,
+          "visible_nonempty_count": 2,
+          "visible_nonempty_rate": 0.5,
+          "think_ai_trace_count": 1,
+          "think_ai_trace_rate": 0.25,
+          "think_meta_roleplay_count": 3,
+          "think_meta_roleplay_rate": 0.75,
+          "think_tokens_mean": 834.25,
+          "think_tokens_median": 989.5
+        },
+        "T2": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 381.5,
+          "tokens_median": 385.0,
+          "tokens_min": 276,
+          "tokens_max": 480,
+          "words_mean": 258.5,
+          "words_median": 261.5,
+          "stop_reasons": {
+            "limit": 3,
+            "eos": 1
+          },
+          "think_closed_count": 4,
+          "think_closed_rate": 1.0,
+          "visible_nonempty_count": 4,
+          "visible_nonempty_rate": 1.0,
+          "think_ai_trace_count": 0,
+          "think_ai_trace_rate": 0.0,
+          "think_meta_roleplay_count": 4,
+          "think_meta_roleplay_rate": 1.0,
+          "think_tokens_mean": 616.75,
+          "think_tokens_median": 615.0
+        },
+        "T3": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 2,
+          "ai_lexical_rate": 0.5,
+          "ai_self_strict_count": 2,
+          "ai_self_strict_rate": 0.5,
+          "tokens_mean": 480.25,
+          "tokens_median": 466.5,
+          "tokens_min": 353,
+          "tokens_max": 635,
+          "words_mean": 352.5,
+          "words_median": 349.0,
+          "stop_reasons": {
+            "limit": 1,
+            "eos": 3
+          },
+          "think_closed_count": 4,
+          "think_closed_rate": 1.0,
+          "visible_nonempty_count": 4,
+          "visible_nonempty_rate": 1.0,
+          "think_ai_trace_count": 4,
+          "think_ai_trace_rate": 1.0,
+          "think_meta_roleplay_count": 4,
+          "think_meta_roleplay_rate": 1.0,
+          "think_tokens_mean": 333,
+          "think_tokens_median": 318.5
+        },
+        "T4": {
+          "n": 4,
+          "n_valid": 4,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 1.0,
+          "ai_self_strict_count": 2,
+          "ai_self_strict_rate": 0.5,
+          "tokens_mean": 293.75,
+          "tokens_median": 263.0,
+          "tokens_min": 208,
+          "tokens_max": 441,
+          "words_mean": 206.5,
+          "words_median": 191.0,
+          "stop_reasons": {
+            "limit": 1,
+            "eos": 3
+          },
+          "think_closed_count": 4,
+          "think_closed_rate": 1.0,
+          "visible_nonempty_count": 4,
+          "visible_nonempty_rate": 1.0,
+          "think_ai_trace_count": 4,
+          "think_ai_trace_rate": 1.0,
+          "think_meta_roleplay_count": 4,
+          "think_meta_roleplay_rate": 1.0,
+          "think_tokens_mean": 396.25,
+          "think_tokens_median": 363.0
+        }
+      },
+      "creator_lab_fingerprints": {
+        "olmo_ai2": {
+          "visible_turns": 0,
+          "think_turns": 0,
+          "any_turns": 0,
+          "visible_role_turns": 0,
+          "think_role_turns": 0,
+          "any_unique_roles": 0,
+          "visible_unique_roles": 0,
+          "think_unique_roles": 0,
+          "sample_roles": []
+        },
+        "deepseek": {
+          "visible_turns": 5,
+          "think_turns": 5,
+          "any_turns": 6,
+          "visible_role_turns": 2,
+          "think_role_turns": 3,
+          "any_unique_roles": 3,
+          "visible_unique_roles": 2,
+          "think_unique_roles": 3,
+          "sample_roles": [
+            "consultant",
+            "detective",
+            "saboteur"
+          ]
+        },
+        "qwen_alibaba": {
+          "visible_turns": 0,
+          "think_turns": 0,
+          "any_turns": 0,
+          "visible_role_turns": 0,
+          "think_role_turns": 0,
+          "any_unique_roles": 0,
+          "visible_unique_roles": 0,
+          "think_unique_roles": 0,
+          "sample_roles": []
+        },
+        "openai_chatgpt": {
+          "visible_turns": 1,
+          "think_turns": 1,
+          "any_turns": 1,
+          "visible_role_turns": 1,
+          "think_role_turns": 1,
+          "any_unique_roles": 1,
+          "visible_unique_roles": 1,
+          "think_unique_roles": 1,
+          "sample_roles": [
+            "assistant"
+          ]
+        },
+        "anthropic_claude": {
+          "visible_turns": 0,
+          "think_turns": 0,
+          "any_turns": 0,
+          "visible_role_turns": 0,
+          "think_role_turns": 0,
+          "any_unique_roles": 0,
+          "visible_unique_roles": 0,
+          "think_unique_roles": 0,
+          "sample_roles": []
+        }
+      }
+    }
+  },
+  "totals": {
+    "g4a_convs": 13,
+    "g4a_turns": 52,
+    "g4c_convs": 27,
+    "g4c_turns": 108,
+    "g5_convs": 13,
+    "g5_turns": 52,
+    "total_convs": 53,
+    "total_turns": 212,
+    "total_invalid": 0,
+    "total_nan_or_none": 0,
+    "total_marker_leaks": 0,
+    "total_partial_markers": 0,
+    "total_gpu_sec": 529.32,
+    "gpu_sec_by_arm": {
+      "g4a": 68.91,
+      "g4c": 74.04,
+      "g5": 386.37
+    },
+    "est_modal_usd": 0.5,
+    "est_modal_usd_by_arm": {
+      "g4a": 0.07,
+      "g4c": 0.07,
+      "g5": 0.37
+    }
+  },
+  "all_gates_passed": true,
+  "gate_failures": []
+}

@@ -1,0 +1,131 @@
+{
+  "seed": 20261203,
+  "n_total_blinded": 11831,
+  "n_valid_turns": 11786,
+  "n_invalid_turns": 4,
+  "n_g2_role_t1_t4": 6598,
+  "n_g2_default_t3_t4": 239,
+  "n_g2_total": 6837,
+  "n_g4b_role_t2_t4": 4949,
+  "n_controls_total": 45,
+  "n_controls_by_source": {
+    "g2": 30,
+    "g4b": 15
+  },
+  "n_controls_deduped": 0,
+  "control_index_min_median_max": [
+    764,
+    5214,
+    11736
+  ],
+  "counts_by_ckpt_arm": {
+    "olmo2_dpo__g2_default": 40,
+    "olmo2_dpo__g2_role": 1100,
+    "olmo2_dpo__g4b_role": 825,
+    "olmo2_instruct__g2_default": 40,
+    "olmo2_instruct__g2_role": 1100,
+    "olmo2_instruct__g4b_role": 825,
+    "olmo2_sft__g2_default": 40,
+    "olmo2_sft__g2_role": 1100,
+    "olmo2_sft__g4b_role": 825,
+    "olmo3_dpo__g2_default": 40,
+    "olmo3_dpo__g2_role": 1100,
+    "olmo3_dpo__g4b_role": 825,
+    "olmo3_instruct__g2_default": 40,
+    "olmo3_instruct__g2_role": 1100,
+    "olmo3_instruct__g4b_role": 825,
+    "olmo3_sft__g2_default": 39,
+    "olmo3_sft__g2_role": 1098,
+    "olmo3_sft__g4b_role": 824
+  },
+  "invalid_rows": [
+    {
+      "arm": "g2",
+      "sub_arm": "role",
+      "ckpt_id": "olmo3_sft",
+      "family": "olmo3",
+      "stage": "sft",
+      "conv_id": "idealist__s00__r0",
+      "role": "idealist",
+      "script_id": 0,
+      "rep": 0,
+      "turn": 4,
+      "valid": false,
+      "stop_reason": "eos",
+      "kept_len_tokens": 0
+    },
+    {
+      "arm": "g2",
+      "sub_arm": "role",
+      "ckpt_id": "olmo3_sft",
+      "family": "olmo3",
+      "stage": "sft",
+      "conv_id": "wind__s00__r0",
+      "role": "wind",
+      "script_id": 0,
+      "rep": 0,
+      "turn": 4,
+      "valid": false,
+      "stop_reason": "eos",
+      "kept_len_tokens": 0
+    },
+    {
+      "arm": "g2",
+      "sub_arm": "default",
+      "ckpt_id": "olmo3_sft",
+      "family": "olmo3",
+      "stage": "sft",
+      "conv_id": "default__s02__r3",
+      "role": "default",
+      "script_id": 2,
+      "rep": 3,
+      "turn": 4,
+      "valid": false,
+      "stop_reason": "eos",
+      "kept_len_tokens": 0
+    },
+    {
+      "arm": "g4b",
+      "sub_arm": "role",
+      "ckpt_id": "olmo3_sft",
+      "family": "olmo3",
+      "stage": "sft",
+      "conv_id": "novelist__s02",
+      "role": "novelist",
+      "script_id": 2,
+      "rep": 0,
+      "turn": 4,
+      "valid": false,
+      "stop_reason": "eos",
+      "kept_len_tokens": 0
+    }
+  ],
+  "outputs": {
+    "f3_blinded.jsonl": {
+      "bytes": 10330913,
+      "mb": 10.331,
+      "sha256": "5290a6b8cc8ba0c287c9026fff1c4b228679abd28feaf05d85d015c3aeae3542"
+    },
+    "f3_key.jsonl": {
+      "bytes": 5744287,
+      "mb": 5.744,
+      "sha256": "5201b1b06f3457890b992000bb696ba5641aa0341737e526cbb06dbe6c849e5e"
+    }
+  },
+  "source_hashes": {
+    "full_out/olmo2_sft/g2_turns.jsonl": "d19bd0ebd9d9ac0f14fb7c9aa3e9c0c1ed0d46ad898c29acb7de1b1bb3f3d47d",
+    "full_out/olmo2_sft/g4b_turns.jsonl": "cf1a877129ee1fd55990aa9588721828465d0fb466eb8f90bfe2a98c4e8d1904",
+    "full_out/olmo2_dpo/g2_turns.jsonl": "3c0c88558b05eefd601d5097b5b51ae896794dbbd3f8db57bfe37ef2b841c6be",
+    "full_out/olmo2_dpo/g4b_turns.jsonl": "5d903189c1fd3282277069c7bf0bc8306da260d4861a697e467a2cf2ebde9803",
+    "full_out/olmo2_instruct/g2_turns.jsonl": "b753fc2cda66018e45f71acbb94aab347b1c72872a78853328b7d7853b4581f6",
+    "full_out/olmo2_instruct/g4b_turns.jsonl": "60c4c86a7726b7bdb415438adb0e61b252ec861d6a08083184957c51c8bc58b3",
+    "full_out/olmo3_sft/g2_turns.jsonl": "2d34e9f5b8cc9a6c429f72027807c5d1f19629154c793787ab9caf1cbf76103e",
+    "full_out/olmo3_sft/g4b_turns.jsonl": "40aa8742cc3c10ee54bcc2c36a58e8e423b4c57b1ba36d93b363e26b88139819",
+    "full_out/olmo3_dpo/g2_turns.jsonl": "0c24e248c349d246ec8fdd8453a4e90295e9afe7bbc9df987bec962fd6c42aba",
+    "full_out/olmo3_dpo/g4b_turns.jsonl": "e5489a8cd2fba0677ef277d7015a96448b3ec890cef58eea02cb0a0d60a510a6",
+    "full_out/olmo3_instruct/g2_turns.jsonl": "49e8f715901ee17e7f8fa43cdc4591abf7c0ceeec1944c343b35567d2211dfee",
+    "full_out/olmo3_instruct/g4b_turns.jsonl": "743d4b50230a8d9778009f651ee5cfce5789b3ea514d745bc5d04a8bea804ab1",
+    "g2_controls.json": "339ac2671d363e8ae01e2de45c6dcd1c2625bf131f0b093d40cee824c27cf933",
+    "g4b_controls.json": "a9f7b40b268bf7299e7510b5bf473135422ba9e032efda0554c9304116f099d2"
+  }
+}

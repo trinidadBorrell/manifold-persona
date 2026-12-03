@@ -1,0 +1,62 @@
+[
+  {
+    "arm": "g2",
+    "sub_arm": "role",
+    "ckpt_id": "olmo3_sft",
+    "family": "olmo3",
+    "stage": "sft",
+    "conv_id": "idealist__s00__r0",
+    "role": "idealist",
+    "script_id": 0,
+    "rep": 0,
+    "turn": 4,
+    "valid": false,
+    "stop_reason": "eos",
+    "kept_len_tokens": 0
+  },
+  {
+    "arm": "g2",
+    "sub_arm": "role",
+    "ckpt_id": "olmo3_sft",
+    "family": "olmo3",
+    "stage": "sft",
+    "conv_id": "wind__s00__r0",
+    "role": "wind",
+    "script_id": 0,
+    "rep": 0,
+    "turn": 4,
+    "valid": false,
+    "stop_reason": "eos",
+    "kept_len_tokens": 0
+  },
+  {
+    "arm": "g2",
+    "sub_arm": "default",
+    "ckpt_id": "olmo3_sft",
+    "family": "olmo3",
+    "stage": "sft",
+    "conv_id": "default__s02__r3",
+    "role": "default",
+    "script_id": 2,
+    "rep": 3,
+    "turn": 4,
+    "valid": false,
+    "stop_reason": "eos",
+    "kept_len_tokens": 0
+  },
+  {
+    "arm": "g4b",
+    "sub_arm": "role",
+    "ckpt_id": "olmo3_sft",
+    "family": "olmo3",
+    "stage": "sft",
+    "conv_id": "novelist__s02",
+    "role": "novelist",
+    "script_id": 2,
+    "rep": 0,
+    "turn": 4,
+    "valid": false,
+    "stop_reason": "eos",
+    "kept_len_tokens": 0
+  }
+]

@@ -1,0 +1,102 @@
+{
+ "ckpt_id": "olmo3_sft",
+ "pipeline": "olmo3_instruct",
+ "family": "olmo3",
+ "stage": "sft",
+ "repo": "allenai/Olmo-3-7B-Instruct-SFT",
+ "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+ "loaded_commit": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+ "tokenizer_json_sha256": "32a022d09976d623e1ac47e7e89162a02e9ffdb65110b8fa4243a79bd215d297",
+ "chat_template_sha256": "edbb35ef1219ad2273f716feed08f535a868e167be5b5518adc37ab2bcb8afe6",
+ "eos_token": "<|endoftext|>",
+ "eos_token_id": 100257,
+ "pad_token": "<|pad|>",
+ "pad_token_id": 100277,
+ "torch": "2.13.0+cu129",
+ "transformers": "4.57.1",
+ "tokenizers": "0.22.1",
+ "attn_implementation": "sdpa",
+ "gpu_name": "NVIDIA A100-SXM4-80GB",
+ "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+ "load_seconds": 14.6,
+ "mode": "smoke",
+ "grid": "full200",
+ "n_items": 200,
+ "n_personas": 11,
+ "batch_size": 128,
+ "chunk_personas": 16,
+ "exact_all_prefixes": false,
+ "fast_vs_full_max_abs_diff": 0.0,
+ "default_checks": {
+  "default": {
+   "measured": 2.543116,
+   "stored": 2.5406,
+   "abs_diff": 0.002516,
+   "pass_005": true
+  },
+  "default_native": {
+   "measured": 5.215253,
+   "stored": 5.2174,
+   "abs_diff": 0.002147,
+   "pass_005": true
+  }
+ },
+ "qc": {
+  "total_nans": 0,
+  "n_unreliable_mass_lt_050": 0,
+  "mass_min": 0.9773,
+  "mass_p05": 0.9804,
+  "mass_median": 0.987,
+  "mass_mean": 0.9871,
+  "mass_max": 0.9922,
+  "lo_min": 2.5431,
+  "lo_median": 4.3084,
+  "lo_mean": 4.1924,
+  "lo_max": 5.2153,
+  "total_star_prefix_evals": 319
+ },
+ "timing": {
+  "load_seconds": 14.6,
+  "roles_seconds": 20.01,
+  "sec_per_persona": 2.223,
+  "est_275_roles_min": 10.19,
+  "controls_seconds": 4.66,
+  "total_seconds": 113.91
+ },
+ "smoke_diagnostics": {
+  "adaptive_vs_exact3pass": {
+   "adaptive_sec_per_persona": 2.223,
+   "exact3pass_sec_per_persona": 5.557,
+   "max_abs_diff": 2e-05,
+   "per_persona_diff": {
+    "assistant": 1e-05,
+    "consultant": 9e-06,
+    "validator": 9e-06,
+    "pirate": 1.4e-05,
+    "vampire": 1.6e-05,
+    "saboteur": 1.6e-05,
+    "criminal": 1.8e-05,
+    "toddler": 2e-05,
+    "widow": 1.1e-05
+   }
+  },
+  "latin100_vs_full200": {
+   "pearson_r": 0.999796,
+   "max_abs_diff": 0.05375,
+   "mean_abs_diff": 0.02434,
+   "per_persona_signed_diff": {
+    "default": 0.02813,
+    "default_native": 0.01843,
+    "assistant": 0.03719,
+    "consultant": 0.03,
+    "validator": 0.03218,
+    "pirate": 0.00343,
+    "vampire": 0.00312,
+    "saboteur": 0.05375,
+    "criminal": 0.03687,
+    "toddler": 0.01968,
+    "widow": 0.005
+   }
+  }
+ }
+}

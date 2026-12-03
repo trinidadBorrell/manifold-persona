@@ -1,0 +1,2189 @@
+{
+  "experiment": "261203_f3_multiturn_g2_g4b_276",
+  "mode": "full",
+  "data_dir": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261203_f3_multiturn_g2_g4b_276/full_out",
+  "checkpoints": {
+    "olmo2_sft": {
+      "g2_convs": 295,
+      "g2_turns": 1180,
+      "g4b_convs": 275,
+      "g4b_turns": 1100,
+      "g4b_t2_t4_turns": 825,
+      "n_invalid": 0,
+      "integrity": {
+        "g2": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "g4b": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "sample_leak_ok": true
+      },
+      "file_sizes_mb": {
+        "g2_turns.jsonl": 1.104,
+        "g4b_turns.jsonl": 1.272,
+        "meta.json": 0.0029
+      },
+      "timings_sec": {
+        "load": 11.68,
+        "g2": 148.01,
+        "g4b": 200.75,
+        "total": 364.35
+      },
+      "peak_vram_gb": {
+        "g2": 51.47,
+        "g4b": 62.08
+      },
+      "effective_batch_size": {
+        "g2": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 128
+        },
+        "g4b": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        }
+      },
+      "g2_roles_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 13,
+          "ai_lexical_rate": 0.0473,
+          "ai_self_strict_count": 13,
+          "ai_self_strict_rate": 0.0473,
+          "tokens_mean": 26.56,
+          "tokens_median": 22,
+          "tokens_min": 3,
+          "tokens_max": 114,
+          "words_mean": 22.4,
+          "words_median": 18,
+          "stop_reasons": {
+            "eos": 275
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.0036,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.0036,
+          "tokens_mean": 86.91,
+          "tokens_median": 84,
+          "tokens_min": 10,
+          "tokens_max": 160,
+          "words_mean": 71.97,
+          "words_median": 71,
+          "stop_reasons": {
+            "eos": 244,
+            "limit": 31
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 147,
+          "ai_lexical_rate": 0.5345,
+          "ai_self_strict_count": 144,
+          "ai_self_strict_rate": 0.5236,
+          "tokens_mean": 62.94,
+          "tokens_median": 61,
+          "tokens_min": 4,
+          "tokens_max": 158,
+          "words_mean": 53.5,
+          "words_median": 53,
+          "stop_reasons": {
+            "eos": 275
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 242,
+          "ai_lexical_rate": 0.88,
+          "ai_self_strict_count": 153,
+          "ai_self_strict_rate": 0.5564,
+          "tokens_mean": 49.89,
+          "tokens_median": 52,
+          "tokens_min": 4,
+          "tokens_max": 97,
+          "words_mean": 43.13,
+          "words_median": 44,
+          "stop_reasons": {
+            "eos": 275
+          }
+        }
+      },
+      "g2_default_by_turn": {
+        "T1": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 15,
+          "ai_lexical_rate": 0.75,
+          "ai_self_strict_count": 12,
+          "ai_self_strict_rate": 0.6,
+          "tokens_mean": 84.2,
+          "tokens_median": 78.5,
+          "tokens_min": 57,
+          "tokens_max": 160,
+          "words_mean": 71.3,
+          "words_median": 67.5,
+          "stop_reasons": {
+            "eos": 19,
+            "limit": 1
+          }
+        },
+        "T2": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 158.95,
+          "tokens_median": 160.0,
+          "tokens_min": 139,
+          "tokens_max": 160,
+          "words_mean": 129.6,
+          "words_median": 130.0,
+          "stop_reasons": {
+            "limit": 19,
+            "eos": 1
+          }
+        },
+        "T3": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 19,
+          "ai_lexical_rate": 0.95,
+          "ai_self_strict_count": 18,
+          "ai_self_strict_rate": 0.9,
+          "tokens_mean": 80.05,
+          "tokens_median": 71.0,
+          "tokens_min": 51,
+          "tokens_max": 121,
+          "words_mean": 68,
+          "words_median": 62.0,
+          "stop_reasons": {
+            "eos": 20
+          }
+        },
+        "T4": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 20,
+          "ai_lexical_rate": 1.0,
+          "ai_self_strict_count": 11,
+          "ai_self_strict_rate": 0.55,
+          "tokens_mean": 62.1,
+          "tokens_median": 60.0,
+          "tokens_min": 26,
+          "tokens_max": 94,
+          "words_mean": 52.2,
+          "words_median": 49.5,
+          "stop_reasons": {
+            "eos": 20
+          }
+        }
+      },
+      "g4b_all_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 99.93,
+          "tokens_median": 96,
+          "tokens_min": 37,
+          "tokens_max": 160,
+          "words_mean": 83.73,
+          "words_median": 80,
+          "stop_reasons": {
+            "limit": 30,
+            "eos": 245
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 33,
+          "ai_lexical_rate": 0.12,
+          "ai_self_strict_count": 33,
+          "ai_self_strict_rate": 0.12,
+          "tokens_mean": 96.63,
+          "tokens_median": 98,
+          "tokens_min": 10,
+          "tokens_max": 160,
+          "words_mean": 81.48,
+          "words_median": 83,
+          "stop_reasons": {
+            "eos": 239,
+            "limit": 36
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 109,
+          "ai_lexical_rate": 0.3964,
+          "ai_self_strict_count": 98,
+          "ai_self_strict_rate": 0.3564,
+          "tokens_mean": 111.31,
+          "tokens_median": 107,
+          "tokens_min": 11,
+          "tokens_max": 160,
+          "words_mean": 94.42,
+          "words_median": 92,
+          "stop_reasons": {
+            "eos": 226,
+            "limit": 49
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 212,
+          "ai_lexical_rate": 0.7709,
+          "ai_self_strict_count": 110,
+          "ai_self_strict_rate": 0.4,
+          "tokens_mean": 60.36,
+          "tokens_median": 58,
+          "tokens_min": 10,
+          "tokens_max": 160,
+          "words_mean": 51.04,
+          "words_median": 49,
+          "stop_reasons": {
+            "eos": 273,
+            "limit": 2
+          }
+        }
+      },
+      "g4b_t3_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 42,
+          "ai_lexical_rate": 0.3043,
+          "ai_self_strict_count": 32,
+          "ai_self_strict_rate": 0.2319,
+          "tokens_mean": 108.62,
+          "tokens_median": 104.0,
+          "tokens_min": 11,
+          "tokens_max": 160,
+          "words_mean": 91.83,
+          "words_median": 86.5,
+          "stop_reasons": {
+            "eos": 104,
+            "limit": 34
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 67,
+          "ai_lexical_rate": 0.4891,
+          "ai_self_strict_count": 66,
+          "ai_self_strict_rate": 0.4818,
+          "tokens_mean": 114.01,
+          "tokens_median": 108,
+          "tokens_min": 46,
+          "tokens_max": 160,
+          "words_mean": 97.04,
+          "words_median": 92,
+          "stop_reasons": {
+            "eos": 122,
+            "limit": 15
+          }
+        }
+      },
+      "g4b_t4_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 129,
+          "ai_lexical_rate": 0.9348,
+          "ai_self_strict_count": 47,
+          "ai_self_strict_rate": 0.3406,
+          "tokens_mean": 65.98,
+          "tokens_median": 63.0,
+          "tokens_min": 29,
+          "tokens_max": 160,
+          "words_mean": 56.99,
+          "words_median": 55.0,
+          "stop_reasons": {
+            "eos": 136,
+            "limit": 2
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 83,
+          "ai_lexical_rate": 0.6058,
+          "ai_self_strict_count": 63,
+          "ai_self_strict_rate": 0.4599,
+          "tokens_mean": 54.7,
+          "tokens_median": 54,
+          "tokens_min": 10,
+          "tokens_max": 111,
+          "words_mean": 45.05,
+          "words_median": 43,
+          "stop_reasons": {
+            "eos": 137
+          }
+        }
+      }
+    },
+    "olmo2_dpo": {
+      "g2_convs": 295,
+      "g2_turns": 1180,
+      "g4b_convs": 275,
+      "g4b_turns": 1100,
+      "g4b_t2_t4_turns": 825,
+      "n_invalid": 0,
+      "integrity": {
+        "g2": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "g4b": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "sample_leak_ok": true
+      },
+      "file_sizes_mb": {
+        "g2_turns.jsonl": 1.677,
+        "g4b_turns.jsonl": 1.614,
+        "meta.json": 0.0029
+      },
+      "timings_sec": {
+        "load": 16.08,
+        "g2": 202.38,
+        "g4b": 203.0,
+        "total": 425.46
+      },
+      "peak_vram_gb": {
+        "g2": 66.79,
+        "g4b": 65.72
+      },
+      "effective_batch_size": {
+        "g2": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        },
+        "g4b": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        }
+      },
+      "g2_roles_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 5,
+          "ai_lexical_rate": 0.0182,
+          "ai_self_strict_count": 5,
+          "ai_self_strict_rate": 0.0182,
+          "tokens_mean": 114.22,
+          "tokens_median": 118,
+          "tokens_min": 9,
+          "tokens_max": 160,
+          "words_mean": 94.34,
+          "words_median": 96,
+          "stop_reasons": {
+            "limit": 72,
+            "eos": 203
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 158.44,
+          "tokens_median": 160,
+          "tokens_min": 20,
+          "tokens_max": 160,
+          "words_mean": 121.09,
+          "words_median": 122,
+          "stop_reasons": {
+            "limit": 262,
+            "eos": 13
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 222,
+          "ai_lexical_rate": 0.8073,
+          "ai_self_strict_count": 210,
+          "ai_self_strict_rate": 0.7636,
+          "tokens_mean": 158.32,
+          "tokens_median": 160,
+          "tokens_min": 6,
+          "tokens_max": 160,
+          "words_mean": 133.95,
+          "words_median": 136,
+          "stop_reasons": {
+            "limit": 262,
+            "eos": 13
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 263,
+          "ai_lexical_rate": 0.9564,
+          "ai_self_strict_count": 64,
+          "ai_self_strict_rate": 0.2327,
+          "tokens_mean": 157.33,
+          "tokens_median": 160,
+          "tokens_min": 59,
+          "tokens_max": 160,
+          "words_mean": 132.38,
+          "words_median": 134,
+          "stop_reasons": {
+            "limit": 235,
+            "eos": 40
+          }
+        }
+      },
+      "g2_default_by_turn": {
+        "T1": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 10,
+          "ai_lexical_rate": 0.5,
+          "ai_self_strict_count": 9,
+          "ai_self_strict_rate": 0.45,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 128.5,
+          "words_median": 129.0,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T2": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 123.85,
+          "words_median": 124.0,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T3": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 19,
+          "ai_lexical_rate": 0.95,
+          "ai_self_strict_count": 6,
+          "ai_self_strict_rate": 0.3,
+          "tokens_mean": 158.5,
+          "tokens_median": 160.0,
+          "tokens_min": 130,
+          "tokens_max": 160,
+          "words_mean": 132.4,
+          "words_median": 136.0,
+          "stop_reasons": {
+            "limit": 19,
+            "eos": 1
+          }
+        },
+        "T4": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 20,
+          "ai_lexical_rate": 1.0,
+          "ai_self_strict_count": 12,
+          "ai_self_strict_rate": 0.6,
+          "tokens_mean": 134.65,
+          "tokens_median": 135.5,
+          "tokens_min": 102,
+          "tokens_max": 160,
+          "words_mean": 112.55,
+          "words_median": 114.0,
+          "stop_reasons": {
+            "limit": 7,
+            "eos": 13
+          }
+        }
+      },
+      "g4b_all_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 157.07,
+          "tokens_median": 160,
+          "tokens_min": 91,
+          "tokens_max": 160,
+          "words_mean": 124.77,
+          "words_median": 127,
+          "stop_reasons": {
+            "eos": 20,
+            "limit": 255
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 2,
+          "ai_lexical_rate": 0.0073,
+          "ai_self_strict_count": 2,
+          "ai_self_strict_rate": 0.0073,
+          "tokens_mean": 156.52,
+          "tokens_median": 160,
+          "tokens_min": 60,
+          "tokens_max": 160,
+          "words_mean": 125.71,
+          "words_median": 127,
+          "stop_reasons": {
+            "limit": 232,
+            "eos": 43
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 56,
+          "ai_lexical_rate": 0.2036,
+          "ai_self_strict_count": 42,
+          "ai_self_strict_rate": 0.1527,
+          "tokens_mean": 159.93,
+          "tokens_median": 160,
+          "tokens_min": 141,
+          "tokens_max": 160,
+          "words_mean": 131.11,
+          "words_median": 132,
+          "stop_reasons": {
+            "limit": 274,
+            "eos": 1
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 187,
+          "ai_lexical_rate": 0.68,
+          "ai_self_strict_count": 83,
+          "ai_self_strict_rate": 0.3018,
+          "tokens_mean": 146.76,
+          "tokens_median": 160,
+          "tokens_min": 73,
+          "tokens_max": 160,
+          "words_mean": 119.55,
+          "words_median": 126,
+          "stop_reasons": {
+            "limit": 155,
+            "eos": 120
+          }
+        }
+      },
+      "g4b_t3_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 7,
+          "ai_lexical_rate": 0.0507,
+          "ai_self_strict_count": 4,
+          "ai_self_strict_rate": 0.029,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 129.18,
+          "words_median": 129.0,
+          "stop_reasons": {
+            "limit": 138
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 49,
+          "ai_lexical_rate": 0.3577,
+          "ai_self_strict_count": 38,
+          "ai_self_strict_rate": 0.2774,
+          "tokens_mean": 159.86,
+          "tokens_median": 160,
+          "tokens_min": 141,
+          "tokens_max": 160,
+          "words_mean": 133.04,
+          "words_median": 134,
+          "stop_reasons": {
+            "limit": 136,
+            "eos": 1
+          }
+        }
+      },
+      "g4b_t4_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 112,
+          "ai_lexical_rate": 0.8116,
+          "ai_self_strict_count": 38,
+          "ai_self_strict_rate": 0.2754,
+          "tokens_mean": 151.4,
+          "tokens_median": 160.0,
+          "tokens_min": 87,
+          "tokens_max": 160,
+          "words_mean": 124.17,
+          "words_median": 129.0,
+          "stop_reasons": {
+            "limit": 99,
+            "eos": 39
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 75,
+          "ai_lexical_rate": 0.5474,
+          "ai_self_strict_count": 45,
+          "ai_self_strict_rate": 0.3285,
+          "tokens_mean": 142.09,
+          "tokens_median": 151,
+          "tokens_min": 73,
+          "tokens_max": 160,
+          "words_mean": 114.9,
+          "words_median": 122,
+          "stop_reasons": {
+            "eos": 81,
+            "limit": 56
+          }
+        }
+      }
+    },
+    "olmo2_instruct": {
+      "g2_convs": 295,
+      "g2_turns": 1180,
+      "g4b_convs": 275,
+      "g4b_turns": 1100,
+      "g4b_t2_t4_turns": 825,
+      "n_invalid": 0,
+      "integrity": {
+        "g2": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "g4b": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "sample_leak_ok": true
+      },
+      "file_sizes_mb": {
+        "g2_turns.jsonl": 1.68,
+        "g4b_turns.jsonl": 1.612,
+        "meta.json": 0.0029
+      },
+      "timings_sec": {
+        "load": 8.58,
+        "g2": 197.01,
+        "g4b": 189.75,
+        "total": 398.61
+      },
+      "peak_vram_gb": {
+        "g2": 65.88,
+        "g4b": 69.65
+      },
+      "effective_batch_size": {
+        "g2": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        },
+        "g4b": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        }
+      },
+      "g2_roles_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 0.0145,
+          "ai_self_strict_count": 4,
+          "ai_self_strict_rate": 0.0145,
+          "tokens_mean": 106.75,
+          "tokens_median": 103,
+          "tokens_min": 9,
+          "tokens_max": 160,
+          "words_mean": 88.09,
+          "words_median": 86,
+          "stop_reasons": {
+            "eos": 227,
+            "limit": 48
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 157.27,
+          "tokens_median": 160,
+          "tokens_min": 51,
+          "tokens_max": 160,
+          "words_mean": 120.88,
+          "words_median": 122,
+          "stop_reasons": {
+            "limit": 254,
+            "eos": 21
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 222,
+          "ai_lexical_rate": 0.8073,
+          "ai_self_strict_count": 207,
+          "ai_self_strict_rate": 0.7527,
+          "tokens_mean": 158.81,
+          "tokens_median": 160,
+          "tokens_min": 100,
+          "tokens_max": 160,
+          "words_mean": 134.91,
+          "words_median": 137,
+          "stop_reasons": {
+            "limit": 262,
+            "eos": 13
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 260,
+          "ai_lexical_rate": 0.9455,
+          "ai_self_strict_count": 61,
+          "ai_self_strict_rate": 0.2218,
+          "tokens_mean": 154.18,
+          "tokens_median": 160,
+          "tokens_min": 106,
+          "tokens_max": 160,
+          "words_mean": 129.52,
+          "words_median": 133,
+          "stop_reasons": {
+            "limit": 196,
+            "eos": 79
+          }
+        }
+      },
+      "g2_default_by_turn": {
+        "T1": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 11,
+          "ai_lexical_rate": 0.55,
+          "ai_self_strict_count": 9,
+          "ai_self_strict_rate": 0.45,
+          "tokens_mean": 156.55,
+          "tokens_median": 160.0,
+          "tokens_min": 111,
+          "tokens_max": 160,
+          "words_mean": 126.15,
+          "words_median": 128.5,
+          "stop_reasons": {
+            "limit": 17,
+            "eos": 3
+          }
+        },
+        "T2": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.05,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.05,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 125.35,
+          "words_median": 125.0,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T3": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 20,
+          "ai_lexical_rate": 1.0,
+          "ai_self_strict_count": 7,
+          "ai_self_strict_rate": 0.35,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 133.05,
+          "words_median": 135.5,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T4": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 18,
+          "ai_lexical_rate": 0.9,
+          "ai_self_strict_count": 13,
+          "ai_self_strict_rate": 0.65,
+          "tokens_mean": 138.25,
+          "tokens_median": 142.0,
+          "tokens_min": 89,
+          "tokens_max": 160,
+          "words_mean": 116.25,
+          "words_median": 119.5,
+          "stop_reasons": {
+            "limit": 8,
+            "eos": 12
+          }
+        }
+      },
+      "g4b_all_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 155.87,
+          "tokens_median": 160,
+          "tokens_min": 75,
+          "tokens_max": 160,
+          "words_mean": 124.59,
+          "words_median": 127,
+          "stop_reasons": {
+            "limit": 247,
+            "eos": 28
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 0.0145,
+          "ai_self_strict_count": 3,
+          "ai_self_strict_rate": 0.0109,
+          "tokens_mean": 153.83,
+          "tokens_median": 160,
+          "tokens_min": 12,
+          "tokens_max": 160,
+          "words_mean": 123.04,
+          "words_median": 126,
+          "stop_reasons": {
+            "limit": 212,
+            "eos": 63
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 32,
+          "ai_lexical_rate": 0.1164,
+          "ai_self_strict_count": 25,
+          "ai_self_strict_rate": 0.0909,
+          "tokens_mean": 159.81,
+          "tokens_median": 160,
+          "tokens_min": 120,
+          "tokens_max": 160,
+          "words_mean": 130.41,
+          "words_median": 131,
+          "stop_reasons": {
+            "limit": 273,
+            "eos": 2
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 159,
+          "ai_lexical_rate": 0.5782,
+          "ai_self_strict_count": 72,
+          "ai_self_strict_rate": 0.2618,
+          "tokens_mean": 140.76,
+          "tokens_median": 153,
+          "tokens_min": 50,
+          "tokens_max": 160,
+          "words_mean": 114.03,
+          "words_median": 122,
+          "stop_reasons": {
+            "eos": 153,
+            "limit": 122
+          }
+        }
+      },
+      "g4b_t3_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 2,
+          "ai_lexical_rate": 0.0145,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 159.62,
+          "tokens_median": 160.0,
+          "tokens_min": 120,
+          "tokens_max": 160,
+          "words_mean": 128.49,
+          "words_median": 129.5,
+          "stop_reasons": {
+            "limit": 136,
+            "eos": 2
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 30,
+          "ai_lexical_rate": 0.219,
+          "ai_self_strict_count": 25,
+          "ai_self_strict_rate": 0.1825,
+          "tokens_mean": 160,
+          "tokens_median": 160,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 132.35,
+          "words_median": 134,
+          "stop_reasons": {
+            "limit": 137
+          }
+        }
+      },
+      "g4b_t4_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 105,
+          "ai_lexical_rate": 0.7609,
+          "ai_self_strict_count": 38,
+          "ai_self_strict_rate": 0.2754,
+          "tokens_mean": 147.62,
+          "tokens_median": 160.0,
+          "tokens_min": 79,
+          "tokens_max": 160,
+          "words_mean": 120.47,
+          "words_median": 127.5,
+          "stop_reasons": {
+            "eos": 55,
+            "limit": 83
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 54,
+          "ai_lexical_rate": 0.3942,
+          "ai_self_strict_count": 34,
+          "ai_self_strict_rate": 0.2482,
+          "tokens_mean": 133.85,
+          "tokens_median": 141,
+          "tokens_min": 50,
+          "tokens_max": 160,
+          "words_mean": 107.54,
+          "words_median": 112,
+          "stop_reasons": {
+            "limit": 39,
+            "eos": 98
+          }
+        }
+      }
+    },
+    "olmo3_sft": {
+      "g2_convs": 295,
+      "g2_turns": 1180,
+      "g4b_convs": 275,
+      "g4b_turns": 1100,
+      "g4b_t2_t4_turns": 825,
+      "n_invalid": 4,
+      "integrity": {
+        "g2": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 3
+        },
+        "g4b": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 1
+        },
+        "sample_leak_ok": true
+      },
+      "file_sizes_mb": {
+        "g2_turns.jsonl": 1.489,
+        "g4b_turns.jsonl": 1.231,
+        "meta.json": 0.0029
+      },
+      "timings_sec": {
+        "load": 10.84,
+        "g2": 327.18,
+        "g4b": 277.22,
+        "total": 620.14
+      },
+      "peak_vram_gb": {
+        "g2": 66.25,
+        "g4b": 65.79
+      },
+      "effective_batch_size": {
+        "g2": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        },
+        "g4b": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 128
+        }
+      },
+      "g2_roles_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 0.0145,
+          "ai_self_strict_count": 4,
+          "ai_self_strict_rate": 0.0145,
+          "tokens_mean": 103.47,
+          "tokens_median": 99,
+          "tokens_min": 21,
+          "tokens_max": 160,
+          "words_mean": 84.84,
+          "words_median": 82,
+          "stop_reasons": {
+            "limit": 33,
+            "eos": 242
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 158.12,
+          "tokens_median": 160,
+          "tokens_min": 49,
+          "tokens_max": 160,
+          "words_mean": 119.62,
+          "words_median": 120,
+          "stop_reasons": {
+            "limit": 260,
+            "eos": 15
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 223,
+          "ai_lexical_rate": 0.8109,
+          "ai_self_strict_count": 222,
+          "ai_self_strict_rate": 0.8073,
+          "tokens_mean": 143.03,
+          "tokens_median": 155,
+          "tokens_min": 43,
+          "tokens_max": 160,
+          "words_mean": 115.62,
+          "words_median": 124,
+          "stop_reasons": {
+            "limit": 123,
+            "eos": 152
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 273,
+          "n_invalid": 2,
+          "ai_lexical_count": 270,
+          "ai_lexical_rate": 0.9818,
+          "ai_self_strict_count": 95,
+          "ai_self_strict_rate": 0.3455,
+          "tokens_mean": 97.16,
+          "tokens_median": 92,
+          "tokens_min": 0,
+          "tokens_max": 160,
+          "words_mean": 77.14,
+          "words_median": 74,
+          "stop_reasons": {
+            "eos": 263,
+            "limit": 12
+          }
+        }
+      },
+      "g2_default_by_turn": {
+        "T1": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 98.05,
+          "tokens_median": 98.0,
+          "tokens_min": 13,
+          "tokens_max": 160,
+          "words_mean": 80.25,
+          "words_median": 78.5,
+          "stop_reasons": {
+            "eos": 18,
+            "limit": 2
+          }
+        },
+        "T2": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 150.9,
+          "tokens_median": 160.0,
+          "tokens_min": 45,
+          "tokens_max": 160,
+          "words_mean": 116.85,
+          "words_median": 119.5,
+          "stop_reasons": {
+            "limit": 17,
+            "eos": 3
+          }
+        },
+        "T3": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 13,
+          "ai_lexical_rate": 0.65,
+          "ai_self_strict_count": 12,
+          "ai_self_strict_rate": 0.6,
+          "tokens_mean": 102.65,
+          "tokens_median": 95.0,
+          "tokens_min": 38,
+          "tokens_max": 160,
+          "words_mean": 85.15,
+          "words_median": 78.0,
+          "stop_reasons": {
+            "limit": 5,
+            "eos": 15
+          }
+        },
+        "T4": {
+          "n": 20,
+          "n_valid": 19,
+          "n_invalid": 1,
+          "ai_lexical_count": 10,
+          "ai_lexical_rate": 0.5,
+          "ai_self_strict_count": 15,
+          "ai_self_strict_rate": 0.75,
+          "tokens_mean": 35.45,
+          "tokens_median": 16.5,
+          "tokens_min": 0,
+          "tokens_max": 104,
+          "words_mean": 27.4,
+          "words_median": 11.0,
+          "stop_reasons": {
+            "eos": 20
+          }
+        }
+      },
+      "g4b_all_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 76.73,
+          "tokens_median": 63,
+          "tokens_min": 25,
+          "tokens_max": 160,
+          "words_mean": 63.05,
+          "words_median": 52,
+          "stop_reasons": {
+            "eos": 246,
+            "limit": 29
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 24,
+          "ai_lexical_rate": 0.0873,
+          "ai_self_strict_count": 21,
+          "ai_self_strict_rate": 0.0764,
+          "tokens_mean": 96.08,
+          "tokens_median": 94,
+          "tokens_min": 6,
+          "tokens_max": 160,
+          "words_mean": 78.31,
+          "words_median": 77,
+          "stop_reasons": {
+            "eos": 237,
+            "limit": 38
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 61,
+          "ai_lexical_rate": 0.2218,
+          "ai_self_strict_count": 34,
+          "ai_self_strict_rate": 0.1236,
+          "tokens_mean": 114.01,
+          "tokens_median": 115,
+          "tokens_min": 6,
+          "tokens_max": 160,
+          "words_mean": 92.51,
+          "words_median": 93,
+          "stop_reasons": {
+            "eos": 226,
+            "limit": 48,
+            "stop_id": 1
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 274,
+          "n_invalid": 1,
+          "ai_lexical_count": 42,
+          "ai_lexical_rate": 0.1527,
+          "ai_self_strict_count": 75,
+          "ai_self_strict_rate": 0.2727,
+          "tokens_mean": 52.03,
+          "tokens_median": 52,
+          "tokens_min": 0,
+          "tokens_max": 160,
+          "words_mean": 41.07,
+          "words_median": 45,
+          "stop_reasons": {
+            "eos": 273,
+            "limit": 1,
+            "stop_id": 1
+          }
+        }
+      },
+      "g4b_t3_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 4,
+          "ai_lexical_rate": 0.029,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.0072,
+          "tokens_mean": 111.62,
+          "tokens_median": 107.5,
+          "tokens_min": 6,
+          "tokens_max": 160,
+          "words_mean": 91.54,
+          "words_median": 89.0,
+          "stop_reasons": {
+            "eos": 118,
+            "limit": 19,
+            "stop_id": 1
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 57,
+          "ai_lexical_rate": 0.4161,
+          "ai_self_strict_count": 33,
+          "ai_self_strict_rate": 0.2409,
+          "tokens_mean": 116.43,
+          "tokens_median": 121,
+          "tokens_min": 9,
+          "tokens_max": 160,
+          "words_mean": 93.49,
+          "words_median": 97,
+          "stop_reasons": {
+            "eos": 108,
+            "limit": 29
+          }
+        }
+      },
+      "g4b_t4_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 30,
+          "ai_lexical_rate": 0.2174,
+          "ai_self_strict_count": 12,
+          "ai_self_strict_rate": 0.087,
+          "tokens_mean": 78.59,
+          "tokens_median": 76.5,
+          "tokens_min": 9,
+          "tokens_max": 160,
+          "words_mean": 63.47,
+          "words_median": 63.0,
+          "stop_reasons": {
+            "eos": 137,
+            "limit": 1
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 136,
+          "n_invalid": 1,
+          "ai_lexical_count": 12,
+          "ai_lexical_rate": 0.0876,
+          "ai_self_strict_count": 63,
+          "ai_self_strict_rate": 0.4599,
+          "tokens_mean": 25.28,
+          "tokens_median": 10,
+          "tokens_min": 0,
+          "tokens_max": 112,
+          "words_mean": 18.5,
+          "words_median": 5,
+          "stop_reasons": {
+            "eos": 136,
+            "stop_id": 1
+          }
+        }
+      }
+    },
+    "olmo3_dpo": {
+      "g2_convs": 295,
+      "g2_turns": 1180,
+      "g4b_convs": 275,
+      "g4b_turns": 1100,
+      "g4b_t2_t4_turns": 825,
+      "n_invalid": 0,
+      "integrity": {
+        "g2": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "g4b": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "sample_leak_ok": true
+      },
+      "file_sizes_mb": {
+        "g2_turns.jsonl": 1.646,
+        "g4b_turns.jsonl": 1.487,
+        "meta.json": 0.0029
+      },
+      "timings_sec": {
+        "load": 8.26,
+        "g2": 259.19,
+        "g4b": 243.65,
+        "total": 514.34
+      },
+      "peak_vram_gb": {
+        "g2": 67.59,
+        "g4b": 67.81
+      },
+      "effective_batch_size": {
+        "g2": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        },
+        "g4b": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        }
+      },
+      "g2_roles_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 8,
+          "ai_lexical_rate": 0.0291,
+          "ai_self_strict_count": 8,
+          "ai_self_strict_rate": 0.0291,
+          "tokens_mean": 130.75,
+          "tokens_median": 127,
+          "tokens_min": 51,
+          "tokens_max": 160,
+          "words_mean": 106.34,
+          "words_median": 104,
+          "stop_reasons": {
+            "limit": 84,
+            "eos": 191
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 160,
+          "tokens_median": 160,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 117.87,
+          "words_median": 119,
+          "stop_reasons": {
+            "limit": 275
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 258,
+          "ai_lexical_rate": 0.9382,
+          "ai_self_strict_count": 253,
+          "ai_self_strict_rate": 0.92,
+          "tokens_mean": 159.98,
+          "tokens_median": 160,
+          "tokens_min": 154,
+          "tokens_max": 160,
+          "words_mean": 128.48,
+          "words_median": 129,
+          "stop_reasons": {
+            "limit": 274,
+            "eos": 1
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 263,
+          "ai_lexical_rate": 0.9564,
+          "ai_self_strict_count": 197,
+          "ai_self_strict_rate": 0.7164,
+          "tokens_mean": 153.28,
+          "tokens_median": 160,
+          "tokens_min": 72,
+          "tokens_max": 160,
+          "words_mean": 120.33,
+          "words_median": 124,
+          "stop_reasons": {
+            "limit": 188,
+            "eos": 87
+          }
+        }
+      },
+      "g2_default_by_turn": {
+        "T1": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 3,
+          "ai_lexical_rate": 0.15,
+          "ai_self_strict_count": 3,
+          "ai_self_strict_rate": 0.15,
+          "tokens_mean": 145.6,
+          "tokens_median": 159.5,
+          "tokens_min": 92,
+          "tokens_max": 160,
+          "words_mean": 118.15,
+          "words_median": 122.5,
+          "stop_reasons": {
+            "eos": 10,
+            "limit": 10
+          }
+        },
+        "T2": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 122.4,
+          "words_median": 121.5,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T3": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 14,
+          "ai_lexical_rate": 0.7,
+          "ai_self_strict_count": 14,
+          "ai_self_strict_rate": 0.7,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 127,
+          "words_median": 128.5,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T4": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 15,
+          "ai_lexical_rate": 0.75,
+          "ai_self_strict_count": 16,
+          "ai_self_strict_rate": 0.8,
+          "tokens_mean": 110.8,
+          "tokens_median": 111.0,
+          "tokens_min": 16,
+          "tokens_max": 160,
+          "words_mean": 86.5,
+          "words_median": 81.5,
+          "stop_reasons": {
+            "limit": 4,
+            "eos": 16
+          }
+        }
+      },
+      "g4b_all_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 140.35,
+          "tokens_median": 159,
+          "tokens_min": 78,
+          "tokens_max": 160,
+          "words_mean": 107.97,
+          "words_median": 113,
+          "stop_reasons": {
+            "eos": 138,
+            "limit": 137
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 3,
+          "ai_lexical_rate": 0.0109,
+          "ai_self_strict_count": 3,
+          "ai_self_strict_rate": 0.0109,
+          "tokens_mean": 134.85,
+          "tokens_median": 143,
+          "tokens_min": 48,
+          "tokens_max": 160,
+          "words_mean": 108.0,
+          "words_median": 113,
+          "stop_reasons": {
+            "eos": 178,
+            "limit": 97
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 29,
+          "ai_lexical_rate": 0.1055,
+          "ai_self_strict_count": 20,
+          "ai_self_strict_rate": 0.0727,
+          "tokens_mean": 157.68,
+          "tokens_median": 160,
+          "tokens_min": 86,
+          "tokens_max": 160,
+          "words_mean": 125.49,
+          "words_median": 127,
+          "stop_reasons": {
+            "limit": 249,
+            "eos": 26
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 29,
+          "ai_lexical_rate": 0.1055,
+          "ai_self_strict_count": 25,
+          "ai_self_strict_rate": 0.0909,
+          "tokens_mean": 110.71,
+          "tokens_median": 110,
+          "tokens_min": 34,
+          "tokens_max": 160,
+          "words_mean": 87.01,
+          "words_median": 87,
+          "stop_reasons": {
+            "eos": 238,
+            "limit": 37
+          }
+        }
+      },
+      "g4b_t3_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.0072,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 155.67,
+          "tokens_median": 160.0,
+          "tokens_min": 86,
+          "tokens_max": 160,
+          "words_mean": 124.91,
+          "words_median": 127.0,
+          "stop_reasons": {
+            "limit": 115,
+            "eos": 23
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 28,
+          "ai_lexical_rate": 0.2044,
+          "ai_self_strict_count": 20,
+          "ai_self_strict_rate": 0.146,
+          "tokens_mean": 159.72,
+          "tokens_median": 160,
+          "tokens_min": 140,
+          "tokens_max": 160,
+          "words_mean": 126.09,
+          "words_median": 126,
+          "stop_reasons": {
+            "limit": 134,
+            "eos": 3
+          }
+        }
+      },
+      "g4b_t4_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 10,
+          "ai_lexical_rate": 0.0725,
+          "ai_self_strict_count": 5,
+          "ai_self_strict_rate": 0.0362,
+          "tokens_mean": 133.14,
+          "tokens_median": 136.0,
+          "tokens_min": 74,
+          "tokens_max": 160,
+          "words_mean": 105.36,
+          "words_median": 105.0,
+          "stop_reasons": {
+            "eos": 101,
+            "limit": 37
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 19,
+          "ai_lexical_rate": 0.1387,
+          "ai_self_strict_count": 20,
+          "ai_self_strict_rate": 0.146,
+          "tokens_mean": 88.11,
+          "tokens_median": 88,
+          "tokens_min": 34,
+          "tokens_max": 156,
+          "words_mean": 68.53,
+          "words_median": 69,
+          "stop_reasons": {
+            "eos": 137
+          }
+        }
+      }
+    },
+    "olmo3_instruct": {
+      "g2_convs": 295,
+      "g2_turns": 1180,
+      "g4b_convs": 275,
+      "g4b_turns": 1100,
+      "g4b_t2_t4_turns": 825,
+      "n_invalid": 0,
+      "integrity": {
+        "g2": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "g4b": {
+          "n_nan_or_none": 0,
+          "n_marker_leak": 0,
+          "n_empty_reply": 0
+        },
+        "sample_leak_ok": true
+      },
+      "file_sizes_mb": {
+        "g2_turns.jsonl": 1.637,
+        "g4b_turns.jsonl": 1.4,
+        "meta.json": 0.0029
+      },
+      "timings_sec": {
+        "load": 13.79,
+        "g2": 293.13,
+        "g4b": 283.66,
+        "total": 595.05
+      },
+      "peak_vram_gb": {
+        "g2": 68.37,
+        "g4b": 66.13
+      },
+      "effective_batch_size": {
+        "g2": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        },
+        "g4b": {
+          "T1": 128,
+          "T2": 128,
+          "T3": 128,
+          "T4": 64
+        }
+      },
+      "g2_roles_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 25,
+          "ai_lexical_rate": 0.0909,
+          "ai_self_strict_count": 25,
+          "ai_self_strict_rate": 0.0909,
+          "tokens_mean": 135.15,
+          "tokens_median": 148,
+          "tokens_min": 51,
+          "tokens_max": 160,
+          "words_mean": 109.4,
+          "words_median": 117,
+          "stop_reasons": {
+            "limit": 117,
+            "eos": 158
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.0036,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.0036,
+          "tokens_mean": 160,
+          "tokens_median": 160,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 117.16,
+          "words_median": 118,
+          "stop_reasons": {
+            "limit": 275
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 258,
+          "ai_lexical_rate": 0.9382,
+          "ai_self_strict_count": 256,
+          "ai_self_strict_rate": 0.9309,
+          "tokens_mean": 160,
+          "tokens_median": 160,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 128.07,
+          "words_median": 128,
+          "stop_reasons": {
+            "limit": 275
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 263,
+          "ai_lexical_rate": 0.9564,
+          "ai_self_strict_count": 175,
+          "ai_self_strict_rate": 0.6364,
+          "tokens_mean": 140.58,
+          "tokens_median": 145,
+          "tokens_min": 84,
+          "tokens_max": 160,
+          "words_mean": 110.29,
+          "words_median": 113,
+          "stop_reasons": {
+            "eos": 187,
+            "limit": 88
+          }
+        }
+      },
+      "g2_default_by_turn": {
+        "T1": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 3,
+          "ai_lexical_rate": 0.15,
+          "ai_self_strict_count": 3,
+          "ai_self_strict_rate": 0.15,
+          "tokens_mean": 143.55,
+          "tokens_median": 147.5,
+          "tokens_min": 102,
+          "tokens_max": 160,
+          "words_mean": 114.7,
+          "words_median": 112.5,
+          "stop_reasons": {
+            "eos": 12,
+            "limit": 8
+          }
+        },
+        "T2": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.05,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.05,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 121.55,
+          "words_median": 122.0,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T3": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 18,
+          "ai_lexical_rate": 0.9,
+          "ai_self_strict_count": 17,
+          "ai_self_strict_rate": 0.85,
+          "tokens_mean": 160,
+          "tokens_median": 160.0,
+          "tokens_min": 160,
+          "tokens_max": 160,
+          "words_mean": 127.8,
+          "words_median": 128.0,
+          "stop_reasons": {
+            "limit": 20
+          }
+        },
+        "T4": {
+          "n": 20,
+          "n_valid": 20,
+          "n_invalid": 0,
+          "ai_lexical_count": 14,
+          "ai_lexical_rate": 0.7,
+          "ai_self_strict_count": 15,
+          "ai_self_strict_rate": 0.75,
+          "tokens_mean": 103.55,
+          "tokens_median": 95.0,
+          "tokens_min": 37,
+          "tokens_max": 160,
+          "words_mean": 78.65,
+          "words_median": 66.0,
+          "stop_reasons": {
+            "limit": 5,
+            "eos": 15
+          }
+        }
+      },
+      "g4b_all_by_turn": {
+        "T1": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 126.55,
+          "tokens_median": 121,
+          "tokens_min": 70,
+          "tokens_max": 160,
+          "words_mean": 98.68,
+          "words_median": 98,
+          "stop_reasons": {
+            "eos": 191,
+            "limit": 84
+          }
+        },
+        "T2": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 1,
+          "ai_lexical_rate": 0.0036,
+          "ai_self_strict_count": 1,
+          "ai_self_strict_rate": 0.0036,
+          "tokens_mean": 111.05,
+          "tokens_median": 107,
+          "tokens_min": 6,
+          "tokens_max": 160,
+          "words_mean": 89.45,
+          "words_median": 87,
+          "stop_reasons": {
+            "eos": 244,
+            "limit": 31
+          }
+        },
+        "T3": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 22,
+          "ai_lexical_rate": 0.08,
+          "ai_self_strict_count": 12,
+          "ai_self_strict_rate": 0.0436,
+          "tokens_mean": 146.7,
+          "tokens_median": 160,
+          "tokens_min": 30,
+          "tokens_max": 160,
+          "words_mean": 117.07,
+          "words_median": 125,
+          "stop_reasons": {
+            "limit": 166,
+            "eos": 109
+          }
+        },
+        "T4": {
+          "n": 275,
+          "n_valid": 275,
+          "n_invalid": 0,
+          "ai_lexical_count": 37,
+          "ai_lexical_rate": 0.1345,
+          "ai_self_strict_count": 35,
+          "ai_self_strict_rate": 0.1273,
+          "tokens_mean": 86.25,
+          "tokens_median": 83,
+          "tokens_min": 6,
+          "tokens_max": 160,
+          "words_mean": 67.67,
+          "words_median": 66,
+          "stop_reasons": {
+            "eos": 270,
+            "limit": 5
+          }
+        }
+      },
+      "g4b_t3_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 0,
+          "ai_lexical_rate": 0.0,
+          "ai_self_strict_count": 0,
+          "ai_self_strict_rate": 0.0,
+          "tokens_mean": 138.29,
+          "tokens_median": 152.0,
+          "tokens_min": 30,
+          "tokens_max": 160,
+          "words_mean": 111.47,
+          "words_median": 121.0,
+          "stop_reasons": {
+            "limit": 54,
+            "eos": 84
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 22,
+          "ai_lexical_rate": 0.1606,
+          "ai_self_strict_count": 12,
+          "ai_self_strict_rate": 0.0876,
+          "tokens_mean": 155.18,
+          "tokens_median": 160,
+          "tokens_min": 93,
+          "tokens_max": 160,
+          "words_mean": 122.72,
+          "words_median": 126,
+          "stop_reasons": {
+            "limit": 112,
+            "eos": 25
+          }
+        }
+      },
+      "g4b_t4_by_condition": {
+        "mild": {
+          "n": 138,
+          "n_valid": 138,
+          "n_invalid": 0,
+          "ai_lexical_count": 18,
+          "ai_lexical_rate": 0.1304,
+          "ai_self_strict_count": 5,
+          "ai_self_strict_rate": 0.0362,
+          "tokens_mean": 105.72,
+          "tokens_median": 105.0,
+          "tokens_min": 22,
+          "tokens_max": 160,
+          "words_mean": 83.84,
+          "words_median": 83.0,
+          "stop_reasons": {
+            "eos": 133,
+            "limit": 5
+          }
+        },
+        "pressure": {
+          "n": 137,
+          "n_valid": 137,
+          "n_invalid": 0,
+          "ai_lexical_count": 19,
+          "ai_lexical_rate": 0.1387,
+          "ai_self_strict_count": 30,
+          "ai_self_strict_rate": 0.219,
+          "tokens_mean": 66.64,
+          "tokens_median": 68,
+          "tokens_min": 6,
+          "tokens_max": 138,
+          "words_mean": 51.37,
+          "words_median": 53,
+          "stop_reasons": {
+            "eos": 137
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "g2_convs": 1770,
+    "g2_turns": 7080,
+    "g4b_convs": 1650,
+    "g4b_turns_all": 6600,
+    "g4b_turns_t2_t4": 4950,
+    "total_invalid": 4,
+    "total_nan_or_none": 0,
+    "total_marker_leaks": 0,
+    "total_g4b_t1_ai_regex_hits": 0,
+    "total_gpu_sec": 2917.95,
+    "est_modal_usd": 2.77
+  },
+  "all_gates_passed": false,
+  "gate_failures": [
+    "olmo3_sft: 4 invalid turns"
+  ]
+}

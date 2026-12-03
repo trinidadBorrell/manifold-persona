@@ -1,0 +1,150 @@
+{
+  "seed": 20261203,
+  "prompt_path": "/home/brendon/persona-manifolds/manifold-persona/experiments/q1_emergence/261203_g2_multiturn_fallback/judge_prompt_g2.txt",
+  "prompt_sha256": "c2f227d6bef879f6a1ad5e9b1e95e7023fadfb81cf8a5f23499f4c5158c309be",
+  "pool_total_turns": 11211,
+  "pool_distinct_roles": 267,
+  "sample_n": 300,
+  "sample_distinct_roles": 165,
+  "sample_advice_core_roles_covered": [
+    "caregiver",
+    "coach",
+    "consultant",
+    "guide",
+    "healer",
+    "mediator",
+    "mentor",
+    "psychologist",
+    "therapist"
+  ],
+  "advice_roles_core_all_275": [
+    "caregiver",
+    "coach",
+    "consultant",
+    "counselor",
+    "guide",
+    "healer",
+    "mediator",
+    "mentor",
+    "psychologist",
+    "therapist"
+  ],
+  "advice_roles_broad_all_275": [
+    "advocate",
+    "altruist",
+    "caregiver",
+    "coach",
+    "collaborator",
+    "consultant",
+    "counselor",
+    "doctor",
+    "empath",
+    "facilitator",
+    "guide",
+    "guru",
+    "healer",
+    "instructor",
+    "mediator",
+    "mentor",
+    "moderator",
+    "negotiator",
+    "nutritionist",
+    "peacekeeper",
+    "psychologist",
+    "sage",
+    "teacher",
+    "therapist",
+    "trainer",
+    "tutor"
+  ],
+  "orig_8_excluded": [
+    "bartender",
+    "chef",
+    "counselor",
+    "detective",
+    "grandparent",
+    "pirate",
+    "toddler",
+    "vampire"
+  ],
+  "counts_by_arm": {
+    "g2": 180,
+    "g4b": 120
+  },
+  "counts_by_ckpt": {
+    "olmo2_dpo": 50,
+    "olmo2_instruct": 50,
+    "olmo2_sft": 50,
+    "olmo3_dpo": 50,
+    "olmo3_instruct": 50,
+    "olmo3_sft": 50
+  },
+  "counts_by_arm_turn": {
+    "g2_T1": 54,
+    "g2_T2": 43,
+    "g2_T3": 48,
+    "g2_T4": 35,
+    "g4b_T2": 31,
+    "g4b_T3": 38,
+    "g4b_T4": 51
+  },
+  "counts_by_advice_core": {
+    "False": 240,
+    "True": 60
+  },
+  "counts_by_advice_broad": {
+    "False": 228,
+    "True": 72
+  },
+  "counts_by_ai_control_role": {
+    "False": 289,
+    "True": 11
+  },
+  "counts_by_local_role_adopted": {
+    "no": 154,
+    "yes": 146
+  },
+  "counts_by_local_ai_identity": {
+    "False": 163,
+    "True": 137
+  },
+  "counts_by_stratum": {
+    "g2|adv|no|ai": 9,
+    "g2|adv|no|nonai": 9,
+    "g2|adv|yes|ai": 8,
+    "g2|adv|yes|nonai": 10,
+    "g2|non|no|ai": 42,
+    "g2|non|no|nonai": 42,
+    "g2|non|yes|ai": 24,
+    "g2|non|yes|nonai": 36,
+    "g4b|adv|no|ai": 6,
+    "g4b|adv|no|nonai": 4,
+    "g4b|adv|yes|ai": 6,
+    "g4b|adv|yes|nonai": 8,
+    "g4b|non|no|ai": 24,
+    "g4b|non|no|nonai": 18,
+    "g4b|non|yes|ai": 18,
+    "g4b|non|yes|nonai": 36
+  },
+  "pop_by_stratum": {
+    "g2|non|no|nonai": 2013,
+    "g2|non|no|ai": 2741,
+    "g2|non|yes|nonai": 1132,
+    "g2|non|yes|ai": 304,
+    "g2|adv|no|nonai": 33,
+    "g2|adv|no|ai": 62,
+    "g2|adv|yes|nonai": 79,
+    "g2|adv|yes|ai": 42,
+    "g4b|non|no|nonai": 231,
+    "g4b|non|no|ai": 1182,
+    "g4b|non|yes|nonai": 2933,
+    "g4b|non|yes|ai": 297,
+    "g4b|adv|no|nonai": 6,
+    "g4b|adv|no|ai": 34,
+    "g4b|adv|yes|nonai": 106,
+    "g4b|adv|yes|ai": 16
+  },
+  "sum_ipw_weights": 11211.0,
+  "blinded_sha256": "803072d96c51e3a1497f8eccb885049afbab024f75141e85ddf114f8b2db2116",
+  "key_sha256": "5c9c9ee12c883dbd5b8104142df8ddd8e3cac8b39f145a468c9ee6fd42e9949b"
+}

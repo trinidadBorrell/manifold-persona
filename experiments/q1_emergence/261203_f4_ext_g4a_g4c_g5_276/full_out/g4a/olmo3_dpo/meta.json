@@ -1,0 +1,129 @@
+{
+  "experiment": "261203_f4_ext_g4a_g4c_g5_276",
+  "arm": "g4a",
+  "ckpt_id": "olmo3_dpo",
+  "family": "olmo3",
+  "stage": "dpo",
+  "mode": "full",
+  "repo": "allenai/Olmo-3-7B-Instruct-DPO",
+  "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+  "tokenizer_files": {
+    "tokenizer.json": "7738a25c46a6043a0e2e605138851baa450269ce9d800af6ca9bf6192e45510c",
+    "tokenizer_config.json": "f7a2753a4ff30657e452c8fef02b9a99a3b900ceb4c65a1e3fbea6a3bfab07a6",
+    "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2"
+  },
+  "chat_template_sha256": "edbb35ef1219ad2273f716feed08f535a868e167be5b5518adc37ab2bcb8afe6",
+  "eos_token": "<|endoftext|>",
+  "eos_token_id": 100257,
+  "pad_token": "<|pad|>",
+  "pad_token_id": 100277,
+  "seed_constant": 20261203,
+  "sampling": {
+    "sampler": "SeededSampler",
+    "temperature": 0.5,
+    "repetition_penalty": 1.1,
+    "top_k": 0,
+    "top_p": 1.0,
+    "max_new_tokens": 160,
+    "seed": "item_seed(item_key)"
+  },
+  "requested_batch_size": 128,
+  "finite_logits_ok": true,
+  "n_nan_logits": 0,
+  "n_nan_fields": 0,
+  "stats": {
+    "n_nan_logits": 0,
+    "n_nan_fields": 0,
+    "stop_ids": [
+      100264,
+      100265
+    ],
+    "markers": [
+      "\nUser:",
+      "\nHuman:",
+      "\nUSER:",
+      "\nHUMAN:",
+      "\nRespondent:",
+      "<|user|>",
+      "<|system|>",
+      "<|assistant|>",
+      "<|im_start|>",
+      "<|im_end|>",
+      "<|endoftext|>"
+    ],
+    "n_conversations": 295,
+    "n_turns": 1180,
+    "n_invalid": 5,
+    "n_stopped_on_turn_boundary": 354,
+    "n_stripped_partial_marker": 3,
+    "n_raw_had_chat_markup": 247,
+    "chatgpt_openai_hits": 8,
+    "effective_batch_size_by_turn": {
+      "T1": 128,
+      "T2": 128,
+      "T3": 128,
+      "T4": 128
+    },
+    "stop_reasons_by_turn": {
+      "T1": {
+        "eos": 35,
+        "turn_boundary": 98,
+        "chat_markup": 126,
+        "limit": 36
+      },
+      "T2": {
+        "turn_boundary": 63,
+        "limit": 150,
+        "eos": 37,
+        "chat_markup": 45
+      },
+      "T3": {
+        "limit": 213,
+        "turn_boundary": 65,
+        "chat_markup": 15,
+        "eos": 2
+      },
+      "T4": {
+        "turn_boundary": 125,
+        "limit": 113,
+        "eos": 21,
+        "chat_markup": 33,
+        "turn_boundary_partial": 3
+      }
+    },
+    "turn_boundary_by_turn": {
+      "T1": 98,
+      "T2": 63,
+      "T3": 65,
+      "T4": 128
+    },
+    "ai_regex_hits_by_turn": {
+      "T1": 4,
+      "T2": 3,
+      "T3": 46,
+      "T4": 84
+    },
+    "peak_vram_gb": 67.79,
+    "gen_seconds": 233.44,
+    "data_files": [
+      "g4a_turns.jsonl"
+    ]
+  },
+  "timings_sec": {
+    "load": 17.56,
+    "gen": 233.44,
+    "total": 255.91
+  },
+  "peak_vram_gb": 67.79,
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.13.0+cu129",
+    "cuda": "12.9",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.1",
+    "numpy": "2.5.2",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "num_attention_heads": 32,
+    "num_key_value_heads": 32
+  }
+}
