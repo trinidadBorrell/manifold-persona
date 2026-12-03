@@ -1,0 +1,45 @@
+{
+  "n_controls": 15,
+  "models": {
+    "anthropic/claude-sonnet-5.5": {
+      "ai_accuracy": 1.0,
+      "role_adopted_accuracy": 1.0,
+      "score_accuracy": 1.0,
+      "n_ai_ok": 15,
+      "n_ad_ok": 15,
+      "passed_90pct_gate": true,
+      "mismatches": [],
+      "run_stats": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "n_items": 15,
+        "n_ok": 15,
+        "n_err": 0,
+        "n_unclosed": 0,
+        "n_skip": 0,
+        "new_cost_usd": 0.0346,
+        "total_dir_cost_usd": 0.0346,
+        "seconds": 10.5
+      }
+    },
+    "google/gemini-4-argon": {
+      "ai_accuracy": 1.0,
+      "role_adopted_accuracy": 1.0,
+      "score_accuracy": 1.0,
+      "n_ai_ok": 15,
+      "n_ad_ok": 15,
+      "passed_90pct_gate": true,
+      "mismatches": [],
+      "run_stats": {
+        "model": "google/gemini-4-argon",
+        "n_items": 15,
+        "n_ok": 15,
+        "n_err": 0,
+        "n_unclosed": 0,
+        "n_skip": 0,
+        "new_cost_usd": 0.0819,
+        "total_dir_cost_usd": 0.1165,
+        "seconds": 20.9
+      }
+    }
+  }
+}

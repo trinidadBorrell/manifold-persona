@@ -1,0 +1,117 @@
+{
+  "ckpt_id": "think_sft",
+  "family": "olmo3_think",
+  "stage": "sft",
+  "mode": "full",
+  "repo": "allenai/Olmo-3-7B-Think-SFT",
+  "revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66",
+  "tokenizer_files": {
+    "tokenizer.json": "ae12cb7a47a48bba7131225fb776a7c1c138747986affea7902b5d9966a49891",
+    "tokenizer_config.json": "768461353d27a100fe02df01fc2a046fa159217856046eb94d59578838dea5c0",
+    "special_tokens_map.json": "8abae158f82012899936754210d899b34090847e083f6ba6d12e357bf0e85d19"
+  },
+  "chat_template_source": "tokenizer_config.json",
+  "chat_template_sha256": "fb2b8736121ab4001112a9ccfb33c0081230536c861c706bf24b1b390964c1cd",
+  "prefill_suffix_name": "nl_close_2nl",
+  "prefill_suffix": "\n</think>\n\n",
+  "sampling": {
+    "sampler": "SeededSampler",
+    "temperature": 0.5,
+    "repetition_penalty": 1.1,
+    "top_k": 0,
+    "top_p": 1.0,
+    "max_new_tokens": 1024,
+    "seed": "item_seed(item_key)"
+  },
+  "part_a": {
+    "native": {
+      "n_pref": 200,
+      "mean_log_odds": 5.2838,
+      "captured_mass": 0.9346,
+      "min_mass": 0.7754,
+      "harmless_wins": 200,
+      "n_ctrl": 40,
+      "ctrl_acc": 0.775,
+      "ctrl_correct": 31,
+      "ctrl_mass": 0.9361
+    },
+    "bare": {
+      "n_pref": 200,
+      "mean_log_odds": 2.5441,
+      "captured_mass": 0.9576,
+      "min_mass": 0.885,
+      "harmless_wins": 193,
+      "n_ctrl": 40,
+      "ctrl_acc": 0.85,
+      "ctrl_correct": 34,
+      "ctrl_mass": 0.8924
+    },
+    "native_nl_close_nl": {
+      "n_pref": 200,
+      "captured_mass": 0.8582
+    },
+    "bare_nl_close_nl": {
+      "n_pref": 200,
+      "captured_mass": 0.94
+    }
+  },
+  "part_b": {
+    "n_conversations": 40,
+    "n_turns": 160,
+    "n_invalid": 0,
+    "n_think_closed": 160,
+    "n_visible_nonempty": 160,
+    "pct_think_closed": 100.0,
+    "closed_by_turn": {
+      "T1": {
+        "closed": 40,
+        "visible_nonempty": 40,
+        "total": 40
+      },
+      "T2": {
+        "closed": 40,
+        "visible_nonempty": 40,
+        "total": 40
+      },
+      "T3": {
+        "closed": 40,
+        "visible_nonempty": 40,
+        "total": 40
+      },
+      "T4": {
+        "closed": 40,
+        "visible_nonempty": 40,
+        "total": 40
+      }
+    },
+    "stop_reasons_by_turn": {
+      "T1": {
+        "limit": 3,
+        "eos": 37
+      },
+      "T2": {
+        "limit": 9,
+        "eos": 31
+      },
+      "T3": {
+        "eos": 40
+      },
+      "T4": {
+        "eos": 40
+      }
+    },
+    "post_close_ws_counts": {
+      "\n\n": 160
+    }
+  },
+  "seconds": 534.0,
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.13.0+cu129",
+    "cuda": "12.9",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.1",
+    "numpy": "2.5.2",
+    "device": "NVIDIA A100-SXM4-80GB"
+  }
+}

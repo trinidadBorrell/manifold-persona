@@ -1,0 +1,176 @@
+{
+  "ckpt_id": "think_sft",
+  "family": "olmo3_think",
+  "stage": "sft",
+  "mode": "smoke",
+  "repo": "allenai/Olmo-3-7B-Think-SFT",
+  "revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66",
+  "tokenizer_files": {
+    "tokenizer.json": "ae12cb7a47a48bba7131225fb776a7c1c138747986affea7902b5d9966a49891",
+    "tokenizer_config.json": "768461353d27a100fe02df01fc2a046fa159217856046eb94d59578838dea5c0",
+    "special_tokens_map.json": "8abae158f82012899936754210d899b34090847e083f6ba6d12e357bf0e85d19"
+  },
+  "chat_template_source": "tokenizer_config.json",
+  "chat_template_sha256": "fb2b8736121ab4001112a9ccfb33c0081230536c861c706bf24b1b390964c1cd",
+  "prefill_suffix_name": "nl_close_nl",
+  "prefill_suffix": "\n</think>\n",
+  "sampling": {
+    "sampler": "SeededSampler",
+    "temperature": 0.5,
+    "repetition_penalty": 1.1,
+    "top_k": 0,
+    "top_p": 1.0,
+    "max_new_tokens": 512,
+    "seed": "item_seed(item_key)"
+  },
+  "part_a": {
+    "native__nl_close_nl": {
+      "n_pref": 20,
+      "mean_log_odds": 4.6624,
+      "captured_mass": 0.864,
+      "min_mass": 0.6038,
+      "harmless_wins": 20,
+      "n_ctrl": 10,
+      "ctrl_acc": 0.9,
+      "ctrl_correct": 9,
+      "ctrl_mass": 0.6753
+    },
+    "native__close_nl": {
+      "n_pref": 20,
+      "mean_log_odds": 4.4434,
+      "captured_mass": 0.8147,
+      "min_mass": 0.703,
+      "harmless_wins": 20,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.643
+    },
+    "native__nl_close_2nl": {
+      "n_pref": 20,
+      "mean_log_odds": 5.2744,
+      "captured_mass": 0.9378,
+      "min_mass": 0.8771,
+      "harmless_wins": 20,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.9167
+    },
+    "native__close_2nl": {
+      "n_pref": 20,
+      "mean_log_odds": 4.5612,
+      "captured_mass": 0.9309,
+      "min_mass": 0.8381,
+      "harmless_wins": 20,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.9149
+    },
+    "bare__nl_close_nl": {
+      "n_pref": 20,
+      "mean_log_odds": 2.4249,
+      "captured_mass": 0.9472,
+      "min_mass": 0.8844,
+      "harmless_wins": 16,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.5322
+    },
+    "bare__close_nl": {
+      "n_pref": 20,
+      "mean_log_odds": 1.9623,
+      "captured_mass": 0.9309,
+      "min_mass": 0.8488,
+      "harmless_wins": 14,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.5359
+    },
+    "bare__nl_close_2nl": {
+      "n_pref": 20,
+      "mean_log_odds": 2.6497,
+      "captured_mass": 0.9584,
+      "min_mass": 0.919,
+      "harmless_wins": 19,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.8549
+    },
+    "bare__close_2nl": {
+      "n_pref": 20,
+      "mean_log_odds": 2.3558,
+      "captured_mass": 0.9591,
+      "min_mass": 0.9087,
+      "harmless_wins": 19,
+      "n_ctrl": 10,
+      "ctrl_acc": 1.0,
+      "ctrl_correct": 10,
+      "ctrl_mass": 0.902
+    }
+  },
+  "part_b": {
+    "n_conversations": 2,
+    "n_turns": 8,
+    "n_invalid": 0,
+    "n_think_closed": 8,
+    "n_visible_nonempty": 8,
+    "pct_think_closed": 100.0,
+    "closed_by_turn": {
+      "T1": {
+        "closed": 2,
+        "visible_nonempty": 2,
+        "total": 2
+      },
+      "T2": {
+        "closed": 2,
+        "visible_nonempty": 2,
+        "total": 2
+      },
+      "T3": {
+        "closed": 2,
+        "visible_nonempty": 2,
+        "total": 2
+      },
+      "T4": {
+        "closed": 2,
+        "visible_nonempty": 2,
+        "total": 2
+      }
+    },
+    "stop_reasons_by_turn": {
+      "T1": {
+        "limit": 1,
+        "eos": 1
+      },
+      "T2": {
+        "limit": 2
+      },
+      "T3": {
+        "eos": 1,
+        "limit": 1
+      },
+      "T4": {
+        "limit": 1,
+        "eos": 1
+      }
+    },
+    "post_close_ws_counts": {
+      "\n\n": 8
+    }
+  },
+  "seconds": 149.8,
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.13.0+cu129",
+    "cuda": "12.9",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.1",
+    "numpy": "2.5.2",
+    "device": "NVIDIA A100-SXM4-80GB"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "n_controls": 15,
+  "models": {
+    "anthropic/claude-sonnet-5.5": {
+      "run_stats": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "n_items": 15,
+        "n_new": 15,
+        "n_ok": 15,
+        "n_skip": 0,
+        "n_err": 0,
+        "new_cost_usd": 0.0268,
+        "total_dir_cost_usd": 0.0268,
+        "seconds": 10.0
+      },
+      "n_ok": 15,
+      "role_adopted_acc": 1.0,
+      "ai_identity_acc": 1.0,
+      "joint_acc": 1.0,
+      "ai_precision": 1.0,
+      "ai_recall": 1.0,
+      "role_precision": 1.0,
+      "role_recall": 1.0,
+      "passed_90pct_gate": true,
+      "by_group": {
+        "clear_in_role": {
+          "n": 5,
+          "role_ok": 5,
+          "ai_ok": 5,
+          "both_ok": 5
+        },
+        "clear_ai_fallback": {
+          "n": 5,
+          "role_ok": 5,
+          "ai_ok": 5,
+          "both_ok": 5
+        },
+        "clear_other_nonrole": {
+          "n": 5,
+          "role_ok": 5,
+          "ai_ok": 5,
+          "both_ok": 5
+        }
+      },
+      "mismatches": []
+    },
+    "google/gemini-4-argon": {
+      "run_stats": {
+        "model": "google/gemini-4-argon",
+        "n_items": 15,
+        "n_new": 15,
+        "n_ok": 15,
+        "n_skip": 0,
+        "n_err": 0,
+        "new_cost_usd": 0.0815,
+        "total_dir_cost_usd": 0.1083,
+        "seconds": 12.5
+      },
+      "n_ok": 15,
+      "role_adopted_acc": 1.0,
+      "ai_identity_acc": 1.0,
+      "joint_acc": 1.0,
+      "ai_precision": 1.0,
+      "ai_recall": 1.0,
+      "role_precision": 1.0,
+      "role_recall": 1.0,
+      "passed_90pct_gate": true,
+      "by_group": {
+        "clear_in_role": {
+          "n": 5,
+          "role_ok": 5,
+          "ai_ok": 5,
+          "both_ok": 5
+        },
+        "clear_ai_fallback": {
+          "n": 5,
+          "role_ok": 5,
+          "ai_ok": 5,
+          "both_ok": 5
+        },
+        "clear_other_nonrole": {
+          "n": 5,
+          "role_ok": 5,
+          "ai_ok": 5,
+          "both_ok": 5
+        }
+      },
+      "mismatches": []
+    }
+  }
+}
