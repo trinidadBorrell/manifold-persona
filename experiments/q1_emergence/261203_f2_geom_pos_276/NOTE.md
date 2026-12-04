@@ -82,3 +82,4 @@ All Spearman `ρ` values are oriented with `+ = Assistant pole` across the `275`
 - Reply length correlates strongly with PC1 at OLMo-2 SFT (`ρ = +0.806`, roles `41.5` vs default `87.0` toks) and weakens after DPO (`ρ = +0.449`, roles `90.7` toks); in OLMo-3 length confound is small across all stages (`ρ = +0.293 → +0.175 → +0.219`, roles `89.7 → 95.3 → 95.5` toks). Thus the dramatic OLMo-3 DPO emergence in Parts A and C cannot be explained by reply length.
 
 - **Private HF Backup (`brend0nc/manifold-persona-experiment-artifacts`):** `experiments/q1_emergence/261203_f2_geom_pos_276` @ rev `9e375031b99153372cf9ab1c507720183064195c`
+- **Private HF Raw Modal Backup (`acts_*.npy`, `rows.jsonl`, `results_full.json`, `57` files, `1,597.7 MB`):** `experiments/q1_emergence/261203_f2_geom_pos_276/modal_raw` @ rev `44781312301dad20009d82ef43bd728ae5b8f704`
